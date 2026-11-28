@@ -1,5 +1,6 @@
 <#
-  ai-game-mode.ps1 - shares one graphics card between your games and your AI servers.
+  ai-game-mode.ps1 - shares one graphics card between your games and your AI servers,
+  and keeps the PC from sleeping while either is busy.
 
   Runs quietly in the background. The moment a game starts, it stops Ollama,
   ComfyUI and LocalAI so the game gets all of the video memory. When the last
@@ -14,6 +15,12 @@
       -Resume      start the AI servers now
       -Status      show what's running and which game, if any
       -Watch       run the watcher in this window (what the task runs)
+
+  Sleep is still Windows' job (Settings > System > Power). The watcher only holds
+  it off while a game is running or the AI is working, for $IdleMinutes after
+  that, and for $WakeGraceMinutes after the PC wakes, so a request that woke it
+  has time to arrive. It never puts the PC to sleep itself, and choosing Sleep
+  yourself still works.
 
   A game is any program running from a game library folder: Steam, Epic, GOG,
   Xbox (XboxGames), EA, Ubisoft, Riot and Blizzard game locations are found
@@ -61,6 +68,12 @@ $LocalAIContainer = 'local-ai'
 # before starting the AI again (covers games that restart themselves).
 $PollSeconds   = 1
 $ResumeSeconds = 3
+
+# Hold off Windows' sleep timer while the PC is busy. $false leaves sleep alone.
+$ManageSleep      = $true
+$IdleMinutes      = 15   # stay awake this long after a game or AI work ends
+$WakeGraceMinutes = 5    # stay awake this long after waking
+$ActivitySeconds  = 10   # how often to ask the AI servers whether they're busy
 
 # Extra game programs (file names) that aren't in a known library folder.
 $ExtraGames = @(
@@ -172,6 +185,62 @@ function Find-RunningGame([string[]]$Folders) {
         foreach ($f in $Folders) {
             if ($path.StartsWith($f, [StringComparison]::OrdinalIgnoreCase)) { return $p }
         }
+    }
+    return $null
+}
+
+# -------------------------------------------------------------------- sleep --
+
+# SetThreadExecutionState is how a program tells Windows "not now". The request
+# belongs to this process, so it ends if the watcher does.
+$script:Holding = $false
+if (-not ('AIGameMode.Power' -as [type])) {
+    try {
+        Add-Type -Namespace AIGameMode -Name Power -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("kernel32.dll")]
+public static extern uint SetThreadExecutionState(uint esFlags);
+'@
+    } catch { }
+}
+
+function Set-StayAwake([bool]$On, [string]$Why) {
+    if ($On -eq $script:Holding) { return }
+    # ES_CONTINUOUS, plus ES_SYSTEM_REQUIRED while holding. The screen may still turn off.
+    $flags = if ($On) { [uint32]2147483649 } else { [uint32]2147483648 }
+    try {
+        if ([AIGameMode.Power]::SetThreadExecutionState($flags) -eq 0) { throw 'Windows refused the request' }
+    } catch {
+        Write-Log "Sleep: could not change the stay-awake request ($($_.Exception.Message))"
+        return
+    }
+    $script:Holding = $On
+    if ($On) { Write-Log "Sleep: keeping the PC awake ($Why)" }
+    else { Write-Log 'Sleep: idle - Windows may sleep on its usual timer' }
+}
+
+# What the AI servers are doing right now, or $null if nothing.
+function Get-AIActivity {
+    if ($ManageComfyUI -and (Test-Port $ComfyUIPort)) {
+        try {
+            $q = Invoke-RestMethod -Uri "http://127.0.0.1:$ComfyUIPort/queue" -TimeoutSec 3
+            if (@($q.queue_running).Count -or @($q.queue_pending).Count) { return 'ComfyUI is working' }
+        } catch {
+            # Listening but too busy to answer, as while a large model loads.
+            return 'ComfyUI is busy'
+        }
+    }
+    # Ollama keeps a model loaded for a few minutes after its last request.
+    if ($ManageOllama -and (Test-Port 11434)) {
+        try {
+            $ps = Invoke-RestMethod -Uri 'http://127.0.0.1:11434/api/ps' -TimeoutSec 3
+            if (@($ps.models | Where-Object { $_ }).Count) { return 'Ollama has a model loaded' }
+        } catch { }
+    }
+    # LocalAI has no queue to ask about; an open connection means a request.
+    if ($ManageLocalAI) {
+        try {
+            if (@(Get-NetTCPConnection -LocalPort 8080 -State Established -ErrorAction Stop).Count) { return 'LocalAI has a request' }
+        } catch { }
     }
     return $null
 }
@@ -321,6 +390,11 @@ function Show-Status {
     $comfyApp = Find-ComfyDesktop
     Write-Host ("Comfy app    : {0}" -f $(if ($comfyApp) { $comfyApp } else { 'not found (open Comfy Desktop, then run -Status again)' }))
     Write-Host ("LocalAI      : {0}" -f $(if (Test-Port 8080) { 'serving on 127.0.0.1:8080' } else { 'stopped' }))
+    $busy = if ($game) { 'a game is running' } else { Get-AIActivity }
+    Write-Host ("Sleep        : {0}" -f $(if (-not $ManageSleep) { 'not managed' } elseif ($busy) { "held off ($busy)" } else { "nothing busy now; held off for up to $IdleMinutes minutes after work" }))
+    $watchers = @(Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.CommandLine -like '*ai-game-mode.ps1*-Watch*' })
+    Write-Host ("Watcher      : {0}" -f $(if ($watchers.Count) { 'running' } else { 'NOT running (run -Install)' }))
     Write-Host ("Task         : {0}" -f $(if (Get-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue) { 'installed' } else { 'not installed' }))
     Write-Host 'Game folders :'
     $folders | ForEach-Object { Write-Host "  $_" }
@@ -332,6 +406,10 @@ function Invoke-Watcher {
     $foldersAt = Get-Date
     $paused = $false
     $lastGameAt = [datetime]::MinValue
+    # Starting counts as waking: allow time for a first request.
+    $awakeUntil = (Get-Date).AddMinutes($WakeGraceMinutes)
+    $awakeWhy = 'just started'
+    $activityAt = [datetime]::MinValue
 
     # A game already running when we start counts too.
     if (-not (Find-RunningGame $folders)) { Start-AI }
@@ -353,29 +431,66 @@ function Invoke-Watcher {
             Start-AI
             $paused = $false
         }
+        if ($ManageSleep) {
+            if ($game -or ((Get-Date) - $activityAt).TotalSeconds -ge $ActivitySeconds) {
+                $activityAt = Get-Date
+                $busy = if ($game) { 'a game is running' } else { Get-AIActivity }
+                if ($busy) {
+                    $until = (Get-Date).AddMinutes($IdleMinutes)
+                    if ($until -gt $awakeUntil) { $awakeUntil = $until }
+                    $awakeWhy = $busy
+                }
+            }
+            Set-StayAwake ((Get-Date) -lt $awakeUntil) $awakeWhy
+        }
+
+        $before = Get-Date
         Start-Sleep -Seconds $PollSeconds
+        # A short nap that took far longer means the PC was asleep. Windows
+        # sends it back to sleep within minutes if nobody is at the keyboard,
+        # so hold it right away.
+        if ($ManageSleep -and ((Get-Date) - $before).TotalSeconds -ge ($PollSeconds + 30)) {
+            Write-Log 'Sleep: the PC woke up'
+            $awakeUntil = (Get-Date).AddMinutes($WakeGraceMinutes)
+            $awakeWhy = 'just woke'
+            # Ask Windows again even if the hold was on before sleeping.
+            $script:Holding = $false
+            Set-StayAwake $true $awakeWhy
+        }
     }
 }
 
+# A watcher already running keeps the old code and settings, and the task won't
+# start a second one, so end it before installing or removing.
+function Stop-Watcher {
+    Stop-ScheduledTask -TaskName $TaskName -ErrorAction SilentlyContinue
+    Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue |
+        Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -like '*ai-game-mode.ps1*-Watch*' } |
+        ForEach-Object { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue }
+}
+
 function Install-Task {
+    Stop-Watcher
     $running = @(Get-ComfyDesktopProcesses)
     if ($running.Count) { Save-ComfyDesktopPath $running }
     $script = $PSCommandPath
-    $action = New-ScheduledTaskAction -Execute 'powershell.exe' `
-        -Argument "-NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$script`" -Watch"
+    # -WindowStyle Hidden alone still leaves a window when Windows Terminal is
+    # the default console; a headless console host shows nothing at all.
+    $action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\conhost.exe" `
+        -Argument "--headless powershell.exe -NoProfile -NonInteractive -WindowStyle Hidden -ExecutionPolicy Bypass -File `"$script`" -Watch"
     $trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
     $settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
         -ExecutionTimeLimit ([TimeSpan]::Zero) -RestartCount 999 -RestartInterval (New-TimeSpan -Minutes 1) `
         -MultipleInstances IgnoreNew
     Register-ScheduledTask -TaskName $TaskName -Action $action -Trigger $trigger -Settings $settings `
-        -Description 'Frees the GPU for games and restarts the AI servers when they exit.' -Force | Out-Null
+        -Description 'Frees the GPU for games, restarts the AI servers when they exit, and keeps the PC awake while busy.' -Force | Out-Null
     Start-ScheduledTask -TaskName $TaskName
     Write-Host "Installed '$TaskName'. It runs at every sign-in and is running now."
     Write-Host "Log: $LogPath"
 }
 
 if ($Install)   { Install-Task; return }
-if ($Uninstall) { Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue; Write-Host "Removed '$TaskName'."; return }
+if ($Uninstall) { Stop-Watcher; Unregister-ScheduledTask -TaskName $TaskName -Confirm:$false -ErrorAction SilentlyContinue; Write-Host "Removed '$TaskName'."; return }
 if ($Pause)     { Write-Log 'Paused by hand'; Stop-AI; return }
 if ($Resume)    { Write-Log 'Resumed by hand'; Start-AI; return }
 if ($Status)    { Show-Status; return }

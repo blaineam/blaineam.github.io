@@ -234,17 +234,12 @@ ollama pull qwen2.5vl:7b       # fast photo and document reading</code></pre></l
       <pre><code>a red fox in a snowy forest, wildlife photograph ||| the fox slowly turns its head as snow falls</code></pre>
       <p>Without <code>|||</code>, both parts get your whole prompt. With a photo attached, only the motion part is used. Don't type backslashes anywhere in this workflow; it already has its placeholders.</p>
       <h4>Choose the video shape</h4>
+      <p>With Ari Helper 7.3.3 or later, choose <strong>Shape</strong> under <strong>ComfyUI Settings</strong> in the chat menu, or in the ComfyUI settings: <strong>Automatic</strong>, square, 16:9, 9:16, 4:3 or 3:4. Automatic follows an attached photo's shape and is otherwise square. The workflow scales large sizes down to about 720p.</p>
       <div class="note">
-        <strong>Videos start out square.</strong> Ari doesn't have a size setting for ComfyUI yet, so it asks for 1024×1024. This workflow turns that into a 960×960 video, and crops an attached photo to a square. For widescreen or portrait, set the size in the workflow as below.
+        <strong>Changed the width and height boxes before?</strong> If you emptied <code>from_ari</code> to fix the shape, Shape has no effect. Import the original <code>sdxl-video-gen-ari-api.json</code> from the download again.
       </div>
-      <ol>
-        <li>Open <code>sdxl-video-gen-ari.json</code> in ComfyUI and find the <strong>ARI width</strong> and <strong>ARI height</strong> boxes.</li>
-        <li>In both, delete everything in <code>from_ari</code> so it's empty.</li>
-        <li>Set each <code>test_value</code>: <strong>832</strong> by <strong>480</strong> for widescreen, or <strong>480</strong> by <strong>832</strong> for portrait. For about 720p, use 1280 by 720 (or 720 by 1280); it's slower and needs more memory.</li>
-        <li>Choose <strong>Workflow › Export (API)</strong> and import the new file into Ari.</li>
-      </ol>
       <h4>Edit it later</h4>
-      <p>Edit <code>sdxl-video-gen-ari.json</code>, save it in ComfyUI, then <strong>Export (API)</strong> and import that file into Ari. Apart from width and height above, leave each <code>from_ari</code> box as it is so Ari can fill it in. A <code>test_value</code> is used when you run the workflow in ComfyUI, and also whenever Ari doesn't send that value.</p>
+      <p>Edit <code>sdxl-video-gen-ari.json</code>, save it in ComfyUI, then <strong>Export (API)</strong> and import that file into Ari. Leave each <code>from_ari</code> box as it is so Ari can fill it in. A <code>test_value</code> is used when you run the workflow in ComfyUI, and also whenever Ari doesn't send that value.</p>
       <ul>
         <li><strong>Faster, or running out of memory:</strong> set <strong>SETTING: max video pixels</strong> to <code>399360</code>. The default, <code>921600</code>, is about 720p and is the largest size the workflow will make.</li>
         <li><strong>Clip length:</strong> change <code>length</code> on <strong>Image to video (81 frames)</strong>. 81 frames is about 5 seconds.</li>
@@ -308,9 +303,35 @@ ollama pull qwen2.5vl:7b       # fast photo and document reading</code></pre></l
         <li><strong>How fast it comes back.</strong> <code>$ResumeSeconds</code> (3 by default) is how long it waits after the last game exits, so a game that restarts itself doesn't bounce the servers.</li>
         <li><strong>By hand.</strong> <code>-Pause</code> frees the GPU now, <code>-Resume</code> brings the servers back, and <code>-Uninstall</code> removes the task.</li>
       </ul>
+      <h3 id="sleep">Let it sleep when it's idle</h3>
+      <p>The same script keeps the PC awake only while it's needed. Windows still puts it to sleep; the script holds that off:</p>
+      <ul>
+        <li>while a game is running;</li>
+        <li>while ComfyUI has a job, Ollama has a model loaded, or LocalAI is answering a request, and for 15 minutes afterwards;</li>
+        <li>for 5 minutes after the PC wakes, so the request that woke it has time to arrive.</li>
+      </ul>
+      <p>The script runs in the background with no window. Its log shows <strong>Sleep: keeping the PC awake</strong> when it's holding off sleep.</p>
+      <p>In <strong>Settings › System › Power</strong>, choose how soon the PC sleeps when plugged in, for example 15 minutes. The script never forces it to sleep, and choosing <strong>Sleep</strong> yourself still works, even during a job. To see why the PC is staying awake, run <code>-Status</code> or read the log. Set <code>$ManageSleep = $false</code> to turn this off. If you installed an earlier copy of the script, download it again and run <code>-Install</code>.</p>
+      <p>Ollama unloads a model about five minutes after its last request. If you've set it to keep models loaded forever, the PC will never count as idle.</p>
+
+      <h3 id="wake">Wake it from your Mac</h3>
+      <p>Ari Helper for Mac, version 7.3.3 or later, can wake the PC when you send it work. <strong>The Mac and the PC must be on the same home network.</strong> It doesn't work away from home. iPhone and iPad can use the PC while it's awake, but can't wake it.</p>
+      <ol>
+        <li><strong>Check that the PC can sleep this way.</strong> In PowerShell, run the command below. <strong>Standby (S3)</strong> should be listed as available. This is what the steps here were tested with.
+          <pre><code>powercfg /a</code></pre></li>
+        <li><strong>Let the network adapter wake it.</strong> Open <strong>Device Manager › Network adapters</strong> and double-click the adapter the PC uses, Wi-Fi or Ethernet. On <strong>Power Management</strong>, turn on <strong>Allow this device to wake the computer</strong>. On <strong>Advanced</strong>, set <strong>Wake on Magic Packet</strong> to <strong>Enabled</strong>, and <strong>Wake on Pattern Match</strong>, if listed, to <strong>Disabled</strong> so ordinary network traffic doesn't wake the PC. Names vary between adapters, and some desktop boards also need wake-on-network turned on in the BIOS.</li>
+        <li><strong>Check that Windows agrees.</strong> Your adapter should appear in this list:
+          <pre><code>powercfg /devicequery wake_armed</code></pre></li>
+        <li><strong>Turn off fast startup.</strong> In <strong>Control Panel › Power Options › Choose what the power buttons do</strong>, clear <strong>Turn on fast startup</strong>.</li>
+        <li><strong>Find the adapter's hardware address.</strong> Run this and copy the <strong>MacAddress</strong> of the adapter that's <strong>Up</strong>. Wi-Fi and Ethernet have different addresses.
+          <pre><code>Get-NetAdapter -Physical | Format-Table Name, Status, MacAddress</code></pre></li>
+        <li><strong>Tell Ari.</strong> On the Mac, open Ari's settings, choose <strong>Self-Hosted</strong>, and paste the address under <strong>Wake a Sleeping Server</strong>.</li>
+        <li><strong>Test it.</strong> Put the PC to sleep, wait a minute, then click <strong>Send Wake Signal</strong>. It should wake within a minute.</li>
+      </ol>
+      <p>After that there's nothing to press. When a ComfyUI, LocalAI or Ollama server on your network doesn't answer a request, Ari sends the signal, waits up to 90 seconds, then carries on. Checking a connection or refreshing the model list never wakes the PC. The signal reaches every device on your network, but only the adapter with that address responds. You can keep using your Tailscale addresses in Ari.</p>
       <h3>Keep it reachable</h3>
       <ul>
-        <li><strong>Stay awake while you're away.</strong> In <strong>Settings › System › Power</strong>, set the PC not to sleep when plugged in, or Ari can't reach it.</li>
+        <li>The PC wakes to the state it was in when it went to sleep, so stay signed in. It can't be woken this way after a shutdown, and after a restart you need to sign in again for the AI servers to start.</li>
         <li>Ollama and Docker Desktop start with Windows on their own, the watcher opens Comfy Desktop, and Tailscale's <code>serve</code> settings survive restarts.</li>
       </ul>
 
@@ -321,6 +342,16 @@ ollama pull qwen2.5vl:7b       # fast photo and document reading</code></pre></l
         <li>Run <code>tailscale serve status</code> on the PC and make sure the port is listed.</li>
         <li>Make sure the iPhone or Mac has Tailscale connected, and that you used the full <code>.ts.net</code> name.</li>
       </ul>
+      <h3>The PC won't wake</h3>
+      <ul>
+        <li>Check the Mac and the PC are on the same home network. Guest networks, and some routers that keep wireless devices apart, block the signal.</li>
+        <li>Check the hardware address belongs to the adapter the PC is using now, then go through <a href="#wake">the wake steps</a> again. Windows updates and new drivers can reset adapter settings.</li>
+      </ul>
+      <h3>The PC wakes by itself, or never sleeps</h3>
+      <ul>
+        <li>For a PC that wakes by itself, make sure <strong>Wake on Pattern Match</strong> is disabled. In an administrator PowerShell, <code>powercfg /waketimers</code> lists scheduled wake-ups.</li>
+        <li>For one that never sleeps, check the log from the script, then run <code>powercfg /requests</code> in an administrator PowerShell to see which program is keeping it awake.</li>
+      </ul>
       <h3>"Out of memory" or a very slow first run</h3>
       <p>The first run loads the model from disk, which can take a minute. If it fails with out of memory, close other GPU apps, use FP8 or smaller models, lower the resolution or number of frames, or run the watcher with <code>-Pause</code> to clear what's loaded.</p>
       <h3>Ari says the clip can't be played</h3>
@@ -328,7 +359,7 @@ ollama pull qwen2.5vl:7b       # fast photo and document reading</code></pre></l
       <h3>The ready-made video workflow shows missing or red boxes</h3>
       <p>If the <strong>Ari</strong> boxes are missing, check that <code>ari_helper_nodes</code> is directly inside your build's <code>ComfyUI\custom_nodes</code> folder (not inside a second folder of the same name), restart ComfyUI and look for errors in <strong>View logs</strong>. For other boxes, update ComfyUI.</p>
       <h3>My videos are square</h3>
-      <p>See <a href="#video-workflow">Choose the video shape</a> under the ready-made workflow.</p>
+      <p>Set <strong>Shape</strong> in Ari 7.3.3 or later; see <a href="#video-workflow">Choose the video shape</a> under the ready-made workflow. With your own workflow, Shape works only if it uses <code>\{\{width\}\}</code> and <code>\{\{height\}\}</code>.</p>
       <h3>Ari can't find the prompt in my workflow</h3>
       <p>Type <code>\{\{prompt\}\}</code>, backslashes included, into each text box that should receive the prompt, export again, and re-import. If the exported file shows only <code>prompt</code> in that box, the backslashes were missing.</p>
       <h3>Should I use <code>--listen</code> or open the firewall?</h3>
