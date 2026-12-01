@@ -1,13 +1,13 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js';
-import { icon } from '../../../engine/icons.js';
-import { STARTERS } from '../../../engine/starters.js';
-import { THEMES } from '../../../engine/theme.js';
-import { button, field, h, input, svg } from '../dom.js';
-import { raw } from '../i18n.js';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js';
-import { connectSteps } from './publish.js';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=59f529d5bd';
+import { icon } from '../../../engine/icons.js?v=59f529d5bd';
+import { STARTERS } from '../../../engine/starters.js?v=59f529d5bd';
+import { THEMES } from '../../../engine/theme.js?v=59f529d5bd';
+import { button, field, h, input, svg } from '../dom.js?v=59f529d5bd';
+import { raw } from '../i18n.js?v=59f529d5bd';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=59f529d5bd';
+import { connectSteps } from './publish.js?v=59f529d5bd';
 
 function starterCard(app, id, starter, name) {
   const site = starter.create();
@@ -87,7 +87,7 @@ export function welcomeScreen(app, { published }) {
       'section',
       { class: 'welcome__block' },
       h('h2', {}, `Edit “${published.meta.name}”`),
-      h('p', {}, 'This is the website published alongside this editor.'),
+      h('p', {}, 'This is the website in the folder on this computer.'),
       button('Edit this website', () => app.openSite(published), { class: 'primary' }),
     )
     : null;

@@ -1,8 +1,8 @@
 // The wording Porchlight itself puts on published sites. Everything else on a
 // page is the owner's own. Translations are generated into locales-site.js.
 
-import { createTranslator, matchLanguage } from './i18n.js';
-import { SITE_LOCALES } from './locales-site.js';
+import { createTranslator, matchLanguage } from './i18n.js?v=59f529d5bd';
+import { SITE_LOCALES } from './locales-site.js?v=59f529d5bd';
 
 export const SITE_STRINGS = [
   'Skip to content', 'Menu', 'Main', 'Main menu', 'Footer', 'More links', 'Announcement', 'Quick action',

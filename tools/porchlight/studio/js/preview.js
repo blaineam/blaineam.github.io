@@ -1,10 +1,10 @@
 // The live preview: the real renderer's output inside a same-origin frame,
 // with click-to-select and type-on-the-page editing layered on from outside.
 
-import { buildCss } from '../../engine/css.js';
-import { mediaPaths, usedMediaIds } from '../../engine/model.js';
-import { renderPage } from '../../engine/render.js';
-import { initSite } from '../../engine/runtime.js';
+import { buildCss } from '../../engine/css.js?v=59f529d5bd';
+import { mediaPaths, usedMediaIds } from '../../engine/model.js?v=59f529d5bd';
+import { renderPage } from '../../engine/render.js?v=59f529d5bd';
+import { initSite } from '../../engine/runtime.js?v=59f529d5bd';
 
 const EDIT_CSS = `
 *,*::before,*::after{animation:none!important;transition:none!important}

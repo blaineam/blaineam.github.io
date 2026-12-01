@@ -1,15 +1,15 @@
 // Controls for the richer features: locked downloads, private pages, product
 // spreadsheets, the résumé coach and the advanced code boxes.
 
-import { raw, tr } from '../i18n.js';
-import { productsFromCsv, productsToCsv } from '../../../engine/csv.js';
-import { unlocker } from '../../../engine/lock.js';
-import { customDomains } from '../../../engine/model.js';
-import { MIN_PASSWORD, openPage } from '../../../engine/private.js';
-import { coachResume } from '../../../engine/resume-coach.js';
-import { slugify } from '../../../engine/safe.js';
-import { SECTIONS, cleanFields } from '../../../engine/schema.js';
-import { button, check, field, h, input, textarea } from '../dom.js';
+import { raw, tr } from '../i18n.js?v=59f529d5bd';
+import { productsFromCsv, productsToCsv } from '../../../engine/csv.js?v=59f529d5bd';
+import { unlocker } from '../../../engine/lock.js?v=59f529d5bd';
+import { customDomains } from '../../../engine/model.js?v=59f529d5bd';
+import { MIN_PASSWORD, openPage } from '../../../engine/private.js?v=59f529d5bd';
+import { coachResume } from '../../../engine/resume-coach.js?v=59f529d5bd';
+import { slugify } from '../../../engine/safe.js?v=59f529d5bd';
+import { SECTIONS, cleanFields } from '../../../engine/schema.js?v=59f529d5bd';
+import { button, check, field, h, input, textarea } from '../dom.js?v=59f529d5bd';
 
 const toggleOpen = (app, key) => (event) => {
   if (event.target === event.currentTarget) app.open[event.target.open ? 'add' : 'delete'](key);
@@ -195,14 +195,11 @@ export function privacyControls(app, page) {
           problem.textContent = tr(`Use at least ${MIN_PASSWORD} characters.`);
           return;
         }
-        app.project.passwords.set(page.id, password);
-        edit((p) => {
-          p.private = true;
-        });
+        app.lockPage(page.id, password);
         app.toast('Page locked. Its words are encrypted whenever your site is saved or published.');
       }),
       problem,
-      h('p', { class: 'help' }, 'Words and links are encrypted. Photos are not, page names stay readable, and anything you published earlier may remain in your repository’s history. Custom HTML embeds are left off private pages.'),
+      h('p', { class: 'help' }, 'Words and links are encrypted. Photos and their descriptions are not, page names stay readable, and anything you published earlier may remain in your repository’s history. Custom HTML embeds are left off private pages. Locking clears your undo history.'),
     );
   }
   return parts;
@@ -264,6 +261,43 @@ export function coachBox(app, section) {
 }
 
 /* ---------- advanced: your own code ---------- */
+
+/** Someone else's code could take over the site. True only if knowingly kept. */
+export function reviewCode(app, custom) {
+  return new Promise((resolve) => {
+    let typed = '';
+    const problem = h('p', { class: 'problem', role: 'alert' });
+    const { dialog } = app.openDialog('This backup contains code', (close) => {
+      const answer = (keep) => {
+        resolve(keep);
+        close();
+      };
+      return h(
+        'div',
+        {},
+        h('p', { class: 'danger-zone' }, 'JavaScript on your site could read your saved GitHub token and take over your site. If someone else gave you this backup, leave the code out.'),
+        custom.js.trim() ? h('pre', { class: 'code-review', tabindex: '0' }, raw(custom.js)) : null,
+        custom.domains.trim() ? h('pre', { class: 'code-review', tabindex: '0' }, raw(custom.domains)) : null,
+        button('Restore without the code', () => answer(false), { class: 'primary wide' }),
+        field('Type I UNDERSTAND to continue', input('', (v) => {
+          typed = v;
+        }, { autocapitalize: 'characters' })),
+        button('Keep the code', () => {
+          if (typed.trim().toUpperCase() !== 'I UNDERSTAND') {
+            problem.textContent = tr('Type the words exactly to continue.');
+            return;
+          }
+          answer(true);
+        }),
+        problem,
+      );
+    });
+    // Closing the question any other way leaves the code out.
+    dialog.addEventListener('close', () => resolve(false));
+    dialog.addEventListener('cancel', () => resolve(false));
+    dialog.querySelector('.dialog__head button').addEventListener('click', () => resolve(false));
+  });
+}
 
 export function advancedControls(app) {
   const { custom } = app.site;

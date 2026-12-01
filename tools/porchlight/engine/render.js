@@ -1,17 +1,17 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js';
-import { bulletsOf } from './resume-coach.js';
-import { parseAudio, parseVideo } from './embeds.js';
-import { describeLink, icon } from './icons.js';
-import { customDomains, productPages } from './model.js';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js';
-import { inline, markdown } from './markdown.js';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js';
-import { siteText } from './site-text.js';
-import { buildPalette, resolveDesign } from './theme.js';
+import { artwork } from './art.js?v=59f529d5bd';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=59f529d5bd';
+import { bulletsOf } from './resume-coach.js?v=59f529d5bd';
+import { parseAudio, parseVideo } from './embeds.js?v=59f529d5bd';
+import { describeLink, icon } from './icons.js?v=59f529d5bd';
+import { customDomains, productPages } from './model.js?v=59f529d5bd';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=59f529d5bd';
+import { inline, markdown } from './markdown.js?v=59f529d5bd';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=59f529d5bd';
+import { siteText } from './site-text.js?v=59f529d5bd';
+import { buildPalette, resolveDesign } from './theme.js?v=59f529d5bd';
 
 /**
  * @typedef {object} Context

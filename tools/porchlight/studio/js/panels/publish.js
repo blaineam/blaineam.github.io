@@ -1,10 +1,10 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js';
-import { canPublish, checkSite } from '../../../engine/health.js';
-import { button, check, field, h, input } from '../dom.js';
-import { guessRepo, tokenUrl } from '../github.js';
+import { raw, tr } from '../i18n.js?v=59f529d5bd';
+import { canPublish, checkSite } from '../../../engine/health.js?v=59f529d5bd';
+import { button, check, field, h, input } from '../dom.js?v=59f529d5bd';
+import { guessRepo, tokenUrl } from '../github.js?v=59f529d5bd';
 
 export const GUIDES = 'https://github.com/blaineam/porchlight/blob/main/docs';
 
@@ -33,7 +33,9 @@ export function connectForm(app, { onDone, submitLabel = 'Connect' } = {}) {
   // On a shared copy of the editor, other pages on that address could read a
   // saved token, so saving it is opt-in.
   const shared = Boolean(app.config.shared);
-  const state = { repo: app.connectDraft.repo || app.config.repo || guessRepo(app.env.window.location), token: '', remember: !shared };
+  // If the settings never loaded we cannot tell, so we do not remember.
+  const own = !shared && typeof app.config.repo === 'string';
+  const state = { repo: app.connectDraft.repo || app.config.repo || guessRepo(app.env.window.location), token: '', remember: own };
   const problem = h('p', { class: 'problem', role: 'alert' });
   const submit = h('button', { type: 'submit', class: 'primary' }, submitLabel);
   return h(

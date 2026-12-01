@@ -3,10 +3,10 @@
 // Themes and brand. Colour inputs can never produce unreadable pages because
 // the palette generator adjusts whatever they pick.
 
-import { CORNERS, FONT_PAIRS, THEMES, buildPalette, paletteReport, resolveDesign } from '../../../engine/theme.js';
-import { button, check, field, h, input, select } from '../dom.js';
-import { mediaControl } from '../forms.js';
-import { thumbnail } from '../thumbnail.js';
+import { CORNERS, FONT_PAIRS, THEMES, buildPalette, paletteReport, resolveDesign } from '../../../engine/theme.js?v=59f529d5bd';
+import { button, check, field, h, input, select } from '../dom.js?v=59f529d5bd';
+import { mediaControl } from '../forms.js?v=59f529d5bd';
+import { thumbnail } from '../thumbnail.js?v=59f529d5bd';
 
 const setDesign = (app, key, value) => app.update((d) => {
   d.design[key] = value;

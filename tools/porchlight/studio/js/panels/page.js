@@ -1,15 +1,15 @@
 // Pages, the sections on the current page, and the selected section's form.
 
-import { raw, tr } from '../i18n.js';
-import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js';
-import { SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js';
-import { icon } from '../../../engine/icons.js';
-import { plainText, slugify } from '../../../engine/safe.js';
-import { button, check, field, h, input, select, svg, textarea } from '../dom.js';
-import { renderFields } from '../forms.js';
-import { setPath } from '../store.js';
-import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js';
-import { guideBox } from './guide.js';
+import { raw, tr } from '../i18n.js?v=59f529d5bd';
+import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=59f529d5bd';
+import { SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=59f529d5bd';
+import { icon } from '../../../engine/icons.js?v=59f529d5bd';
+import { plainText, slugify } from '../../../engine/safe.js?v=59f529d5bd';
+import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=59f529d5bd';
+import { renderFields } from '../forms.js?v=59f529d5bd';
+import { setPath } from '../store.js?v=59f529d5bd';
+import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js?v=59f529d5bd';
+import { guideBox } from './guide.js?v=59f529d5bd';
 
 const TONE_CHOICES = [['plain', 'Page colour'], ['soft', 'Soft tint'], ['brand', 'Brand colour'], ['contrast', 'Bold contrast'], ['deep', 'Deep night sky']];
 
@@ -81,12 +81,15 @@ function pageBar(app) {
     h('summary', {}, 'Page settings'),
     field('Page name', input(page.title, rename)),
     index > 0 ? h('p', { class: 'help' }, `Address ends with /${slugify(page.slug)}/`) : h('p', { class: 'help' }, 'This is your home page.'),
-    field('Title for search results (optional)', input(page.seoTitle, (v) => app.update((d) => {
-      findPage(d, page.id).seoTitle = v;
-    }, { key: `seo:${page.id}` }))),
-    field('Description for search results (optional)', textarea(page.description, (v) => app.update((d) => {
-      findPage(d, page.id).description = v;
-    }, { key: `desc:${page.id}` }))),
+    // Search wording is stored readably, so private pages do not have it.
+    ...(page.private ? [] : [
+      field('Title for search results (optional)', input(page.seoTitle, (v) => app.update((d) => {
+        findPage(d, page.id).seoTitle = v;
+      }, { key: `seo:${page.id}` }))),
+      field('Description for search results (optional)', textarea(page.description, (v) => app.update((d) => {
+        findPage(d, page.id).description = v;
+      }, { key: `desc:${page.id}` }))),
+    ]),
     check('Show in the menu', page.inNav, (on) => app.update((d) => {
       findPage(d, page.id).inNav = on;
     })),

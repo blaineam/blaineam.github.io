@@ -4,10 +4,10 @@
 // session seed. Track n of a station is a pure function of (station, seed, n),
 // and every track is an ordinary auto-built song with its own #song: link, so
 // a track you like can be shared or opened in the composer unchanged.
-import { rng } from './rng.mjs?v=a8f060eb';
-import { STYLES, STYLE_IDS } from './styles.mjs?v=a8f060eb';
-import { randomTag, songFromTag } from './share.mjs?v=a8f060eb';
-import { timeline } from './arrange.mjs?v=a8f060eb';
+import { rng } from './rng.mjs?v=3d66e83e';
+import { STYLES, STYLE_IDS } from './styles.mjs?v=3d66e83e';
+import { randomTag, songFromTag } from './share.mjs?v=3d66e83e';
+import { timeline } from './arrange.mjs?v=3d66e83e';
 
 export const MIX = 'mix';
 export const STATIONS = [...STYLE_IDS, MIX];

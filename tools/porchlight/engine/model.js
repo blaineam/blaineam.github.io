@@ -1,9 +1,9 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js';
-import { slugify } from './safe.js';
-import { FONT_PAIRS, THEMES, TONES } from './theme.js';
+import { isHex, normalizeHex } from './color.js?v=59f529d5bd';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=59f529d5bd';
+import { slugify } from './safe.js?v=59f529d5bd';
+import { FONT_PAIRS, THEMES, TONES } from './theme.js?v=59f529d5bd';
 
 export const SCHEMA_VERSION = 1;
 

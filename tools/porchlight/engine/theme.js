@@ -5,8 +5,8 @@
 // actually sit on. `paletteReport` enumerates those pairs so tests (and the
 // editor) can prove it.
 
-import { bestInk, contrast, ensureContrast, hexToOklch, mix, normalizeHex, oklchToHex, worstContrast } from './color.js';
-import { FONT_PAIRS } from './fonts.js';
+import { bestInk, contrast, ensureContrast, hexToOklch, mix, normalizeHex, oklchToHex, worstContrast } from './color.js?v=59f529d5bd';
+import { FONT_PAIRS } from './fonts.js?v=59f529d5bd';
 
 export { FONT_PAIRS };
 

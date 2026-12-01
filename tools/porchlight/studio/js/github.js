@@ -1,7 +1,7 @@
 // Publishing straight from the browser to the owner's own repository using the
 // GitHub REST API. There is no Porchlight server in the middle.
 
-import { MEDIA_PATH } from '../../engine/model.js';
+import { MEDIA_PATH } from '../../engine/model.js?v=59f529d5bd';
 
 const API = 'https://api.github.com';
 const SITE = 'content/site.json';

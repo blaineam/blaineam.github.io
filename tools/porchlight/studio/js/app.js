@@ -1,29 +1,30 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js';
-import { createFromDesign } from '../../engine/goals.js';
-import { createStarter } from '../../engine/starters.js';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js';
-import { findSecrets } from '../../engine/secrets.js';
-import { checkSite, canPublish } from '../../engine/health.js';
-import { slugify } from '../../engine/safe.js';
-import { LANGUAGES } from '../../engine/i18n.js';
-import { button, field, h, input, select, uid } from './dom.js';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js';
-import { ACCEPT, lockDownload, processFile } from './media.js';
-import { createProject } from './project.js';
-import { createPreview } from './preview.js';
-import { createStore, setPath } from './store.js';
-import { brandPanel, designPanel } from './panels/look.js';
-import { libraryPanel } from './panels/library.js';
-import { pagePanel } from './panels/page.js';
-import { publishPanel } from './panels/publish.js';
-import { qrPanel } from './panels/qr.js';
-import { settingsPanel } from './panels/settings.js';
-import { welcomeScreen } from './panels/welcome.js';
-import { growPanel, scoresPanel } from './panels/insights.js';
-import { cardsPanel } from './panels/cards.js';
+import { publicUrl } from '../../engine/build.js?v=59f529d5bd';
+import { createFromDesign } from '../../engine/goals.js?v=59f529d5bd';
+import { createStarter } from '../../engine/starters.js?v=59f529d5bd';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=59f529d5bd';
+import { findSecrets } from '../../engine/secrets.js?v=59f529d5bd';
+import { checkSite, canPublish } from '../../engine/health.js?v=59f529d5bd';
+import { slugify } from '../../engine/safe.js?v=59f529d5bd';
+import { LANGUAGES } from '../../engine/i18n.js?v=59f529d5bd';
+import { button, field, h, input, select, uid } from './dom.js?v=59f529d5bd';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=59f529d5bd';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=59f529d5bd';
+import { createProject } from './project.js?v=59f529d5bd';
+import { createPreview } from './preview.js?v=59f529d5bd';
+import { createStore, setPath } from './store.js?v=59f529d5bd';
+import { brandPanel, designPanel } from './panels/look.js?v=59f529d5bd';
+import { reviewCode } from './panels/extras.js?v=59f529d5bd';
+import { libraryPanel } from './panels/library.js?v=59f529d5bd';
+import { pagePanel } from './panels/page.js?v=59f529d5bd';
+import { publishPanel } from './panels/publish.js?v=59f529d5bd';
+import { qrPanel } from './panels/qr.js?v=59f529d5bd';
+import { settingsPanel } from './panels/settings.js?v=59f529d5bd';
+import { welcomeScreen } from './panels/welcome.js?v=59f529d5bd';
+import { growPanel, scoresPanel } from './panels/insights.js?v=59f529d5bd';
+import { cardsPanel } from './panels/cards.js?v=59f529d5bd';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -288,8 +289,19 @@ export function createApp({ root, env }) {
       });
       app.draw();
     },
+    /** Lock a page, forgetting undo steps that would put it back in the clear. */
+    lockPage(pageId, password) {
+      project.passwords.set(pageId, password);
+      store.amend((d) => {
+        d.pages.find((p) => p.id === pageId).private = true;
+      });
+    },
     addFunnel(kind) {
       if (kind === 'signup') {
+        if (app.page.private && app.page.protected) {
+          app.toast('Unlock that page first.');
+          return;
+        }
         const section = createSection('signup');
         app.update((d) => {
           d.pages.find((p) => p.id === app.page.id).sections.push(section);
@@ -654,6 +666,12 @@ export function createApp({ root, env }) {
       if (!file) return;
       try {
         const site = await project.restoreBackup(new Uint8Array(await file.arrayBuffer()));
+        const mine = store?.site.custom ?? { js: '', domains: '' };
+        const brought = ['js', 'domains'].some((key) => site.custom[key].trim() && site.custom[key] !== mine[key]);
+        if (brought && !(await reviewCode(app, site.custom))) {
+          Object.assign(site.custom, { js: mine.js, domains: mine.domains });
+          app.toast('The code in that backup was left out.');
+        }
         if (store) {
           store.replace(site);
           await app.flush();

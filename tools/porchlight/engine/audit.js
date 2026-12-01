@@ -2,12 +2,12 @@
 // spirit of Lighthouse. They are estimates computed from the finished pages; the
 // Grow tab links to Google's real test for the published site.
 
-import { buildSite } from './build.js';
-import { checkSite } from './health.js';
-import { PROOF_ADVICE, proofSite } from './proofread.js';
-import { mediaPaths } from './model.js';
-import { analysePage } from './seo.js';
-import { buildPalette, paletteReport, resolveDesign } from './theme.js';
+import { buildSite } from './build.js?v=59f529d5bd';
+import { checkSite } from './health.js?v=59f529d5bd';
+import { PROOF_ADVICE, proofSite } from './proofread.js?v=59f529d5bd';
+import { mediaPaths } from './model.js?v=59f529d5bd';
+import { analysePage } from './seo.js?v=59f529d5bd';
+import { buildPalette, paletteReport, resolveDesign } from './theme.js?v=59f529d5bd';
 
 export const CATEGORIES = [
   ['accessibility', 'Accessibility'],

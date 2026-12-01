@@ -1,13 +1,13 @@
 // Builds the editing form for any schema in engine/schema.js.
 
-import { raw, tr } from './i18n.js';
-import { checkoutInfo } from '../../engine/commerce.js';
-import { cleanFields, fieldDefault } from '../../engine/schema.js';
-import { cleanUrl } from '../../engine/safe.js';
-import { findSecrets } from '../../engine/secrets.js';
-import { button, check, field, h, input, select, textarea, uid } from './dom.js';
-import { goodControl } from './panels/extras.js';
-import { richEditor } from './richtext.js';
+import { raw, tr } from './i18n.js?v=59f529d5bd';
+import { checkoutInfo } from '../../engine/commerce.js?v=59f529d5bd';
+import { cleanFields, fieldDefault } from '../../engine/schema.js?v=59f529d5bd';
+import { cleanUrl } from '../../engine/safe.js?v=59f529d5bd';
+import { findSecrets } from '../../engine/secrets.js?v=59f529d5bd';
+import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=59f529d5bd';
+import { goodControl } from './panels/extras.js?v=59f529d5bd';
+import { richEditor } from './richtext.js?v=59f529d5bd';
 
 /** Pages and page anchors, offered wherever a link can be typed. */
 export function linkChoices(site) {
