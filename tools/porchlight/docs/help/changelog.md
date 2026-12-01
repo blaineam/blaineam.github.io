@@ -1,0 +1,130 @@
+<!-- Changelog · https://wemiller.com/tools/porchlight/docs/help/changelog/ -->
+
+# Changelog
+## Documentation site
+
+- A full documentation site, built from the guides in `docs/` and from the program
+  itself: every section and setting, every style and layout, the command line,
+  holiday occasions and languages. It has search, light and dark themes, a page
+  menu and copy buttons.
+- For AI assistants: `llms.txt`, `llms-full.txt` and a Markdown copy of every page.
+- New guides: how Porchlight works, visitor tools, holiday cheer, questions and
+  answers, and a glossary. Fixed a broken link in `AGENTS.md`.
+- Build it with `node scripts/docs.mjs`.
+
+## Better site search
+
+- Results are ranked (a title beats a mention), show a line from the page with the
+  words in bold, and can be walked with the arrow keys; Enter opens the best one.
+- Product pages are searchable too; hidden and private pages never are.
+
+## Closer still
+
+- Colour any section by hand; text and buttons adjust so it always reads.
+- Soft second buttons, compact buttons, a one-group category filter, a compact
+  FAQ, a soft floating button, a search pill with a “/” shortcut, a line under
+  the copy box's title, and the option to leave social icons out of the footer.
+- Fixed: hills in the dusk background now match the page; the search pill and the
+  brand name behave on narrow screens.
+
+## Visitor tools
+
+- A header switch for light and dark, remembered on the visitor's device and
+  applied before the page is drawn, and a header search box that reads a small
+  index built from your public pages.
+- A background of twinkling stars.
+
+## Build it with your AI
+
+- `AGENTS.md` tells an AI assistant how to interview you and build your site.
+- `node scripts/ai.mjs` starts a site, adds photos (removing the location and
+  camera details hidden in them), searches styles and checks for mistakes,
+  including settings that would otherwise be ignored without a word.
+- `docs/ai/reference.md` lists every section and setting, generated from the code.
+
+## Closer to a hand-built site
+
+- Headline size, the small line above headings, heading colour, flat
+  backgrounds, a serif that needs no download, and a see-through header.
+- An opening can hold a handwritten hello, links in its text, quick links and
+  key numbers, set low over a full photo.
+- New: showcase cards, quiet link tiles, a line of facts, a history with the
+  year beside a grid, galleries that start short and offer the rest, a quiet
+  verse, a one-line footer, a dusk-and-hills background, social links and a
+  copy box in the closing section, and a floating button for one page.
+
+## A style and a front door for each page
+
+- Any page can have its own style, colours, menu, button and footer. Use it to
+  give a product, project or event its own front door, with a way back home.
+- The timeline grouped by year can show a small picture beside each entry, in a
+  compact grid.
+- A new footer layout keeps the page’s own colour.
+- Fixed: entries in the grouped timeline sat flush against the edges; “plain”
+  cards were boxed in some styles; the “One big statement” quote layout kept a
+  box; choosing a second style for one page dropped that page’s colours.
+
+## Holiday cheer
+
+- Lights, bunting or lanterns, drifting shapes and a short greeting for 19
+  occasions, or one of your own. Switch it on by hand, or tick what you
+  celebrate and it comes and goes by each visitor’s calendar.
+- Visitors can turn it off. Nothing moves for people who prefer less motion,
+  the greeting folds away after a few seconds, and any page can opt out.
+
+## Real photos in every sample
+
+- The sample designs now open with real photographs: 39 CC0 pictures, resized
+  small (about 3 MB in all) and listed with their sources in
+  `studio/samples/CREDITS.md`.
+- A design you choose copies its photos into your site, so you can replace or
+  delete them like your own and visitors never contact another server. Your
+  first “Add several at once” takes the place of the sample photos.
+
+## A friendlier editor
+
+- Galleries can offer sorting and a slideshow, and the full-screen viewer now
+  skips photos you have filtered out. New Tabs section, and a year-by-year
+  timeline that opens on tap.
+- Password pages now encrypt their own photos, videos and files, not just words.
+- A style library of 960 styles built from 120 layouts, with search, filters,
+  “Surprise me” and mix-your-own parts.
+- Video, gradient, pattern and repeating-icon section backgrounds, more parallax
+  movements, and floating pictures and cards.
+- Format text right on the page, with a floating toolbar. Headlines show
+  highlighted words as they will look.
+- Search free Pexels photos from inside the editor, with your own free key.
+  Photos are copied into your site and photographers are credited.
+- A redesigned editor: grouped navigation with icons, calmer panels, a framed
+  preview and a checklist that shows your next step.
+- Optional lines stay hidden in the preview until you choose their section.
+
+## Security and reliability fixes
+
+- The published website no longer includes `studio/project.json`, a copy of the
+  whole site that exposed hidden sections and unlisted page addresses. If you
+  published before this change, publish again to remove it.
+- Restoring a backup asks before keeping any JavaScript or allowed domains.
+- Locked pages can no longer hold readable text or search wording, and Undo
+  cannot unlock a page.
+- The editor remembers a GitHub token only when it can tell it is your own copy.
+- Backups that unpack to more than they claim are rejected.
+- Typing on the page now works on the first click in Safari.
+- Hosts that cache scripts for a long time now get updates immediately.
+
+## 1.0.0 — 2026-11-30
+
+First release.
+
+- Goal-based start with complete sample sites and a "Make it yours" checklist.
+- Visual editor with on-page editing, formatting toolbar, unlimited undo, drafts,
+  and realistic theme previews of your own pages.
+- 11 themes with bundled fonts, generated artwork, parallax and motion that
+  respects reduced-motion settings; contrast checked for every colour pairing.
+- Sections including slideshows, before/after, catalogs with product pages,
+  pricing, comparison tables, timelines, countdowns, sign-ups and résumés.
+- Publishing to GitHub Pages, Cloudflare, S3, ZIP, a local folder or an offline
+  copy.
+- Stripe/PayPal links, encrypted downloads, password and unlisted pages.
+- Scores, SEO helpers, marketing links, QR codes and business cards.
+- Nine interface languages.

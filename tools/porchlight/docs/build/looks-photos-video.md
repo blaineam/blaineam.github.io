@@ -1,0 +1,175 @@
+<!-- Design, photos and video · https://wemiller.com/tools/porchlight/docs/build/looks-photos-video/ -->
+
+# Design, photos and video
+
+## Themes
+
+Eleven looks, each with its own lettering, shapes, boxes, backdrops, header and
+generated artwork. The **Design** tab shows your own home page in every one.
+Under **Fine-tune** you can change light or dark, lettering, corners, buttons and
+animation.
+
+**Sample photos:** the sample designs come with real photographs so you can see
+a finished site. They are copied into your website like your own uploads.
+Replace each one, or use **+ Add several at once** on a gallery: your first
+photos take the place of all its samples. The samples are public domain (CC0)
+pictures listed in `studio/samples/CREDITS.md`. That covers copyright, not
+permission from people or owners shown, so use your own photos for your real
+site.
+
+**Artwork:** where a design wants a picture and you have not added one,
+Porchlight paints one from your colours and name. **Shuffle artwork** gives you a
+different set. You can switch it off.
+
+## A page with its own style or menu
+
+Open a page, then open **This page’s own style** to dress it differently from
+the rest of your site. **This page’s own menu and footer** gives it a name,
+icon, links, a button and a footer of its own. Visitors still get a way back to
+your home page. Password pages can have their own style but not their own menu,
+because a menu could not be kept secret.
+
+## Finer touches
+
+- **Design → Fine-tune** (or a page’s own style): headline size, the small line
+  above headings, section heading colour, whether soft light sits behind
+  sections, and lettering, including an elegant serif that needs no download.
+- **Settings → Header → See-through over a full photo:** the menu floats on your
+  opening photo and turns solid as visitors scroll. It needs a Welcome banner
+  with the “Words over a full photo” layout first on the page.
+- **Design this section → Background colour:** colour one section any way you
+  like. Text and buttons adjust themselves, and a mid-tone is nudged lighter or
+  darker, so it always reads. Sections with the same colour match.
+- **Design → Fine-tune → Buttons:** *Filled, with soft second buttons*, and
+  **Button size → Compact**.
+- **Settings → Top of the page:** show the word “Search” with a “/” shortcut.
+  **Bottom of the page:** hide the social icons if you show them elsewhere.
+- **Gallery:** category buttons as one rounded group. **Questions:** a compact
+  list. **Call to action:** a line under the copy box's title. **This page's own
+  menu:** a soft, dark floating button.
+- **Welcome banner:** a handwritten line, links in the sentence (`[words](https://wemiller.com/tools/porchlight/docs/address)`),
+  quick links, key numbers, and “Set the words low and to the left”.
+- **Cards:** *Showcase* for projects, *Quiet link tiles* for a set of places to
+  go, *A line of short facts* for reassurance.
+- **Steps and timeline → Year beside a grid:** show the newest 6, 9 or 12 and
+  put the rest behind **Show earlier**. Give an entry “More” text to let it open.
+- **Settings → Top of the page:** **Let visitors switch between light and dark**
+  (their choice stays on their own device) and **Add a search box**, which looks
+  through the words of your public pages. Pages marked unlisted, private or locked
+  are never searched. A page with its own menu shows them only if you tick “Show the site’s search and light/dark switch” in that menu.
+- **Backgrounds:** *Night sky with twinkling stars*, still for anyone who prefers
+  less motion.
+- **Gallery:** hide captions, start with 8 to 24 photos and a **Show all**
+  button, and add buttons underneath.
+- **Call to action:** your social links, and a box with something to copy.
+- **This page’s own menu → Floating button:** one action that follows visitors
+  down that page.
+- **Mix your own → Quotes → A quiet verse**, **Footer → One quiet line**,
+  **Gallery → Close together**.
+
+## Holiday cheer
+
+Open **Design**, then **Holiday cheer**.
+
+- **On a calendar:** tick what you celebrate. Each visitor’s browser checks its
+  own date, so decorations arrive and leave without you publishing anything.
+- **Switched on now:** one occasion, until you switch it off.
+- Each occasion has a greeting you can rewrite, optional dates (month-day for
+  every year, or a full date for one time) and a choice of what drifts by.
+- Easter and US Thanksgiving are calculated. Lunar New Year, Ramadan, Eid and
+  Hanukkah use the calendars built into browsers; they can differ by a day from
+  local observance, and Lunar New Year and Hanukkah may start on the eve.
+  **Diwali needs dates from you**, because browsers have no calendar for it.
+- Visitors can switch decorations off for the year. People who ask their device
+  for less motion see no drifting shapes. A page can opt out in its settings.
+
+## Sections
+
+Welcome banner, text, picture and text, photo gallery, slideshow, before and
+after, cards (including app grids, tiles, rows and badge lines), link list, shop,
+packages and pricing, comparison table, steps and timeline, moving word band,
+email sign-up, countdown, quotes, menu or price list, highlights, logo row,
+questions and answers, contact, call to action, résumé, locked download, video,
+audio and custom HTML.
+
+Every section also has **Design this section**: background colour, a background
+photo with parallax or zoom, how content appears, spacing, height, a shaped top
+edge and heading position.
+
+## Words
+
+**Click any words on your page and type.** A formatting bar floats beside the
+text: bold, italic, underline, strike-through, highlight, links, headings,
+lists, quotes, alignment, size and accent colour. In a headline it offers
+**Highlight words**. The same tools are in the side panel. Press Escape to
+finish. The usual shortcuts for bold, italic, underline and links work too.
+Your browser underlines spelling mistakes using your website's language
+(**Settings** → **Language code**). The **Scores** tab also points out doubled
+words and punctuation slips.
+
+## Photos
+
+- Add JPG, PNG, WebP, GIF or SVG. Photos are resized into several widths, so
+  phones download small ones.
+- Re-saving removes hidden camera details, including location. (Animated GIFs
+  are kept exactly as they are.)
+- SVG drawings are converted to PNG, because SVG files can contain scripts.
+- If your browser cannot open a photo (some iPhone HEIC files), save it as JPG.
+- **Describe your photos.** It helps blind visitors and search engines.
+- A see-through logo that would be hard to see on a background gets a backing
+  plate automatically.
+
+### Free photos
+
+**Find a free photo** (in the picture chooser and on the Photos tab) searches
+[Pexels](https://www.pexels.com). You need your own free key: sign up at
+<https://www.pexels.com/api/>, press **Your API Key**, and paste it in once.
+The key stays in your browser and is never part of your website.
+
+A photo you choose is copied into your website and resized like your own, so
+your visitors never contact Pexels. The photographer is credited at the bottom
+of your site. [Pexels' licence](https://www.pexels.com/license/) has a few
+limits; for example, don't suggest that anyone pictured endorses you.
+
+**Unsplash:** its rules do not allow this kind of built-in search without a
+server in the middle, and Porchlight has none. Download a photo from
+[unsplash.com](https://unsplash.com), then use **Upload from this device**.
+
+## Video and audio
+
+Paste a YouTube, Vimeo, Spotify or SoundCloud link. Nothing loads from those
+companies until a visitor presses play. You can upload short clips and audio of
+up to 25 MB; use YouTube or Vimeo for anything longer.
+
+Only upload photos, music and fonts you have the right to use.
+
+## Movement
+
+Parallax, reveals, slideshows and the word band switch off for visitors who have
+asked their device for less motion. Auto-playing slideshows always have a pause
+button.
+
+## The style library
+
+**Design → Browse all styles** holds 960 ready-made styles: 120 layouts, each in
+eight colour and lettering combinations, plus the classic themes. Search by
+word, filter by mood or by light and dark, or press **Surprise me**. Your words
+and pictures never change. **This layout in other colours** shows the rest of a
+family, and **Mix your own** swaps one part at a time: the opening section,
+headline voice, section headings, header, picture frames, card layout, dividers,
+buttons, background texture, picture-and-text sections, galleries, quotes or the
+footer. If you have set brand colours you can keep them.
+Every style passes the same contrast checks.
+
+## Backgrounds and movement
+
+Open any section, then **Design this section**:
+
+- **Background photo** or **Background video** (a short silent MP4 or WebM,
+  under 25 MB). A dark layer keeps words readable. A video has a pause button,
+  waits for visitors who ask for less motion or less data, and stops when it is
+  off screen. Add a background photo to show while it loads.
+- **Background design:** gradients, patterns or a repeating icon, drawn in your
+  colours.
+- **Scrolling movement:** parallax, zoom, drift, a gentle turn and more.
+- **Pictures and cards:** let them float at their own pace as visitors scroll.
