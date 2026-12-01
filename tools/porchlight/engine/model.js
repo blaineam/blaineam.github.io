@@ -1,10 +1,10 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=4e263768bf';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=4e263768bf';
-import { cleanUrl, slugify } from './safe.js?v=4e263768bf';
-import { cleanLayout } from './layouts.js?v=4e263768bf';
-import { FONT_PAIRS, TONES, findTheme } from './theme.js?v=4e263768bf';
+import { isHex, normalizeHex } from './color.js?v=7011357fa5';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=7011357fa5';
+import { cleanUrl, slugify } from './safe.js?v=7011357fa5';
+import { cleanLayout } from './layouts.js?v=7011357fa5';
+import { FONT_PAIRS, TONES, findTheme } from './theme.js?v=7011357fa5';
 
 export const SCHEMA_VERSION = 1;
 
@@ -85,6 +85,9 @@ function cleanProtected(raw) {
     data: p.data,
     html: p.html,
     media: arr(p.media).filter((id) => safeId(id)),
+    ...(typeof p.vault === 'string' && B64.test(p.vault) && { vault: p.vault }),
+    // The encrypted copies of the page's own photos and files.
+    ...(Array.isArray(p.assets) && { assets: p.assets.filter((x) => typeof x === 'string' && x.endsWith('.lock') && MEDIA_PATH.test(x)) }),
     frames: arr(p.frames).filter((x) => /^https:\/\/[a-z0-9.-]+$/i.test(x)),
     forms: arr(p.forms).filter((x) => /^https:\/\/[a-z0-9.:-]+$/i.test(x)),
   };
@@ -108,7 +111,7 @@ function cleanCredit(raw) {
   return name && url ? { name, url, source: 'Pexels' } : null;
 }
 
-function cleanMedia(raw) {
+export function cleanMedia(raw) {
   const out = {};
   for (const [id, entry] of Object.entries(obj(raw))) {
     const e = obj(entry);
@@ -278,7 +281,9 @@ export function usedMediaIds(site) {
 }
 
 export function mediaPaths(site, ids = Object.keys(site.media)) {
-  return [...new Set([...ids].flatMap((id) => site.media[id]?.files.map((x) => x.path) ?? []))];
+  const listed = [...ids].flatMap((id) => site.media[id]?.files.map((x) => x.path) ?? []);
+  const locked = (site.pages ?? []).flatMap((page) => page.protected?.assets ?? []);
+  return [...new Set([...listed, ...locked])];
 }
 
 /** Every product that gets a page of its own, with its unique address. */

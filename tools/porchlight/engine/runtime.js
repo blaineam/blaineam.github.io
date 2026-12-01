@@ -3,7 +3,7 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { createUnlocker } from './lock.js?v=4e263768bf';
+import { createUnlocker } from './lock.js?v=7011357fa5';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -402,7 +402,18 @@ export function initLocks(window, unlock, enhanceScope = enhance) {
       status.textContent = say('Opening…');
       try {
         const key = await unlock.passwordKey(form.querySelector('input').value, gate.dataset.salt);
-        const html = await unlock.openText(gate.dataset.gate, key, `page:${gate.dataset.page}`);
+        let html = await unlock.openText(gate.dataset.gate, key, `page:${gate.dataset.page}`);
+        // Pages with their own photos carry a list of encrypted files to open.
+        if (html.startsWith('{')) {
+          const sealed = JSON.parse(html);
+          html = sealed.main;
+          for (const asset of sealed.assets) {
+            const response = await window.fetch(asset.url);
+            if (!response.ok) throw new Error('A file on this page could not be opened.');
+            const bytes = await unlock.openBytes(new Uint8Array(await response.arrayBuffer()), key, `asset:${gate.dataset.page}:${asset.n}`);
+            html = html.split(asset.token).join(window.URL.createObjectURL(new window.Blob([bytes], { type: asset.type })));
+          }
+        }
         // This HTML was produced and encrypted by the owner's own editor.
         const holder = document.createElement('div');
         holder.innerHTML = html;

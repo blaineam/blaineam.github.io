@@ -1,10 +1,10 @@
 // Connect the app to the real browser.
 
-import { createApp } from './app.js?v=4e263768bf';
-import { browserEnv } from './env.js?v=4e263768bf';
+import { createApp } from './app.js?v=7011357fa5';
+import { browserEnv } from './env.js?v=7011357fa5';
 
 const app = createApp({ root: document.getElementById('app'), env: await browserEnv(window) });
 app.start();
 
 // Saves the editor itself so it opens without a connection next time.
-if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=4e263768bf').catch(() => {});
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js?v=7011357fa5').catch(() => {});

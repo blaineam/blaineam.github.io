@@ -1,14 +1,14 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=4e263768bf';
-import { checkoutInfo } from './commerce.js?v=4e263768bf';
-import { parseAudio, parseVideo } from './embeds.js?v=4e263768bf';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=4e263768bf';
-import { cleanUrl } from './safe.js?v=4e263768bf';
-import { SECTIONS } from './schema.js?v=4e263768bf';
-import { findSecrets } from './secrets.js?v=4e263768bf';
-import { buildPalette, resolveDesign } from './theme.js?v=4e263768bf';
+import { contrast } from './color.js?v=7011357fa5';
+import { checkoutInfo } from './commerce.js?v=7011357fa5';
+import { parseAudio, parseVideo } from './embeds.js?v=7011357fa5';
+import { MEDIA_PATH, usedMediaIds } from './model.js?v=7011357fa5';
+import { cleanUrl } from './safe.js?v=7011357fa5';
+import { SECTIONS } from './schema.js?v=7011357fa5';
+import { findSecrets } from './secrets.js?v=7011357fa5';
+import { buildPalette, resolveDesign } from './theme.js?v=7011357fa5';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */
@@ -49,6 +49,9 @@ export function checkSite(site, { sizes = new Map() } = {}) {
 
   for (const name of findSecrets(site)) {
     add('error', `Something that looks like a ${name} is in your site. Everything on a website is public: delete it, then revoke that key where you created it.`);
+  }
+  for (const page of site.pages) {
+    if (page.protected && !page.protected.vault && page.protected.media.length) add('warning', `The photos on “${page.title}” are not encrypted yet. Unlock the page to edit it, then publish again.`, { page: page.id });
   }
   if (site.custom.js.trim() || site.custom.css.trim()) add('tip', 'You have custom code. Test every page after publishing.');
   if (!site.meta.name.trim() || site.meta.name === 'My website') add('warning', 'Give your site its own name (Settings).');

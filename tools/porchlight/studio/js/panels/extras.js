@@ -1,15 +1,15 @@
 // Controls for the richer features: locked downloads, private pages, product
 // spreadsheets, the résumé coach and the advanced code boxes.
 
-import { raw, tr } from '../i18n.js?v=4e263768bf';
-import { productsFromCsv, productsToCsv } from '../../../engine/csv.js?v=4e263768bf';
-import { unlocker } from '../../../engine/lock.js?v=4e263768bf';
-import { customDomains } from '../../../engine/model.js?v=4e263768bf';
-import { MIN_PASSWORD, openPage } from '../../../engine/private.js?v=4e263768bf';
-import { coachResume } from '../../../engine/resume-coach.js?v=4e263768bf';
-import { slugify } from '../../../engine/safe.js?v=4e263768bf';
-import { SECTIONS, cleanFields } from '../../../engine/schema.js?v=4e263768bf';
-import { button, check, field, h, input, textarea } from '../dom.js?v=4e263768bf';
+import { raw, tr } from '../i18n.js?v=7011357fa5';
+import { productsFromCsv, productsToCsv } from '../../../engine/csv.js?v=7011357fa5';
+import { unlocker } from '../../../engine/lock.js?v=7011357fa5';
+import { customDomains } from '../../../engine/model.js?v=7011357fa5';
+import { MIN_PASSWORD, openMedia, openPage } from '../../../engine/private.js?v=7011357fa5';
+import { coachResume } from '../../../engine/resume-coach.js?v=7011357fa5';
+import { slugify } from '../../../engine/safe.js?v=7011357fa5';
+import { SECTIONS, cleanFields } from '../../../engine/schema.js?v=7011357fa5';
+import { button, check, field, h, input, textarea } from '../dom.js?v=7011357fa5';
 
 const toggleOpen = (app, key) => (event) => {
   if (event.target === event.currentTarget) app.open[event.target.open ? 'add' : 'delete'](key);
@@ -147,7 +147,7 @@ export function lockedPage(app, page) {
           problem.textContent = tr('Opening…');
           try {
             const sections = await openPage(page, password);
-            app.openPrivate(page.id, password, sections);
+            app.openPrivate(page.id, password, sections, await openMedia(page, password, app.project.files));
           } catch (error) {
             problem.textContent = tr(error.message);
           }
@@ -199,7 +199,7 @@ export function privacyControls(app, page) {
         app.toast('Page locked. Its words are encrypted whenever your site is saved or published.');
       }),
       problem,
-      h('p', { class: 'help' }, 'Words and links are encrypted. Photos and their descriptions are not, page names stay readable, and anything you published earlier may remain in your repository’s history. Custom HTML embeds are left off private pages. Locking clears your undo history.'),
+      h('p', { class: 'help' }, 'Words, links, and the photos, videos and files used only on this page are encrypted. Anything also used elsewhere, such as your logo, stays public, as do page names. Whatever you published earlier may remain in your repository’s history. Custom HTML embeds are left off private pages. Locking clears your undo history.'),
     );
   }
   return parts;

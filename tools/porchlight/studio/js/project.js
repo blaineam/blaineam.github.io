@@ -1,12 +1,12 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite } from '../../engine/build.js?v=4e263768bf';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=4e263768bf';
-import { unlocker } from '../../engine/lock.js?v=4e263768bf';
-import { sealSite } from '../../engine/private.js?v=4e263768bf';
-import { createZip, readZip } from '../../engine/zip.js?v=4e263768bf';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=4e263768bf';
+import { buildSite } from '../../engine/build.js?v=7011357fa5';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=7011357fa5';
+import { unlocker } from '../../engine/lock.js?v=7011357fa5';
+import { sealSite } from '../../engine/private.js?v=7011357fa5';
+import { createZip, readZip } from '../../engine/zip.js?v=7011357fa5';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=7011357fa5';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';
@@ -55,7 +55,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
   }
 
   /** The only form of the document that may leave memory. */
-  const seal = (site) => sealSite(normalizeSite(site), passwords, sealCache);
+  const seal = (site) => sealSite(normalizeSite(site), passwords, sealCache, { read, write: put });
 
   const dictionary = (code) => fetchOptional(`locales/${code}.json`);
 
@@ -129,6 +129,9 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
       return normalizeSite(draft.site);
     },
     deleteDraft: (id) => db.delete(`draft:${id}`),
+
+    /** Reading and writing media, for opening a locked page's own files. */
+    files: { read, write: put },
 
     /* ---------- the seller key for locked downloads ---------- */
     sellerKey: () => db.get('sellerKey'),

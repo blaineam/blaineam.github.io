@@ -1,33 +1,33 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=4e263768bf';
-import { createFromDesign } from '../../engine/goals.js?v=4e263768bf';
-import { createStarter } from '../../engine/starters.js?v=4e263768bf';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=4e263768bf';
-import { findSecrets } from '../../engine/secrets.js?v=4e263768bf';
-import { checkSite, canPublish } from '../../engine/health.js?v=4e263768bf';
-import { slugify } from '../../engine/safe.js?v=4e263768bf';
-import { LANGUAGES } from '../../engine/i18n.js?v=4e263768bf';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=4e263768bf';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=4e263768bf';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=4e263768bf';
-import { createProject } from './project.js?v=4e263768bf';
-import { createPreview } from './preview.js?v=4e263768bf';
-import { createStock } from './stock.js?v=4e263768bf';
-import { stockSearch } from './panels/stock.js?v=4e263768bf';
-import { createFormatBar } from './formatbar.js?v=4e263768bf';
-import { createStore, setPath } from './store.js?v=4e263768bf';
-import { brandPanel, designPanel } from './panels/look.js?v=4e263768bf';
-import { reviewCode } from './panels/extras.js?v=4e263768bf';
-import { libraryPanel } from './panels/library.js?v=4e263768bf';
-import { pagePanel } from './panels/page.js?v=4e263768bf';
-import { publishPanel } from './panels/publish.js?v=4e263768bf';
-import { qrPanel } from './panels/qr.js?v=4e263768bf';
-import { settingsPanel } from './panels/settings.js?v=4e263768bf';
-import { welcomeScreen } from './panels/welcome.js?v=4e263768bf';
-import { growPanel, scoresPanel } from './panels/insights.js?v=4e263768bf';
-import { cardsPanel } from './panels/cards.js?v=4e263768bf';
+import { publicUrl } from '../../engine/build.js?v=7011357fa5';
+import { createFromDesign } from '../../engine/goals.js?v=7011357fa5';
+import { createStarter } from '../../engine/starters.js?v=7011357fa5';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=7011357fa5';
+import { findSecrets } from '../../engine/secrets.js?v=7011357fa5';
+import { checkSite, canPublish } from '../../engine/health.js?v=7011357fa5';
+import { slugify } from '../../engine/safe.js?v=7011357fa5';
+import { LANGUAGES } from '../../engine/i18n.js?v=7011357fa5';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=7011357fa5';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=7011357fa5';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=7011357fa5';
+import { createProject } from './project.js?v=7011357fa5';
+import { createPreview } from './preview.js?v=7011357fa5';
+import { createStock } from './stock.js?v=7011357fa5';
+import { stockSearch } from './panels/stock.js?v=7011357fa5';
+import { createFormatBar } from './formatbar.js?v=7011357fa5';
+import { createStore, setPath } from './store.js?v=7011357fa5';
+import { brandPanel, designPanel } from './panels/look.js?v=7011357fa5';
+import { reviewCode } from './panels/extras.js?v=7011357fa5';
+import { libraryPanel } from './panels/library.js?v=7011357fa5';
+import { pagePanel } from './panels/page.js?v=7011357fa5';
+import { publishPanel } from './panels/publish.js?v=7011357fa5';
+import { qrPanel } from './panels/qr.js?v=7011357fa5';
+import { settingsPanel } from './panels/settings.js?v=7011357fa5';
+import { welcomeScreen } from './panels/welcome.js?v=7011357fa5';
+import { growPanel, scoresPanel } from './panels/insights.js?v=7011357fa5';
+import { cardsPanel } from './panels/cards.js?v=7011357fa5';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -309,9 +309,12 @@ export function createApp({ root, env }) {
       app.refresh();
     },
     /** Show a private page's content for editing. Not an undo step. */
-    openPrivate(pageId, password, sections) {
+    async openPrivate(pageId, password, sections, media = {}) {
       project.passwords.set(pageId, password);
+      await project.prepare(Object.values(media).flatMap((m) => m.files.map((f) => f.path)));
       store.amend((d) => {
+        // The page's own photos come back into the library with it.
+        for (const [id, entry] of Object.entries(media)) d.media[id] ??= entry;
         const page = d.pages.find((p) => p.id === pageId);
         page.sections = sections;
         page.protected = null;
