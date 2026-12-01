@@ -1,12 +1,15 @@
 // Resume: content/resume.json. The `private` block (the unlisted clearance line) is left exactly as it is.
-import { h, clear, field, lines } from '../ui.js';
+import { h, clear, field, lines, btn } from '../ui.js';
 import { draft, touch } from '../store.js';
 import { recordList } from './records.js';
 
 export function resumeView(root) {
   const host = h('div');
   root.append(h('div', { class: 'view-head' }, h('h2', null, 'Resume')),
-    h('p', { class: 'hint' }, 'Feeds /resume/ and the Experience section of the work view. The private clearance line is not shown or changed here.'), host);
+    h('p', { class: 'hint' }, 'Feeds /resume/ and the Experience section of the work view. The private clearance line is not shown or changed here.'),
+    h('p', null, btn('Résumé coaching', () => {
+      document.dispatchEvent(new CustomEvent('wm-goto', { detail: { tab: 'coach', section: 'resume' } }));
+    }, 'btn--sm')), host);
   const r = () => draft('resume');
   const onchange = (structural) => touch(structural);
   function draw() {
@@ -48,5 +51,14 @@ export function resumeView(root) {
         fields: [{ key: 'title', label: 'Title' }, { key: 'start', label: 'Start' }, { key: 'end', label: 'End' }, { key: 'url', label: 'Link', optional: true }, { key: 'text', label: 'Text', type: 'long' }],
       }) : null);
   }
-  return { draw };
+  /** Unfolds one job or project (the coach's “Show me”). */
+  const reveal = ({ item }) => {
+    const sum = item && [...host.querySelectorAll('.rec__sum')].find((el) => el.textContent === item);
+    const det = sum && sum.closest('details');
+    if (!det) return;
+    det.open = true;
+    det.scrollIntoView({ block: 'center' });
+    det.querySelector('summary').focus({ preventScroll: true });
+  };
+  return { draw, reveal };
 }

@@ -236,5 +236,7 @@ export function projectsView(root) {
         }, 'btn--danger')));
     }, { onclose: draw });
   }
-  return { draw };
+  /** Opens one project's form (the coach's “Show me”). */
+  const reveal = ({ id }) => { const i = projects().findIndex((p) => p.id === id); if (i >= 0) edit(i); };
+  return { draw, reveal };
 }

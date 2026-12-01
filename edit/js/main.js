@@ -13,6 +13,7 @@ import { textView } from './views/text.js';
 import { resumeView } from './views/resume.js';
 import { previewPane } from './views/preview.js';
 import { changesView } from './views/changes.js';
+import { coachView } from './views/coach.js';
 
 const $ = (id) => document.getElementById(id);
 const gate = $('gate'), app = $('app');
@@ -99,9 +100,9 @@ async function start(gh) {
 
 function build() {
   const gh = state.gh;
-  const TABS = [['photos', 'Photos', photosView], ['projects', 'Projects', projectsView], ['text', 'Text', textView], ['resume', 'Resume', resumeView], ['preview', 'Preview', null], ['changes', 'Changes', changesView]];
+  const TABS = [['photos', 'Photos', photosView], ['projects', 'Projects', projectsView], ['text', 'Text', textView], ['resume', 'Resume', resumeView], ['coach', 'Coach', coachView], ['preview', 'Preview', null], ['changes', 'Changes', changesView]];
   const views = {}, panels = {}, dirty = {};
-  let current = null;
+  let current = null, coachScroll = 0;
 
   const countBadge = h('span', { class: 'count', hidden: true });
   const tabs = h('nav', { class: 'tabs', 'aria-label': 'Sections' }, TABS.map(([key, label]) =>
@@ -139,6 +140,8 @@ function build() {
     tabs, main);
 
   function show(key) {
+    const from = scrollY;
+    if (current === 'coach' && key !== 'coach') coachScroll = from;
     current = key;
     try { sessionStorage.setItem('wm-edit:tab', key); } catch { /* fine */ }
     tabs.querySelectorAll('.tab').forEach((t) => t.setAttribute('aria-current', t.dataset.tab === key ? 'page' : 'false'));
@@ -148,7 +151,7 @@ function build() {
     if (!views[key]) { views[key] = TABS.find((t) => t[0] === key)[2](panels[key]); dirty[key] = true; }
     if (dirty[key]) { views[key].draw(); dirty[key] = false; }
     if (wide.matches) preview.show();
-    scrollTo(0, 0);
+    scrollTo(0, key === 'coach' ? coachScroll : 0);   // the coach is a list you come back to
   }
   const updateCount = () => { const n = pendingCount(); countBadge.hidden = !n; countBadge.textContent = n; countBadge.setAttribute('aria-label', `${n} pending`); };
 
@@ -158,9 +161,15 @@ function build() {
     if (what === 'structure' || what === 'notice') {
       for (const k of Object.keys(views)) dirty[k] = true;
       // A fold-out form that is open is being typed in; redraw only views that are not mid-edit.
-      if (current && views[current] && !document.querySelector('dialog[open]')) { views[current].draw(); dirty[current] = false; }
-    } else { dirty.changes = true; if (current === 'changes') { /* redrawn when revisited */ } }
+      if (current && views[current] && !document.querySelector('dialog[open]')) { const y = scrollY; views[current].draw(); dirty[current] = false; if (current === 'coach') scrollTo(0, y); }
+    } else { dirty.changes = true; dirty.coach = true; if (current === 'changes') { /* redrawn when revisited */ } }
     if (preview.isLoaded() && (wide.matches || current === 'preview')) preview.refresh();
+  });
+  // The coach's “Show me”: open the tab, then let that view bring the item up.
+  document.addEventListener('wm-goto', ({ detail }) => {
+    if (!panels[detail.tab]) return;
+    show(detail.tab);
+    views[detail.tab].reveal?.(detail);
   });
   document.addEventListener('wm-preview-full', () => { if (!wide.matches) show('preview'); preview.full(); });
   wide.addEventListener('change', () => { if (wide.matches) preview.show(); else if (current === 'preview') show('photos'); });

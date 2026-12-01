@@ -131,6 +131,19 @@ be changed without a GitHub token that only the repository's owner can create.
   edits are applied to its DOM. The Preview pane lists what it can and cannot show. **Full
   screen** (also offered next to Commit) puts the same frame over the whole window with the
   blue outlines off, so the page looks as it will; "Back to editing" or Escape returns.
+- **Coach** (`js/views/coach.js`). Scores for search, accessibility, speed and safety, with
+  quick fixes, and résumé suggestions. They are the editor's own **estimates, not Lighthouse
+  results**, and the tab says so. Each check is labelled **Your draft** (read from the content as
+  edited here: titles, descriptions, photo descriptions, `http://` links, proofreading,
+  `validate.js`) or **Published page** (read from the live home and résumé pages on the site's own
+  origin: alt attributes, link and button names, ids, canonical, first-screen weight, page size).
+  A quick fix shows the text now and after, changes the draft only, and is refused if the text
+  has changed since it was checked. The résumé suggestions (`js/coach/resume.js`) are rules of
+  thumb and run in the browser. The logic in `js/coach/` is adapted from
+  [Porchlight](https://github.com/blaineam/porchlight) (AGPL-3.0). Not checked: colour contrast,
+  keyboard and screen-reader use, real timings, translations, app pages. Tests:
+  `node --test edit/test/coach.test.mjs` (some read the generated `index.html` and
+  `resume/index.html`).
 - **Dry run.** On a local development host only (`localhost`, `127.0.0.1`, `*.localhost`,
   `*.test`) the sign-in card offers a dry run: it reads `../content/*.json` from the same
   origin and, instead of committing, lists the exact requests a commit would send.
@@ -150,7 +163,8 @@ be changed without a GitHub token that only the repository's owner can create.
 | `js/validate.js` | Pre-commit checks |
 | `js/exif.js`, `js/image.js` | EXIF reader; resize and WebP conversion for photos, icons and screenshots |
 | `js/ui.js` | DOM helpers (text is always inserted as text), dialogs, drag-to-reorder |
-| `js/views/*.js` | Photos, Projects, Text (+ switches), Resume, Preview, Changes |
+| `js/views/*.js` | Photos, Projects, Text (+ switches), Resume, Coach, Preview, Changes |
+| `js/coach/*.js` | Coach logic: audit and fixes, résumé rules, proofreading, reading and weighing the published pages |
 | `js/views/picker.js` | The shared media picker |
 
 ## How it is wired into the rest of the site

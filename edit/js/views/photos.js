@@ -182,6 +182,9 @@ export function photosView(root) {
   const removedBox = () => h('div', { class: 'callout' }, h('p', null, 'To be deleted when you commit:'),
     h('ul', { class: 'plain' }, state.removed.map((n) => h('li', { class: 'row' }, h('span', { class: 'mono' }, n), btn('Keep it', () => restorePhoto(n))))));
 
+  /** Opens one photograph's form (the coach's “Show me”). */
+  const reveal = ({ photo }) => { if (photo && photoOrder().includes(photo)) editPhoto(photo); };
+
   function editPhoto(name) {
     sheet(isPending(name) ? `New photo · ${name}` : name, (body, close) => {
       const m = photoMeta(name);
@@ -276,5 +279,5 @@ export function photosView(root) {
     }, { wide: true, onclose: draw });
   }
 
-  return { draw };
+  return { draw, reveal };
 }

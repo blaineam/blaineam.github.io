@@ -134,5 +134,13 @@ export function textView(root) {
   }
   const openState = [false, false, false];
 
-  return { draw() { drawSwitches(); drawStrings(); } };
+  /** Finds one string and puts the cursor in it (the coach's “Show me”). */
+  const reveal = ({ key }) => {
+    if (!key) return;
+    q = key.toLowerCase(); search.input.value = key; drawStrings();
+    const label = [...groupsHost.querySelectorAll('label .key')].find((el) => el.textContent === key);
+    const input = label && label.closest('.field').querySelector('textarea');
+    if (input) { input.scrollIntoView({ block: 'center' }); input.focus({ preventScroll: true }); }
+  };
+  return { draw() { drawSwitches(); drawStrings(); }, reveal };
 }
