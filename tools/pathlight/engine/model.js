@@ -1,11 +1,11 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=b52a246bfe';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=b52a246bfe';
-import { cleanUrl, slugify } from './safe.js?v=b52a246bfe';
-import { cleanLayout } from './layouts.js?v=b52a246bfe';
-import { cleanCheer } from './cheer.js?v=b52a246bfe';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=b52a246bfe';
+import { isHex, normalizeHex } from './color.js?v=dbf63230d2';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=dbf63230d2';
+import { cleanUrl, slugify } from './safe.js?v=dbf63230d2';
+import { cleanLayout } from './layouts.js?v=dbf63230d2';
+import { cleanCheer } from './cheer.js?v=dbf63230d2';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=dbf63230d2';
 
 export const SCHEMA_VERSION = 1;
 

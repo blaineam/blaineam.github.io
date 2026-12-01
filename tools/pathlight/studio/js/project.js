@@ -1,12 +1,12 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite } from '../../engine/build.js?v=b52a246bfe';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=b52a246bfe';
-import { unlocker } from '../../engine/lock.js?v=b52a246bfe';
-import { sealSite } from '../../engine/private.js?v=b52a246bfe';
-import { createZip, readZip } from '../../engine/zip.js?v=b52a246bfe';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=b52a246bfe';
+import { buildSite } from '../../engine/build.js?v=dbf63230d2';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=dbf63230d2';
+import { unlocker } from '../../engine/lock.js?v=dbf63230d2';
+import { sealSite } from '../../engine/private.js?v=dbf63230d2';
+import { createZip, readZip } from '../../engine/zip.js?v=dbf63230d2';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=dbf63230d2';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';
