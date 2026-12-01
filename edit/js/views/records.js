@@ -1,7 +1,7 @@
 // A list of records, each a fold-out form, with add / remove / reorder. Used by the resume
 // lists and the seasons. Fields are described by a small schema so unknown keys in a record
 // are never touched.
-import { h, clear, field, check, select, btn, confirmBox, sortable, move, gripBtn, lines } from '../ui.js?v=17eb952f';
+import { h, clear, field, check, select, btn, confirmBox, sortable, move, gripBtn, lines } from '../ui.js?v=47461dc0';
 
 /**
  * opts: { title, get(): array, set(array), fields: [{ key, label, type?: 'text'|'long'|'list'|'bool'|'number'|'select', options?, hint?, optional? }],

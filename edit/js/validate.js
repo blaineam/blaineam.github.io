@@ -1,8 +1,8 @@
 // Checks run before anything can be committed. They mirror what scripts/build-site.mjs throws
 // on, plus the shapes its templates rely on, so the editor never writes a file the deploy
 // would choke on. Returns a list of plain-language problems; an empty list means safe to send.
-import { state, draft, base, outputs, photoOrder, isPending } from './store.js?v=17eb952f';
-import { isObj, deepEqual } from './jsonpatch.js?v=17eb952f';
+import { state, draft, base, outputs, photoOrder, isPending } from './store.js?v=47461dc0';
+import { isObj, deepEqual } from './jsonpatch.js?v=47461dc0';
 
 const str = (v) => typeof v === 'string';
 const strs = (v) => Array.isArray(v) && v.every(str);

@@ -1,19 +1,19 @@
 // Entry point: the sign-in gate, then the editor. Nothing of the editor is built until a token
 // with write access to the repository has been verified (or, on a local development host only,
 // the dry run is chosen).
-import { h, clear, field, check, btn, sheet, confirmBox, toast } from './ui.js?v=17eb952f';
-import { settings, saveSettings, getToken, setToken, clearToken, isLocalHost } from './settings.js?v=17eb952f';
-import { createGitHub, createDryRun, GitHubError } from './github.js?v=17eb952f';
-import { state, load, on, pendingCount, note, forgetDrafts, listDrafts, switchDraft, createDraft, renameDraft, duplicateDraft, deleteDraft, flush } from './store.js?v=17eb952f';
-import { loadWatermark, clearWatermark } from './watermark.js?v=17eb952f';
-import { chooseWatermark } from './views/photos.js?v=17eb952f';
-import { photosView } from './views/photos.js?v=17eb952f';
-import { projectsView } from './views/projects.js?v=17eb952f';
-import { textView } from './views/text.js?v=17eb952f';
-import { resumeView } from './views/resume.js?v=17eb952f';
-import { previewPane } from './views/preview.js?v=17eb952f';
-import { changesView } from './views/changes.js?v=17eb952f';
-import { coachView } from './views/coach.js?v=17eb952f';
+import { h, clear, field, check, btn, sheet, confirmBox, toast } from './ui.js?v=47461dc0';
+import { settings, saveSettings, getToken, setToken, clearToken, isLocalHost } from './settings.js?v=47461dc0';
+import { createGitHub, createDryRun, GitHubError } from './github.js?v=47461dc0';
+import { state, load, on, pendingCount, note, forgetDrafts, listDrafts, switchDraft, createDraft, renameDraft, duplicateDraft, deleteDraft, flush } from './store.js?v=47461dc0';
+import { loadWatermark, clearWatermark } from './watermark.js?v=47461dc0';
+import { chooseWatermark } from './views/photos.js?v=47461dc0';
+import { photosView } from './views/photos.js?v=47461dc0';
+import { projectsView } from './views/projects.js?v=47461dc0';
+import { textView } from './views/text.js?v=47461dc0';
+import { resumeView } from './views/resume.js?v=47461dc0';
+import { previewPane } from './views/preview.js?v=47461dc0';
+import { changesView } from './views/changes.js?v=47461dc0';
+import { coachView } from './views/coach.js?v=47461dc0';
 
 const $ = (id) => document.getElementById(id);
 const gate = $('gate'), app = $('app');

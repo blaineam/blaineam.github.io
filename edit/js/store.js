@@ -1,11 +1,11 @@
 // Everything the editor knows: the files as they are in the repository (base), the edited
 // values (draft), photographs waiting to be added or removed, and where drafts are kept so an
 // unsent edit survives a reload or a dead connection.
-import { patchJson, merge3, deepEqual, clone, isObj } from './jsonpatch.js?v=17eb952f';
-import { BranchMoved, GitHubError, gitBlobSha } from './github.js?v=17eb952f';
-import { blobs, draftsDb, newKey } from './db.js?v=17eb952f';
-import { renderFinal } from './image.js?v=17eb952f';
-import { loadWatermark } from './watermark.js?v=17eb952f';
+import { patchJson, merge3, deepEqual, clone, isObj } from './jsonpatch.js?v=47461dc0';
+import { BranchMoved, GitHubError, gitBlobSha } from './github.js?v=47461dc0';
+import { blobs, draftsDb, newKey } from './db.js?v=47461dc0';
+import { renderFinal } from './image.js?v=47461dc0';
+import { loadWatermark } from './watermark.js?v=47461dc0';
 
 export const FILES = {
   site: 'content/site.json',

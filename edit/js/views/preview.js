@@ -2,9 +2,9 @@
 // the preview loads the site's own published page in a same-origin frame and applies the
 // pending edits to that document: strings by their data-i18n keys, photographs in the gallery,
 // project rows and cards, and the experience list. Nothing is saved by doing so.
-import { h, btn, select, check } from '../ui.js?v=17eb952f';
-import { state, draft, base, photoOrder, photoMeta, isPending, localPhotoUrl, assetFor, fileUrl } from '../store.js?v=17eb952f';
-import { deepEqual } from '../jsonpatch.js?v=17eb952f';
+import { h, btn, select, check } from '../ui.js?v=47461dc0';
+import { state, draft, base, photoOrder, photoMeta, isPending, localPhotoUrl, assetFor, fileUrl } from '../store.js?v=47461dc0';
+import { deepEqual } from '../jsonpatch.js?v=47461dc0';
 
 const PAGES = [['../', 'Home'], ['../?mode=hire', 'Home: work view'], ['../?v=120', 'Home: photography'], ['../?v=dog', 'Home: Luma & Nova']];
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

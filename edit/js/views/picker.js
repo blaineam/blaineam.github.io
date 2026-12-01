@@ -3,9 +3,9 @@
 // highlighted item with its details, an Upload tab that runs the same processing as any other
 // upload, and Select / Cancel. Works with a keyboard (the grid is a listbox: arrow keys move,
 // Space ticks, Enter chooses) and announces what is highlighted and how many are chosen.
-import { h, clear, field, select, btn, id, toast, announce } from '../ui.js?v=17eb952f';
-import { state, photoOrder, photoMeta, isPending, localPhotoUrl, fileUrl } from '../store.js?v=17eb952f';
-import { photoImg, importPhotos } from './photos.js?v=17eb952f';
+import { h, clear, field, select, btn, id, toast, announce } from '../ui.js?v=47461dc0';
+import { state, photoOrder, photoMeta, isPending, localPhotoUrl, fileUrl } from '../store.js?v=47461dc0';
+import { photoImg, importPhotos } from './photos.js?v=47461dc0';
 
 const TAG_NAMES = { 120: 'Landscape & sky', luma: 'Luma', nova: 'Nova', featured: 'Featured', new: 'New', nodesc: 'No description' };
 
