@@ -2,16 +2,16 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=0000853ea9';
-import { buildCss, designFontFiles } from './css.js?v=0000853ea9';
-import { embedDocument } from './embed-frame.js?v=0000853ea9';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=0000853ea9';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=0000853ea9';
-import { runtimeScript } from './runtime.js?v=0000853ea9';
-import { siteDictionary, siteText } from './site-text.js?v=0000853ea9';
-import { cheerConfig } from './cheer.js?v=0000853ea9';
-import { esc } from './safe.js?v=0000853ea9';
-import { buildPalette, resolveDesign } from './theme.js?v=0000853ea9';
+import { bestInk, ensureContrast } from './color.js?v=130a524619';
+import { buildCss, designFontFiles } from './css.js?v=130a524619';
+import { embedDocument } from './embed-frame.js?v=130a524619';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=130a524619';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=130a524619';
+import { runtimeScript } from './runtime.js?v=130a524619';
+import { siteDictionary, siteText } from './site-text.js?v=130a524619';
+import { cheerConfig } from './cheer.js?v=130a524619';
+import { esc } from './safe.js?v=130a524619';
+import { buildPalette, resolveDesign } from './theme.js?v=130a524619';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;

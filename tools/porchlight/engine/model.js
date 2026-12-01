@@ -1,11 +1,11 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=0000853ea9';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=0000853ea9';
-import { cleanUrl, slugify } from './safe.js?v=0000853ea9';
-import { cleanLayout } from './layouts.js?v=0000853ea9';
-import { cleanCheer } from './cheer.js?v=0000853ea9';
-import { FONT_PAIRS, TONES, findTheme } from './theme.js?v=0000853ea9';
+import { isHex, normalizeHex } from './color.js?v=130a524619';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=130a524619';
+import { cleanUrl, slugify } from './safe.js?v=130a524619';
+import { cleanLayout } from './layouts.js?v=130a524619';
+import { cleanCheer } from './cheer.js?v=130a524619';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=130a524619';
 
 export const SCHEMA_VERSION = 1;
 
@@ -74,6 +74,14 @@ export function verificationCode(value) {
   return /^[\w=+/.-]{8,128}$/.test(code) ? code : '';
 }
 
+/** Small line, headline size and heading colour, chosen over any style. */
+const typeChoices = (from) => ({
+  eyebrow: oneOf(from.eyebrow, ['', ...Object.keys(EYEBROWS)], ''),
+  type: oneOf(from.type, ['', ...Object.keys(HEADLINE_SIZES)], ''),
+  titles: oneOf(from.titles, ['', 'accent'], ''),
+  light: oneOf(from.light, ['', 'none'], ''),
+});
+
 /** A page that dresses differently from the rest of the site, or null. */
 export function cleanLook(raw) {
   const look = obj(raw);
@@ -87,6 +95,7 @@ export function cleanLook(raw) {
     corners: oneOf(look.corners, ['', 'sharp', 'soft', 'round'], ''),
     buttons: oneOf(look.buttons, ['', 'solid', 'outline'], ''),
     motion: oneOf(look.motion, ['', 'none', 'subtle', 'lively'], ''),
+    ...typeChoices(look),
     colors: { primary: hexOrEmpty(colors.primary), accent: hexOrEmpty(colors.accent), background: hexOrEmpty(colors.background) },
   };
 }
@@ -102,6 +111,8 @@ export function cleanPageMenu(raw) {
     links: cleanLinks(m.links),
     ctaLabel: str(m.ctaLabel).slice(0, 80),
     ctaHref: str(m.ctaHref),
+    floatLabel: str(m.floatLabel).slice(0, 80),
+    floatHref: str(m.floatHref),
     footerText: str(m.footerText).slice(0, 400),
     footerLinks: cleanLinks(m.footerLinks),
   };
@@ -266,10 +277,11 @@ export function normalizeSite(input) {
       art: oneOf(design.art, ['', 'off'], ''),
       artSeed: Math.max(0, Math.min(9999, Math.round(Number(design.artSeed) || 0))),
       motion: oneOf(design.motion, ['', 'none', 'subtle', 'lively'], ''),
+      ...typeChoices(design),
     },
     header: {
       // '' follows the theme.
-      style: oneOf(header.style, ['', 'bar', 'pill', 'centered', 'none'], ''),
+      style: oneOf(header.style, ['', 'bar', 'pill', 'centered', 'clear', 'none'], ''),
       sticky: header.sticky !== false,
       ctaLabel: str(header.ctaLabel),
       ctaHref: str(header.ctaHref),

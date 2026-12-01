@@ -1,11 +1,11 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=0000853ea9';
-import { cleanUrl } from '../../../engine/safe.js?v=0000853ea9';
-import { button, h } from '../dom.js?v=0000853ea9';
-import { renderFields } from '../forms.js?v=0000853ea9';
-import { advancedControls } from './extras.js?v=0000853ea9';
-import { setPath } from '../store.js?v=0000853ea9';
+import { describeLink } from '../../../engine/icons.js?v=130a524619';
+import { cleanUrl } from '../../../engine/safe.js?v=130a524619';
+import { button, h } from '../dom.js?v=130a524619';
+import { renderFields } from '../forms.js?v=130a524619';
+import { advancedControls } from './extras.js?v=130a524619';
+import { setPath } from '../store.js?v=130a524619';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -20,7 +20,7 @@ export const SETTINGS_GROUPS = [
     f('socialImage', 'image', 'Picture shown when your link is shared'),
   ]],
   ['Top of the page', 'header', [
-    f('style', 'select', 'Header', { options: [['', 'Theme default'], ['bar', 'Full-width bar'], ['pill', 'Floating capsule'], ['centered', 'Centred'], ['none', 'No header']], default: '' }),
+    f('style', 'select', 'Header', { options: [['', 'Theme default'], ['bar', 'Full-width bar'], ['pill', 'Floating capsule'], ['centered', 'Centred'], ['clear', 'See-through over a full photo'], ['none', 'No header']], default: '' }),
     f('backLabel', 'text', 'Back arrow label (optional)', { placeholder: 'All my projects' }),
     f('backHref', 'link', 'Back arrow goes to'),
     f('sticky', 'toggle', 'Keep the header visible while scrolling'),
