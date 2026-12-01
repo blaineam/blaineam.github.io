@@ -9,7 +9,7 @@
 // Nothing here touches the DOM or the network. A fix is { label, before, after, edits }, and
 // each edit is { file, path: [keys…], from, to } for views/coach.js to apply to the draft.
 
-import { PROOF_ADVICE, proofText } from './proofread.js';
+import { PROOF_ADVICE, proofText } from './proofread.js?v=17eb952f';
 
 export const CATEGORIES = [
   ['seo', 'Search (SEO)'],

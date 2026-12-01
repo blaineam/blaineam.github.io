@@ -1,19 +1,19 @@
 // Entry point: the sign-in gate, then the editor. Nothing of the editor is built until a token
 // with write access to the repository has been verified (or, on a local development host only,
 // the dry run is chosen).
-import { h, clear, field, check, btn, sheet, confirmBox, toast } from './ui.js';
-import { settings, saveSettings, getToken, setToken, clearToken, isLocalHost } from './settings.js';
-import { createGitHub, createDryRun, GitHubError } from './github.js';
-import { state, load, on, pendingCount, note, forgetDrafts, listDrafts, switchDraft, createDraft, renameDraft, duplicateDraft, deleteDraft, flush } from './store.js';
-import { loadWatermark, clearWatermark } from './watermark.js';
-import { chooseWatermark } from './views/photos.js';
-import { photosView } from './views/photos.js';
-import { projectsView } from './views/projects.js';
-import { textView } from './views/text.js';
-import { resumeView } from './views/resume.js';
-import { previewPane } from './views/preview.js';
-import { changesView } from './views/changes.js';
-import { coachView } from './views/coach.js';
+import { h, clear, field, check, btn, sheet, confirmBox, toast } from './ui.js?v=17eb952f';
+import { settings, saveSettings, getToken, setToken, clearToken, isLocalHost } from './settings.js?v=17eb952f';
+import { createGitHub, createDryRun, GitHubError } from './github.js?v=17eb952f';
+import { state, load, on, pendingCount, note, forgetDrafts, listDrafts, switchDraft, createDraft, renameDraft, duplicateDraft, deleteDraft, flush } from './store.js?v=17eb952f';
+import { loadWatermark, clearWatermark } from './watermark.js?v=17eb952f';
+import { chooseWatermark } from './views/photos.js?v=17eb952f';
+import { photosView } from './views/photos.js?v=17eb952f';
+import { projectsView } from './views/projects.js?v=17eb952f';
+import { textView } from './views/text.js?v=17eb952f';
+import { resumeView } from './views/resume.js?v=17eb952f';
+import { previewPane } from './views/preview.js?v=17eb952f';
+import { changesView } from './views/changes.js?v=17eb952f';
+import { coachView } from './views/coach.js?v=17eb952f';
 
 const $ = (id) => document.getElementById(id);
 const gate = $('gate'), app = $('app');

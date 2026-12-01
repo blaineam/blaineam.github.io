@@ -1,12 +1,12 @@
 // Coach: estimated scores for search, accessibility, speed and safety, quick fixes, and
 // résumé suggestions. A quick fix changes the draft only; nothing is sent until Changes → Commit.
-import { h, clear, btn, toast, announce } from '../ui.js';
-import { state, draft, base, photoOrder, setPhotoMeta, touch } from '../store.js';
-import { validate } from '../validate.js';
-import { deepEqual } from '../jsonpatch.js';
-import { auditSite, CATEGORIES } from '../coach/audit.js';
-import { coachResume } from '../coach/resume.js';
-import { readPublished } from '../coach/measure.js';
+import { h, clear, btn, toast, announce } from '../ui.js?v=17eb952f';
+import { state, draft, base, photoOrder, setPhotoMeta, touch } from '../store.js?v=17eb952f';
+import { validate } from '../validate.js?v=17eb952f';
+import { deepEqual } from '../jsonpatch.js?v=17eb952f';
+import { auditSite, CATEGORIES } from '../coach/audit.js?v=17eb952f';
+import { coachResume } from '../coach/resume.js?v=17eb952f';
+import { readPublished } from '../coach/measure.js?v=17eb952f';
 
 const FIRST = 6;     // items listed under one check before "Show all"
 const goTo = (detail) => document.dispatchEvent(new CustomEvent('wm-goto', { detail }));

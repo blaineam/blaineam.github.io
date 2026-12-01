@@ -1,7 +1,7 @@
 // Resume: content/resume.json. The `private` block (the unlisted clearance line) is left exactly as it is.
-import { h, clear, field, lines, btn } from '../ui.js';
-import { draft, touch } from '../store.js';
-import { recordList } from './records.js';
+import { h, clear, field, lines, btn } from '../ui.js?v=17eb952f';
+import { draft, touch } from '../store.js?v=17eb952f';
+import { recordList } from './records.js?v=17eb952f';
 
 export function resumeView(root) {
   const host = h('div');

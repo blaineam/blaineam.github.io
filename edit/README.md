@@ -198,6 +198,12 @@ All of this is in place; it is listed so that a change on either side is made on
    template changes these, the preview silently shows less; update it together.
 7. **Deploy.** A commit made with a personal access token triggers the workflow like any push.
    Changed English strings still need translating by hand (the build only reports them).
+   The CDN keeps scripts for a year, so `scripts/cache-bust.py` gives every relative import
+   under `js/`, and the page's `main.js`, one shared `?v=` that changes when any module does.
+   Write imports as plain string literals; after changing a module run
+   `python3 scripts/cache-bust.py edit` (the deploy also does it and commits the result).
+   One stamp, not one per file, because `views/photos.js` and `views/picker.js` import each
+   other, and two URLs for one file would load it twice.
 8. **Documentation.** README → "Editing the site" describes `/edit/`. The editor is
    deliberately not linked from the site.
 9. **Project files.** The editor writes `projects/<icon>`, `projects/lg/<id>.webp`,

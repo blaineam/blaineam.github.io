@@ -1,10 +1,10 @@
 // Text: every string of the home page, grouped and searchable, plus the simple switches
 // (starting mode, open to work, featured projects, hero photographs, seasons).
-import { h, clear, field, check, select, btn, sortable, move, gripBtn } from '../ui.js';
-import { draft, base, touch, photoOrder, photoMeta } from '../store.js';
-import { photoImg } from './photos.js';
-import { pickMedia, photoItems, photoUpload } from './picker.js';
-import { recordList } from './records.js';
+import { h, clear, field, check, select, btn, sortable, move, gripBtn } from '../ui.js?v=17eb952f';
+import { draft, base, touch, photoOrder, photoMeta } from '../store.js?v=17eb952f';
+import { photoImg } from './photos.js?v=17eb952f';
+import { pickMedia, photoItems, photoUpload } from './picker.js?v=17eb952f';
+import { recordList } from './records.js?v=17eb952f';
 
 const GROUPS = {
   _: 'Page title and search description', skip: 'Skip link', nav: 'Navigation', view: 'View switcher', hero: 'Hero', hook: 'Hero: maker lines',

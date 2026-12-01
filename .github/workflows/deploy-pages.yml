@@ -170,6 +170,8 @@ jobs:
                   i18n/index.en.json slides/thumbs projects/lg projects/shots profiles/contributions.json
           # Pages whose `?v=` stamps the re-stamp step just refreshed.
           git add -u '*.html' '*.css' 2>/dev/null || true
+          # The editor's module imports, stamped by the same step.
+          git add -u 'edit/js/*.js'
           # Store links the tagging step just rewrote outside HTML.
           git add -u 'i18n/*.json' 'apps/*/i18n/*.json' apps/projects.json README.md 2>/dev/null || true
           if git diff --cached --quiet; then

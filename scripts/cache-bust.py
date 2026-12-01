@@ -11,6 +11,13 @@ fetch whenever, and only whenever, the bytes differ.
 Stylesheets are rewritten before the HTML that links them: a CSS file's own `url(…)` stamps change
 its bytes, and the page's stamp for that CSS has to be the hash of the rewritten file.
 
+ES modules need more than that: `import './store.js'` is a URL too, and the CDN keeps it just as
+long. Every relative import inside a MODULE_TREES folder gets ONE shared `?v=`, a hash of all the
+tree's modules with their stamps removed, and a page that loads one of those modules uses the same
+stamp. Changing any module therefore changes the URL of every module, so no importer can keep
+pointing at an old one. A hash per file would not work: modules may import each other in a cycle
+(the editor's photos and picker views do), and two different URLs for one file would load it twice.
+
 Content hash rather than a date or a build number on purpose: re-running this when nothing has
 changed rewrites nothing, so the diff stays empty and a stamp never churns for its own sake.
 
@@ -49,6 +56,13 @@ MIRRORED = {"apps/haven", "apps/blip", "apps/glint", "apps/lathe", "apps/shepher
 SELF_STAMPED = {"tools/tom/app", "tools/monkr/app", "apps/haven/app",
                 "tools/porchlight/studio", "tools/porchlight/engine"}
 
+# Folders of our own ES modules that import each other, and the page that loads each of them.
+MODULE_TREES = {"edit/js": "edit/index.html"}
+# `from './x.js'`, `import './x.js'` and `import('./x.js')`: relative specifiers written as literals.
+MODULE_IMPORT = re.compile(
+    r"""(?P<prefix>(?:\bfrom\s*|\bimport\s*(?:\(\s*)?)(?P<quote>['"]))"""
+    r"""(?P<path>\.{1,2}/[^'"?#\n]+\.m?js)(?P<query>\?v=[0-9a-f]{8})?(?P<suffix>(?P=quote))""")
+
 IMAGE_SUFFIXES = {".png", ".jpg", ".jpeg", ".webp", ".gif", ".svg", ".ico", ".avif"}
 # Our own scripts and stylesheets: served with the same year-long lifetime as images.
 CODE_SUFFIXES = {".js", ".mjs", ".css"}
@@ -74,6 +88,43 @@ def is_mirrored(path: Path) -> bool:
 
 def stamp_for(target: Path) -> str:
     return hashlib.sha1(target.read_bytes()).hexdigest()[:8]
+
+
+def module_tree(path: Path) -> Path | None:
+    """The MODULE_TREES folder a script belongs to, or None."""
+    if path.suffix.lower() not in {".js", ".mjs"}:
+        return None
+    return next((ROOT / t for t in MODULE_TREES if path.is_relative_to(ROOT / t)), None)
+
+
+def modules(tree: Path) -> list[Path]:
+    return sorted(p for p in tree.rglob("*") if p.suffix.lower() in {".js", ".mjs"} and p.is_file())
+
+
+def tree_stamp(tree: Path) -> str:
+    """One hash for a whole module tree, the same before and after its imports are stamped."""
+    digest = hashlib.sha1()
+    for module in modules(tree):
+        bare = MODULE_IMPORT.sub(r"\g<prefix>\g<path>\g<suffix>", module.read_text(encoding="utf-8"))
+        digest.update(f"{module.relative_to(tree).as_posix()}\0{bare}\0".encode())
+    return digest.hexdigest()[:8]
+
+
+def rewrite_imports(text: str, module: Path, tree: Path, stamp: str) -> tuple[str, int]:
+    changed = 0
+
+    def replace(match: re.Match[str]) -> str:
+        nonlocal changed
+        # Only real modules of this tree: a path in a comment or a sample string is left alone.
+        target = (module.parent / match["path"]).resolve()
+        if not (target.is_file() and target.is_relative_to(tree)):
+            return match[0]
+        rebuilt = f"{match['prefix']}{match['path']}?v={stamp}{match['suffix']}"
+        if rebuilt != match[0]:
+            changed += 1
+        return rebuilt
+
+    return MODULE_IMPORT.sub(replace, text), changed
 
 
 def resolve(url: str, page: Path, base_dir: Path = ROOT) -> Path | None:
@@ -114,7 +165,10 @@ def rewrite(text: str, page: Path, base_dir: Path = ROOT) -> tuple[str, int]:
         bare, _, query = url.partition("?")  # the host, if any, stays in `bare`
         # Keep any query the author wrote; only our own v= is ours to replace.
         others = [p for p in query.split("&") if p and not p.startswith("v=")]
-        wanted = "&".join([f"v={stamp_for(target)}", *others])
+        # A page must name a module by the very URL the other modules import it by.
+        tree = module_tree(target)
+        stamp = tree_stamp(tree) if tree else stamp_for(target)
+        wanted = "&".join([f"v={stamp}", *others])
         rebuilt = f"{bare}?{wanted}"
         if rebuilt != url:
             changed += 1
@@ -143,12 +197,19 @@ def scope_dir(scope: str | None) -> Path:
 
 
 def pages(scope: str | None, include_mirrored: bool = False) -> list[Path]:
-    """Stylesheets first, then pages — see the module docstring for why the order matters."""
+    """Stylesheets first, then modules, then pages (see the module docstring for the order)."""
     base = scope_dir(scope)
     if not base.exists():  # a path relative to the site root rather than the cwd
         base = (ROOT / scope).resolve()
+    # A module tree is stamped as a whole, with its page, whenever the scope touches either.
+    linked: list[Path] = []
+    for tree_name, page_name in MODULE_TREES.items():
+        tree, page = ROOT / tree_name, ROOT / page_name
+        if tree.is_dir() and (tree.is_relative_to(base) or base.is_relative_to(tree) or page.is_relative_to(base)):
+            linked += [*modules(tree), page]
+
     if base.is_file():
-        return [base]
+        return list(dict.fromkeys(linked)) if base in linked else [base]
 
     def keep(p: Path) -> bool:
         # .claude/ holds other sessions' git worktrees — whole checkouts of this site. Walking into
@@ -166,7 +227,7 @@ def pages(scope: str | None, include_mirrored: bool = False) -> list[Path]:
 
     sheets = sorted(p for p in base.rglob("*.css") if keep(p))
     html = sorted(p for p in base.rglob("*.html") if keep(p))
-    return sheets + html
+    return list(dict.fromkeys(sheets + linked + html))
 
 
 def main(argv: list[str]) -> int:
@@ -187,7 +248,11 @@ def main(argv: list[str]) -> int:
         base_dir = base if base.is_dir() else ROOT
         for page in pages(scope, arguments.mirrored):
             original = page.read_text(encoding="utf-8")
-            updated, changed = rewrite(original, page, base_dir)
+            tree = module_tree(page)
+            if tree:
+                updated, changed = rewrite_imports(original, page, tree, tree_stamp(tree))
+            else:
+                updated, changed = rewrite(original, page, base_dir)
             if changed:
                 total += changed
                 try:
