@@ -1,11 +1,11 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=119086d794';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=119086d794';
-import { cleanUrl, slugify } from './safe.js?v=119086d794';
-import { cleanLayout } from './layouts.js?v=119086d794';
-import { cleanCheer } from './cheer.js?v=119086d794';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=119086d794';
+import { isHex, normalizeHex } from './color.js?v=b52a246bfe';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=b52a246bfe';
+import { cleanUrl, slugify } from './safe.js?v=b52a246bfe';
+import { cleanLayout } from './layouts.js?v=b52a246bfe';
+import { cleanCheer } from './cheer.js?v=b52a246bfe';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=b52a246bfe';
 
 export const SCHEMA_VERSION = 1;
 
@@ -81,6 +81,7 @@ const typeChoices = (from) => ({
   titles: oneOf(from.titles, ['', 'accent'], ''),
   light: oneOf(from.light, ['', 'none'], ''),
   buttonSize: oneOf(from.buttonSize, ['', 'compact'], ''),
+  social: oneOf(from.social, ['', 'round', 'filled', 'plain'], ''),
 });
 
 /** A page that dresses differently from the rest of the site, or null. */
@@ -190,7 +191,7 @@ export function cleanMedia(raw) {
       name: str(e.name),
       alt: str(e.alt),
       decorative: e.decorative === true,
-      // One of the example photos that ship with Porchlight.
+      // One of the example photos that ship with Pathlight.
       ...(e.sample === true && { sample: true }),
       width: Math.max(0, Math.round(Number(e.width) || 0)),
       height: Math.max(0, Math.round(Number(e.height) || 0)),
@@ -206,7 +207,7 @@ export function cleanMedia(raw) {
 export function normalizeSite(input) {
   const s = obj(input);
   if (Number(s.version) > SCHEMA_VERSION) {
-    throw new Error('This site was saved by a newer version of Porchlight. Update Porchlight, then try again.');
+    throw new Error('This site was saved by a newer version of Pathlight. Update Pathlight, then try again.');
   }
   const meta = obj(s.meta);
   const brand = obj(s.brand);

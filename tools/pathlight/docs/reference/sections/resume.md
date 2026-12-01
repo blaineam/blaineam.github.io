@@ -1,4 +1,4 @@
-<!-- Résumé (resume) · https://wemiller.com/tools/porchlight/docs/reference/sections/resume/ -->
+<!-- Résumé (resume) · https://wemiller.com/tools/pathlight/docs/reference/sections/resume/ -->
 
 # Résumé (`resume`)
 
@@ -122,8 +122,8 @@ In `content/site.json`, a section is an object with `"type": "resume"` and the s
 | `title` | text |  | Title |
 | `detail` | text |  | Issuer or year |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/porchlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/porchlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/porchlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/porchlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)

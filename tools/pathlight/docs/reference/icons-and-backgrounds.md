@@ -1,4 +1,4 @@
-<!-- Icons and backgrounds · https://wemiller.com/tools/porchlight/docs/reference/icons-and-backgrounds/ -->
+<!-- Icons and backgrounds · https://wemiller.com/tools/pathlight/docs/reference/icons-and-backgrounds/ -->
 
 # Icons and backgrounds
 

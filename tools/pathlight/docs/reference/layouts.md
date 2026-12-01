@@ -1,4 +1,4 @@
-<!-- Layout parts · https://wemiller.com/tools/porchlight/docs/reference/layouts/ -->
+<!-- Layout parts · https://wemiller.com/tools/pathlight/docs/reference/layouts/ -->
 
 # Layout parts
 

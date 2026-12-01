@@ -5,10 +5,10 @@
 // actually sit on. `paletteReport` enumerates those pairs so tests (and the
 // editor) can prove it.
 
-import { bestInk, contrast, ensureContrast, hexToOklch, mix, normalizeHex, oklchToHex, worstContrast } from './color.js?v=119086d794';
-import { composeStyle } from './catalog.js?v=119086d794';
-import { FONT_PAIRS } from './fonts.js?v=119086d794';
-import { cleanLayout } from './layouts.js?v=119086d794';
+import { bestInk, contrast, ensureContrast, hexToOklch, mix, normalizeHex, oklchToHex, worstContrast } from './color.js?v=b52a246bfe';
+import { composeStyle } from './catalog.js?v=b52a246bfe';
+import { FONT_PAIRS } from './fonts.js?v=b52a246bfe';
+import { cleanLayout } from './layouts.js?v=b52a246bfe';
 
 export { FONT_PAIRS };
 
@@ -117,6 +117,7 @@ export function resolveDesign(site) {
     corners: pick('corners', CORNERS),
     buttons: pick('buttons', { solid: 1, outline: 1, soft: 1 }),
     buttonSize: design.buttonSize === 'compact' ? 'compact' : '',
+    social: ['round', 'filled', 'plain'].includes(design.social) ? design.social : '',
     motion: pick('motion', { none: 1, subtle: 1, lively: 1 }),
     eyebrow: pick('eyebrow', EYEBROWS),
     // '' leaves headline sizes and colour to the style.

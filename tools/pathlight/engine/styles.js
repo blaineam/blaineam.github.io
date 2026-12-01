@@ -180,6 +180,15 @@ ul.t-center,ol.t-center{list-style-position:inside;padding-left:0!important}
 .footer-more a:hover{text-decoration:underline}
 .site-footer .wordmark{font-family:var(--font-heading);font-weight:var(--heading-weight);letter-spacing:var(--tracking);text-transform:var(--transform);font-size:clamp(2.75rem,11vw,9rem);line-height:.95;margin-top:2.5rem;color:var(--text);overflow-wrap:anywhere;text-wrap:balance}
 .cta .social{margin-top:2rem}
+.social-round .social a{border-radius:50%}
+.social-filled .social a{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-text)}
+.social-filled .social a:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.social-plain .social a{border-color:transparent;width:2.6rem;height:2.6rem}
+.social-plain .social a:hover{background:transparent;color:var(--accent)}
+.social--big a{width:4rem;height:4rem}
+.socials--cards .social{display:grid;grid-template-columns:repeat(auto-fit,minmax(11rem,1fr));gap:1rem}
+.socials--cards .social a{width:auto;height:auto;flex-direction:column;gap:.6rem;padding:1.4rem 1rem;border-radius:var(--radius-large);background:var(--surface);font-weight:700;text-decoration:none}
+.socials--cards .social a .icon{width:2rem;height:2rem}
 .copybox{display:flex;flex-wrap:wrap;gap:.75rem 1.25rem;align-items:center;justify-content:space-between;max-width:46rem;margin:2.25rem auto 0;padding:.8rem 1rem;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--radius)}
 .copybox__line{display:flex;align-items:center;gap:.5rem;min-width:0;flex:1 1 14rem;justify-content:flex-end}
 .copybox__words{display:flex;flex-direction:column;gap:.15rem;min-width:0;flex:1 1 14rem}.copybox__words small{color:var(--muted);font-size:.82rem}
@@ -598,6 +607,16 @@ a.card__row:hover .card__title{text-decoration:underline}
 .linkrow__body{flex:1;display:flex;flex-direction:column;text-align:center;padding-right:3.4rem;min-width:0}
 .linkrow__label{font-weight:700;font-size:1.06em}
 .linkrow__note{font-size:.84em;color:var(--muted)}
+.linktree--tiles .linklist{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:760px){.linktree--tiles .linklist{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.linktree--tiles .linkrow{flex-direction:column;justify-content:center;gap:.6rem;min-height:9.5rem;padding:1.1rem .8rem;text-align:center}
+.linktree--tiles .linkrow__body{padding-right:0;align-items:center}
+.linktree--quiet .linklist{gap:0}
+.linktree--quiet .linkrow{min-height:3.6rem;padding:.5rem .2rem;background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.linktree--quiet .linkrow__icon{background:transparent;width:2.2rem;height:2.2rem}
+.linktree--quiet .linkrow__body{align-items:flex-start;padding-right:0;text-align:left}
+.linktree--quiet .linkrow::after{content:"\\203a";margin-left:auto;color:var(--muted);font-size:1.4em}
+.linktree--quiet .linkrow--featured{background:var(--btn-bg);border-bottom-color:var(--btn-bg);border-radius:var(--radius-btn);padding:.6rem .9rem}
 .linkrow--featured{background:var(--btn-bg);border-color:var(--btn-bg);color:var(--btn-text)}
 .linkrow--featured .linkrow__note{color:var(--btn-text)}
 .linkrow--featured .linkrow__icon{background:var(--btn-text);color:var(--btn-bg)}
@@ -644,6 +663,17 @@ a.card__row:hover .card__title{text-decoration:underline}
 /* ---------- pricing and steps ---------- */
 .plans{align-items:stretch}
 .plan{padding:clamp(1.6rem,2.6vw,2.4rem);display:flex;flex-direction:column;align-items:flex-start;position:relative}
+.plans--rows.cols-1{max-width:62rem}
+.plans--rows .plan{display:grid;gap:.3rem 2rem;align-items:center}
+@media (min-width:860px){
+.plans--rows .plan{grid-template-columns:minmax(11rem,1.1fr) minmax(8rem,.8fr) minmax(0,1.5fr) auto;padding:1.5rem 2rem}
+.plans--rows .plan__name{grid-column:1;grid-row:1}
+.plans--rows .plan__desc{grid-column:1;grid-row:2;margin:0}
+.plans--rows .plan__price{grid-column:2;grid-row:1/3;margin:0}
+.plans--rows .plan__features{grid-column:3;grid-row:1/3;margin:0}
+.plans--rows .plan>.btn{grid-column:4;grid-row:1/3}
+.plans--rows .badge{position:absolute;top:-.8rem;left:2rem;margin:0}
+}
 .plan--best{border:3px solid var(--btn-bg);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
 .plan__name{margin-bottom:.5rem}
 .plan__price{color:var(--muted);margin-bottom:.9rem}
@@ -774,6 +804,18 @@ a.card__row:hover .card__title{text-decoration:underline}
 .contact__grid{display:grid;gap:clamp(2.5rem,5vw,5rem)}
 @media (min-width:900px){.contact__grid{grid-template-columns:1fr 1fr}.contact__grid--solo{grid-template-columns:1fr}}
 .contact__grid--solo{max-width:40rem;margin:0 auto}
+.maplinks{display:flex;flex-wrap:wrap;gap:.3rem 1rem}
+.form__note{margin:.8rem 0 0;font-size:.85em;color:var(--muted)}
+.contact__map{max-width:62rem;margin:clamp(2rem,4vw,3.5rem) auto 0}
+.embed--map{aspect-ratio:16/9}
+@media (max-width:640px){.embed--map{aspect-ratio:4/3}}
+.contact--center .contact__grid--solo{text-align:center}
+.contact--center .contact__list li{justify-content:center;text-align:left}
+.contact--center .form{margin-top:2rem;text-align:left}
+.contact--buttons .contact__grid--solo{max-width:46rem}
+.contact--buttons .contact__list{display:grid;gap:.9rem;margin:2rem 0 0;padding:0}
+.contact--buttons .contact__list li{padding:1.1rem 1.3rem;border:1px solid var(--control);border-radius:var(--radius-large);background:var(--surface);align-items:center}
+.contact--buttons .contact__list a{font-weight:700;font-size:1.1em;color:var(--text)}
 .contact .section__intro{margin-left:0}
 .contact__list li{display:flex;gap:1.1rem;align-items:flex-start;padding:1.1rem 0;border-bottom:1px solid var(--line);margin:0}
 .contact__list .icon{color:var(--accent);margin-top:.15rem}

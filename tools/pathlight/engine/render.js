@@ -1,19 +1,19 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=119086d794';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=119086d794';
-import { bulletsOf } from './resume-coach.js?v=119086d794';
-import { parseAudio, parseVideo } from './embeds.js?v=119086d794';
-import { describeLink, icon } from './icons.js?v=119086d794';
-import { backgroundLayer } from './backdrops.js?v=119086d794';
-import { layoutClasses } from './layouts.js?v=119086d794';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=119086d794';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=119086d794';
-import { inline, markdown } from './markdown.js?v=119086d794';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=119086d794';
-import { siteText } from './site-text.js?v=119086d794';
-import { buildPalette, resolveDesign } from './theme.js?v=119086d794';
+import { artwork } from './art.js?v=b52a246bfe';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=b52a246bfe';
+import { bulletsOf } from './resume-coach.js?v=b52a246bfe';
+import { parseAudio, parseVideo } from './embeds.js?v=b52a246bfe';
+import { describeLink, icon } from './icons.js?v=b52a246bfe';
+import { backgroundLayer } from './backdrops.js?v=b52a246bfe';
+import { layoutClasses } from './layouts.js?v=b52a246bfe';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=b52a246bfe';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=b52a246bfe';
+import { inline, markdown } from './markdown.js?v=b52a246bfe';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=b52a246bfe';
+import { siteText } from './site-text.js?v=b52a246bfe';
+import { buildPalette, resolveDesign } from './theme.js?v=b52a246bfe';
 
 /**
  * @typedef {object} Context
@@ -335,7 +335,7 @@ const RENDER = {
       .join('');
     const photo = h.image(s.avatar, { cls: 'avatar', sizes: '160px', eager: first }) || h.art(`${s.id}-face`, 'avatar art');
     const avatar = photo ? `<div class="avatar-ring">${photo}</div>` : '';
-    return { cls: 'linktree', html: `<div class="wrap wrap--tiny">${avatar}${h.title(first ? 'h1' : 'h2', 'linktree__title', `${s.id}.heading`, s.heading, 'Your name')}${h.field('p', 'linktree__bio', `${s.id}.text`, s.text, 'Short bio')}<ul class="linklist">${items}</ul>${s.showSocial ? socialLinks(h.site) : ''}</div>` };
+    return { cls: `linktree linktree--${s.style}`, html: `<div class="wrap ${s.style === 'tiles' ? 'wrap--narrow' : 'wrap--tiny'}">${avatar}${h.title(first ? 'h1' : 'h2', 'linktree__title', `${s.id}.heading`, s.heading, 'Your name')}${h.field('p', 'linktree__bio', `${s.id}.text`, s.text, 'Short bio')}<ul class="linklist">${items}</ul>${s.showSocial ? socialLinks(h.site) : ''}</div>` };
   },
 
   products(h, s) {
@@ -412,6 +412,19 @@ const RENDER = {
     return { cls: 'menu', html: `<div class="wrap">${sectionHead(h, s)}<div class="menu__groups">${groups}</div>${h.field('p', 'smallprint', `${s.id}.note`, s.note, 'Small print (optional)')}</div>` };
   },
 
+  social(h, s) {
+    const items = s.items
+      .map((x) => {
+        const url = cleanUrl(x.url);
+        if (!url || url.startsWith('page:') || url.startsWith('#')) return '';
+        const info = describeLink(url);
+        const name = x.name || info.label;
+        return `<li data-reveal><a href="${esc(url)}" rel="me noopener" aria-label="${esc(name)}">${icon(info.icon)}${s.style === 'cards' ? `<span>${esc(name)}</span>` : ''}</a></li>`;
+      })
+      .join('');
+    return { cls: `socials socials--${s.style}`, html: `<div class="wrap wrap--narrow">${sectionHead(h, s)}${items ? `<ul class="social social--big">${items}</ul>` : ''}</div>` };
+  },
+
   stats(h, s) {
     const items = s.items.map((x, i) => `<li data-reveal>${h.field('span', 'stat__value', `${s.id}.items.${i}.value`, x.value, '10+')}${h.field('span', 'stat__label', `${s.id}.items.${i}.label`, x.label, 'What it means')}</li>`).join('');
     return { cls: `stats stats--${s.style}`, html: `<div class="wrap">${sectionHead(h, s)}<ul class="statrow">${items}</ul></div>` };
@@ -443,20 +456,42 @@ const RENDER = {
     if (email.startsWith('mailto:')) row('email', `<a href="${esc(email)}">${h.field('span', '', `${s.id}.email`, s.email)}</a>`);
     if (s.phone) row('phone', `<a href="tel:${esc(s.phone.replace(/[^\d+]/g, ''))}">${h.field('span', '', `${s.id}.phone`, s.phone)}</a>`);
     if (s.address) {
-      const map = cleanUrl(s.mapLink) || `https://www.openstreetmap.org/search?query=${encodeURIComponent(s.address.replace(/\n/g, ', '))}`;
-      row('pin', `<address>${h.field('span', '', `${s.id}.address`, s.address)}</address><a href="${esc(map)}" rel="noopener">${esc(h.t('Get directions'))}</a>`);
+      const place = encodeURIComponent(s.address.replace(/\n/g, ', '));
+      const own = cleanUrl(s.mapLink);
+      const ways = own
+        ? `<a href="${esc(own)}" rel="noopener">${esc(h.t('Get directions'))}</a>`
+        : `<span class="maplinks"><a href="https://www.google.com/maps/search/?api=1&amp;query=${place}" rel="noopener">${esc(h.t('Google Maps'))}</a><a href="https://maps.apple.com/?q=${place}" rel="noopener">${esc(h.t('Apple Maps'))}</a><a href="https://www.openstreetmap.org/search?query=${place}" rel="noopener">${esc(h.t('OpenStreetMap'))}</a></span>`;
+      row('pin', `<address>${h.field('span', '', `${s.id}.address`, s.address)}</address>${ways}`);
     }
     if (s.hours.length) {
       row('clock', `<dl class="hours">${s.hours.map((x) => `<div><dt>${esc(x.days)}</dt><dd>${esc(x.times)}</dd></div>`).join('')}</dl>`);
     }
     const action = cleanUrl(s.formAction);
     let form = '';
-    if (action.startsWith('https://')) {
+    if (s.layout !== 'buttons' && action.startsWith('https://')) {
       h.formHosts.add(new URL(action).origin);
       const fieldId = (name) => `${s.id}-${name}`;
       form = `<form class="form" action="${esc(action)}" method="post"><label for="${fieldId('name')}">${esc(h.t('Your name'))}</label><input id="${fieldId('name')}" name="name" autocomplete="name" required><label for="${fieldId('email')}">${esc(h.t('Your email'))}</label><input id="${fieldId('email')}" name="email" type="email" autocomplete="email" required><label for="${fieldId('message')}">${esc(h.t('Message'))}</label><textarea id="${fieldId('message')}" name="message" rows="5" required></textarea><div class="hp" aria-hidden="true"><label for="${fieldId('company')}">${esc(h.t('Leave empty'))}</label><input id="${fieldId('company')}" name="_gotcha" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">${esc(s.formButton || h.t('Send message'))}</button></form>`;
     }
-    return { cls: 'contact', html: `<div class="wrap"><div class="contact__grid${form ? '' : ' contact__grid--solo'}"><div>${h.title('h2', 'section__title', `${s.id}.heading`, s.heading, 'Heading')}${h.field('p', 'section__intro', `${s.id}.text`, s.text, 'Invitation')}<ul class="contact__list">${rows.join('')}</ul></div>${form}</div></div>` };
+    // No form service: let the visitor's own email app write the message.
+    const address = email.startsWith('mailto:') ? email.slice(7).split('?')[0] : '';
+    if (!form && s.mailForm && s.layout !== 'buttons' && address) {
+      const fieldId = (name) => `${s.id}-${name}`;
+      form = `<form class="form" action="mailto:${esc(address)}" method="get" enctype="text/plain" data-mailto="${esc(address)}"><input type="hidden" name="subject" value="${esc(h.t('Message from your website'))}"><label for="${fieldId('name')}">${esc(h.t('Your name'))}</label><input id="${fieldId('name')}" name="name" autocomplete="name" required><label for="${fieldId('email')}">${esc(h.t('Your email'))}</label><input id="${fieldId('email')}" name="email" type="email" autocomplete="email" required><label for="${fieldId('message')}">${esc(h.t('Message'))}</label><textarea id="${fieldId('message')}" name="body" rows="5" required></textarea><button class="btn" type="submit">${esc(s.formButton || h.t('Send message'))}</button><p class="form__note">${esc(h.t('This opens your email app, ready to send.'))}</p></form>`;
+      h.formHosts.add('mailto:');
+    }
+    const spot = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*[, ]\s*(-?\d{1,3}(?:\.\d+)?)\s*$/.exec(s.mapPosition ?? '');
+    let map = '';
+    if (spot && Math.abs(spot[1]) <= 90 && Math.abs(spot[2]) <= 180) {
+      const lat = Number(spot[1]);
+      const lng = Number(spot[2]);
+      const box = [lng - 0.008, lat - 0.005, lng + 0.008, lat + 0.005].map((n) => n.toFixed(5)).join(',');
+      h.frames.add('https://www.openstreetmap.org');
+      const src = `https://www.openstreetmap.org/export/embed.html?bbox=${box}&layer=mapnik&marker=${lat},${lng}`;
+      const page = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lng}#map=16/${lat}/${lng}`;
+      map = `<div class="contact__map"><div class="embed embed--map" data-embed="${esc(src)}" data-title="${esc(h.t('Map'))}"><a class="embed__play" href="${esc(page)}" rel="noopener">${icon('pin', 'embed__icon')}<span>${esc(h.t('Show the map'))}</span><small>${esc(h.t('Loads from {0}', 'OpenStreetMap'))}</small></a></div></div>`;
+    }
+    return { cls: `contact contact--${s.layout}`, html: `<div class="wrap"><div class="contact__grid${form && s.layout === 'split' ? '' : ' contact__grid--solo'}"><div>${h.title('h2', 'section__title', `${s.id}.heading`, s.heading, 'Heading')}${h.field('p', 'section__intro', `${s.id}.text`, s.text, 'Invitation')}<ul class="contact__list">${rows.join('')}</ul></div>${form}</div>${map}</div>` };
   },
 
   unlock(h, s) {
@@ -601,7 +636,7 @@ const RENDER = {
         return `<li class="plan${x.highlight ? ' plan--best' : ''}" data-reveal>${x.badge ? `<p class="badge">${esc(x.badge)}</p>` : ''}${h.field(hasTitle(s) ? 'h3' : 'h2', 'plan__name', `${base}.name`, x.name, 'Package name')}${price ? `<p class="plan__price"${hooks}><span>${esc(price)}</span> ${esc(x.period)}</p>` : ''}${h.field('p', 'plan__desc', `${base}.description`, x.description, 'Who it is for')}${features.length ? `<ul class="plan__features">${features.map((f) => `<li>${inline(f, (u) => h.href(u) || '#')}</li>`).join('')}</ul>` : ''}${cta}</li>`;
       })
       .join('');
-    return { cls: 'pricing', html: `<div class="wrap">${sectionHead(h, s)}<ul class="grid plans cols-${Math.min(Number(s.columns), Math.max(1, s.items.length))}">${items}</ul>${h.field('p', 'smallprint', `${s.id}.note`, s.note, 'Small print (optional)')}</div>` };
+    return { cls: 'pricing', html: `<div class="wrap">${sectionHead(h, s)}<ul class="grid plans plans--${s.style} cols-${s.style === 'rows' ? 1 : Math.min(Number(s.columns), Math.max(1, s.items.length))}">${items}</ul>${h.field('p', 'smallprint', `${s.id}.note`, s.note, 'Small print (optional)')}</div>` };
   },
 
   steps(h, s) {
@@ -844,7 +879,7 @@ function footer(h) {
   const { site, page } = h;
   const own = page.menu ?? blankPageMenu();
   const line = own.footerText || site.footer.text || `© ${new Date().getFullYear()} ${site.meta.name}`;
-  const credit = site.footer.showCredit ? `<p class="credit">${esc(h.t('Made with Porchlight'))}</p>` : '';
+  const credit = site.footer.showCredit ? `<p class="credit">${esc(h.t('Made with Pathlight'))}</p>` : '';
   const links = page.focus || own.footerLinks.length ? '' : navList(h);
   // The site's name, writ large: a signature to end each page on.
   const wordmark = page.focus || page.sections[0]?.type === 'links' ? '' : `<p class="wordmark" aria-hidden="true">${esc(site.meta.name)}</p>`;
@@ -1007,7 +1042,7 @@ function shell(h, { title, description, main, robots, social: shared = '', path,
     : '';
   const classes = [
     `theme-${design.id}`, `motion-${design.motion}`, `buttons-${design.buttons}`, `accent-${design.accent}`, `cards-${design.cards}`,
-    `backdrop-${design.backdrop}`, `shape-${design.shape}`, `eyebrow-${design.eyebrow}`, ...layoutClasses(design.layout), bar && 'has-actionbar', page.focus && 'is-focused', design.type && `type-${design.type}`, design.buttonSize && 'bsize-compact', design.titles && 'titles-accent', page.noCheer && 'no-cheer',
+    `backdrop-${design.backdrop}`, `shape-${design.shape}`, `eyebrow-${design.eyebrow}`, ...layoutClasses(design.layout), bar && 'has-actionbar', page.focus && 'is-focused', design.type && `type-${design.type}`, design.buttonSize && 'bsize-compact', design.social && `social-${design.social}`, design.titles && 'titles-accent', page.noCheer && 'no-cheer',
   ].filter(Boolean).join(' ');
   return `<!doctype html>
 <html lang="${esc(site.meta.language)}">

@@ -1,4 +1,4 @@
-<!-- Holiday cheer · https://wemiller.com/tools/porchlight/docs/build/holiday-cheer/ -->
+<!-- Holiday cheer · https://wemiller.com/tools/pathlight/docs/build/holiday-cheer/ -->
 
 # Holiday cheer
 
@@ -14,7 +14,7 @@ In the editor, open **Design**, then **Holiday cheer**.
 
 ## Occasions
 
-Porchlight knows [18 occasions](https://wemiller.com/tools/porchlight/docs/reference/holiday-occasions.md), from New Year to winter. Each has a greeting you can rewrite, optional dates, and a choice of what drifts by.
+Pathlight knows [18 occasions](https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions.md), from New Year to winter. Each has a greeting you can rewrite, optional dates, and a choice of what drifts by.
 
 - **Dates** are `MM-DD` to repeat every year (`12-24`), or `YYYY-MM-DD` for one time only (`2027-03-14`). Leave them empty to use the usual dates.
 - **Easter** and **US Thanksgiving** are calculated.
@@ -51,7 +51,7 @@ Snow, confetti, hearts, petals, leaves, stars, clovers, rising lanterns, firefli
 | `mode` | `off`, `schedule` or `on`. |
 | `now` | With `mode: "on"`, the occasion to show. |
 | `lights`, `falling`, `greet` | Show the string of lights, the drifting shapes, the greeting. |
-| `items[].id` | An occasion id from the [list](https://wemiller.com/tools/porchlight/docs/reference/holiday-occasions.md). |
+| `items[].id` | An occasion id from the [list](https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions.md). |
 | `items[].from`, `to` | Dates, as above. Empty uses the usual dates. |
 | `items[].greeting`, `effect` | Your words; what drifts by. Empty uses the occasion's own. |
 

@@ -1,8 +1,8 @@
-<!-- Styles · https://wemiller.com/tools/porchlight/docs/reference/styles/ -->
+<!-- Styles · https://wemiller.com/tools/pathlight/docs/reference/styles/ -->
 
 # Styles
 
-Porchlight has 960 ready-made styles. A style is a **family** (the structure and feel: lettering, shapes, headers, cards) joined to a **palette** (the colours), written `family--palette`, for example `broadsheet--ink`. Set it in `design.theme`.
+Pathlight has 960 ready-made styles. A style is a **family** (the structure and feel: lettering, shapes, headers, cards) joined to a **palette** (the colours), written `family--palette`, for example `broadsheet--ink`. Set it in `design.theme`.
 
 Colours are checked so text is always readable, whatever you pick. To search the library, use `node scripts/ai.mjs styles dark food`, or the **Styles** tab in the editor.
 
@@ -200,6 +200,7 @@ These go over any style, in `design`:
 | `corners` | `""` `sharp` `soft` `round` |
 | `buttons` | `""` `solid` `outline` `soft` |
 | `buttonSize` | `""` `compact` |
+| `social` | `""` `round` `filled` `plain` |
 | `motion` | `""` `none` `subtle` `lively` |
 | `mode` | `""` `light` `dark` `auto` |
 | `eyebrow` | `caps` (Spaced capitals) `rule` (Capitals after a line) `pill` (In a small capsule) `tag` (On a colour tag) `script` (Handwritten) |
@@ -207,4 +208,4 @@ These go over any style, in `design`:
 | `titles` | `""` `accent` |
 | `light` | `""` `none` |
 
-See also [layout parts](https://wemiller.com/tools/porchlight/docs/reference/layouts.md) and [looks, photos and video](https://wemiller.com/tools/porchlight/docs/build/looks-photos-video.md).
+See also [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md) and [looks, photos and video](https://wemiller.com/tools/pathlight/docs/build/looks-photos-video.md).

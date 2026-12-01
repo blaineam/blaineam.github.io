@@ -1,8 +1,8 @@
-<!-- The site file · https://wemiller.com/tools/porchlight/docs/reference/site-file/ -->
+<!-- The site file · https://wemiller.com/tools/pathlight/docs/reference/site-file/ -->
 
 # The site file
 
-A Porchlight site is one file, `content/site.json`, and the pictures in `content/media/`. The editor writes it; you can also write it by hand or have an AI assistant write it. `node scripts/ai.mjs check` tells you about any setting Porchlight would ignore.
+A Pathlight site is one file, `content/site.json`, and the pictures in `content/media/`. The editor writes it; you can also write it by hand or have an AI assistant write it. `node scripts/ai.mjs check` tells you about any setting Pathlight would ignore.
 
 ```json
 {
@@ -10,7 +10,7 @@ A Porchlight site is one file, `content/site.json`, and the pictures in `content
   "meta":   { "name", "description", "language" (like "en" or "es"), "url", "socialImage" (picture id), "businessType" ("", "LocalBusiness", "Restaurant", "Organization", "Person") },
   "brand":  { "logo" (picture id), "showName", "colors": { "primary", "accent", "background" } (each "#rrggbb" or "") },
   "design": { "theme" (style id), "layout" (see Layout parts), "mode" ("", "light", "dark", "auto"), "fonts", "corners" ("", "sharp", "soft", "round"),
-              "buttons" ("", "solid", "outline", "soft"), "buttonSize" ("", "compact"), "motion" ("", "none", "subtle", "lively"), "eyebrow", "type", "titles" ("", "accent"), "light" ("", "none") },
+              "buttons" ("", "solid", "outline", "soft"), "buttonSize" ("", "compact"), "social" ("", "round", "filled", "plain"), "motion" ("", "none", "subtle", "lively"), "eyebrow", "type", "titles" ("", "accent"), "light" ("", "none") },
   "header": { "style" ("", "bar", "pill", "centered", "clear", "none"), "sticky", "themeSwitch" (a light/dark switch for visitors), "search" (a search box), "searchPill" (show the word Search and a / shortcut), "ctaLabel", "ctaHref" },
   "footer": { "text", "showCredit", "showSocial", "links": [{ "label", "href" }] },
   "social": [{ "url" }],
@@ -54,4 +54,4 @@ Colours are adjusted where needed so text always stays readable.
 }
 ```
 
-Next: [sections](https://wemiller.com/tools/porchlight/docs/reference/sections.md), [styles](https://wemiller.com/tools/porchlight/docs/reference/styles.md), [layout parts](https://wemiller.com/tools/porchlight/docs/reference/layouts.md).
+Next: [sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md), [styles](https://wemiller.com/tools/pathlight/docs/reference/styles.md), [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md).

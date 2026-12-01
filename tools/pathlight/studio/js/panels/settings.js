@@ -1,11 +1,11 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=119086d794';
-import { cleanUrl } from '../../../engine/safe.js?v=119086d794';
-import { button, h } from '../dom.js?v=119086d794';
-import { renderFields } from '../forms.js?v=119086d794';
-import { advancedControls } from './extras.js?v=119086d794';
-import { setPath } from '../store.js?v=119086d794';
+import { describeLink } from '../../../engine/icons.js?v=b52a246bfe';
+import { cleanUrl } from '../../../engine/safe.js?v=b52a246bfe';
+import { button, h } from '../dom.js?v=b52a246bfe';
+import { renderFields } from '../forms.js?v=b52a246bfe';
+import { advancedControls } from './extras.js?v=b52a246bfe';
+import { setPath } from '../store.js?v=b52a246bfe';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -37,7 +37,7 @@ export const SETTINGS_GROUPS = [
   ['Bottom of the page', 'footer', [
     f('text', 'text', 'Footer line', { placeholder: '© Your name' }),
     f('links', 'list', 'Extra footer links', { itemName: 'footer link', fields: [f('label', 'text', 'Name'), f('href', 'link', 'Goes to')] }),
-    f('showCredit', 'toggle', 'Add a small “Made with Porchlight” line'),
+    f('showCredit', 'toggle', 'Add a small “Made with Pathlight” line'),
     f('showSocial', 'toggle', 'Show my social links in the footer', true),
   ]],
   ['Selling', 'commerce', [

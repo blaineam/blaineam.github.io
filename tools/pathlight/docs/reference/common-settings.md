@@ -1,4 +1,4 @@
-<!-- Settings every section shares · https://wemiller.com/tools/porchlight/docs/reference/common-settings/ -->
+<!-- Settings every section shares · https://wemiller.com/tools/pathlight/docs/reference/common-settings/ -->
 
 # Settings every section shares
 
@@ -37,4 +37,4 @@ Wrap words in a heading in `*stars*` to highlight them: `"Pots made *slowly*"`.
 
 ## A page's own style and menu
 
-A page may have its own `look` and `menu`, to dress it differently from the rest of the site. See [a page's own style and menu](https://wemiller.com/tools/porchlight/docs/reference/page-style-and-menu.md).
+A page may have its own `look` and `menu`, to dress it differently from the rest of the site. See [a page's own style and menu](https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu.md).

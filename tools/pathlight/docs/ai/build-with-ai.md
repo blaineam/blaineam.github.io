@@ -1,9 +1,9 @@
-<!-- Building a website with Porchlight (instructions for AI assistants) · https://wemiller.com/tools/porchlight/docs/ai/build-with-ai/ -->
+<!-- Building a website with Pathlight (instructions for AI assistants) · https://wemiller.com/tools/pathlight/docs/ai/build-with-ai/ -->
 
-# Building a website with Porchlight (instructions for AI assistants)
+# Building a website with Pathlight (instructions for AI assistants)
 
 Someone has given you this repository and asked you to build their website.
-Porchlight turns one file, `content/site.json`, and the pictures in
+Pathlight turns one file, `content/site.json`, and the pictures in
 `content/media/` into a fast, accessible static website. You write that file.
 You need Node.js 20 or newer. Nothing has to be installed.
 
@@ -58,7 +58,7 @@ npm start
   add `--force`; ask first.
 - Replace every sample word and photo. Delete sections they do not need.
 - `check` lists errors (fix them all) and warnings (fix them, or tell the owner
-  why not). It catches settings Porchlight would silently ignore, so **run it
+  why not). It catches settings Pathlight would silently ignore, so **run it
   after every edit**.
 - When you have finished replacing pictures, `node scripts/ai.mjs tidy` deletes
   the ones nothing uses, including unused samples. It only touches
@@ -73,13 +73,13 @@ npm start
   say it is ready.
 
 Every section, field, style and option is listed in
-[docs/ai/reference.md](https://wemiller.com/tools/porchlight/docs/reference/site-file.md). Read it before editing.
+[docs/ai/reference.md](https://wemiller.com/tools/pathlight/docs/reference/site-file.md). Read it before editing.
 
 ## Selling things
 
 A product's buy button needs an `https://` payment link from the owner's own
 Stripe, PayPal or similar account (see
-[docs/07-selling.md](https://wemiller.com/tools/porchlight/docs/build/selling.md)).
+[docs/07-selling.md](https://wemiller.com/tools/pathlight/docs/build/selling.md)).
 It cannot be an email address. To take orders by email or phone instead, use a
 `plans` section, or any button, with a `mailto:` or `tel:` link.
 
@@ -107,7 +107,7 @@ It cannot be an email address. To take orders by email or phone instead, use a
 
 ## Designing well
 
-- Pick one style that suits them, then change little. Porchlight keeps text
+- Pick one style that suits them, then change little. Pathlight keeps text
   readable whatever colours you choose.
 - Lead with their best photo and one clear sentence. One main button per screen.
 - Short sections. Vary them: words, pictures, cards, a quote only if it is real.
@@ -120,4 +120,4 @@ It cannot be an email address. To take orders by email or phone instead, use a
 Tell them, plainly: what you built, what you wrote yourself that they should
 check, what is still missing, and how to change it later (the editor, or by
 asking you). For publishing, follow
-[docs/01-start-here.md](https://wemiller.com/tools/porchlight/docs/start/quick-start.md) with them.
+[docs/01-start-here.md](https://wemiller.com/tools/pathlight/docs/start/quick-start.md) with them.

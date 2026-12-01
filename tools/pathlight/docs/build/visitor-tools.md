@@ -1,4 +1,4 @@
-<!-- Visitor tools · https://wemiller.com/tools/porchlight/docs/build/visitor-tools/ -->
+<!-- Visitor tools · https://wemiller.com/tools/pathlight/docs/build/visitor-tools/ -->
 
 # Visitor tools
 
@@ -25,7 +25,7 @@ How it behaves:
 - **Hidden pages** (unlisted, private, locked) are never put in the search data, so they can never be found, even by looking at the files.
 - The search data is built when you publish, as one small file the browser fetches only when someone opens search. Nothing is sent anywhere.
 
-Search is written in the site's own language. Its few words ("Search this site", "3 results") are available in [nine languages](https://wemiller.com/tools/porchlight/docs/reference/languages.md).
+Search is written in the site's own language. Its few words ("Search this site", "3 results") are available in [nine languages](https://wemiller.com/tools/pathlight/docs/reference/languages.md).
 
 ## Light and dark switch
 
@@ -47,4 +47,4 @@ A gallery can start with the first 8 to 24 photos and show a **Show all photogra
 
 ## Pages with their own menu
 
-A page with its own menu leaves the site's search and light/dark switch out, unless you tick **Show the site's search and light/dark switch** in that menu. See [a page's own style and menu](https://wemiller.com/tools/porchlight/docs/reference/page-style-and-menu.md).
+A page with its own menu leaves the site's search and light/dark switch out, unless you tick **Show the site's search and light/dark switch** in that menu. See [a page's own style and menu](https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu.md).

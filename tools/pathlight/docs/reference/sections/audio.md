@@ -1,4 +1,4 @@
-<!-- Music and audio (audio) · https://wemiller.com/tools/porchlight/docs/reference/sections/audio/ -->
+<!-- Music and audio (audio) · https://wemiller.com/tools/pathlight/docs/reference/sections/audio/ -->
 
 # Music and audio (`audio`)
 
@@ -27,8 +27,8 @@ In `content/site.json`, a section is an object with `"type": "audio"` and the se
 | `file` | audio id |  | Or upload audio |
 | `caption` | text |  | Caption |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/porchlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/porchlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/porchlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/porchlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)

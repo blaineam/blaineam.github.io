@@ -1,4 +1,4 @@
-<!-- Publish with Cloudflare · https://wemiller.com/tools/porchlight/docs/publish/cloudflare/ -->
+<!-- Publish with Cloudflare · https://wemiller.com/tools/pathlight/docs/publish/cloudflare/ -->
 
 # Publish with Cloudflare
 
@@ -23,7 +23,7 @@ by drag and drop cannot later be switched to the Git method; make a new one.
 
 ## B. Connect your GitHub repository (updates by itself)
 
-First follow steps 1 and 2 of [Publish with GitHub](https://wemiller.com/tools/porchlight/docs/publish/github-pages.md).
+First follow steps 1 and 2 of [Publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md).
 Then:
 
 1. In Cloudflare: **Workers & Pages** → **Create application** → follow the link
@@ -38,7 +38,7 @@ Then:
 Now every **Publish** in the editor updates Cloudflare too. Connect the editor
 with a token as in steps 4 and 5 of the GitHub guide.
 
-Cloudflare reads the `_headers` file Porchlight includes, which adds extra
+Cloudflare reads the `_headers` file Pathlight includes, which adds extra
 security and caching settings.
 
 ## Cloudflare now also offers "Workers"

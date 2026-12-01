@@ -1,8 +1,8 @@
-<!-- Languages · https://wemiller.com/tools/porchlight/docs/reference/languages/ -->
+<!-- Languages · https://wemiller.com/tools/pathlight/docs/reference/languages/ -->
 
 # Languages
 
-The editor, and the small pieces of wording Porchlight puts on a published site (search, buttons, greetings), are available in:
+The editor, and the small pieces of wording Pathlight puts on a published site (search, buttons, greetings), are available in:
 
 | Code | Language |
 |---|---|
@@ -16,4 +16,4 @@ The editor, and the small pieces of wording Porchlight puts on a published site 
 | `pt-BR` | Português (Brasil) |
 | `it` | Italiano |
 
-Set the site's language in `meta.language`. Your own words are yours to write in any language; Porchlight does not translate them. To correct or add a translation, edit `translations/<code>.json` and run `node scripts/build-locales.mjs`.
+Set the site's language in `meta.language`. Your own words are yours to write in any language; Pathlight does not translate them. To correct or add a translation, edit `translations/<code>.json` and run `node scripts/build-locales.mjs`.

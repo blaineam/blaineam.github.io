@@ -1,34 +1,34 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=119086d794';
-import { createFromDesign } from '../../engine/goals.js?v=119086d794';
-import { samplePath } from '../../engine/samples.js?v=119086d794';
-import { createStarter } from '../../engine/starters.js?v=119086d794';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=119086d794';
-import { findSecrets } from '../../engine/secrets.js?v=119086d794';
-import { checkSite, canPublish } from '../../engine/health.js?v=119086d794';
-import { slugify } from '../../engine/safe.js?v=119086d794';
-import { LANGUAGES } from '../../engine/i18n.js?v=119086d794';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=119086d794';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=119086d794';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=119086d794';
-import { createProject } from './project.js?v=119086d794';
-import { createPreview } from './preview.js?v=119086d794';
-import { createStock } from './stock.js?v=119086d794';
-import { stockSearch } from './panels/stock.js?v=119086d794';
-import { createFormatBar } from './formatbar.js?v=119086d794';
-import { createStore, setPath } from './store.js?v=119086d794';
-import { brandPanel, designPanel } from './panels/look.js?v=119086d794';
-import { reviewCode } from './panels/extras.js?v=119086d794';
-import { libraryPanel } from './panels/library.js?v=119086d794';
-import { pagePanel } from './panels/page.js?v=119086d794';
-import { publishPanel } from './panels/publish.js?v=119086d794';
-import { qrPanel } from './panels/qr.js?v=119086d794';
-import { settingsPanel } from './panels/settings.js?v=119086d794';
-import { welcomeScreen } from './panels/welcome.js?v=119086d794';
-import { growPanel, scoresPanel } from './panels/insights.js?v=119086d794';
-import { cardsPanel } from './panels/cards.js?v=119086d794';
+import { publicUrl } from '../../engine/build.js?v=b52a246bfe';
+import { createFromDesign } from '../../engine/goals.js?v=b52a246bfe';
+import { samplePath } from '../../engine/samples.js?v=b52a246bfe';
+import { createStarter } from '../../engine/starters.js?v=b52a246bfe';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=b52a246bfe';
+import { findSecrets } from '../../engine/secrets.js?v=b52a246bfe';
+import { checkSite, canPublish } from '../../engine/health.js?v=b52a246bfe';
+import { slugify } from '../../engine/safe.js?v=b52a246bfe';
+import { LANGUAGES } from '../../engine/i18n.js?v=b52a246bfe';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=b52a246bfe';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=b52a246bfe';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=b52a246bfe';
+import { createProject } from './project.js?v=b52a246bfe';
+import { createPreview } from './preview.js?v=b52a246bfe';
+import { createStock } from './stock.js?v=b52a246bfe';
+import { stockSearch } from './panels/stock.js?v=b52a246bfe';
+import { createFormatBar } from './formatbar.js?v=b52a246bfe';
+import { createStore, setPath } from './store.js?v=b52a246bfe';
+import { brandPanel, designPanel } from './panels/look.js?v=b52a246bfe';
+import { reviewCode } from './panels/extras.js?v=b52a246bfe';
+import { libraryPanel } from './panels/library.js?v=b52a246bfe';
+import { pagePanel } from './panels/page.js?v=b52a246bfe';
+import { publishPanel } from './panels/publish.js?v=b52a246bfe';
+import { qrPanel } from './panels/qr.js?v=b52a246bfe';
+import { settingsPanel } from './panels/settings.js?v=b52a246bfe';
+import { welcomeScreen } from './panels/welcome.js?v=b52a246bfe';
+import { growPanel, scoresPanel } from './panels/insights.js?v=b52a246bfe';
+import { cardsPanel } from './panels/cards.js?v=b52a246bfe';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -800,7 +800,7 @@ export function createApp({ root, env }) {
       h(
         'header',
         { class: 'topbar' },
-        h('span', { class: 'topbar__brand' }, 'Porchlight'),
+        h('span', { class: 'topbar__brand' }, 'Pathlight'),
         h('span', { class: 'save-state', role: 'status' }),
         app.languagePicker(),
         h(

@@ -1,4 +1,4 @@
-<!-- When something goes wrong · https://wemiller.com/tools/porchlight/docs/help/troubleshooting/ -->
+<!-- When something goes wrong · https://wemiller.com/tools/pathlight/docs/help/troubleshooting/ -->
 
 # When something goes wrong
 
@@ -10,7 +10,7 @@ holding Shift. In your repository, open **Actions** and look at the latest
 **GitHub Actions**.
 
 **"GitHub did not accept the access token."** It expired or was deleted. Make a
-new one ([step 4](https://wemiller.com/tools/porchlight/docs/publish/github-pages.md)).
+new one ([step 4](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md)).
 
 **"The token is not allowed to do that."** It needs **Contents: Read and write**,
 and your website repository must be selected.
@@ -28,10 +28,10 @@ keep it. Use **Earlier versions** or a backup file.
 again and publish.
 
 **My domain shows an error.** DNS changes can take a day. Check the records in
-[Use your own domain](https://wemiller.com/tools/porchlight/docs/publish/your-own-domain.md) and that the cloud is grey.
+[Use your own domain](https://wemiller.com/tools/pathlight/docs/publish/your-own-domain.md) and that the cloud is grey.
 
 **Inner pages fail on Amazon.** Add the CloudFront Function in
-[the S3 guide](https://wemiller.com/tools/porchlight/docs/publish/amazon-s3.md).
+[the S3 guide](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md).
 
 **A form does nothing.** Check the form service address and field names, and the
 service's own spam folder.
@@ -40,5 +40,5 @@ service's own spam folder.
 restore an earlier version, then publish.
 
 Still stuck? Open an issue at
-<https://github.com/blaineam/porchlight/issues>. **Never include a token, a
+<https://github.com/blaineam/pathlight/issues>. **Never include a token, a
 password or your seller key.**

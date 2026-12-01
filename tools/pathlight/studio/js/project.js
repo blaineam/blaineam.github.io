@@ -1,12 +1,12 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite } from '../../engine/build.js?v=119086d794';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=119086d794';
-import { unlocker } from '../../engine/lock.js?v=119086d794';
-import { sealSite } from '../../engine/private.js?v=119086d794';
-import { createZip, readZip } from '../../engine/zip.js?v=119086d794';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=119086d794';
+import { buildSite } from '../../engine/build.js?v=b52a246bfe';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=b52a246bfe';
+import { unlocker } from '../../engine/lock.js?v=b52a246bfe';
+import { sealSite } from '../../engine/private.js?v=b52a246bfe';
+import { createZip, readZip } from '../../engine/zip.js?v=b52a246bfe';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=b52a246bfe';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';
@@ -146,7 +146,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
       return localMode;
     },
     async detectLocal() {
-      const found = await fetchOptional('../__porchlight');
+      const found = await fetchOptional('../__pathlight');
       localMode = found?.local === true;
       localSite = localMode ? (found.site ?? null) : null;
       return localMode;
@@ -158,7 +158,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
         const bytes = await read(path);
         if (bytes) files.push({ path, data: toBase64(bytes) });
       }
-      const response = await fetch(local('../__porchlight'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Porchlight': '1' }, body: JSON.stringify({ site: clean, files }) });
+      const response = await fetch(local('../__pathlight'), { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Pathlight': '1' }, body: JSON.stringify({ site: clean, files }) });
       const result = await response.json().catch(() => ({}));
       if (!response.ok) throw new Error(result.error || 'The folder could not be saved.');
       status.dirty = false;
@@ -260,7 +260,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
     async restoreBackup(bytes) {
       const files = await readZip(bytes);
       const document = files.get('content/site.json') ?? files.get('site.json');
-      if (!document) throw new Error('That ZIP is not a Porchlight backup (it has no site.json).');
+      if (!document) throw new Error('That ZIP is not a Pathlight backup (it has no site.json).');
       let site;
       try {
         site = normalizeSite(JSON.parse(new TextDecoder().decode(document)));

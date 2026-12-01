@@ -1,8 +1,8 @@
-import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=119086d794';
+import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=b52a246bfe';
 // One description per section type. It drives defaults, clean-up of loaded
 // files, and the forms in the editor, so the three cannot drift apart.
 
-import { ICON_NAMES } from './icons.js?v=119086d794';
+import { ICON_NAMES } from './icons.js?v=b52a246bfe';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const text = (key, label, extra) => f(key, 'text', label, extra);
@@ -145,6 +145,7 @@ export const SECTIONS = {
     fields: [
       image('avatar', 'Round picture or logo'),
       heading, area('text', 'Short bio'),
+      select('style', 'How the links look', [['buttons', 'Big buttons'], ['tiles', 'Square tiles'], ['quiet', 'Quiet list']]),
       toggle('showSocial', 'Show my social icons here', true),
       list('items', 'Links', 'link', [text('label', 'Title'), link('href', 'Goes to'), text('note', 'Small second line'), iconField(), toggle('featured', 'Highlight this one')]),
     ],
@@ -200,7 +201,9 @@ export const SECTIONS = {
   plans: {
     label: 'Packages and pricing', icon: 'gift', description: 'Compare offers side by side, each with a button.',
     fields: [
-      heading, intro, columns,
+      heading, intro,
+      select('style', 'Layout', [['cards', 'Cards side by side'], ['rows', 'Rows']]),
+      columns,
       list('items', 'Packages', 'package', [
         text('name', 'Name'), text('price', 'Price'), text('period', 'Per what?', { placeholder: 'per month' }),
         text('description', 'Who it is for'), area('features', 'What is included (one per line)'),
@@ -385,19 +388,31 @@ export const SECTIONS = {
       select('style', 'Questions look', [['list', 'Large'], ['compact', 'Compact, in the body lettering']]),text('eyebrow', 'Small line above the heading'), heading, list('items', 'Questions', 'question', [text('question', 'Question'), rich('answer', 'Answer')]), buttons],
     sample: { heading: 'Good to know', items: [{ question: 'What do people ask you most?', answer: 'Answer it here.' }] },
   },
+  social: {
+    label: 'Social profiles', icon: 'heart', description: 'Icons that link to your profiles, chosen for you from each address.',
+    fields: [
+      heading, intro,
+      select('style', 'Layout', [['row', 'A row of icons'], ['cards', 'Cards with names']]),
+      list('items', 'Profiles', 'profile', [link('url', 'Profile link', { help: 'Instagram, YouTube, Bluesky, Mastodon, LinkedIn and many more. The icon is chosen for you.' }), text('name', 'Name shown (optional)')], { max: 16 }),
+    ],
+    sample: { heading: 'Find me *online*', items: [{ url: 'https://www.instagram.com/', name: '' }, { url: 'https://www.youtube.com/', name: '' }] },
+  },
   contact: {
     label: 'Contact', icon: 'email', description: 'How to reach you, opening hours and a form.',
     fields: [
       heading, area('text', 'Short invitation'),
+      select('layout', 'Layout', [['split', 'Words beside the form'], ['center', 'Centred'], ['buttons', 'Big buttons, no form']]),
       text('email', 'Email address'),
       text('phone', 'Phone number'),
       area('address', 'Street address'),
       link('mapLink', 'Map link', { help: 'Paste a share link from your favourite map. Left empty, we make one from the address.' }),
       list('hours', 'Opening hours', 'line', [text('days', 'Days'), text('times', 'Times')]),
+      text('mapPosition', 'Map position (optional)', { placeholder: '51.5007, -0.1246', help: 'Shows a map on the page. Right-click your place in any map and copy the two numbers.' }),
+      toggle('mailForm', 'Add a form that opens the visitor’s email app'),
       link('formAction', 'Form service address (optional)', { help: 'Static sites cannot receive form messages on their own. See the guide “Contact forms”.' }),
       text('formButton', 'Send button text', { placeholder: 'Send message' }),
     ],
-    sample: { heading: 'Get in touch', text: 'We would love to hear from you.' },
+    sample: { heading: 'Get in touch', text: 'We would love to hear from you.', mailForm: true },
   },
   cta: {
     label: 'Call to action', icon: 'gift', description: 'A bold nudge to do one thing.',

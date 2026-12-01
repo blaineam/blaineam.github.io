@@ -3,16 +3,16 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=119086d794';
-import { createUnlocker } from './lock.js?v=119086d794';
+import { cheerMatches, initCheer } from './cheer.js?v=b52a246bfe';
+import { createUnlocker } from './lock.js?v=b52a246bfe';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
  *  content added later (an unlocked page). */
 export function enhance(window, scope) {
   const { document } = window;
-  // Porchlight's own wording, in the site's language when one is set.
-  const say = (text, ...values) => (window.porchlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  // Pathlight's own wording, in the site's language when one is set.
+  const say = (text, ...values) => (window.pathlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
   const root = document.body;
   const calm = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const all = (selector) => [...scope.querySelectorAll(selector)];
@@ -559,8 +559,8 @@ export function enhance(window, scope) {
 
 export function initSite(window, enhanceScope = enhance) {
   const { document } = window;
-  // Porchlight's own wording, in the site's language when one is set.
-  const say = (text, ...values) => (window.porchlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  // Pathlight's own wording, in the site's language when one is set.
+  const say = (text, ...values) => (window.pathlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
   const root = document.body;
   enhanceScope(window, document);
 
@@ -571,6 +571,20 @@ export function initSite(window, enhanceScope = enhance) {
     window.addEventListener('scroll', settle, { passive: true });
     settle();
   }
+
+  // A form with no service behind it hands the message to the visitor's own email app.
+  document.addEventListener('submit', (event) => {
+    const form = event.target.closest && event.target.closest('form[data-mailto]');
+    if (!form) return;
+    event.preventDefault();
+    const value = (name) => (form.elements[name] ? form.elements[name].value.trim() : '');
+    const body = `${value('body')}\n\n${value('name')} <${value('email')}>`;
+    const hand = document.createElement('a');
+    hand.href = `mailto:${form.dataset.mailto}?subject=${encodeURIComponent(value('subject'))}&body=${encodeURIComponent(body)}`;
+    document.body.append(hand);
+    hand.click();
+    hand.remove();
+  });
 
   // Click-to-load players: no third party hears from a visitor until they ask.
   document.addEventListener('click', (event) => {
@@ -686,8 +700,8 @@ export function initSite(window, enhanceScope = enhance) {
 /** Password pages and locked downloads. */
 export function initLocks(window, unlock, enhanceScope = enhance) {
   const { document } = window;
-  // Porchlight's own wording, in the site's language when one is set.
-  const say = (text, ...values) => (window.porchlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  // Pathlight's own wording, in the site's language when one is set.
+  const say = (text, ...values) => (window.pathlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
   const insecure = !window.crypto?.subtle;
   const explain = (error) => say(insecure ? 'This only works over a secure (https) address.' : error.message);
 
@@ -777,7 +791,7 @@ export function initLocks(window, unlock, enhanceScope = enhance) {
 export const THEME_SCRIPT = '(function(){try{var t=localStorage.getItem("porchlight-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}})();\n';
 
 export function runtimeScript({ locks = false, strings = null, cheer = null } = {}) {
-  const words = strings ? `window.porchlightText = ${JSON.stringify(strings).replace(/</g, '\\u003c')};` : '';
+  const words = strings ? `window.pathlightText = ${JSON.stringify(strings).replace(/</g, '\\u003c')};` : '';
   const parts = [words, enhance.toString(), initSite.toString()].filter(Boolean);
   let run = 'initSite(window, enhance);';
   if (locks) {

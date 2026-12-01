@@ -1,4 +1,4 @@
-<!-- Goals, designs and starters · https://wemiller.com/tools/porchlight/docs/reference/goals-and-starters/ -->
+<!-- Goals, designs and starters · https://wemiller.com/tools/pathlight/docs/reference/goals-and-starters/ -->
 
 # Goals, designs and starters
 
@@ -89,4 +89,4 @@ Weddings, reunions, fundraisers and parties.
 
 ## Starters
 
-`start --starter ID` begins from a plainer starting point: `links` `portfolio` `business` `restaurant` `shop` `funnel` `launch` `resume` `event` `creator` `brand` `professional` `album` `blank`.
+`start --starter ID` begins from a plainer starting point: `links` `onepage` `portfolio` `business` `restaurant` `shop` `funnel` `launch` `resume` `event` `creator` `brand` `professional` `album` `blank`.

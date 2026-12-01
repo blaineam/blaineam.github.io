@@ -3,13 +3,13 @@
 // Themes and brand. Colour inputs can never produce unreadable pages because
 // the palette generator adjusts whatever they pick.
 
-import { STYLES } from '../../../engine/catalog.js?v=119086d794';
-import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign, EYEBROWS, HEADLINE_SIZES } from '../../../engine/theme.js?v=119086d794';
-import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=119086d794';
-import { cheerControls } from './cheer.js?v=119086d794';
-import { button, check, field, h, input, select } from '../dom.js?v=119086d794';
-import { mediaControl } from '../forms.js?v=119086d794';
-import { thumbnail } from '../thumbnail.js?v=119086d794';
+import { STYLES } from '../../../engine/catalog.js?v=b52a246bfe';
+import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign, EYEBROWS, HEADLINE_SIZES } from '../../../engine/theme.js?v=b52a246bfe';
+import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=b52a246bfe';
+import { cheerControls } from './cheer.js?v=b52a246bfe';
+import { button, check, field, h, input, select } from '../dom.js?v=b52a246bfe';
+import { mediaControl } from '../forms.js?v=b52a246bfe';
+import { thumbnail } from '../thumbnail.js?v=b52a246bfe';
 
 const setDesign = (app, key, value) => app.update((d) => {
   d.design[key] = value;
@@ -98,6 +98,7 @@ export function designPanel(app) {
     choose('corners', 'Corners', Object.fromEntries(Object.keys(CORNERS).map((k) => [k, k[0].toUpperCase() + k.slice(1)]))),
     choose('buttons', 'Buttons', { solid: 'Filled', outline: 'Outlined', soft: 'Filled, with soft second buttons' }),
     field('Button size', select([['', 'The style’s own'], ['compact', 'Compact']], design.buttonSize, (v) => setDesign(app, 'buttonSize', v))),
+    field('Social icons', select([['', 'The style’s own'], ['round', 'Round'], ['filled', 'Filled'], ['plain', 'Plain']], design.social, (v) => setDesign(app, 'social', v))),
     choose('eyebrow', 'Small line above headings', EYEBROWS),
     field('Headline size', select([['', 'The style’s own'], ...Object.entries(HEADLINE_SIZES)], design.type, (v) => setDesign(app, 'type', v))),
     field('Soft light behind sections', select([['', 'The style’s own'], ['none', 'None: one flat colour']], design.light, (v) => setDesign(app, 'light', v))),

@@ -1,6 +1,6 @@
-<!-- Developing Porchlight · https://wemiller.com/tools/porchlight/docs/develop/developing/ -->
+<!-- Developing Pathlight · https://wemiller.com/tools/pathlight/docs/develop/developing/ -->
 
-# Developing Porchlight
+# Developing Pathlight
 
 No framework and no runtime dependencies: plain ES modules that run unchanged in
 the browser and in Node.

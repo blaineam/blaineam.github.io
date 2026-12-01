@@ -1,8 +1,8 @@
-<!-- Holiday occasions and effects · https://wemiller.com/tools/porchlight/docs/reference/holiday-occasions/ -->
+<!-- Holiday occasions and effects · https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions/ -->
 
 # Holiday occasions and effects
 
-Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer guide](https://wemiller.com/tools/porchlight/docs/build/holiday-cheer.md).
+Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer guide](https://wemiller.com/tools/pathlight/docs/build/holiday-cheer.md).
 
 ## Occasions
 
