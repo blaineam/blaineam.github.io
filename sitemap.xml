@@ -1,181 +1,97 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset
-      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
-            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
-<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
-
-
-<url>
-  <loc>https://wemiller.com/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>1.00</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/panos/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.2</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.80</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/afterglow/</loc>
-  <lastmod>2026-11-08T12:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-  <url>
-  <loc>https://wemiller.com/apps/afterglow/door/</loc>
-  <lastmod>2026-11-08T12:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/enter-space/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/enter-space/light/</loc>
-  <lastmod>2026-11-28T00:00:00+00:00</lastmod>
-  <priority>0.5</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/ari-helper/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/ari-helper/home-ai-server/</loc>
-  <lastmod>2026-11-23T00:00:00+00:00</lastmod>
-  <priority>0.5</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/mi-speaks/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/embr/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/deepsi/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/luma-editor/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/wise-flyer/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/apps/scripture-alone/</loc>
-  <lastmod>2026-09-18T00:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/support/</loc>
-  <lastmod>2026-08-22T00:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/privacy/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.51</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/terms/</loc>
-  <lastmod>2025-12-17T05:43:44+00:00</lastmod>
-  <priority>0.51</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/</loc>
-  <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/ark/</loc>
-  <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/ark/features/</loc>
-  <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  <priority>0.51</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/monkr/</loc>
-  <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/tom/</loc>
-  <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  <priority>0.64</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/monkr/app/</loc>
-  <lastmod>2026-10-04T00:00:00+00:00</lastmod>
-  <priority>0.51</priority>
-</url>
-<url>
-  <loc>https://wemiller.com/tools/tom/app/</loc>
-  <lastmod>2026-10-03T00:00:00+00:00</lastmod>
-  <priority>0.51</priority>
-</url>
-
-
-  <url>
-    <loc>https://wemiller.com/resume/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/xr/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/zh-Hans/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/ja/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/de/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/fr/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/es/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/ko/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/pt-BR/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
-  <url>
-    <loc>https://wemiller.com/trail/it/</loc>
-    <changefreq>monthly</changefreq>
-  </url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://wemiller.com/</loc></url>
+  <url><loc>https://wemiller.com/apps/</loc></url>
+  <url><loc>https://wemiller.com/apps/afterglow/</loc></url>
+  <url><loc>https://wemiller.com/apps/afterglow/door/</loc></url>
+  <url><loc>https://wemiller.com/apps/aperion/</loc></url>
+  <url><loc>https://wemiller.com/apps/aperion/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/aperion/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/ari-helper/</loc></url>
+  <url><loc>https://wemiller.com/apps/ari-helper/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/ari-helper/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/ari-helper/home-ai-server/</loc></url>
+  <url><loc>https://wemiller.com/apps/ari-helper/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/ari-helper/watermark/</loc></url>
+  <url><loc>https://wemiller.com/apps/blip/</loc></url>
+  <url><loc>https://wemiller.com/apps/blip/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/blip/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/deepsi/</loc></url>
+  <url><loc>https://wemiller.com/apps/deepsi/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/embr/</loc></url>
+  <url><loc>https://wemiller.com/apps/embr/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/enter-space/</loc></url>
+  <url><loc>https://wemiller.com/apps/enter-space/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/enter-space/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/enter-space/light/</loc></url>
+  <url><loc>https://wemiller.com/apps/enter-space/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/glint/</loc></url>
+  <url><loc>https://wemiller.com/apps/glint/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/haven/</loc></url>
+  <url><loc>https://wemiller.com/apps/haven/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/haven/relay/</loc></url>
+  <url><loc>https://wemiller.com/apps/kern/</loc></url>
+  <url><loc>https://wemiller.com/apps/kern/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/kern/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/lathe/</loc></url>
+  <url><loc>https://wemiller.com/apps/luma-editor/</loc></url>
+  <url><loc>https://wemiller.com/apps/luma-editor/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/luma-editor/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/luma-editor/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/mi-speaks/</loc></url>
+  <url><loc>https://wemiller.com/apps/mi-speaks/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/mi-speaks/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/mi-speaks/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/pano-owl/</loc></url>
+  <url><loc>https://wemiller.com/apps/pano-owl/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/pano-owl/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/pano-owl/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/pinline/</loc></url>
+  <url><loc>https://wemiller.com/apps/pinline/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/revela/</loc></url>
+  <url><loc>https://wemiller.com/apps/ridgeshot/</loc></url>
+  <url><loc>https://wemiller.com/apps/sami/</loc></url>
+  <url><loc>https://wemiller.com/apps/sami/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/sami/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/sami/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/scripture-alone/</loc></url>
+  <url><loc>https://wemiller.com/apps/scripture-alone/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/scripture-alone/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/scripture-alone/security/</loc></url>
+  <url><loc>https://wemiller.com/apps/shepherd/</loc></url>
+  <url><loc>https://wemiller.com/apps/shepherd/demo/</loc></url>
+  <url><loc>https://wemiller.com/apps/sightquick/</loc></url>
+  <url><loc>https://wemiller.com/apps/sightquick/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/sightquick/features/</loc></url>
+  <url><loc>https://wemiller.com/apps/sightquick/pricing/</loc></url>
+  <url><loc>https://wemiller.com/apps/tilebreak/</loc></url>
+  <url><loc>https://wemiller.com/apps/tilebreak/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/tri-add/</loc></url>
+  <url><loc>https://wemiller.com/apps/wise-flyer/</loc></url>
+  <url><loc>https://wemiller.com/apps/wise-flyer/faq/</loc></url>
+  <url><loc>https://wemiller.com/apps/zap/</loc></url>
+  <url><loc>https://wemiller.com/books/</loc></url>
+  <url><loc>https://wemiller.com/panos/</loc></url>
+  <url><loc>https://wemiller.com/puzzles/</loc></url>
+  <url><loc>https://wemiller.com/resume/</loc></url>
+  <url><loc>https://wemiller.com/speedtest/</loc></url>
+  <url><loc>https://wemiller.com/support/</loc></url>
+  <url><loc>https://wemiller.com/tools/</loc></url>
+  <url><loc>https://wemiller.com/tools/ark/</loc></url>
+  <url><loc>https://wemiller.com/tools/ark/features/</loc></url>
+  <url><loc>https://wemiller.com/tools/monkr/</loc></url>
+  <url><loc>https://wemiller.com/tools/monkr/app/</loc></url>
+  <url><loc>https://wemiller.com/tools/porchlight/</loc></url>
+  <url><loc>https://wemiller.com/tools/tom/</loc></url>
+  <url><loc>https://wemiller.com/tools/tom/app/</loc></url>
+  <url><loc>https://wemiller.com/trail/</loc></url>
+  <url><loc>https://wemiller.com/trail/de/</loc></url>
+  <url><loc>https://wemiller.com/trail/es/</loc></url>
+  <url><loc>https://wemiller.com/trail/fr/</loc></url>
+  <url><loc>https://wemiller.com/trail/it/</loc></url>
+  <url><loc>https://wemiller.com/trail/ja/</loc></url>
+  <url><loc>https://wemiller.com/trail/ko/</loc></url>
+  <url><loc>https://wemiller.com/trail/pt-BR/</loc></url>
+  <url><loc>https://wemiller.com/trail/zh-Hans/</loc></url>
+  <url><loc>https://wemiller.com/xr/</loc></url>
 </urlset>

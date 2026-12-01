@@ -126,6 +126,15 @@ jobs:
       - name: Write the trail's language pages
         run: node scripts/trail-pages.mjs
 
+      # The sitemap is written from the pages in the tree (not noindex, not blocked by robots.txt),
+      # so a new page or a freshly mirrored app site is listed without anyone remembering to. The same
+      # pass gives each indexable page a canonical link and makes og:image / twitter:image absolute.
+      # After the language pages exist, before the offline file list reads the tree.
+      - name: Write the sitemap and fix page tags
+        run: |
+          node scripts/build-sitemap.mjs
+          node scripts/build-sitemap.mjs --check
+
       # Store-native campaign parameters on every App Store / Google Play / Microsoft Store link
       # (`ct=wm-<page>` and the provider token from scripts/store-links.json; Play's `referrer`;
       # Microsoft's `cid`), so the store consoles report which page sent each visitor. The mirrored
@@ -166,7 +175,7 @@ jobs:
           git add og
           # Everything scripts/build-site.mjs derives from /content.
           git add -A slides
-          git add index.html hire resume shell search-index.json app-sheets.json profiles README.md sitemap.xml assets/site.min.js assets/site.min.css \
+          git add index.html hire resume shell search-index.json app-sheets.json profiles README.md sitemap.xml robots.txt assets/site.min.js assets/site.min.css \
                   i18n/index.en.json slides/thumbs projects/lg projects/shots profiles/contributions.json
           # Pages whose `?v=` stamps the re-stamp step just refreshed.
           git add -u '*.html' '*.css' 2>/dev/null || true
