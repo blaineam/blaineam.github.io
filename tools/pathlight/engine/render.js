@@ -1,19 +1,19 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=af4efbeeb3';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=af4efbeeb3';
-import { bulletsOf } from './resume-coach.js?v=af4efbeeb3';
-import { parseAudio, parseVideo } from './embeds.js?v=af4efbeeb3';
-import { describeLink, icon } from './icons.js?v=af4efbeeb3';
-import { backgroundLayer } from './backdrops.js?v=af4efbeeb3';
-import { layoutClasses } from './layouts.js?v=af4efbeeb3';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=af4efbeeb3';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=af4efbeeb3';
-import { inline, markdown } from './markdown.js?v=af4efbeeb3';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=af4efbeeb3';
-import { siteText } from './site-text.js?v=af4efbeeb3';
-import { buildPalette, resolveDesign } from './theme.js?v=af4efbeeb3';
+import { artwork } from './art.js?v=916f7f43be';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=916f7f43be';
+import { bulletsOf } from './resume-coach.js?v=916f7f43be';
+import { parseAudio, parseVideo } from './embeds.js?v=916f7f43be';
+import { describeLink, icon } from './icons.js?v=916f7f43be';
+import { backgroundLayer } from './backdrops.js?v=916f7f43be';
+import { layoutClasses } from './layouts.js?v=916f7f43be';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=916f7f43be';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=916f7f43be';
+import { inline, markdown } from './markdown.js?v=916f7f43be';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=916f7f43be';
+import { siteText } from './site-text.js?v=916f7f43be';
+import { buildPalette, resolveDesign } from './theme.js?v=916f7f43be';
 
 /**
  * @typedef {object} Context

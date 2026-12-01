@@ -2,20 +2,20 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=af4efbeeb3';
-import { buildCss, designFontFiles } from './css.js?v=af4efbeeb3';
-import { embedDocument } from './embed-frame.js?v=af4efbeeb3';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=af4efbeeb3';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=af4efbeeb3';
-import { runtimeScript } from './runtime.js?v=af4efbeeb3';
-import { searchIndex } from './search.js?v=af4efbeeb3';
-import { THEME_SCRIPT } from './runtime.js?v=af4efbeeb3';
-import { siteDictionary, siteText } from './site-text.js?v=af4efbeeb3';
-import { cheerConfig } from './cheer.js?v=af4efbeeb3';
-import { esc } from './safe.js?v=af4efbeeb3';
-import { languageName } from './languages.js?v=af4efbeeb3';
-import { localizeSite } from './translate.js?v=af4efbeeb3';
-import { buildPalette, resolveDesign } from './theme.js?v=af4efbeeb3';
+import { bestInk, ensureContrast } from './color.js?v=916f7f43be';
+import { buildCss, designFontFiles } from './css.js?v=916f7f43be';
+import { embedDocument } from './embed-frame.js?v=916f7f43be';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=916f7f43be';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=916f7f43be';
+import { runtimeScript } from './runtime.js?v=916f7f43be';
+import { searchIndex } from './search.js?v=916f7f43be';
+import { THEME_SCRIPT } from './runtime.js?v=916f7f43be';
+import { siteDictionary, siteText } from './site-text.js?v=916f7f43be';
+import { cheerConfig } from './cheer.js?v=916f7f43be';
+import { esc } from './safe.js?v=916f7f43be';
+import { languageName } from './languages.js?v=916f7f43be';
+import { localizeSite } from './translate.js?v=916f7f43be';
+import { buildPalette, resolveDesign } from './theme.js?v=916f7f43be';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;

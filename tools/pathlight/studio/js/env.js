@@ -1,8 +1,8 @@
 // Everything the editor needs from the browser, in one injectable object.
 
-import { browserCodecs } from './codecs.js?v=af4efbeeb3';
-import { frameLoader } from './preview.js?v=af4efbeeb3';
-import { dbName, openDb } from './storage.js?v=af4efbeeb3';
+import { browserCodecs } from './codecs.js?v=916f7f43be';
+import { frameLoader } from './preview.js?v=916f7f43be';
+import { dbName, openDb } from './storage.js?v=916f7f43be';
 
 export function filePicker(window) {
   return ({ accept = '', multiple = false } = {}) =>
@@ -37,6 +37,26 @@ export function downloader(window) {
   };
 }
 
+/**
+ * The browser's own translator, where it has one. It runs on this device, so
+ * the owner's words are not sent anywhere. Throws "unsupported" when it cannot.
+ */
+export function machineTranslator(window) {
+  return async ({ from, to, texts, progress = () => {} }) => {
+    const { Translator } = window;
+    const options = { sourceLanguage: from, targetLanguage: to };
+    if (!Translator || (await Translator.availability(options)) === 'unavailable') throw new Error('unsupported');
+    const translator = await Translator.create(options);
+    const out = [];
+    for (const text of texts) {
+      out.push(await translator.translate(text));
+      progress(out.length);
+    }
+    translator.destroy?.();
+    return out;
+  };
+}
+
 export async function browserEnv(window) {
   const { location } = window;
   return {
@@ -49,5 +69,6 @@ export async function browserEnv(window) {
     frameReady: frameLoader(),
     pickFiles: filePicker(window),
     download: downloader(window),
+    machineTranslate: machineTranslator(window),
   };
 }

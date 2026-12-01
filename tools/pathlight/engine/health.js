@@ -1,16 +1,16 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=af4efbeeb3';
-import { checkoutInfo } from './commerce.js?v=af4efbeeb3';
-import { parseAudio, parseVideo } from './embeds.js?v=af4efbeeb3';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=af4efbeeb3';
-import { cleanUrl } from './safe.js?v=af4efbeeb3';
-import { SECTIONS } from './schema.js?v=af4efbeeb3';
-import { languageName } from './languages.js?v=af4efbeeb3';
-import { translationStatus } from './translate.js?v=af4efbeeb3';
-import { findSecrets } from './secrets.js?v=af4efbeeb3';
-import { buildPalette, resolveDesign } from './theme.js?v=af4efbeeb3';
+import { contrast } from './color.js?v=916f7f43be';
+import { checkoutInfo } from './commerce.js?v=916f7f43be';
+import { parseAudio, parseVideo } from './embeds.js?v=916f7f43be';
+import { MEDIA_PATH, usedMediaIds } from './model.js?v=916f7f43be';
+import { cleanUrl } from './safe.js?v=916f7f43be';
+import { SECTIONS } from './schema.js?v=916f7f43be';
+import { languageName } from './languages.js?v=916f7f43be';
+import { translationStatus } from './translate.js?v=916f7f43be';
+import { findSecrets } from './secrets.js?v=916f7f43be';
+import { buildPalette, resolveDesign } from './theme.js?v=916f7f43be';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */
@@ -60,6 +60,8 @@ export function checkSite(site, { sizes = new Map() } = {}) {
     if (site.pages.some((p) => p.slug === code)) add('error', `A page is named “${code}”, which is also the address of the ${languageName(code)} version of your site. Rename the page.`);
     if (!done) add('warning', `${languageName(code)} is added but nothing is translated yet. Visitors will see your own words in it (Settings, Languages).`);
     else if (done < total) add('tip', `${languageName(code)}: ${done} of ${total} texts are translated. The rest show in your own words.`);
+    const drafts = (site.drafts?.[code] ?? []).length;
+    if (drafts) add('tip', `${drafts} texts in ${languageName(code)} are machine drafts that nobody has marked as reviewed. Read them over (Settings, Languages).`);
   }
   if (site.custom.js.trim() || site.custom.css.trim()) add('tip', 'You have custom code. Test every page after publishing.');
   if (!site.meta.name.trim() || site.meta.name === 'My website') add('warning', 'Give your site its own name (Settings).');

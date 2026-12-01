@@ -11,11 +11,10 @@
 <meta property="og:description" content="The instructions an AI assistant follows to build a site with Pathlight.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.ec8d9bd80fb2.json">
+<body data-root="../../" data-search="../../assets/search.8e9358f6913f.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -46,6 +45,11 @@
 <span class="k">npm</span> start</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
 <ul><li><code>start</code> writes a complete sample site. It will not replace real work unless you add <code>--force</code>; ask first.</li><li>Replace every sample word and photo. Delete sections they do not need.</li><li><code>check</code> lists errors (fix them all) and warnings (fix them, or tell the owner why not). It catches settings Pathlight would silently ignore, so <strong>run it after every edit</strong>.</li><li>When you have finished replacing pictures, <code>node scripts/ai.mjs tidy</code> deletes the ones nothing uses, including unused samples. It only touches <code>content/media/</code>. The repository may be public, so ask first if any unused picture is the owner's own.</li><li><code>npm run build</code> writes the website to <code>dist/</code>. <strong>It still succeeds when the content has mistakes</strong>, printing them as it goes. <code>check</code> is the gate: do not call the site ready until <code>check</code> reports no errors.</li><li><code>npm start</code> opens the editor with a live preview, where the owner can click any words and change them. Give them the address it prints. If you can take screenshots, look at every page at phone width and desktop width before you say it is ready.</li></ul>
 <p>Every section, field, style and option is listed in <a href="../../reference/site-file/">docs/ai/reference.md</a>. Read it before editing.</p>
+<h2 id="translating-the-site">Translating the site<a class="anchor" href="#translating-the-site" aria-label="Link to this heading">#</a></h2>
+<p>If the owner wants more than one language, ask which, then:</p>
+<figure class="code" data-lang="bash"><pre><code><span class="k">node</span> scripts/ai.mjs translate es              # JSON: the texts still to translate
+<span class="k">node</span> scripts/ai.mjs translate es <span class="n">--apply</span> es.json</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
+<p>Write <code>es.json</code> as the list the first command printed, with a <code>translation</code> added to each item (or as <code>{ &quot;key&quot;: &quot;text&quot; }</code>). Translate every text you are given, keeping the meaning, tone and any <code>*starred*</code> words. Do not translate links, prices or names of products. Texts with a link in them are not listed: leave them. Everything you add is marked as a <strong>draft</strong>; tell the owner to read the drafts over in the editor (Settings, Languages) before publishing, or use <code>--reviewed</code> only when they have. See <a href="../../build/more-than-one-language/">docs/18-more-than-one-language.md</a>.</p>
 <h2 id="selling-things">Selling things<a class="anchor" href="#selling-things" aria-label="Link to this heading">#</a></h2>
 <p>A product's buy button needs an <code>https://</code> payment link from the owner's own Stripe, PayPal or similar account (see <a href="../../build/selling/">docs/07-selling.md</a>). It cannot be an email address. To take orders by email or phone instead, use a <code>plans</code> section, or any button, with a <code>mailto:</code> or <code>tel:</code> link.</p>
 <h2 id="a-small-complete-example">A small complete example<a class="anchor" href="#a-small-complete-example" aria-label="Link to this heading">#</a></h2>
@@ -76,7 +80,7 @@
       <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="../../build/resume-and-cards/"><small>Previous</small><span>Résumé and business cards</span></a><a class="pager__next" href="../../reference/site-file/"><small>Next</small><span>The site file</span></a></nav>
     </footer>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#rules">Rules</a></li><li class="toc__2"><a href="#what-to-ask">What to ask</a></li><li class="toc__2"><a href="#steps">Steps</a></li><li class="toc__2"><a href="#selling-things">Selling things</a></li><li class="toc__2"><a href="#a-small-complete-example">A small complete example</a></li><li class="toc__2"><a href="#designing-well">Designing well</a></li><li class="toc__2"><a href="#handing-over">Handing over</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#rules">Rules</a></li><li class="toc__2"><a href="#what-to-ask">What to ask</a></li><li class="toc__2"><a href="#steps">Steps</a></li><li class="toc__2"><a href="#translating-the-site">Translating the site</a></li><li class="toc__2"><a href="#selling-things">Selling things</a></li><li class="toc__2"><a href="#a-small-complete-example">A small complete example</a></li><li class="toc__2"><a href="#designing-well">Designing well</a></li><li class="toc__2"><a href="#handing-over">Handing over</a></li></ul></aside>
 </div>
 <footer class="site-foot"><p>Pathlight is free and open source (AGPL-3.0). <a href="https://github.com/blaineam/pathlight" rel="noopener">Source</a> · <a href="../../llms.txt">For AI assistants</a></p></footer>
 <dialog class="finder" data-finder aria-label="Search the documentation">
@@ -88,6 +92,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>
