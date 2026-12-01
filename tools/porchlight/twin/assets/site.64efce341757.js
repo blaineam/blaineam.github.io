@@ -316,6 +316,16 @@ function enhance(window, scope) {
     });
   }
 
+  // “/” opens the search, as on many sites.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || event.target.closest?.('input, textarea, select, [contenteditable]')) return;
+    const open = document.querySelector('[data-site-search]');
+    if (open && !open.hidden) {
+      event.preventDefault();
+      open.click();
+    }
+  });
+
   // Search the site's own words: a small box over the page.
   for (const button of all('[data-site-search]')) {
     button.hidden = false;
@@ -690,7 +700,7 @@ function initCheer(window, config, matches, today = new Date()) {
       const bulb = make('i', '', garland);
       bulb.style.setProperty('--c', color(i));
       // Each hangs along a gentle swag.
-      bulb.style.setProperty('--drop', `${Math.round(Math.abs(Math.sin((i / count) * Math.PI * 4)) * 14)}px`);
+      bulb.style.setProperty('--drop', `${Math.round(Math.abs(Math.sin((i / count) * Math.PI * 4)) * 24)}px`);
       bulb.style.setProperty('--delay', `${((i * 7) % 11) / 4}s`);
     }
   }
@@ -743,5 +753,5 @@ function initCheer(window, config, matches, today = new Date()) {
   return down;
 }
 initSite(window, enhance);
-initCheer(window, {"always":false,"items":[{"id":"newyear","from":"","to":"","greeting":"Happy New Year!","effect":"confetti","garland":"lights","colors":["#ffd166","#ef476f","#4cc9f0","#b388ff"]},{"id":"winter","from":"","to":"","greeting":"Happy holidays from Blaine, Luma and Nova!","effect":"snow","garland":"lights","colors":["#ff4d4d","#3ddc84","#ffd166","#4cc9f0","#ff70d1"]}],"close":"Turn off decorations"}, cheerMatches);
+initCheer(window, {"always":false,"items":[{"id":"newyear","from":"","to":"","greeting":"","effect":"confetti","garland":"lights","colors":["#ffd166","#ef476f","#4cc9f0","#b388ff"]},{"id":"winter","from":"","to":"","greeting":"","effect":"snow","garland":"lights","colors":["#ff4d4d","#3ddc84","#ffd166","#4cc9f0","#ff70d1"]}],"close":"Turn off decorations"}, cheerMatches);
 })();
