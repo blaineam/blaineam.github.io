@@ -54,7 +54,8 @@ MIRRORED = {"apps/haven", "apps/blip", "apps/glint", "apps/lathe", "apps/shepher
 # Porchlight's editor is plain ES modules that import each other by bare relative
 # path; stamping only some URLs would load the same module twice.
 SELF_STAMPED = {"tools/tom/app", "tools/monkr/app", "apps/haven/app",
-                "tools/porchlight/studio", "tools/porchlight/engine"}
+                "tools/porchlight/studio", "tools/porchlight/engine",
+                "tools/porchlight/twin"}
 
 # Folders of our own ES modules that import each other, and the page that loads each of them.
 MODULE_TREES = {"edit/js": "edit/index.html"}
