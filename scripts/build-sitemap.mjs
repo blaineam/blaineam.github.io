@@ -43,10 +43,26 @@ const isBlocked = (path) => blocked.some((rule) => path.startsWith(rule));
 // Meta descriptions read best at 50-160 characters; longer ones are cut by search engines mid-thought.
 const decode = (v) => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
 const encode = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const MAX = 160;
+// Search results cut a description by width, not by characters, so measure the way Blade's report does
+// (average glyph widths at 14px) and leave a little room.
+const width = (text) => {
+  let w = 0;
+  for (const c of text) {
+    if (/[ilIj.,:;'|!]/.test(c)) w += 0.28;
+    else if (/[ftr()\[\] -]/.test(c)) w += 0.34;
+    else if (/[mwMW@%]/.test(c)) w += 0.86;
+    else if (/[A-Z]/.test(c)) w += 0.66;
+    else if (/[⺀-鿿가-힯＀-￯]/.test(c)) w += 1;
+    else w += 0.54;
+  }
+  return Math.round(w * 14);
+};
+const MAX_PX = 930;
 const shorten = (text) => {
-  if (text.length <= MAX) return text;
-  const head = text.slice(0, MAX - 1);
+  if (width(text) <= MAX_PX) return text;
+  let end = text.length;
+  while (end > 0 && width(text.slice(0, end - 1)) > MAX_PX) end--;
+  const head = text.slice(0, end - 1);
   // Prefer the end of a sentence, then a clause, then a word, but never cut below half the budget.
   for (const mark of [/[.!?](?=\s)/g, /[;:—–](?=\s)|,(?=\s)/g]) {
     let at = -1;
@@ -63,7 +79,7 @@ const lengthen = (text) => {
 };
 const fixDescription = (html) => html.replace(/(<meta\s+name="description"\s+content=")([^"]*)(")/i, (all, a, value, c) => {
   const text = decode(value);
-  const next = text.length > MAX ? shorten(text) : text.length < 50 ? lengthen(text) : text;
+  const next = width(text) > MAX_PX ? shorten(text) : text.length < 50 ? lengthen(text) : text;
   return next === text ? all : `${a}${encode(next)}${c}`;
 });
 
