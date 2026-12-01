@@ -245,6 +245,8 @@ jobs:
           # Porchlight: its own script replaces only studio/ and engine/, keeping
           # the marketing page beside them.
           node .mirror/porchlight/scripts/export-editor.mjs tools/porchlight
+          # Its documentation site, rebuilt from the guides and the program itself.
+          node .mirror/porchlight/scripts/docs.mjs --root .mirror/porchlight --out tools/porchlight/docs --base https://wemiller.com/tools/porchlight/docs/ --check
 
           # Monkr: the built shell only (~0.6 MB; scripts/build-portfolio.sh drops the media).
           # SvelteKit names its bundles by content hash, so cache-bust.py leaves it alone too.
@@ -289,7 +291,7 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/porchlight/studio tools/porchlight/engine tools/blade.lock
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/porchlight/studio tools/porchlight/engine tools/porchlight/docs tools/blade.lock
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
