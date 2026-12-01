@@ -1,34 +1,34 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=2fad474547';
-import { createFromDesign } from '../../engine/goals.js?v=2fad474547';
-import { samplePath } from '../../engine/samples.js?v=2fad474547';
-import { createStarter } from '../../engine/starters.js?v=2fad474547';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=2fad474547';
-import { findSecrets } from '../../engine/secrets.js?v=2fad474547';
-import { checkSite, canPublish } from '../../engine/health.js?v=2fad474547';
-import { slugify } from '../../engine/safe.js?v=2fad474547';
-import { LANGUAGES } from '../../engine/i18n.js?v=2fad474547';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=2fad474547';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=2fad474547';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=2fad474547';
-import { createProject } from './project.js?v=2fad474547';
-import { createPreview } from './preview.js?v=2fad474547';
-import { createStock } from './stock.js?v=2fad474547';
-import { stockSearch } from './panels/stock.js?v=2fad474547';
-import { createFormatBar } from './formatbar.js?v=2fad474547';
-import { createStore, setPath } from './store.js?v=2fad474547';
-import { brandPanel, designPanel } from './panels/look.js?v=2fad474547';
-import { reviewCode } from './panels/extras.js?v=2fad474547';
-import { libraryPanel } from './panels/library.js?v=2fad474547';
-import { pagePanel } from './panels/page.js?v=2fad474547';
-import { publishPanel } from './panels/publish.js?v=2fad474547';
-import { qrPanel } from './panels/qr.js?v=2fad474547';
-import { settingsPanel } from './panels/settings.js?v=2fad474547';
-import { welcomeScreen } from './panels/welcome.js?v=2fad474547';
-import { growPanel, scoresPanel } from './panels/insights.js?v=2fad474547';
-import { cardsPanel } from './panels/cards.js?v=2fad474547';
+import { publicUrl } from '../../engine/build.js?v=af4efbeeb3';
+import { createFromDesign } from '../../engine/goals.js?v=af4efbeeb3';
+import { samplePath } from '../../engine/samples.js?v=af4efbeeb3';
+import { createStarter } from '../../engine/starters.js?v=af4efbeeb3';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=af4efbeeb3';
+import { findSecrets } from '../../engine/secrets.js?v=af4efbeeb3';
+import { checkSite, canPublish } from '../../engine/health.js?v=af4efbeeb3';
+import { slugify } from '../../engine/safe.js?v=af4efbeeb3';
+import { LANGUAGES } from '../../engine/i18n.js?v=af4efbeeb3';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=af4efbeeb3';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=af4efbeeb3';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=af4efbeeb3';
+import { createProject } from './project.js?v=af4efbeeb3';
+import { createPreview } from './preview.js?v=af4efbeeb3';
+import { createStock } from './stock.js?v=af4efbeeb3';
+import { stockSearch } from './panels/stock.js?v=af4efbeeb3';
+import { createFormatBar } from './formatbar.js?v=af4efbeeb3';
+import { createStore, setPath } from './store.js?v=af4efbeeb3';
+import { brandPanel, designPanel } from './panels/look.js?v=af4efbeeb3';
+import { reviewCode } from './panels/extras.js?v=af4efbeeb3';
+import { libraryPanel } from './panels/library.js?v=af4efbeeb3';
+import { pagePanel } from './panels/page.js?v=af4efbeeb3';
+import { publishPanel } from './panels/publish.js?v=af4efbeeb3';
+import { qrPanel } from './panels/qr.js?v=af4efbeeb3';
+import { settingsPanel } from './panels/settings.js?v=af4efbeeb3';
+import { welcomeScreen } from './panels/welcome.js?v=af4efbeeb3';
+import { growPanel, scoresPanel } from './panels/insights.js?v=af4efbeeb3';
+import { cardsPanel } from './panels/cards.js?v=af4efbeeb3';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],

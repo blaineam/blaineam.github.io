@@ -1,12 +1,12 @@
 // A what-you-see formatting box. People see styled text; the file stores the
 // same small, safe Markdown the renderer understands. No HTML is ever saved.
 
-import { tr } from './i18n.js?v=2fad474547';
-import { icon } from '../../engine/icons.js?v=2fad474547';
-import { BLOCK_STYLES, markdown } from '../../engine/markdown.js?v=2fad474547';
-import { accented } from '../../engine/render.js?v=2fad474547';
-import { cleanUrl } from '../../engine/safe.js?v=2fad474547';
-import { button, h, svg, uid } from './dom.js?v=2fad474547';
+import { tr } from './i18n.js?v=af4efbeeb3';
+import { icon } from '../../engine/icons.js?v=af4efbeeb3';
+import { BLOCK_STYLES, markdown } from '../../engine/markdown.js?v=af4efbeeb3';
+import { accented } from '../../engine/render.js?v=af4efbeeb3';
+import { cleanUrl } from '../../engine/safe.js?v=af4efbeeb3';
+import { button, h, svg, uid } from './dom.js?v=af4efbeeb3';
 
 const WRAPS = { STRONG: '**', B: '**', EM: '*', I: '*', U: '++', S: '~~', STRIKE: '~~', DEL: '~~', MARK: '==' };
 

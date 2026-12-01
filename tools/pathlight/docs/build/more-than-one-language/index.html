@@ -11,11 +11,10 @@
 <meta property="og:description" content="Publish the site in several languages, with a switcher and search-engine links.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.bcad338f906b.json">
+<body data-root="../../" data-search="../../assets/search.ec8d9bd80fb2.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -42,7 +41,8 @@
 <ul><li><strong>Contact details and prices</strong> (email, phone, map position, product prices).</li><li><strong>Product names</strong>, so each product keeps one address. Their descriptions are translated.</li><li><strong>Answers in comparison tables</strong> that use the words yes and no.</li><li><strong>Pictures' descriptions</strong> (alt text) and anything inside a custom HTML section.</li><li><strong>Password-protected pages</strong>: they exist in one language only, and every language links to it.</li></ul>
 <p>Product pages themselves exist once, in your own language, and the translated shop pages link to them.</p>
 <h2 id="getting-help-from-a-translator">Getting help from a translator<a class="anchor" href="#getting-help-from-a-translator" aria-label="Link to this heading">#</a></h2>
-<p>Write or paste each text in the <strong>Translate</strong> view. It lists the texts in the order they appear on the site, with your original beside each box. Keep words in <code>*stars*</code>: they are highlighted. If you use a translator or a machine translation, read it over before you publish; the check marks languages that are still partly empty.</p>
+<p>In the <strong>Translate</strong> view, <strong>Download spreadsheet</strong> saves a <code>.csv</code> file with one row per text: where it is, what it is, your original, and an empty <strong>translation</strong> column. A translator fills in that last column in any spreadsheet app. <strong>Import spreadsheet</strong> reads it back, matching rows by the <code>key</code> column, so do not change or delete that column. Rows with an empty translation are skipped, so importing never erases what you already wrote, and rows that do not match this site are reported and skipped. Importing can be undone.</p>
+<p>Or write or paste each text in the <strong>Translate</strong> view. It lists the texts in the order they appear on the site, with your original beside each box. Keep words in <code>*stars*</code>: they are highlighted. If you use a translator or a machine translation, read it over before you publish; the check marks languages that are still partly empty.</p>
 <h2 id="for-search-engines">For search engines<a class="anchor" href="#for-search-engines" aria-label="Link to this heading">#</a></h2>
 <p>When your site has a public address, every page gets a <code>hreflang</code> link to its twins, with your own language as the default, and the sitemap lists every version. Search is built separately for each language. A translated page is only indexed if it has real translated text, so translate the title and description of each page you want people to find.</p>
 <h2 id="in-the-site-file">In the site file<a class="anchor" href="#in-the-site-file" aria-label="Link to this heading">#</a></h2>
@@ -60,7 +60,7 @@
 }</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
 <p>A key is where the text lives: a section id and its setting (<code>&lt;section id&gt;.items.0.title</code>), a page (<code>page.&lt;page id&gt;.title</code>, <code>.seoTitle</code>, <code>.description</code>) or the whole site (<code>site.header.ctaLabel</code>, <code>site.footer.text</code>, <code>site.banner.text</code>). Unknown keys are ignored, so a translation can only replace text that exists. The <a href="../../reference/site-file/">reference</a> lists the settings.</p>
 <h2 id="not-yet">Not yet<a class="anchor" href="#not-yet" aria-label="Link to this heading">#</a></h2>
-<ul><li>Languages written right to left (Arabic, Hebrew) are not offered: they need their own layout.</li><li>Translating alt text, product names and table answers.</li><li>Picking a language automatically from the visitor's device. Visitors choose from the menu.</li><li>Importing and exporting translations as a spreadsheet.</li></ul>
+<ul><li>Languages written right to left (Arabic, Hebrew) are not offered: they need their own layout.</li><li>Translating alt text, product names and table answers.</li><li>Picking a language automatically from the visitor's device. Visitors choose from the menu.</li></ul>
     </article>
     <footer class="doc__foot">
       <p><a href="https://github.com/blaineam/pathlight/blob/main/docs/18-more-than-one-language.md" rel="noopener">Edit this page on GitHub</a> · <a href="../../build/more-than-one-language.md">View as Markdown</a> · <a href="../../llms.txt">llms.txt</a></p>
@@ -79,6 +79,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>
