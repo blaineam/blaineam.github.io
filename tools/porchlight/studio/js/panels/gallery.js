@@ -1,11 +1,11 @@
 // The style library: hundreds of ready-made looks, each shown wearing the
 // owner's own home page.
 
-import { FAMILIES, PALETTES, STYLES, TAGS, searchStyles, spread } from '../../../engine/catalog.js?v=0a4c5a1113';
-import { LAYOUTS } from '../../../engine/layouts.js?v=0a4c5a1113';
-import { button, check, field, h, input, select } from '../dom.js?v=0a4c5a1113';
-import { tr } from '../i18n.js?v=0a4c5a1113';
-import { thumbnail } from '../thumbnail.js?v=0a4c5a1113';
+import { FAMILIES, PALETTES, STYLES, TAGS, searchStyles, spread } from '../../../engine/catalog.js?v=4e263768bf';
+import { LAYOUTS } from '../../../engine/layouts.js?v=4e263768bf';
+import { button, check, field, h, input, select } from '../dom.js?v=4e263768bf';
+import { tr } from '../i18n.js?v=4e263768bf';
+import { thumbnail } from '../thumbnail.js?v=4e263768bf';
 
 const PAGE = 12;
 const title = (word) => word[0].toUpperCase() + word.slice(1);
@@ -31,6 +31,12 @@ export function styleName(id) {
   return style ? [FAMILIES[style.family].label, ' · ', PALETTES[style.palette].label] : null;
 }
 
+/** A family's own sentence, or the names of the parts it is built from. */
+export function describe(family) {
+  const { note, traits } = FAMILIES[family];
+  return note ? [note] : traits.flatMap((part, i) => (i ? [' · ', part] : [part]));
+}
+
 export function styleCard(app, style, { keepColours, chosen }) {
   const current = app.site.design.theme === style.id;
   return h(
@@ -38,7 +44,7 @@ export function styleCard(app, style, { keepColours, chosen }) {
     { class: current ? 'is-current' : '' },
     thumbnail(wearing(app, style.id, keepColours), { asset: (file) => app.project.url(file) }),
     button(
-      [h('strong', {}, FAMILIES[style.family].label, ' · ', PALETTES[style.palette].label), h('small', {}, FAMILIES[style.family].note)],
+      [h('strong', {}, FAMILIES[style.family].label, ' · ', PALETTES[style.palette].label), h('small', {}, describe(style.family))],
       () => chosen(style.id),
       { class: 'theme', 'aria-pressed': String(current), dataset: { style: style.id } },
     ),

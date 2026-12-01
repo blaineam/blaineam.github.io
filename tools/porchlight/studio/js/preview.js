@@ -1,11 +1,11 @@
 // The live preview: the real renderer's output inside a same-origin frame,
 // with click-to-select and type-on-the-page editing layered on from outside.
 
-import { buildCss } from '../../engine/css.js?v=0a4c5a1113';
-import { mediaPaths, usedMediaIds } from '../../engine/model.js?v=0a4c5a1113';
-import { renderPage } from '../../engine/render.js?v=0a4c5a1113';
-import { initSite } from '../../engine/runtime.js?v=0a4c5a1113';
-import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=0a4c5a1113';
+import { buildCss } from '../../engine/css.js?v=4e263768bf';
+import { mediaPaths, usedMediaIds } from '../../engine/model.js?v=4e263768bf';
+import { renderPage } from '../../engine/render.js?v=4e263768bf';
+import { initSite } from '../../engine/runtime.js?v=4e263768bf';
+import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=4e263768bf';
 
 const EDIT_CSS = `
 *,*::before,*::after{animation:none!important;transition:none!important}

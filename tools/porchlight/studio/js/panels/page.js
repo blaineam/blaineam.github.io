@@ -1,15 +1,15 @@
 // Pages, the sections on the current page, and the selected section's form.
 
-import { raw, tr } from '../i18n.js?v=0a4c5a1113';
-import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=0a4c5a1113';
-import { SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=0a4c5a1113';
-import { icon } from '../../../engine/icons.js?v=0a4c5a1113';
-import { plainText, slugify } from '../../../engine/safe.js?v=0a4c5a1113';
-import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=0a4c5a1113';
-import { renderFields } from '../forms.js?v=0a4c5a1113';
-import { setPath } from '../store.js?v=0a4c5a1113';
-import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js?v=0a4c5a1113';
-import { guideBox } from './guide.js?v=0a4c5a1113';
+import { raw, tr } from '../i18n.js?v=4e263768bf';
+import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=4e263768bf';
+import { SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=4e263768bf';
+import { icon } from '../../../engine/icons.js?v=4e263768bf';
+import { plainText, slugify } from '../../../engine/safe.js?v=4e263768bf';
+import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=4e263768bf';
+import { renderFields } from '../forms.js?v=4e263768bf';
+import { setPath } from '../store.js?v=4e263768bf';
+import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js?v=4e263768bf';
+import { guideBox } from './guide.js?v=4e263768bf';
 
 const TONE_CHOICES = [['plain', 'Page colour'], ['soft', 'Soft tint'], ['brand', 'Brand colour'], ['contrast', 'Bold contrast'], ['deep', 'Deep night sky']];
 

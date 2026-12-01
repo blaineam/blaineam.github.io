@@ -1,19 +1,19 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=0a4c5a1113';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=0a4c5a1113';
-import { bulletsOf } from './resume-coach.js?v=0a4c5a1113';
-import { parseAudio, parseVideo } from './embeds.js?v=0a4c5a1113';
-import { describeLink, icon } from './icons.js?v=0a4c5a1113';
-import { backgroundLayer } from './backdrops.js?v=0a4c5a1113';
-import { layoutClasses } from './layouts.js?v=0a4c5a1113';
-import { customDomains, productPages, usedMediaIds } from './model.js?v=0a4c5a1113';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=0a4c5a1113';
-import { inline, markdown } from './markdown.js?v=0a4c5a1113';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=0a4c5a1113';
-import { siteText } from './site-text.js?v=0a4c5a1113';
-import { buildPalette, resolveDesign } from './theme.js?v=0a4c5a1113';
+import { artwork } from './art.js?v=4e263768bf';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=4e263768bf';
+import { bulletsOf } from './resume-coach.js?v=4e263768bf';
+import { parseAudio, parseVideo } from './embeds.js?v=4e263768bf';
+import { describeLink, icon } from './icons.js?v=4e263768bf';
+import { backgroundLayer } from './backdrops.js?v=4e263768bf';
+import { layoutClasses } from './layouts.js?v=4e263768bf';
+import { customDomains, productPages, usedMediaIds } from './model.js?v=4e263768bf';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=4e263768bf';
+import { inline, markdown } from './markdown.js?v=4e263768bf';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=4e263768bf';
+import { siteText } from './site-text.js?v=4e263768bf';
+import { buildPalette, resolveDesign } from './theme.js?v=4e263768bf';
 
 /**
  * @typedef {object} Context

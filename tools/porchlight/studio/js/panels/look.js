@@ -3,12 +3,12 @@
 // Themes and brand. Colour inputs can never produce unreadable pages because
 // the palette generator adjusts whatever they pick.
 
-import { STYLES } from '../../../engine/catalog.js?v=0a4c5a1113';
-import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign } from '../../../engine/theme.js?v=0a4c5a1113';
-import { mixControls, openGallery, styleCard, styleName, applyStyle, surprise } from './gallery.js?v=0a4c5a1113';
-import { button, check, field, h, input, select } from '../dom.js?v=0a4c5a1113';
-import { mediaControl } from '../forms.js?v=0a4c5a1113';
-import { thumbnail } from '../thumbnail.js?v=0a4c5a1113';
+import { STYLES } from '../../../engine/catalog.js?v=4e263768bf';
+import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign } from '../../../engine/theme.js?v=4e263768bf';
+import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=4e263768bf';
+import { button, check, field, h, input, select } from '../dom.js?v=4e263768bf';
+import { mediaControl } from '../forms.js?v=4e263768bf';
+import { thumbnail } from '../thumbnail.js?v=4e263768bf';
 
 const setDesign = (app, key, value) => app.update((d) => {
   d.design[key] = value;
@@ -82,7 +82,7 @@ export function designPanel(app) {
       'div',
       { class: 'current-style' },
       themePreview(app, design.theme),
-      h('p', {}, h('strong', {}, styleName(design.theme) ?? theme.label), h('small', {}, theme.note)),
+      h('p', {}, h('strong', {}, styleName(design.theme) ?? theme.label), h('small', {}, theme.family ? describe(theme.family) : theme.note)),
     ),
     button(`Browse all ${STYLES.length} styles`, () => openGallery(app), { class: 'primary wide' }),
     button('Surprise me', () => surprise(app), { class: 'wide' }),
