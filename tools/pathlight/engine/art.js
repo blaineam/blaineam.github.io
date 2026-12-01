@@ -3,7 +3,7 @@
 // gets its own, it never changes between builds, and nothing is downloaded.
 // Text is never placed directly on it without the photo scrim.
 
-import { mix } from './color.js?v=dbf63230d2';
+import { mix } from './color.js?v=2fad474547';
 
 export function seededRandom(text) {
   let h = 1779033703 ^ text.length;

@@ -1,7 +1,7 @@
 // A formatting bar that floats beside whatever is being typed in the preview.
 // It lives in the editor's own page, so a website's design can never restyle it.
 
-import { h } from './dom.js?v=dbf63230d2';
+import { h } from './dom.js?v=2fad474547';
 
 const GAP = 10;
 

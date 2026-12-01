@@ -2,18 +2,20 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=dbf63230d2';
-import { buildCss, designFontFiles } from './css.js?v=dbf63230d2';
-import { embedDocument } from './embed-frame.js?v=dbf63230d2';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=dbf63230d2';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=dbf63230d2';
-import { runtimeScript } from './runtime.js?v=dbf63230d2';
-import { searchIndex } from './search.js?v=dbf63230d2';
-import { THEME_SCRIPT } from './runtime.js?v=dbf63230d2';
-import { siteDictionary, siteText } from './site-text.js?v=dbf63230d2';
-import { cheerConfig } from './cheer.js?v=dbf63230d2';
-import { esc } from './safe.js?v=dbf63230d2';
-import { buildPalette, resolveDesign } from './theme.js?v=dbf63230d2';
+import { bestInk, ensureContrast } from './color.js?v=2fad474547';
+import { buildCss, designFontFiles } from './css.js?v=2fad474547';
+import { embedDocument } from './embed-frame.js?v=2fad474547';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=2fad474547';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=2fad474547';
+import { runtimeScript } from './runtime.js?v=2fad474547';
+import { searchIndex } from './search.js?v=2fad474547';
+import { THEME_SCRIPT } from './runtime.js?v=2fad474547';
+import { siteDictionary, siteText } from './site-text.js?v=2fad474547';
+import { cheerConfig } from './cheer.js?v=2fad474547';
+import { esc } from './safe.js?v=2fad474547';
+import { languageName } from './languages.js?v=2fad474547';
+import { localizeSite } from './translate.js?v=2fad474547';
+import { buildPalette, resolveDesign } from './theme.js?v=2fad474547';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -92,6 +94,22 @@ export async function buildSite(input, { read, readFont = async () => null, base
     searchPath = `assets/search.${await shortHash(index)}.json`;
     files.set(searchPath, index);
   }
+  // Each added language is its own copy of the site, with its own wording,
+  // visitor script and search words. Locked pages are not translated.
+  const variants = [{ code: '', site, jsPath, searchPath }];
+  for (const code of site.languages) {
+    const copy = localizeSite(site, code);
+    const source = runtimeScript({ locks, strings: siteDictionary(code), cheer: cheerConfig(site.cheer, siteText(code)) });
+    const own = { code, site: copy, jsPath: `assets/site.${await shortHash(source)}.js`, searchPath: '' };
+    files.set(own.jsPath, source);
+    if (site.header.search) {
+      const rows = searchIndex(copy).map((row) => (row.u.startsWith('product/') ? row : { ...row, u: `${code}/${row.u}` }));
+      const index = JSON.stringify(rows);
+      own.searchPath = `assets/search-${code}.${await shortHash(index)}.json`;
+      files.set(own.searchPath, index);
+    }
+    variants.push(own);
+  }
   let themePath = '';
   if (site.header.themeSwitch) {
     themePath = `assets/theme.${await shortHash(THEME_SCRIPT)}.js`;
@@ -118,22 +136,36 @@ export async function buildSite(input, { read, readFont = async () => null, base
   // Pages sit at most one folder deep, so relative links work on any host,
   // in a project subfolder, or straight out of the downloaded zip.
   const index = offline ? 'index.html' : '';
-  const context = (prefix, sheet = cssPath) => ({
+  const where = (code, page) => `${code ? `${code}/` : ''}${page.slug ? `${page.slug}/` : ''}`;
+  /** The same page in every language, for the switcher and for search engines. */
+  const alternates = (page, prefix, current) => (variants.length > 1 && !page.protected
+    ? variants.map((v) => ({ code: v.code || site.meta.language, name: languageName(v.code || site.meta.language), href: `${prefix}${where(v.code, page)}${index}` || './', url: url ? `${url}${where(v.code, page)}` : '', current: v.code === current }))
+    : []);
+  const context = (prefix, sheet = cssPath, v = variants[0], page = null) => ({
     asset: (path) => prefix + path,
-    page: (page) => (page.slug ? `${prefix}${page.slug}/${index}` : `${prefix}${index}` || './'),
+    // A locked page has one version only, so every language links to that.
+    page: (target) => `${prefix}${where(target.protected ? '' : v.code, target)}${index}` || './',
     product: (slug) => `${prefix}product/${slug}/${index}`,
     offline,
     cssHref: prefix + sheet,
     ...(extras.css && { customCssHref: prefix + extras.css }),
     ...(extras.js && { customJsHref: prefix + extras.js }),
-    jsHref: prefix + jsPath,
-    ...(searchPath && { searchHref: prefix + searchPath }),
+    jsHref: prefix + v.jsPath,
+    ...(v.searchPath && { searchHref: prefix + v.searchPath }),
     ...(themePath && { themeHref: prefix + themePath }),
     siteUrl: url,
+    ...(v.code && { langPrefix: `${v.code}/` }),
+    ...(page && { alternates: alternates(page, prefix, v.code) }),
   });
 
-  for (const page of site.pages) {
-    files.set(page.slug ? `${page.slug}/index.html` : 'index.html', renderPage(site, page, context(page.slug ? '../' : '', sheets.get(page))));
+  for (const v of variants) {
+    for (const page of site.pages) {
+      if (v.code && page.protected) continue;
+      const here = v.site.pages.find((p) => p.id === page.id);
+      const depth = (v.code ? 1 : 0) + (page.slug ? 1 : 0);
+      const prefix = '../'.repeat(depth);
+      files.set(`${where(v.code, page)}index.html`, renderPage(v.site, here, context(prefix, sheets.get(page), v, page)));
+    }
   }
   for (const page of site.pages) {
     if (page.protected) continue;
@@ -166,12 +198,15 @@ export async function buildSite(input, { read, readFont = async () => null, base
   const sitemap = url && allow;
   files.set('robots.txt', `User-agent: *\n${allow ? 'Allow: /' : 'Disallow: /'}\n${sitemap ? `Sitemap: ${url}sitemap.xml\n` : ''}`);
   if (sitemap) {
-    const paths = [
-      ...site.pages.filter((p) => !p.unlisted && !p.protected).map((p) => (p.slug ? `${p.slug}/` : '')),
-      ...products.filter((p) => !p.page.unlisted && !p.page.protected).map((p) => `product/${p.slug}/`),
-    ];
-    const entries = paths.map((path) => `  <url><loc>${esc(url + path)}</loc></url>`).join('\n');
-    files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</urlset>\n`);
+    const listed = site.pages.filter((p) => !p.unlisted && !p.protected);
+    const entry = (loc, links = '') => `  <url><loc>${esc(url + loc)}</loc>${links}</url>`;
+    const pageEntries = listed.flatMap((p) => variants.map((v) => {
+      const links = variants.length > 1 ? variants.map((o) => `<xhtml:link rel="alternate" hreflang="${esc(o.code || site.meta.language)}" href="${esc(url + where(o.code, p))}"/>`).join('') : '';
+      return entry(where(v.code, p), links);
+    }));
+    const paths = products.filter((p) => !p.page.unlisted && !p.page.protected).map((p) => entry(`product/${p.slug}/`));
+    const spaces = variants.length > 1 ? ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' : '';
+    files.set('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"${spaces}>\n${[...pageEntries, ...paths].join('\n')}\n</urlset>\n`);
   }
   if (site.publish.indexNowKey && allow) {
     files.set(`${site.publish.indexNowKey}.txt`, site.publish.indexNowKey);

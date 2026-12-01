@@ -1,14 +1,16 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=dbf63230d2';
-import { checkoutInfo } from './commerce.js?v=dbf63230d2';
-import { parseAudio, parseVideo } from './embeds.js?v=dbf63230d2';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=dbf63230d2';
-import { cleanUrl } from './safe.js?v=dbf63230d2';
-import { SECTIONS } from './schema.js?v=dbf63230d2';
-import { findSecrets } from './secrets.js?v=dbf63230d2';
-import { buildPalette, resolveDesign } from './theme.js?v=dbf63230d2';
+import { contrast } from './color.js?v=2fad474547';
+import { checkoutInfo } from './commerce.js?v=2fad474547';
+import { parseAudio, parseVideo } from './embeds.js?v=2fad474547';
+import { MEDIA_PATH, usedMediaIds } from './model.js?v=2fad474547';
+import { cleanUrl } from './safe.js?v=2fad474547';
+import { SECTIONS } from './schema.js?v=2fad474547';
+import { languageName } from './languages.js?v=2fad474547';
+import { translationStatus } from './translate.js?v=2fad474547';
+import { findSecrets } from './secrets.js?v=2fad474547';
+import { buildPalette, resolveDesign } from './theme.js?v=2fad474547';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */
@@ -52,6 +54,12 @@ export function checkSite(site, { sizes = new Map() } = {}) {
   }
   for (const page of site.pages) {
     if (page.protected && !page.protected.vault && page.protected.media.length) add('warning', `The photos on “${page.title}” are not encrypted yet. Unlock the page to edit it, then publish again.`, { page: page.id });
+  }
+  for (const code of site.languages) {
+    const { done, total } = translationStatus(site, code);
+    if (site.pages.some((p) => p.slug === code)) add('error', `A page is named “${code}”, which is also the address of the ${languageName(code)} version of your site. Rename the page.`);
+    if (!done) add('warning', `${languageName(code)} is added but nothing is translated yet. Visitors will see your own words in it (Settings, Languages).`);
+    else if (done < total) add('tip', `${languageName(code)}: ${done} of ${total} texts are translated. The rest show in your own words.`);
   }
   if (site.custom.js.trim() || site.custom.css.trim()) add('tip', 'You have custom code. Test every page after publishing.');
   if (!site.meta.name.trim() || site.meta.name === 'My website') add('warning', 'Give your site its own name (Settings).');

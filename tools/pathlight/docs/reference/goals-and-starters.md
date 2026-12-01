@@ -22,7 +22,7 @@ Help local people find you, trust you and get in touch.
 
 | Design id | Name | What it is |
 |---|---|---|
-| `business-workshop--marigold` | Friendly local service | Services, reviews and a quote button. |
+| `business-workshop--denim` | Friendly local service | Services, reviews and a quote button. |
 | `restaurant-farmstand--terracotta` | Café and restaurant | Menu, opening hours and directions. |
 | `business-boardroom--navy` | Professional practice | Calm and reassuring for advice and care. |
 
@@ -53,7 +53,7 @@ Bring your audience together and keep them close.
 | Design id | Name | What it is |
 |---|---|---|
 | `links-bubble--grape` | Link page | Everything you make, behind one link. |
-| `creator-liner--marigold` | Creator home | Videos, listening, dates and a mailing list. |
+| `creator-liner--grape` | Creator home | Videos, listening, dates and a mailing list. |
 | `funnel-nightdrive--neon` | Free gift for sign-ups | A focused page that grows your email list. |
 
 ### Promote my album (`music`)

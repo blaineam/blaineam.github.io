@@ -1,11 +1,12 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=dbf63230d2';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=dbf63230d2';
-import { cleanUrl, slugify } from './safe.js?v=dbf63230d2';
-import { cleanLayout } from './layouts.js?v=dbf63230d2';
-import { cleanCheer } from './cheer.js?v=dbf63230d2';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=dbf63230d2';
+import { isHex, normalizeHex } from './color.js?v=2fad474547';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=2fad474547';
+import { cleanUrl, slugify } from './safe.js?v=2fad474547';
+import { cleanLayout } from './layouts.js?v=2fad474547';
+import { cleanCheer } from './cheer.js?v=2fad474547';
+import { isSiteLanguage } from './languages.js?v=2fad474547';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=2fad474547';
 
 export const SCHEMA_VERSION = 1;
 
@@ -83,6 +84,21 @@ const typeChoices = (from) => ({
   buttonSize: oneOf(from.buttonSize, ['', 'compact'], ''),
   social: oneOf(from.social, ['', 'round', 'filled', 'plain'], ''),
 });
+
+/** Extra languages, and the translated texts for each. The site's own language is never in the list. */
+function cleanLanguages(s, meta) {
+  const own = /^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$/.test(str(meta.language)) ? meta.language : 'en';
+  const languages = [...new Set(arr(s.languages).filter((c) => isSiteLanguage(c) && c !== own))].slice(0, 12);
+  const given = obj(s.translations);
+  const translations = {};
+  for (const code of languages) {
+    translations[code] = {};
+    for (const [key, value] of Object.entries(obj(given[code]))) {
+      if (/^[\w:.-]{1,200}$/.test(key) && typeof value === 'string' && value.length <= 20000) translations[code][key] = value;
+    }
+  }
+  return { languages, translations };
+}
 
 /** A page that dresses differently from the rest of the site, or null. */
 export function cleanLook(raw) {
@@ -311,6 +327,7 @@ export function normalizeSite(input) {
       links: arr(footer.links).slice(0, 60).map((x) => ({ label: str(obj(x).label), href: str(obj(x).href) })),
     },
     social: arr(s.social).map((x) => ({ url: str(obj(x).url) })),
+    ...cleanLanguages(s, meta),
     commerce: { currency: /^[A-Z]{3}$/.test(str(obj(s.commerce).currency)) ? s.commerce.currency : 'USD' },
     publish: {
       includeStudio: publish.includeStudio !== false,

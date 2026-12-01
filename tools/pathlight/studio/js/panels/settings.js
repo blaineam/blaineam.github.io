@@ -1,11 +1,12 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=dbf63230d2';
-import { cleanUrl } from '../../../engine/safe.js?v=dbf63230d2';
-import { button, h } from '../dom.js?v=dbf63230d2';
-import { renderFields } from '../forms.js?v=dbf63230d2';
-import { advancedControls } from './extras.js?v=dbf63230d2';
-import { setPath } from '../store.js?v=dbf63230d2';
+import { describeLink } from '../../../engine/icons.js?v=2fad474547';
+import { cleanUrl } from '../../../engine/safe.js?v=2fad474547';
+import { button, h } from '../dom.js?v=2fad474547';
+import { renderFields } from '../forms.js?v=2fad474547';
+import { advancedControls } from './extras.js?v=2fad474547';
+import { languageControls } from './languages.js?v=2fad474547';
+import { setPath } from '../store.js?v=2fad474547';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -75,6 +76,7 @@ export function settingsPanel(app) {
   return [
     h('h2', {}, 'Settings'),
     ...groups,
+    h('details', { class: 'box', open: app.open.has('settings:languages') || Boolean(app.translating), ontoggle: (e) => app.open[e.target.open ? 'add' : 'delete']('settings:languages') }, h('summary', {}, 'Languages'), languageControls(app)),
     ...social,
     found.length ? h('p', { class: 'help' }, `Showing: ${found.join(', ')}`) : null,
     advancedControls(app),

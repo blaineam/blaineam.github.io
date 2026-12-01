@@ -22,6 +22,7 @@ Every page is Markdown. The whole documentation as one file: [llms-full.txt](htt
 - [Visitor tools](https://wemiller.com/tools/pathlight/docs/build/visitor-tools.md): Site-wide search, a light and dark switch, copy buttons and more for your visitors.
 - [Holiday cheer](https://wemiller.com/tools/pathlight/docs/build/holiday-cheer.md): Seasonal lights, falling snow, greetings and more, on a schedule or on demand.
 - [Contact forms, maps and social profiles](https://wemiller.com/tools/pathlight/docs/build/contact-maps-social.md): A form that opens the email app, form services, map links and embeds, and social profile icons.
+- [More than one language](https://wemiller.com/tools/pathlight/docs/build/more-than-one-language.md): Publish the site in several languages, with a switcher and search-engine links.
 - [Selling](https://wemiller.com/tools/pathlight/docs/build/selling.md): Products, payment links and locked downloads.
 - [Funnels, email lists, forms and getting found](https://wemiller.com/tools/pathlight/docs/build/funnels-and-growth.md): Email sign-ups, countdowns, search engines and getting found.
 - [Private pages, offline use and advanced options](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md): Password pages, offline sites and advanced options.
