@@ -1,7 +1,8 @@
 // Starting points. Each is a complete, good-looking site that only needs the
 // owner's own words and photos.
 
-import { createPage, createSection, normalizeSite } from './model.js?v=4d20358cc9';
+import { createPage, createSection, normalizeSite } from './model.js?v=0000853ea9';
+import { addSamplePhotos } from './samples.js?v=0000853ea9';
 
 const s = (type, data = {}, extra = {}) => ({ ...createSection(type, data), ...extra });
 
@@ -216,9 +217,15 @@ export const STARTERS = {
   },
 };
 
-export function createStarter(id, name) {
-  const starter = STARTERS[id] ?? STARTERS.blank;
-  const site = starter.create();
+/** The sample photos each starting point opens with. Pages about you stay empty. */
+const STARTER_PHOTOS = {
+  portfolio: 'portfolio', business: 'trade', restaurant: 'cafe', shop: 'shop', funnel: 'guide', launch: 'goods',
+  creator: 'music', brand: 'brand', professional: 'professional', album: 'music', event: 'event',
+};
+
+export function createStarter(id, name, { photos } = {}) {
+  const key = Object.hasOwn(STARTERS, id) ? id : 'blank';
+  const site = addSamplePhotos(STARTERS[key].create(), photos ?? STARTER_PHOTOS[key]);
   if (name?.trim()) site.meta.name = name.trim();
   return site;
 }

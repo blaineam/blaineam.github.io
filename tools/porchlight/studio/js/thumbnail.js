@@ -1,18 +1,26 @@
 // A true miniature of a page: the real renderer, laid out at desktop size and
 // scaled down, with the owner's own words, photos, logo and colours.
 
-import { buildCss } from '../../engine/css.js?v=4d20358cc9';
-import { renderPage } from '../../engine/render.js?v=4d20358cc9';
-import { h } from './dom.js?v=4d20358cc9';
+import { buildCss } from '../../engine/css.js?v=0000853ea9';
+import { pageView } from '../../engine/model.js?v=0000853ea9';
+import { renderPage } from '../../engine/render.js?v=0000853ea9';
+import { samplePath } from '../../engine/samples.js?v=0000853ea9';
+import { h } from './dom.js?v=0000853ea9';
 
 export const SCREEN = { width: 1280, height: 860 };
 // Enough to fill the first screen and show what comes next.
 const SECTIONS = 3;
 
-export function thumbnailHtml(site, { asset = () => '', page: chosen = null } = {}) {
+/** Sample photos are shown straight from the editor's own folder. */
+export function sampleAsset(path) {
+  const file = samplePath(path);
+  return file ? new URL(file, globalThis.document.baseURI).href : '';
+}
+
+export function thumbnailHtml(site, { asset = sampleAsset, page: chosen = null } = {}) {
   const base = globalThis.document.baseURI;
-  const css = `${buildCss(site, asset, (file) => new URL(`../engine/fonts/${file}`, base).href)}\n*,*::before,*::after{animation:none!important;transition:none!important}\n::-webkit-scrollbar{display:none}\n${chosen ? '' : '\nhtml{overflow:hidden;scrollbar-width:none}'}`;
   const home = chosen ?? site.pages[0];
+  const css = `${buildCss(pageView(site, home), asset, (file) => new URL(`../engine/fonts/${file}`, base).href)}\n*,*::before,*::after{animation:none!important;transition:none!important}\n::-webkit-scrollbar{display:none}\n${chosen ? '' : '\nhtml{overflow:hidden;scrollbar-width:none}'}`;
   const visible = home.sections.filter((s) => !s.hidden);
   const page = { ...home, sections: chosen ? visible : visible.slice(0, SECTIONS) };
   return renderPage(site, page, { asset, page: () => '#', product: () => '#', inlineCss: css });

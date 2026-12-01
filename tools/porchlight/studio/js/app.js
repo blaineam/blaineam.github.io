@@ -1,33 +1,34 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=4d20358cc9';
-import { createFromDesign } from '../../engine/goals.js?v=4d20358cc9';
-import { createStarter } from '../../engine/starters.js?v=4d20358cc9';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=4d20358cc9';
-import { findSecrets } from '../../engine/secrets.js?v=4d20358cc9';
-import { checkSite, canPublish } from '../../engine/health.js?v=4d20358cc9';
-import { slugify } from '../../engine/safe.js?v=4d20358cc9';
-import { LANGUAGES } from '../../engine/i18n.js?v=4d20358cc9';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=4d20358cc9';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=4d20358cc9';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=4d20358cc9';
-import { createProject } from './project.js?v=4d20358cc9';
-import { createPreview } from './preview.js?v=4d20358cc9';
-import { createStock } from './stock.js?v=4d20358cc9';
-import { stockSearch } from './panels/stock.js?v=4d20358cc9';
-import { createFormatBar } from './formatbar.js?v=4d20358cc9';
-import { createStore, setPath } from './store.js?v=4d20358cc9';
-import { brandPanel, designPanel } from './panels/look.js?v=4d20358cc9';
-import { reviewCode } from './panels/extras.js?v=4d20358cc9';
-import { libraryPanel } from './panels/library.js?v=4d20358cc9';
-import { pagePanel } from './panels/page.js?v=4d20358cc9';
-import { publishPanel } from './panels/publish.js?v=4d20358cc9';
-import { qrPanel } from './panels/qr.js?v=4d20358cc9';
-import { settingsPanel } from './panels/settings.js?v=4d20358cc9';
-import { welcomeScreen } from './panels/welcome.js?v=4d20358cc9';
-import { growPanel, scoresPanel } from './panels/insights.js?v=4d20358cc9';
-import { cardsPanel } from './panels/cards.js?v=4d20358cc9';
+import { publicUrl } from '../../engine/build.js?v=0000853ea9';
+import { createFromDesign } from '../../engine/goals.js?v=0000853ea9';
+import { samplePath } from '../../engine/samples.js?v=0000853ea9';
+import { createStarter } from '../../engine/starters.js?v=0000853ea9';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=0000853ea9';
+import { findSecrets } from '../../engine/secrets.js?v=0000853ea9';
+import { checkSite, canPublish } from '../../engine/health.js?v=0000853ea9';
+import { slugify } from '../../engine/safe.js?v=0000853ea9';
+import { LANGUAGES } from '../../engine/i18n.js?v=0000853ea9';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=0000853ea9';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=0000853ea9';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=0000853ea9';
+import { createProject } from './project.js?v=0000853ea9';
+import { createPreview } from './preview.js?v=0000853ea9';
+import { createStock } from './stock.js?v=0000853ea9';
+import { stockSearch } from './panels/stock.js?v=0000853ea9';
+import { createFormatBar } from './formatbar.js?v=0000853ea9';
+import { createStore, setPath } from './store.js?v=0000853ea9';
+import { brandPanel, designPanel } from './panels/look.js?v=0000853ea9';
+import { reviewCode } from './panels/extras.js?v=0000853ea9';
+import { libraryPanel } from './panels/library.js?v=0000853ea9';
+import { pagePanel } from './panels/page.js?v=0000853ea9';
+import { publishPanel } from './panels/publish.js?v=0000853ea9';
+import { qrPanel } from './panels/qr.js?v=0000853ea9';
+import { settingsPanel } from './panels/settings.js?v=0000853ea9';
+import { welcomeScreen } from './panels/welcome.js?v=0000853ea9';
+import { growPanel, scoresPanel } from './panels/insights.js?v=0000853ea9';
+import { cardsPanel } from './panels/cards.js?v=0000853ea9';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -94,6 +95,7 @@ export function createApp({ root, env }) {
     selected: '',
     device: 'desktop',
     visitor: false,
+    cheerPreview: '',
     view: 'edit',
     suggestions: [],
     deploy: null,
@@ -438,7 +440,7 @@ export function createApp({ root, env }) {
 
     draw() {
       if (!preview) return Promise.resolve();
-      const job = preview.render(store.site, app.page.id, { visitor: app.visitor, selected: app.selected });
+      const job = preview.render(store.site, app.page.id, { visitor: app.visitor, selected: app.selected, cheer: app.cheerPreview });
       pending = Promise.all([pending, job]).catch((error) => app.toast(`The preview hit a problem: ${error.message}`, { tone: 'bad' }));
       return pending;
     },
@@ -530,9 +532,27 @@ export function createApp({ root, env }) {
       await project.save(site);
       return app.mount(site);
     },
+    /** Copy a new website's sample photos in, so they behave like uploads. */
+    async keepSamples(site) {
+      const missing = [];
+      await Promise.all(Object.entries(site.media).filter(([, m]) => m.sample).map(async ([id, m]) => {
+        try {
+          for (const file of m.files) {
+            const response = await env.fetch(new URL(`../${samplePath(file.path)}`, import.meta.url).href);
+            if (!response.ok) throw new Error(response.statusText);
+            await project.put(file.path, new Uint8Array(await response.arrayBuffer()));
+          }
+        } catch {
+          missing.push(id);
+        }
+      }));
+      // A photo that could not be fetched leaves its frame to the artwork.
+      for (const id of missing) delete site.media[id];
+    },
     async createFromGoal(goalId, designId, name) {
       const site = createFromDesign(goalId, designId, name);
       app.guideHidden = false;
+      await app.keepSamples(site);
       await app.openSite(site, { dirty: true });
       app.toast('Your sample site is ready. The checklist will help you make it yours.');
     },
@@ -543,6 +563,7 @@ export function createApp({ root, env }) {
     },
     async createFrom(starterId, name) {
       const site = createStarter(starterId, name);
+      await app.keepSamples(site);
       await app.openSite(site, { dirty: true });
     },
     async startOver() {

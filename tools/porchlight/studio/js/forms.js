@@ -1,13 +1,13 @@
 // Builds the editing form for any schema in engine/schema.js.
 
-import { raw, tr } from './i18n.js?v=4d20358cc9';
-import { checkoutInfo } from '../../engine/commerce.js?v=4d20358cc9';
-import { cleanFields, fieldDefault } from '../../engine/schema.js?v=4d20358cc9';
-import { cleanUrl } from '../../engine/safe.js?v=4d20358cc9';
-import { findSecrets } from '../../engine/secrets.js?v=4d20358cc9';
-import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=4d20358cc9';
-import { goodControl } from './panels/extras.js?v=4d20358cc9';
-import { headlineEditor, richEditor } from './richtext.js?v=4d20358cc9';
+import { raw, tr } from './i18n.js?v=0000853ea9';
+import { checkoutInfo } from '../../engine/commerce.js?v=0000853ea9';
+import { cleanFields, fieldDefault } from '../../engine/schema.js?v=0000853ea9';
+import { cleanUrl } from '../../engine/safe.js?v=0000853ea9';
+import { findSecrets } from '../../engine/secrets.js?v=0000853ea9';
+import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=0000853ea9';
+import { goodControl } from './panels/extras.js?v=0000853ea9';
+import { headlineEditor, richEditor } from './richtext.js?v=0000853ea9';
 
 /** Pages and page anchors, offered wherever a link can be typed. */
 export function linkChoices(site) {
@@ -131,7 +131,12 @@ function listControl(spec, items, { path, change, app }) {
     change(path, [...items, blank()], true);
   });
   const bulk = spec.bulkImages && !full
-    ? button('+ Add several at once', () => app.uploadMany('image', (ids) => change(path, [...items, ...ids.map((id) => ({ ...blank(), image: id }))], true)), { class: 'primary' })
+    ? button('+ Add several at once', () => app.uploadMany('image', (ids) => {
+      // The first photos of your own take the place of the samples.
+      // A sample that could not be fetched leaves an empty frame: that too.
+      const samples = items.length && items.every((x) => !app.site.media[x.image] || app.site.media[x.image].sample);
+      change(path, [...(samples ? [] : items), ...ids.map((id) => ({ ...blank(), image: id }))], true);
+    }), { class: 'primary' })
     : null;
   return h('fieldset', { class: 'field list' }, h('legend', {}, spec.label), rows, h('div', { class: 'row' }, bulk, add));
 }

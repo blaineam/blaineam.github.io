@@ -2,7 +2,7 @@
 // arrive as soon as you are online; the saved copy answers when you are not.
 
 // Filled in when the editor is exported to a host that keeps scripts for long.
-const VERSION = '4d20358cc9';
+const VERSION = '0000853ea9';
 const CACHE = `porchlight-editor-v1${VERSION && `-${VERSION}`}`;
 const current = (name) => (VERSION && /\.(m?js|css)$/.test(name) ? `${name}?v=${VERSION}` : name);
 
@@ -11,7 +11,8 @@ self.addEventListener('install', (event) => {
     (async () => {
       const cache = await caches.open(CACHE);
       const list = await fetch('manifest.json', { cache: 'no-store' }).then((r) => (r.ok ? r.json() : []));
-      await cache.addAll(['./', ...list.map((name) => `../${current(name)}`)]);
+      // Sample photos are saved when first seen; there is no need to fetch all.
+      await cache.addAll(['./', ...list.filter((name) => !name.startsWith('studio/samples/')).map((name) => `../${current(name)}`)]);
       await self.skipWaiting();
     })(),
   );

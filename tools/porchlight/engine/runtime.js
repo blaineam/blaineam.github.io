@@ -3,7 +3,8 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { createUnlocker } from './lock.js?v=4d20358cc9';
+import { cheerMatches, initCheer } from './cheer.js?v=0000853ea9';
+import { createUnlocker } from './lock.js?v=0000853ea9';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -569,13 +570,17 @@ export function initLocks(window, unlock, enhanceScope = enhance) {
   }
 }
 
-export function runtimeScript({ locks = false, strings = null } = {}) {
+export function runtimeScript({ locks = false, strings = null, cheer = null } = {}) {
   const words = strings ? `window.porchlightText = ${JSON.stringify(strings).replace(/</g, '\\u003c')};` : '';
   const parts = [words, enhance.toString(), initSite.toString()].filter(Boolean);
   let run = 'initSite(window, enhance);';
   if (locks) {
     parts.push(createUnlocker.toString(), initLocks.toString());
     run += '\ninitLocks(window, createUnlocker(window.crypto), enhance);';
+  }
+  if (cheer) {
+    parts.push(cheerMatches.toString(), initCheer.toString());
+    run += `\ninitCheer(window, ${JSON.stringify(cheer).replace(/</g, '\\u003c')}, cheerMatches);`;
   }
   return `(function () {\n${parts.join('\n')}\n${run}\n})();\n`;
 }

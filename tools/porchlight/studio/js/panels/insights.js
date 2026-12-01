@@ -1,13 +1,13 @@
 // "Scores" and "Grow": how good the site is, quick fixes, and how to get it
 // noticed.
 
-import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=4d20358cc9';
-import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=4d20358cc9';
-import { analysePage } from '../../../engine/seo.js?v=4d20358cc9';
-import { button, check, field, h, input, select } from '../dom.js?v=4d20358cc9';
-import { renderFields } from '../forms.js?v=4d20358cc9';
-import { setPath } from '../store.js?v=4d20358cc9';
-import { box, copyRow } from './extras.js?v=4d20358cc9';
+import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=0000853ea9';
+import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=0000853ea9';
+import { analysePage } from '../../../engine/seo.js?v=0000853ea9';
+import { button, check, field, h, input, select } from '../dom.js?v=0000853ea9';
+import { renderFields } from '../forms.js?v=0000853ea9';
+import { setPath } from '../store.js?v=0000853ea9';
+import { box, copyRow } from './extras.js?v=0000853ea9';
 
 const external = (href, text, attrs = {}) => h('a', { href, target: '_blank', rel: 'noopener', ...attrs }, text);
 const grade = (score) => (score >= 90 ? 'good' : score >= 50 ? 'fair' : 'poor');

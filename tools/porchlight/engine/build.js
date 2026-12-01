@@ -2,15 +2,16 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=4d20358cc9';
-import { buildCss, designFontFiles } from './css.js?v=4d20358cc9';
-import { embedDocument } from './embed-frame.js?v=4d20358cc9';
-import { mediaPaths, normalizeSite, productPages, usedMediaIds } from './model.js?v=4d20358cc9';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=4d20358cc9';
-import { runtimeScript } from './runtime.js?v=4d20358cc9';
-import { siteDictionary } from './site-text.js?v=4d20358cc9';
-import { esc } from './safe.js?v=4d20358cc9';
-import { buildPalette, resolveDesign } from './theme.js?v=4d20358cc9';
+import { bestInk, ensureContrast } from './color.js?v=0000853ea9';
+import { buildCss, designFontFiles } from './css.js?v=0000853ea9';
+import { embedDocument } from './embed-frame.js?v=0000853ea9';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=0000853ea9';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=0000853ea9';
+import { runtimeScript } from './runtime.js?v=0000853ea9';
+import { siteDictionary, siteText } from './site-text.js?v=0000853ea9';
+import { cheerConfig } from './cheer.js?v=0000853ea9';
+import { esc } from './safe.js?v=0000853ea9';
+import { buildPalette, resolveDesign } from './theme.js?v=0000853ea9';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -78,12 +79,19 @@ export async function buildSite(input, { read, readFont = async () => null, base
     throw new Error(`“${exposed.title}” is a private page but is not locked. Open it in the editor, set its password and save again. Nothing was published.`);
   }
 
-  const css = buildCss(site);
   const locks = site.pages.some((p) => p.protected || p.sections.some((s) => s.type === 'unlock'));
-  const js = runtimeScript({ locks, strings: siteDictionary(site.meta.language) });
-  const cssPath = `assets/site.${await shortHash(css)}.css`;
+  const cheer = cheerConfig(site.cheer, siteText(site.meta.language));
+  const js = runtimeScript({ locks, strings: siteDictionary(site.meta.language), cheer });
   const jsPath = `assets/site.${await shortHash(js)}.js`;
-  files.set(cssPath, css);
+  // Pages that share a style share a stylesheet.
+  const sheets = new Map();
+  for (const page of site.pages) {
+    const css = buildCss(pageView(site, page));
+    const path = `assets/site.${await shortHash(css)}.css`;
+    sheets.set(page, path);
+    files.set(path, css);
+  }
+  const cssPath = sheets.get(site.pages[0]) ?? '';
   files.set(jsPath, js);
   // The owner's own additions, kept apart so the base styles stay intact.
   const extras = {};
@@ -96,12 +104,12 @@ export async function buildSite(input, { read, readFont = async () => null, base
   // Pages sit at most one folder deep, so relative links work on any host,
   // in a project subfolder, or straight out of the downloaded zip.
   const index = offline ? 'index.html' : '';
-  const context = (prefix) => ({
+  const context = (prefix, sheet = cssPath) => ({
     asset: (path) => prefix + path,
     page: (page) => (page.slug ? `${prefix}${page.slug}/${index}` : `${prefix}${index}` || './'),
     product: (slug) => `${prefix}product/${slug}/${index}`,
     offline,
-    cssHref: prefix + cssPath,
+    cssHref: prefix + sheet,
     ...(extras.css && { customCssHref: prefix + extras.css }),
     ...(extras.js && { customJsHref: prefix + extras.js }),
     jsHref: prefix + jsPath,
@@ -109,7 +117,7 @@ export async function buildSite(input, { read, readFont = async () => null, base
   });
 
   for (const page of site.pages) {
-    files.set(page.slug ? `${page.slug}/index.html` : 'index.html', renderPage(site, page, context(page.slug ? '../' : '')));
+    files.set(page.slug ? `${page.slug}/index.html` : 'index.html', renderPage(site, page, context(page.slug ? '../' : '', sheets.get(page))));
   }
   for (const page of site.pages) {
     if (page.protected) continue;
@@ -118,9 +126,10 @@ export async function buildSite(input, { read, readFont = async () => null, base
 
   const products = productPages(site);
   for (const entry of products) {
-    files.set(`product/${entry.slug}/index.html`, renderProduct(site, entry, context('../../')));
+    files.set(`product/${entry.slug}/index.html`, renderProduct(site, entry, context('../../', sheets.get(entry.page))));
   }
-  for (const font of designFontFiles(site)) {
+  const fonts = new Map(site.pages.flatMap((page) => designFontFiles(pageView(site, page))).map((font) => [font.file, font]));
+  for (const font of fonts.values()) {
     const bytes = await readFont(font.file);
     if (bytes) files.set(`assets/fonts/${font.file}`, bytes);
     else missing.push(`fonts/${font.file}`);

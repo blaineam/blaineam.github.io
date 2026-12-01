@@ -3,12 +3,13 @@
 // Themes and brand. Colour inputs can never produce unreadable pages because
 // the palette generator adjusts whatever they pick.
 
-import { STYLES } from '../../../engine/catalog.js?v=4d20358cc9';
-import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign } from '../../../engine/theme.js?v=4d20358cc9';
-import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=4d20358cc9';
-import { button, check, field, h, input, select } from '../dom.js?v=4d20358cc9';
-import { mediaControl } from '../forms.js?v=4d20358cc9';
-import { thumbnail } from '../thumbnail.js?v=4d20358cc9';
+import { STYLES } from '../../../engine/catalog.js?v=0000853ea9';
+import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign } from '../../../engine/theme.js?v=0000853ea9';
+import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=0000853ea9';
+import { cheerControls } from './cheer.js?v=0000853ea9';
+import { button, check, field, h, input, select } from '../dom.js?v=0000853ea9';
+import { mediaControl } from '../forms.js?v=0000853ea9';
+import { thumbnail } from '../thumbnail.js?v=0000853ea9';
 
 const setDesign = (app, key, value) => app.update((d) => {
   d.design[key] = value;
@@ -90,6 +91,7 @@ export function designPanel(app) {
     siblings(app),
     lazyBox(app, 'classics', 'Classic themes', () => h('ul', { class: 'themes' }, Object.entries(THEMES).map(([id, t]) => themeCard(app, id, t)))),
     lazyBox(app, 'mix', 'Mix your own: change one part at a time', () => h('div', {}, mixControls(app))),
+    lazyBox(app, 'cheer', 'Holiday cheer', () => cheerControls(app)),
     h('h3', {}, 'Fine-tune'),
     choose('mode', 'Light or dark', { light: 'Light', dark: 'Dark', auto: 'Match the visitor’s device' }),
     choose('fonts', 'Lettering', Object.fromEntries(Object.entries(FONT_PAIRS).map(([k, v]) => [k, v.label]))),

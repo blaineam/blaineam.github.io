@@ -1,8 +1,8 @@
 // The wording Porchlight itself puts on published sites. Everything else on a
 // page is the owner's own. Translations are generated into locales-site.js.
 
-import { createTranslator, matchLanguage } from './i18n.js?v=4d20358cc9';
-import { SITE_LOCALES } from './locales-site.js?v=4d20358cc9';
+import { createTranslator, matchLanguage } from './i18n.js?v=0000853ea9';
+import { SITE_LOCALES } from './locales-site.js?v=0000853ea9';
 
 export const SITE_STRINGS = [
   'Skip to content', 'Menu', 'Main', 'Main menu', 'Footer', 'More links', 'Announcement', 'Quick action',
@@ -20,6 +20,7 @@ export const SITE_STRINGS = [
   'Slideshow', 'Slides', '{0} of {1}', 'Previous slide', 'Next slide', 'Pause slideshow', 'Play slideshow', 'Show slide {0}',
   'Before', 'After', 'Slide to compare the two photos', 'Yes', 'No', 'Not stated', 'Comparison',
   'Time remaining', 'days', 'hours', 'minutes', 'seconds', 'It’s here!',
+  'Happy New Year!', 'Happy Lunar New Year!', 'Happy Valentine’s Day!', 'Happy St Patrick’s Day!', 'Happy Easter!', 'Ramadan Mubarak!', 'Eid Mubarak!', 'Hello, spring!', 'Happy Pride!', 'Happy Fourth of July!', 'Happy summer!', 'Happy Halloween!', 'Happy Thanksgiving!', 'Hello, autumn!', 'Happy Hanukkah!', 'Happy Diwali!', 'Happy holidays!', 'Stay warm!', 'Turn off decorations',
   'Summary', 'Experience', 'Projects', 'Education', 'Skills', 'Certificates and awards', 'Save as PDF',
 ];
 
