@@ -1,11 +1,11 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=2ee0971c41';
-import { cleanUrl } from '../../../engine/safe.js?v=2ee0971c41';
-import { button, h } from '../dom.js?v=2ee0971c41';
-import { renderFields } from '../forms.js?v=2ee0971c41';
-import { advancedControls } from './extras.js?v=2ee0971c41';
-import { setPath } from '../store.js?v=2ee0971c41';
+import { describeLink } from '../../../engine/icons.js?v=119086d794';
+import { cleanUrl } from '../../../engine/safe.js?v=119086d794';
+import { button, h } from '../dom.js?v=119086d794';
+import { renderFields } from '../forms.js?v=119086d794';
+import { advancedControls } from './extras.js?v=119086d794';
+import { setPath } from '../store.js?v=119086d794';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -26,6 +26,7 @@ export const SETTINGS_GROUPS = [
     f('sticky', 'toggle', 'Keep the header visible while scrolling'),
     f('themeSwitch', 'toggle', 'Let visitors switch between light and dark'),
     f('search', 'toggle', 'Add a search box for visitors'),
+    f('searchPill', 'toggle', 'Show the word “Search” and a “/” shortcut'),
     f('ctaLabel', 'text', 'Header button text'),
     f('ctaHref', 'link', 'Header button goes to'),
   ]],
@@ -37,6 +38,7 @@ export const SETTINGS_GROUPS = [
     f('text', 'text', 'Footer line', { placeholder: '© Your name' }),
     f('links', 'list', 'Extra footer links', { itemName: 'footer link', fields: [f('label', 'text', 'Name'), f('href', 'link', 'Goes to')] }),
     f('showCredit', 'toggle', 'Add a small “Made with Porchlight” line'),
+    f('showSocial', 'toggle', 'Show my social links in the footer', true),
   ]],
   ['Selling', 'commerce', [
     f('currency', 'select', 'Currency', { options: CURRENCIES.map((c) => [c, c]), default: 'USD' }),

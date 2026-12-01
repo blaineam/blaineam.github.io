@@ -1,13 +1,13 @@
 // The live preview: the real renderer's output inside a same-origin frame,
 // with click-to-select and type-on-the-page editing layered on from outside.
 
-import { buildCss } from '../../engine/css.js?v=2ee0971c41';
-import { mediaPaths, pageView, usedMediaIds } from '../../engine/model.js?v=2ee0971c41';
-import { renderPage } from '../../engine/render.js?v=2ee0971c41';
-import { initSite } from '../../engine/runtime.js?v=2ee0971c41';
-import { cheerConfig, cheerMatches, initCheer } from '../../engine/cheer.js?v=2ee0971c41';
-import { siteText } from '../../engine/site-text.js?v=2ee0971c41';
-import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=2ee0971c41';
+import { buildCss } from '../../engine/css.js?v=119086d794';
+import { mediaPaths, pageView, usedMediaIds } from '../../engine/model.js?v=119086d794';
+import { renderPage } from '../../engine/render.js?v=119086d794';
+import { initSite } from '../../engine/runtime.js?v=119086d794';
+import { cheerConfig, cheerMatches, initCheer } from '../../engine/cheer.js?v=119086d794';
+import { siteText } from '../../engine/site-text.js?v=119086d794';
+import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=119086d794';
 
 const EDIT_CSS = `
 *,*::before,*::after{animation:none!important;transition:none!important}

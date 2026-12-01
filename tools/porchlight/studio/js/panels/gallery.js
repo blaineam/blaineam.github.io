@@ -1,11 +1,11 @@
 // The style library: hundreds of ready-made looks, each shown wearing the
 // owner's own home page.
 
-import { FAMILIES, PALETTES, STYLES, TAGS, searchStyles, spread } from '../../../engine/catalog.js?v=2ee0971c41';
-import { LAYOUTS } from '../../../engine/layouts.js?v=2ee0971c41';
-import { button, check, field, h, input, select } from '../dom.js?v=2ee0971c41';
-import { tr } from '../i18n.js?v=2ee0971c41';
-import { thumbnail } from '../thumbnail.js?v=2ee0971c41';
+import { FAMILIES, PALETTES, STYLES, TAGS, searchStyles, spread } from '../../../engine/catalog.js?v=119086d794';
+import { LAYOUTS } from '../../../engine/layouts.js?v=119086d794';
+import { button, check, field, h, input, select } from '../dom.js?v=119086d794';
+import { tr } from '../i18n.js?v=119086d794';
+import { thumbnail } from '../thumbnail.js?v=119086d794';
 
 const PAGE = 12;
 const title = (word) => word[0].toUpperCase() + word.slice(1);
@@ -13,7 +13,7 @@ const hasColours = (colors) => Object.values(colors ?? {}).some(Boolean);
 const hasBrandColours = (site, pageId) => hasColours(site.brand.colors) || hasColours(site.pages.find((p) => p.id === pageId)?.look?.colors);
 
 const NO_COLOURS = { primary: '', accent: '', background: '' };
-const plainLook = (theme) => ({ theme, layout: {}, mode: '', fonts: '', corners: '', buttons: '', motion: '', eyebrow: '', type: '', titles: '', light: '' });
+const plainLook = (theme) => ({ theme, layout: {}, mode: '', fonts: '', corners: '', buttons: '', motion: '', eyebrow: '', type: '', titles: '', light: '', buttonSize: '' });
 
 /** The style in use: one page's own, or the whole site's. */
 const wornTheme = (app, pageId) => app.site.pages.find((p) => p.id === pageId)?.look?.theme ?? app.site.design.theme;
