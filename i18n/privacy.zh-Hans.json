@@ -33,6 +33,7 @@
   "bing-ads-is-an.fdd446": "Bing Ads 是由 Microsoft Inc. 提供的广告服务。",
   "bing-ads-remarketing-service.a5dde1": "Bing Ads 再营销服务由 Microsoft Inc. 提供。",
   "blaine-miller-all-rights.bb2407": "&copy; <span id=\"year\"></span> Blaine Miller。保留所有权利。",
+  "blip-for-android-blip.058e85": "<strong>Blip Android 版。</strong>Blip 没有账户、广告或分析功能，我不会从中收到任何数据。你设备的读数和测试结果会保留在设备上，除非你主动分享。部分功能在使用时会连接其他服务：显示公网 IP 地址时会向 api.ipify.org 发起查询；可选的跃点位置数据库从 db-ip.com 下载，安装期间每月更新一次；速度测试、ping 和 traceroute 会连接你选择的服务器或主机；公共速度测试会在浏览器中打开 openspeedtest.com。这些服务可以看到你的 IP 地址，并适用各自的隐私政策。",
   "business-for-the-purpose.877fbd": "<strong>企业</strong>，就 CCPA/CPRA 而言，是指本公司，即收集消费者个人信息并决定消费者个人信息处理目的和方式的法律实体，或代表其收集此类信息并单独或与他人共同决定消费者个人信息处理目的和方式、且在加利福尼亚州开展业务的法律实体。",
   "business-transactions.8f2493": "业务交易",
   "by-email-contact.e58cec": "通过电子邮件：<a href=\"#\" class=\"obf-mail\" data-u=\"policies\" data-d=\"wemiller\" data-t=\"com\" data-show=\"yes\">contact</a>",
