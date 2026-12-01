@@ -1,17 +1,17 @@
 // Pages, the sections on the current page, and the selected section's form.
 
-import { raw, tr } from '../i18n.js?v=916f7f43be';
-import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=916f7f43be';
-import { PAGE_MENU_FIELDS, SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=916f7f43be';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, findTheme } from '../../../engine/theme.js?v=916f7f43be';
-import { openGallery, styleName } from './gallery.js?v=916f7f43be';
-import { icon } from '../../../engine/icons.js?v=916f7f43be';
-import { plainText, slugify } from '../../../engine/safe.js?v=916f7f43be';
-import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=916f7f43be';
-import { renderFields } from '../forms.js?v=916f7f43be';
-import { setPath } from '../store.js?v=916f7f43be';
-import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js?v=916f7f43be';
-import { guideBox } from './guide.js?v=916f7f43be';
+import { raw, tr } from '../i18n.js?v=1bb2b19888';
+import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=1bb2b19888';
+import { PAGE_MENU_FIELDS, SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=1bb2b19888';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, findTheme } from '../../../engine/theme.js?v=1bb2b19888';
+import { openGallery, styleName } from './gallery.js?v=1bb2b19888';
+import { icon } from '../../../engine/icons.js?v=1bb2b19888';
+import { plainText, slugify } from '../../../engine/safe.js?v=1bb2b19888';
+import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=1bb2b19888';
+import { renderFields } from '../forms.js?v=1bb2b19888';
+import { setPath } from '../store.js?v=1bb2b19888';
+import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js?v=1bb2b19888';
+import { guideBox } from './guide.js?v=1bb2b19888';
 
 const TONE_CHOICES = [['plain', 'Page colour'], ['soft', 'Soft tint'], ['brand', 'Brand colour'], ['contrast', 'Bold contrast'], ['deep', 'Deep night sky']];
 

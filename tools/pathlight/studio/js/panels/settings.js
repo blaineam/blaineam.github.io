@@ -1,12 +1,12 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=916f7f43be';
-import { cleanUrl } from '../../../engine/safe.js?v=916f7f43be';
-import { button, h } from '../dom.js?v=916f7f43be';
-import { renderFields } from '../forms.js?v=916f7f43be';
-import { advancedControls } from './extras.js?v=916f7f43be';
-import { languageControls } from './languages.js?v=916f7f43be';
-import { setPath } from '../store.js?v=916f7f43be';
+import { describeLink } from '../../../engine/icons.js?v=1bb2b19888';
+import { cleanUrl } from '../../../engine/safe.js?v=1bb2b19888';
+import { button, h } from '../dom.js?v=1bb2b19888';
+import { renderFields } from '../forms.js?v=1bb2b19888';
+import { advancedControls } from './extras.js?v=1bb2b19888';
+import { languageControls } from './languages.js?v=1bb2b19888';
+import { setPath } from '../store.js?v=1bb2b19888';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];

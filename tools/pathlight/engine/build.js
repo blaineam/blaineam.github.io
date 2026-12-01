@@ -2,20 +2,20 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=916f7f43be';
-import { buildCss, designFontFiles } from './css.js?v=916f7f43be';
-import { embedDocument } from './embed-frame.js?v=916f7f43be';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=916f7f43be';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=916f7f43be';
-import { runtimeScript } from './runtime.js?v=916f7f43be';
-import { searchIndex } from './search.js?v=916f7f43be';
-import { THEME_SCRIPT } from './runtime.js?v=916f7f43be';
-import { siteDictionary, siteText } from './site-text.js?v=916f7f43be';
-import { cheerConfig } from './cheer.js?v=916f7f43be';
-import { esc } from './safe.js?v=916f7f43be';
-import { languageName } from './languages.js?v=916f7f43be';
-import { localizeSite } from './translate.js?v=916f7f43be';
-import { buildPalette, resolveDesign } from './theme.js?v=916f7f43be';
+import { bestInk, ensureContrast } from './color.js?v=1bb2b19888';
+import { buildCss, designFontFiles } from './css.js?v=1bb2b19888';
+import { embedDocument } from './embed-frame.js?v=1bb2b19888';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=1bb2b19888';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=1bb2b19888';
+import { runtimeScript } from './runtime.js?v=1bb2b19888';
+import { searchIndex } from './search.js?v=1bb2b19888';
+import { THEME_SCRIPT } from './runtime.js?v=1bb2b19888';
+import { siteDictionary, siteText } from './site-text.js?v=1bb2b19888';
+import { cheerConfig } from './cheer.js?v=1bb2b19888';
+import { esc } from './safe.js?v=1bb2b19888';
+import { languageName } from './languages.js?v=1bb2b19888';
+import { localizeSite } from './translate.js?v=1bb2b19888';
+import { buildPalette, resolveDesign } from './theme.js?v=1bb2b19888';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -85,7 +85,7 @@ export async function buildSite(input, { read, readFont = async () => null, base
 
   const locks = site.pages.some((p) => p.protected || p.sections.some((s) => s.type === 'unlock'));
   const cheer = cheerConfig(site.cheer, siteText(site.meta.language));
-  const js = runtimeScript({ locks, strings: siteDictionary(site.meta.language), cheer });
+  const js = runtimeScript({ locks, strings: siteDictionary(site.meta.language), cheer, languages: site.languages.length > 0 });
   const jsPath = `assets/site.${await shortHash(js)}.js`;
   // Search words and the early theme note are written only when asked for.
   let searchPath = '';
@@ -99,7 +99,7 @@ export async function buildSite(input, { read, readFont = async () => null, base
   const variants = [{ code: '', site, jsPath, searchPath }];
   for (const code of site.languages) {
     const copy = localizeSite(site, code);
-    const source = runtimeScript({ locks, strings: siteDictionary(code), cheer: cheerConfig(site.cheer, siteText(code)) });
+    const source = runtimeScript({ locks, strings: siteDictionary(code), cheer: cheerConfig(site.cheer, siteText(code)), languages: true });
     const own = { code, site: copy, jsPath: `assets/site.${await shortHash(source)}.js`, searchPath: '' };
     files.set(own.jsPath, source);
     if (site.header.search) {

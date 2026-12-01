@@ -1,19 +1,19 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=916f7f43be';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=916f7f43be';
-import { bulletsOf } from './resume-coach.js?v=916f7f43be';
-import { parseAudio, parseVideo } from './embeds.js?v=916f7f43be';
-import { describeLink, icon } from './icons.js?v=916f7f43be';
-import { backgroundLayer } from './backdrops.js?v=916f7f43be';
-import { layoutClasses } from './layouts.js?v=916f7f43be';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=916f7f43be';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=916f7f43be';
-import { inline, markdown } from './markdown.js?v=916f7f43be';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=916f7f43be';
-import { siteText } from './site-text.js?v=916f7f43be';
-import { buildPalette, resolveDesign } from './theme.js?v=916f7f43be';
+import { artwork } from './art.js?v=1bb2b19888';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=1bb2b19888';
+import { bulletsOf } from './resume-coach.js?v=1bb2b19888';
+import { parseAudio, parseVideo } from './embeds.js?v=1bb2b19888';
+import { describeLink, icon } from './icons.js?v=1bb2b19888';
+import { backgroundLayer } from './backdrops.js?v=1bb2b19888';
+import { layoutClasses } from './layouts.js?v=1bb2b19888';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=1bb2b19888';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=1bb2b19888';
+import { inline, markdown } from './markdown.js?v=1bb2b19888';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=1bb2b19888';
+import { siteText } from './site-text.js?v=1bb2b19888';
+import { buildPalette, resolveDesign } from './theme.js?v=1bb2b19888';
 
 /**
  * @typedef {object} Context
@@ -861,7 +861,9 @@ function header(h) {
   // Language links work without scripts, so they are not hidden.
   if (ctx.alternates?.length > 1 && !ctx.editing && sharing) {
     const here = ctx.alternates.find((x) => x.current) ?? ctx.alternates[0];
-    tools.push(`<details class="langs"><summary aria-label="${esc(h.t('Language'))}">${icon('globe')}<span>${esc(here.name)}</span></summary><ul>${ctx.alternates.map((x) => `<li><a href="${esc(x.href)}" lang="${esc(x.code)}" hreflang="${esc(x.code)}"${x.current ? ' aria-current="true"' : ''}>${esc(x.name)}</a></li>`).join('')}</ul></details>`);
+    // The notice that offers a visitor their own language is worded in that language.
+    const offer = (x) => { const say = siteText(x.code); return ` data-prompt="${esc(say('This page is also available in {0}', x.name))}" data-stay="${esc(say('Stay here'))}"`; };
+    tools.push(`<details class="langs"${site.languageAuto === 'off' ? '' : ` data-auto="${esc(site.languageAuto)}"`}><summary aria-label="${esc(h.t('Language'))}">${icon('globe')}<span>${esc(here.name)}</span></summary><ul>${ctx.alternates.map((x) => `<li><a href="${esc(x.href)}" lang="${esc(x.code)}" hreflang="${esc(x.code)}"${x.current ? ' aria-current="true"' : ''}${offer(x)}>${esc(x.name)}</a></li>`).join('')}</ul></details>`);
   }
   const extras = tools.length ? `<span class="header-tools">${tools.join('')}</span>` : '';
   return `<header class="site-header tone-plain site-header--${style}${site.header.sticky ? ' is-sticky' : ''}"><div class="wrap wrap--wide">${back}${home}${brand}${nav}${extras}${cta}</div></header>`;

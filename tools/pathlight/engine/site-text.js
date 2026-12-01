@@ -1,8 +1,8 @@
 // The wording Pathlight itself puts on published sites. Everything else on a
 // page is the owner's own. Translations are generated into locales-site.js.
 
-import { createTranslator, matchLanguage } from './i18n.js?v=916f7f43be';
-import { SITE_LOCALES } from './locales-site.js?v=916f7f43be';
+import { createTranslator, matchLanguage } from './i18n.js?v=1bb2b19888';
+import { SITE_LOCALES } from './locales-site.js?v=1bb2b19888';
 
 export const SITE_STRINGS = [
   'Skip to content', 'Menu', 'Main', 'Main menu', 'Footer', 'More links', 'Announcement', 'Quick action',
@@ -10,7 +10,7 @@ export const SITE_STRINGS = [
   'Search products', 'All', 'Category', 'Showing {0} of {1}', 'Nothing matches. Try another word.', 'Back to {0}', 'Open photo {0} of {1}',
   'Play on this page (loads from {0})', '{0} player', 'Video', 'Audio', 'Embedded content', 'Tags',
   'Open photo {0}', 'Scrollable photos', 'Photo viewer', 'Close', 'Previous photo', 'Next photo',
-  'Your name', 'Your email', 'Message', 'Leave empty', 'Send message', 'Get directions', 'Language', 'Google Maps', 'Apple Maps', 'OpenStreetMap', 'Message from your website', 'This opens your email app, ready to send.', 'Map', 'Show the map', 'Loads from {0}',
+  'Your name', 'Your email', 'Message', 'Leave empty', 'Send message', 'Get directions', 'Language', 'This page is also available in {0}', 'Stay here', 'Google Maps', 'Apple Maps', 'OpenStreetMap', 'Message from your website', 'This opens your email app, ready to send.', 'Map', 'Show the map', 'Loads from {0}',
   'First name', 'Email address', 'Sign me up',
   'Made with Pathlight', 'Photos from Pexels', 'Sort photos', 'My order', 'Captions A to Z', 'Reverse order', 'Shuffle', 'Pause background video', 'Play background video', 'We can’t find that page', 'It may have moved. The home page is a good place to start.', 'Go to the home page', 'Page not found',
   'This page is private', 'Enter the password to see it.', 'Password', 'Open page', 'This page needs JavaScript to unlock.', 'Opening…',

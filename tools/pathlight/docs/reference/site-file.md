@@ -15,6 +15,8 @@ A Pathlight site is one file, `content/site.json`, and the pictures in `content/
   "footer": { "text", "showCredit", "showSocial", "links": [{ "label", "href" }] },
   "social": [{ "url" }],
   "languages": ["es", "fr"] (extra languages, from the list in the Languages page; the site's own language is meta.language),
+  "languageAuto": "ask" (what to do when a visitor's device asks for another language you offer: "ask" shows a small notice, "switch" goes there on a first visit, "off"),
+  "drafts": { "es": ["<key>"] } (translations that are machine drafts nobody has reviewed),
   "translations": { "es": { "<section id>.heading": "text", "<section id>.items.0.title": "text", "page.<page id>.title": "text", "site.footer.text": "text" } },
   "banner": { "text", "href" },
   "actionBar": { "text", "label", "href" },

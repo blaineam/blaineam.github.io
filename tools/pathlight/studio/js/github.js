@@ -1,7 +1,7 @@
 // Publishing straight from the browser to the owner's own repository using the
 // GitHub REST API. There is no Pathlight server in the middle.
 
-import { MEDIA_PATH } from '../../engine/model.js?v=916f7f43be';
+import { MEDIA_PATH } from '../../engine/model.js?v=1bb2b19888';
 
 const API = 'https://api.github.com';
 const SITE = 'content/site.json';

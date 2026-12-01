@@ -1,10 +1,10 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=916f7f43be';
-import { canPublish, checkSite } from '../../../engine/health.js?v=916f7f43be';
-import { button, check, field, h, input } from '../dom.js?v=916f7f43be';
-import { guessRepo, tokenUrl } from '../github.js?v=916f7f43be';
+import { raw, tr } from '../i18n.js?v=1bb2b19888';
+import { canPublish, checkSite } from '../../../engine/health.js?v=1bb2b19888';
+import { button, check, field, h, input } from '../dom.js?v=1bb2b19888';
+import { guessRepo, tokenUrl } from '../github.js?v=1bb2b19888';
 
 export const GUIDES = 'https://github.com/blaineam/pathlight/blob/main/docs';
 

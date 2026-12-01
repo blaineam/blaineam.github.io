@@ -1,12 +1,12 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=916f7f43be';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=916f7f43be';
-import { cleanUrl, slugify } from './safe.js?v=916f7f43be';
-import { cleanLayout } from './layouts.js?v=916f7f43be';
-import { cleanCheer } from './cheer.js?v=916f7f43be';
-import { isSiteLanguage } from './languages.js?v=916f7f43be';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=916f7f43be';
+import { isHex, normalizeHex } from './color.js?v=1bb2b19888';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=1bb2b19888';
+import { cleanUrl, slugify } from './safe.js?v=1bb2b19888';
+import { cleanLayout } from './layouts.js?v=1bb2b19888';
+import { cleanCheer } from './cheer.js?v=1bb2b19888';
+import { isSiteLanguage } from './languages.js?v=1bb2b19888';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=1bb2b19888';
 
 export const SCHEMA_VERSION = 1;
 
@@ -102,7 +102,7 @@ function cleanLanguages(s, meta) {
   for (const code of languages) {
     drafts[code] = [...new Set(arr(obj(s.drafts)[code]))].filter((key) => typeof key === 'string' && (translations[code][key] ?? '').trim());
   }
-  return { languages, translations, drafts };
+  return { languages, translations, drafts, languageAuto: oneOf(s.languageAuto, ['ask', 'switch', 'off'], 'ask') };
 }
 
 /** A page that dresses differently from the rest of the site, or null. */

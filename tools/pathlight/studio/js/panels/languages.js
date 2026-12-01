@@ -1,11 +1,11 @@
 // More than one language: add a language, then write each text in it.
 
-import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=916f7f43be';
-import { SITE_LANGUAGES, languageName, machineCode } from '../../../engine/languages.js?v=916f7f43be';
-import { slugify } from '../../../engine/safe.js?v=916f7f43be';
-import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=916f7f43be';
-import { button, field, h, select, textarea } from '../dom.js?v=916f7f43be';
-import { raw, tr } from '../i18n.js?v=916f7f43be';
+import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=1bb2b19888';
+import { SITE_LANGUAGES, languageName, machineCode } from '../../../engine/languages.js?v=1bb2b19888';
+import { slugify } from '../../../engine/safe.js?v=1bb2b19888';
+import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=1bb2b19888';
+import { button, field, h, select, textarea } from '../dom.js?v=1bb2b19888';
+import { raw, tr } from '../i18n.js?v=1bb2b19888';
 
 /** Spreadsheet buttons: a sheet for a translator, and their finished sheet back. */
 function sheetButtons(app, code) {
@@ -145,6 +145,11 @@ export function languageControls(app) {
           }, { class: 'quiet danger' }),
         );
       }))
+      : null,
+    languages.length
+      ? field('When a visitor’s device uses another language', select([['ask', 'Offer it with a small notice'], ['switch', 'Switch them automatically'], ['off', 'Do nothing']], app.site.languageAuto, (value) => app.update((d) => {
+        d.languageAuto = value;
+      })), 'A visitor’s own choice from the menu always wins, and is remembered on their device only. The notice is kind to search engines; switching takes first-time visitors straight to their language.')
       : null,
     left.length
       ? field('Add a language', select([['', 'Choose a language'], ...left], '', (code) => {
