@@ -44,6 +44,7 @@ PAGES += [
     ("tools/ark/features/index.html", "tools.ark.features",
      "https://wemiller.com/tools/ark/features/", "bottom-left"),
     ("tools/monkr/index.html", "tools.monkr", "https://wemiller.com/tools/monkr/", "bottom-left"),
+    ("tools/porchlight/index.html", "tools.porchlight", "https://wemiller.com/tools/porchlight/", "bottom-left"),
     ("tools/tom/index.html", "tools.tom", "https://wemiller.com/tools/tom/", "bottom-left"),
 ]
 

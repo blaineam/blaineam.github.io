@@ -97,6 +97,7 @@ def build_block(self_slug: str, up: str = "../") -> str:
 TOOLS = [
     ("/tools/ark/",   "ARK"),
     ("/tools/monkr/", "Monkr"),
+    ("/tools/porchlight/", "Porchlight"),
     ("/tools/tom/",   "Tom"),
 ]
 TOOL_PAGES = [
@@ -104,6 +105,7 @@ TOOL_PAGES = [
     ("tools/ark/index.html",          "/tools/ark/"),
     ("tools/ark/features/index.html", None),
     ("tools/monkr/index.html",        "/tools/monkr/"),
+    ("tools/porchlight/index.html",   "/tools/porchlight/"),
     ("tools/tom/index.html",          "/tools/tom/"),
 ]
 

@@ -105,6 +105,16 @@ jobs:
           ref: main
           persist-credentials: false
 
+      # Porchlight's editor (studio/ + engine/) is served at /tools/porchlight/studio/;
+      # the marketing page at /tools/porchlight/ is authored here.
+      - name: Mirror Porchlight
+        uses: actions/checkout@v4
+        with:
+          repository: blaineam/porchlight
+          path: .mirror/porchlight
+          ref: main
+          persist-credentials: false
+
       # Monkr's app shell is built here (SvelteKit, base /tools/monkr/app) and served at
       # /tools/monkr/app/. Its device frames and backgrounds (~145 MB) stay on
       # monkr.wemiller.com and load cross-origin, so they're left out of the checkout too.
@@ -208,6 +218,11 @@ jobs:
             .mirror/tom/web/ tools/tom/app/
           rsync -av --delete --exclude='*.test.mjs' .mirror/tom/lib/ tools/tom/app/lib/
           node .mirror/tom/scripts/stamp.mjs tools/tom/app "$(git -C .mirror/tom rev-parse --short=8 HEAD)"
+
+          # Porchlight: its own script replaces only studio/ and engine/, keeping
+          # the marketing page beside them.
+          node .mirror/porchlight/scripts/export-editor.mjs tools/porchlight
+
           # Monkr: the built shell only (~0.6 MB; scripts/build-portfolio.sh drops the media).
           # SvelteKit names its bundles by content hash, so cache-bust.py leaves it alone too.
           mkdir -p tools/monkr/app
@@ -251,11 +266,11 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/porchlight/studio tools/porchlight/engine
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
-            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr → /tools [skip ci]"
+            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + porchlight → /tools [skip ci]"
             # deploy-pages commits regenerated posters to main too; a run that lands while this one
             # is building would otherwise reject the push. Only generated files on both sides.
             git pull --rebase origin main
