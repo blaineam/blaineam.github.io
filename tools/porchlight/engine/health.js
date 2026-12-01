@@ -1,14 +1,14 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=59f529d5bd';
-import { checkoutInfo } from './commerce.js?v=59f529d5bd';
-import { parseAudio, parseVideo } from './embeds.js?v=59f529d5bd';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=59f529d5bd';
-import { cleanUrl } from './safe.js?v=59f529d5bd';
-import { SECTIONS } from './schema.js?v=59f529d5bd';
-import { findSecrets } from './secrets.js?v=59f529d5bd';
-import { buildPalette, resolveDesign } from './theme.js?v=59f529d5bd';
+import { contrast } from './color.js?v=981147db7c';
+import { checkoutInfo } from './commerce.js?v=981147db7c';
+import { parseAudio, parseVideo } from './embeds.js?v=981147db7c';
+import { MEDIA_PATH, usedMediaIds } from './model.js?v=981147db7c';
+import { cleanUrl } from './safe.js?v=981147db7c';
+import { SECTIONS } from './schema.js?v=981147db7c';
+import { findSecrets } from './secrets.js?v=981147db7c';
+import { buildPalette, resolveDesign } from './theme.js?v=981147db7c';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */

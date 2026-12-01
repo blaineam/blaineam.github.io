@@ -1,30 +1,33 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=59f529d5bd';
-import { createFromDesign } from '../../engine/goals.js?v=59f529d5bd';
-import { createStarter } from '../../engine/starters.js?v=59f529d5bd';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=59f529d5bd';
-import { findSecrets } from '../../engine/secrets.js?v=59f529d5bd';
-import { checkSite, canPublish } from '../../engine/health.js?v=59f529d5bd';
-import { slugify } from '../../engine/safe.js?v=59f529d5bd';
-import { LANGUAGES } from '../../engine/i18n.js?v=59f529d5bd';
-import { button, field, h, input, select, uid } from './dom.js?v=59f529d5bd';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=59f529d5bd';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=59f529d5bd';
-import { createProject } from './project.js?v=59f529d5bd';
-import { createPreview } from './preview.js?v=59f529d5bd';
-import { createStore, setPath } from './store.js?v=59f529d5bd';
-import { brandPanel, designPanel } from './panels/look.js?v=59f529d5bd';
-import { reviewCode } from './panels/extras.js?v=59f529d5bd';
-import { libraryPanel } from './panels/library.js?v=59f529d5bd';
-import { pagePanel } from './panels/page.js?v=59f529d5bd';
-import { publishPanel } from './panels/publish.js?v=59f529d5bd';
-import { qrPanel } from './panels/qr.js?v=59f529d5bd';
-import { settingsPanel } from './panels/settings.js?v=59f529d5bd';
-import { welcomeScreen } from './panels/welcome.js?v=59f529d5bd';
-import { growPanel, scoresPanel } from './panels/insights.js?v=59f529d5bd';
-import { cardsPanel } from './panels/cards.js?v=59f529d5bd';
+import { publicUrl } from '../../engine/build.js?v=981147db7c';
+import { createFromDesign } from '../../engine/goals.js?v=981147db7c';
+import { createStarter } from '../../engine/starters.js?v=981147db7c';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=981147db7c';
+import { findSecrets } from '../../engine/secrets.js?v=981147db7c';
+import { checkSite, canPublish } from '../../engine/health.js?v=981147db7c';
+import { slugify } from '../../engine/safe.js?v=981147db7c';
+import { LANGUAGES } from '../../engine/i18n.js?v=981147db7c';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=981147db7c';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=981147db7c';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=981147db7c';
+import { createProject } from './project.js?v=981147db7c';
+import { createPreview } from './preview.js?v=981147db7c';
+import { createStock } from './stock.js?v=981147db7c';
+import { stockSearch } from './panels/stock.js?v=981147db7c';
+import { createFormatBar } from './formatbar.js?v=981147db7c';
+import { createStore, setPath } from './store.js?v=981147db7c';
+import { brandPanel, designPanel } from './panels/look.js?v=981147db7c';
+import { reviewCode } from './panels/extras.js?v=981147db7c';
+import { libraryPanel } from './panels/library.js?v=981147db7c';
+import { pagePanel } from './panels/page.js?v=981147db7c';
+import { publishPanel } from './panels/publish.js?v=981147db7c';
+import { qrPanel } from './panels/qr.js?v=981147db7c';
+import { settingsPanel } from './panels/settings.js?v=981147db7c';
+import { welcomeScreen } from './panels/welcome.js?v=981147db7c';
+import { growPanel, scoresPanel } from './panels/insights.js?v=981147db7c';
+import { cardsPanel } from './panels/cards.js?v=981147db7c';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -40,6 +43,22 @@ export const TABS = [
 ];
 
 const DEVICES = { phone: 390, tablet: 820, desktop: 1280 };
+
+const drawn = (paths) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths}</svg>`;
+const TAB_ICONS = {
+  page: drawn('<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/>'),
+  design: drawn('<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.500-2s0-2.500 2-2.500H18a3 3 0 0 0 3-3C21 7.5 17 3 12 3Z"/><path d="M7.500 11.500h.01M10 7.500h.01M14.500 7.500h.01" stroke-width="2.600"/>'),
+  brand: drawn('<path d="m12 3 2.500 5.500 6 .7-4.500 4 1.200 6L12 16.200 6.800 19.200 8 13.200l-4.500-4 6-.7z"/>'),
+  library: drawn('<rect x="3.500" y="4.500" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.600"/><path d="m5 18 5-4.500 3.500 3 2.500-2 4.500 4"/>'),
+  qr: drawn('<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM20 14v.01M18 18h2v2M14 20h.01"/>'),
+  cards: drawn('<rect x="3" y="6" width="18" height="12" rx="2.500"/><path d="M7 10h6M7 14h3M16 13.500h1.500"/>'),
+  grow: drawn('<path d="M4 20h16M6 16l4-5 3.500 3L19 7M14.500 7H19v4.500"/>'),
+  scores: drawn('<path d="M4.500 17a8.500 8.500 0 1 1 15 0M12 13.500l4-4"/><circle cx="12" cy="13.500" r="1.300"/>'),
+  settings: drawn('<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/>'),
+  publish: drawn('<path d="M12 15V4m-4.500 4L12 3.500 16.500 8M5 14v4.500A1.500 1.500 0 0 0 6.500 20h11a1.500 1.500 0 0 0 1.500-1.500V14"/>'),
+};
+// Build it, then share it, then launch it.
+const NEW_GROUP = new Set(['qr', 'scores']);
 
 export function pagesAddress(repo) {
   if (!repo) return '';
@@ -186,6 +205,12 @@ export function createApp({ root, env }) {
       const ids = await app.addFiles(files, kind);
       if (ids.length) done(ids);
     },
+    findPhoto(done = () => app.refresh()) {
+      app.openDialog('Find a free photo', (close) => stockSearch(app, (id) => {
+        close();
+        done(id);
+      }));
+    },
     pickMedia(kind, done) {
       const isLogo = app.tab === 'brand' && kind === 'image';
       const finish = (id) => {
@@ -206,6 +231,10 @@ export function createApp({ root, env }) {
             if (isLogo) app.suggestions = app.lastColors ?? [];
             finish(id);
           }, { class: 'primary wide' }),
+          kind === 'image' ? stockToggle((id) => {
+            close();
+            finish(id);
+          }) : null,
           mine.length
             ? h('ul', { class: 'picker picker--media' }, mine.map(([id, m]) => h('li', {}, button(
               [m.kind === 'image' ? h('img', { alt: '', src: project.url(m.files[0].path) || undefined }) : null, h('span', {}, m.alt || m.name)],
@@ -727,6 +756,13 @@ export function createApp({ root, env }) {
     },
   };
 
+  /** The search opens in place, inside the picture chooser. */
+  function stockToggle(chosen) {
+    const holder = h('div');
+    holder.append(button('Find a free photo', () => holder.replaceChildren(stockSearch(app, chosen)), { class: 'wide' }));
+    return holder;
+  }
+
   function buildShell() {
     const toggle = (view) => button(view === 'edit' ? 'Edit' : 'Preview', () => {
       app.view = view;
@@ -761,13 +797,21 @@ export function createApp({ root, env }) {
           button('Publish', () => app.showTab('publish'), { class: 'primary' }),
         ),
       ),
-      h('nav', { class: 'tabs', 'aria-label': 'Editor sections' }, TABS.map(([id, label]) => button(label, () => app.showTab(id), { dataset: { tab: id } }))),
+      h('nav', { class: 'tabs', 'aria-label': 'Editor sections' }, TABS.map(([id, label]) => [
+        NEW_GROUP.has(id) ? h('span', { class: 'tabs__gap', 'aria-hidden': 'true' }) : null,
+        button([svg(TAB_ICONS[id]), h('span', {}, label)], () => app.showTab(id), { dataset: { tab: id } }),
+      ])),
       panel,
       h('main', { class: 'stage', id: 'main' }, h('h1', { class: 'sr-only' }, 'Website editor'), frame),
       h('div', { class: 'viewswitch', role: 'group', 'aria-label': 'Switch between editing and preview' }, toggle('edit'), toggle('preview')),
     );
+    const bar = createFormatBar({ frame });
+    shell.append(bar.el);
+    app.formatBar = bar;
     root.replaceChildren(shell, toasts);
     preview = createPreview({
+      bar,
+      ask: (message) => app.ask(message),
       frame,
       project,
       frameReady: env.frameReady,
@@ -788,7 +832,7 @@ export function createApp({ root, env }) {
           app.refresh();
           const target = panel.querySelector(`[data-field="${parts.join('.')}"]`);
           target?.scrollIntoView?.({ block: 'center' });
-          target?.querySelector('input, textarea, select')?.focus();
+          target?.querySelector('input, textarea, select, [contenteditable]')?.focus();
         }
       },
       onEdit(path, value) {
@@ -799,13 +843,19 @@ export function createApp({ root, env }) {
           else if (['meta.name', 'footer.text'].includes(path)) setPath(d, path, value);
         }, { key: path, source: 'preview' });
         // Mirror the change into the open form without rebuilding it.
-        const control = panel.querySelector(`[data-field="${rest.join('.')}"] :is(input, textarea)`);
+        const control = panel.querySelector(`[data-field="${rest.join('.')}"] :is(input, textarea, .headline)`);
         if (control && app.selected === first) control.value = value;
       },
       onNavigate: (id, hash) => app.showPage(id, hash),
-      onBlur: () => schedule(() => app.draw(), 0),
+      // Tidy the page and bring the side panel up to date.
+      onBlur: () => schedule(() => {
+        app.refresh();
+        app.draw();
+      }, 0),
     });
   }
+
+  app.stock = createStock({ fetch: env.fetch, db: env.db });
 
   window.addEventListener('keydown', (event) => {
     if (!store || !(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'z') return;
@@ -815,7 +865,10 @@ export function createApp({ root, env }) {
     if (event.shiftKey) app.redo();
     else app.undo();
   });
-  window.addEventListener('resize', () => app.fit());
+  window.addEventListener('resize', () => {
+    app.fit();
+    app.formatBar?.place();
+  });
   window.addEventListener('pagehide', () => {
     if (store) app.flush();
   });

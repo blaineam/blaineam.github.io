@@ -1,13 +1,13 @@
 // Builds the editing form for any schema in engine/schema.js.
 
-import { raw, tr } from './i18n.js?v=59f529d5bd';
-import { checkoutInfo } from '../../engine/commerce.js?v=59f529d5bd';
-import { cleanFields, fieldDefault } from '../../engine/schema.js?v=59f529d5bd';
-import { cleanUrl } from '../../engine/safe.js?v=59f529d5bd';
-import { findSecrets } from '../../engine/secrets.js?v=59f529d5bd';
-import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=59f529d5bd';
-import { goodControl } from './panels/extras.js?v=59f529d5bd';
-import { richEditor } from './richtext.js?v=59f529d5bd';
+import { raw, tr } from './i18n.js?v=981147db7c';
+import { checkoutInfo } from '../../engine/commerce.js?v=981147db7c';
+import { cleanFields, fieldDefault } from '../../engine/schema.js?v=981147db7c';
+import { cleanUrl } from '../../engine/safe.js?v=981147db7c';
+import { findSecrets } from '../../engine/secrets.js?v=981147db7c';
+import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=981147db7c';
+import { goodControl } from './panels/extras.js?v=981147db7c';
+import { headlineEditor, richEditor } from './richtext.js?v=981147db7c';
 
 /** Pages and page anchors, offered wherever a link can be typed. */
 export function linkChoices(site) {
@@ -158,10 +158,13 @@ export function renderFields(fields, data, { path = '', change, app }) {
       node = h('div', { class: 'field' }, h('span', { class: 'label' }, spec.label), richEditor({ value, label: spec.label, onChange: set, ask: (message) => app.ask(message) }));
     } else if (spec.type === 'good') node = goodControl(spec, value, (v) => set(v, true), app);
     else if (spec.type === 'code') node = field(spec.label, textarea(value, set, { rows: 10, class: 'code', spellcheck: 'false' }), spec.help);
-    else node = field(spec.label, input(value, set, { placeholder: spec.placeholder }), spec.help);
+    else if (spec.accent) {
+      const editor = headlineEditor({ value, label: spec.label, onChange: set, placeholder: spec.placeholder });
+      node = h('div', { class: 'field' }, h('label', { for: editor.area.id }, spec.label), editor.element, h('p', { class: 'help' }, spec.help));
+    } else node = field(spec.label, input(value, set, { placeholder: spec.placeholder }), spec.help);
     node.dataset.field = here;
     if (['text', 'textarea', 'markdown'].includes(spec.type)) {
-      for (const el of node.querySelectorAll('input[type="text"], textarea, .rich__area')) {
+      for (const el of node.querySelectorAll('input[type="text"], textarea, .rich__area, .headline')) {
         el.setAttribute('lang', app.site.meta.language);
         if (el.getAttribute('spellcheck') !== 'false') el.setAttribute('spellcheck', 'true');
       }

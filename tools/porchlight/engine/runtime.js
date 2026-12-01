@@ -3,7 +3,7 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { createUnlocker } from './lock.js?v=59f529d5bd';
+import { createUnlocker } from './lock.js?v=981147db7c';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for

@@ -2,10 +2,10 @@
 // rules. Layout rules only ever reference tokens, never literal colours (the
 // photo scrim and lightbox, which sit on photographs, are the exceptions).
 
-import { contrast } from './color.js?v=59f529d5bd';
-import { FONTS, fontFiles, fontStack } from './fonts.js?v=59f529d5bd';
-import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=59f529d5bd';
-import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, resolveDesign } from './theme.js?v=59f529d5bd';
+import { contrast } from './color.js?v=981147db7c';
+import { FONTS, fontFiles, fontStack } from './fonts.js?v=981147db7c';
+import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=981147db7c';
+import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, resolveDesign } from './theme.js?v=981147db7c';
 
 const VARS = {
   bg: '--bg', surface: '--surface', text: '--text', muted: '--muted', link: '--link', accent: '--accent',

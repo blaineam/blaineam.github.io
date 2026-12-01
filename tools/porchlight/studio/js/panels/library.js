@@ -1,8 +1,8 @@
 // "Photos & files": every upload, with descriptions and clean-up.
 
-import { raw } from '../i18n.js?v=59f529d5bd';
-import { usedMediaIds } from '../../../engine/model.js?v=59f529d5bd';
-import { button, check, field, h, input } from '../dom.js?v=59f529d5bd';
+import { raw } from '../i18n.js?v=981147db7c';
+import { usedMediaIds } from '../../../engine/model.js?v=981147db7c';
+import { button, check, field, h, input } from '../dom.js?v=981147db7c';
 
 const megabytes = (n) => (n >= 1024 * 1024 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 
@@ -36,6 +36,7 @@ export function libraryPanel(app) {
     h('h2', {}, 'Photos & files'),
     h('p', { class: 'help' }, 'Photos are resized for fast loading, and hidden camera details such as location are removed.'),
     button('+ Add photos', () => app.uploadMany('image', () => app.refresh()), { class: 'primary wide' }),
+    button('Find a free photo', () => app.findPhoto(), { class: 'wide' }),
     unused.length ? button(`Delete ${unused.length} unused`, () => app.update((d) => {
       for (const [id] of unused) delete d.media[id];
     }, { rerender: true }), { class: 'quiet' }) : null,
