@@ -2,10 +2,12 @@
 // rules. Layout rules only ever reference tokens, never literal colours (the
 // photo scrim and lightbox, which sit on photographs, are the exceptions).
 
-import { contrast } from './color.js?v=981147db7c';
-import { FONTS, fontFiles, fontStack } from './fonts.js?v=981147db7c';
-import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=981147db7c';
-import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, resolveDesign } from './theme.js?v=981147db7c';
+import { contrast } from './color.js?v=0a4c5a1113';
+import { backgroundCss } from './backdrops.js?v=0a4c5a1113';
+import { FONTS, fontFiles, fontStack } from './fonts.js?v=0a4c5a1113';
+import { layoutCss } from './layouts.js?v=0a4c5a1113';
+import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=0a4c5a1113';
+import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, resolveDesign } from './theme.js?v=0a4c5a1113';
 
 const VARS = {
   bg: '--bg', surface: '--surface', text: '--text', muted: '--muted', link: '--link', accent: '--accent',
@@ -109,7 +111,7 @@ export function buildCss(site, asset = (p) => `../${p}`, fontUrl = (file) => `fo
   const onPhoto = `.section.has-bg,.slider--full .slide--words .slide__body{${declarations(ON_PHOTO)};color:var(--text)}\n.section.has-bg .hl{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fff;text-decoration-color:#fff;padding:0}\n.section.has-bg .eyebrow-fix,.slider--full .slide__body .hl{background:none;color:#fff}`;
   const resume = site.pages?.flatMap((p) => p.sections).find((x) => x.type === 'resume' && !x.hidden);
   const print = resume ? RESUME_PRINT(resume.paper === 'a4' ? 'A4' : 'letter') : '';
-  return [bundled, own.rules, tokens, colors, BASE, DIRECTION, MOTION, onPhoto, print].filter(Boolean).join('\n');
+  return [bundled, own.rules, tokens, colors, BASE, DIRECTION, MOTION, layoutCss(design.layout), backgroundCss(site.pages?.flatMap((p) => p.sections) ?? []), onPhoto, print].filter(Boolean).join('\n');
 }
 
 export { FONTS };

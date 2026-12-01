@@ -2,7 +2,7 @@
 // through `tr`; the owner's own words are wrapped in `raw` so they are never
 // translated.
 
-import { createTranslator, matchLanguage } from '../../engine/i18n.js?v=981147db7c';
+import { createTranslator, matchLanguage } from '../../engine/i18n.js?v=0a4c5a1113';
 
 let translator = createTranslator({});
 let current = 'en';

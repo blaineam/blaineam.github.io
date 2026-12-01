@@ -1,7 +1,7 @@
 // A deliberately small Markdown subset. There is no raw-HTML passthrough, so
 // text boxes cannot break the layout or inject scripts.
 
-import { cleanUrl, esc, isExternal } from './safe.js?v=981147db7c';
+import { cleanUrl, esc, isExternal } from './safe.js?v=0a4c5a1113';
 
 export function inline(text, link = (url) => url) {
   const links = [];

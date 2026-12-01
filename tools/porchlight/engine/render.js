@@ -1,17 +1,19 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=981147db7c';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=981147db7c';
-import { bulletsOf } from './resume-coach.js?v=981147db7c';
-import { parseAudio, parseVideo } from './embeds.js?v=981147db7c';
-import { describeLink, icon } from './icons.js?v=981147db7c';
-import { customDomains, productPages, usedMediaIds } from './model.js?v=981147db7c';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=981147db7c';
-import { inline, markdown } from './markdown.js?v=981147db7c';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=981147db7c';
-import { siteText } from './site-text.js?v=981147db7c';
-import { buildPalette, resolveDesign } from './theme.js?v=981147db7c';
+import { artwork } from './art.js?v=0a4c5a1113';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=0a4c5a1113';
+import { bulletsOf } from './resume-coach.js?v=0a4c5a1113';
+import { parseAudio, parseVideo } from './embeds.js?v=0a4c5a1113';
+import { describeLink, icon } from './icons.js?v=0a4c5a1113';
+import { backgroundLayer } from './backdrops.js?v=0a4c5a1113';
+import { layoutClasses } from './layouts.js?v=0a4c5a1113';
+import { customDomains, productPages, usedMediaIds } from './model.js?v=0a4c5a1113';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=0a4c5a1113';
+import { inline, markdown } from './markdown.js?v=0a4c5a1113';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=0a4c5a1113';
+import { siteText } from './site-text.js?v=0a4c5a1113';
+import { buildPalette, resolveDesign } from './theme.js?v=0a4c5a1113';
 
 /**
  * @typedef {object} Context
@@ -638,21 +640,32 @@ export function socialLinks(site) {
   return items ? `<ul class="social">${items}</ul>` : '';
 }
 
+/** A silent loop behind a section. The visitor script starts it. */
+function backgroundVideo(h, s) {
+  const clip = h.site.media[s.bgVideo];
+  if (clip?.kind !== 'video') return '';
+  const photo = h.site.media[s.bgImage];
+  const poster = photo?.kind === 'image' ? ` poster="${esc(h.ctx.asset(photo.files.at(-1).path))}"` : '';
+  return `<video class="bg__img bg__video" data-bgvideo src="${esc(h.mediaUrl(s.bgVideo))}"${poster} muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`;
+}
+
 export function renderSection(h, s, index) {
   const first = index === 0;
   const { cls, html, backdrop: own = '' } = RENDER[s.type](h, s, { first });
   const hooks = h.ctx.editing ? ` data-section="${s.id}" data-type="${s.type}"` : '';
   const id = s.anchor || s.id;
   // A welcome banner's own photo wins over a separate background photo.
-  const photo = own || h.image(s.bgImage, { cls: 'bg__img', eager: first, alt: '' });
+  const still = own || h.image(s.bgImage, { cls: 'bg__img', eager: first, alt: '' });
+  const photo = backgroundVideo(h, s) || still;
   const moving = photo && s.bgEffect !== 'none' ? ` data-parallax="${s.bgEffect}"` : '';
-  const layers = photo ? `<div class="bg"${moving}>${photo}</div><div class="bg__scrim"></div>` : '';
+  const layers = photo ? `<div class="bg"${moving}>${photo}</div><div class="bg__scrim"></div>` : backgroundLayer(s);
   const classes = [
     'section', `tone-${s.tone}`, cls,
     photo && 'has-bg',
     s.entrance && `enter-${s.entrance}`,
     s.space && `space-${s.space}`,
     s.height && `tall-${s.height}`,
+    s.float && 'floats',
     s.edge && !first && `edge edge-${s.edge}`,
     s.align && `align-${s.align}`,
     s.hidden && 'is-hidden',
@@ -864,7 +877,7 @@ function shell(h, { title, description, main, robots, social: shared = '', path,
     : '';
   const classes = [
     `theme-${design.id}`, `motion-${design.motion}`, `buttons-${design.buttons}`, `accent-${design.accent}`, `cards-${design.cards}`,
-    `backdrop-${design.backdrop}`, `shape-${design.shape}`, `eyebrow-${design.eyebrow}`, bar && 'has-actionbar', page.focus && 'is-focused',
+    `backdrop-${design.backdrop}`, `shape-${design.shape}`, `eyebrow-${design.eyebrow}`, ...layoutClasses(design.layout), bar && 'has-actionbar', page.focus && 'is-focused',
   ].filter(Boolean).join(' ');
   return `<!doctype html>
 <html lang="${esc(site.meta.language)}">

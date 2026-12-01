@@ -1,7 +1,7 @@
 // Search engine optimisation: what the build fills in automatically, and a
 // per-page check-up with one-tap fixes for the editor.
 
-import { plainText } from './safe.js?v=981147db7c';
+import { plainText } from './safe.js?v=0a4c5a1113';
 
 /** Markdown reduced to the words a reader would see. */
 export function plainMarkdown(source) {

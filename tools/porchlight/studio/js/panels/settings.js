@@ -1,11 +1,11 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=981147db7c';
-import { cleanUrl } from '../../../engine/safe.js?v=981147db7c';
-import { button, h } from '../dom.js?v=981147db7c';
-import { renderFields } from '../forms.js?v=981147db7c';
-import { advancedControls } from './extras.js?v=981147db7c';
-import { setPath } from '../store.js?v=981147db7c';
+import { describeLink } from '../../../engine/icons.js?v=0a4c5a1113';
+import { cleanUrl } from '../../../engine/safe.js?v=0a4c5a1113';
+import { button, h } from '../dom.js?v=0a4c5a1113';
+import { renderFields } from '../forms.js?v=0a4c5a1113';
+import { advancedControls } from './extras.js?v=0a4c5a1113';
+import { setPath } from '../store.js?v=0a4c5a1113';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];

@@ -1,13 +1,13 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js?v=981147db7c';
-import { icon } from '../../../engine/icons.js?v=981147db7c';
-import { STARTERS } from '../../../engine/starters.js?v=981147db7c';
-import { THEMES } from '../../../engine/theme.js?v=981147db7c';
-import { button, field, h, input, svg } from '../dom.js?v=981147db7c';
-import { raw } from '../i18n.js?v=981147db7c';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=981147db7c';
-import { connectSteps } from './publish.js?v=981147db7c';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=0a4c5a1113';
+import { icon } from '../../../engine/icons.js?v=0a4c5a1113';
+import { STARTERS } from '../../../engine/starters.js?v=0a4c5a1113';
+import { findTheme } from '../../../engine/theme.js?v=0a4c5a1113';
+import { button, field, h, input, svg } from '../dom.js?v=0a4c5a1113';
+import { raw } from '../i18n.js?v=0a4c5a1113';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=0a4c5a1113';
+import { connectSteps } from './publish.js?v=0a4c5a1113';
 
 function starterCard(app, id, starter, name) {
   const site = starter.create();
@@ -16,7 +16,7 @@ function starterCard(app, id, starter, name) {
     'li',
     {},
     thumbnail(site),
-    button([h('strong', {}, starter.label), h('small', {}, starter.note), h('small', { class: 'starter__theme' }, `${THEMES[site.design.theme].label} theme`)], () => app.createFrom(id, name.value), { class: 'starter', dataset: { starter: id } }),
+    button([h('strong', {}, starter.label), h('small', {}, starter.note), h('small', { class: 'starter__theme' }, `${findTheme(site.design.theme).label} theme`)], () => app.createFrom(id, name.value), { class: 'starter', dataset: { starter: id } }),
   );
 }
 

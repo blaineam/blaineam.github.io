@@ -1,9 +1,10 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=981147db7c';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=981147db7c';
-import { cleanUrl, slugify } from './safe.js?v=981147db7c';
-import { FONT_PAIRS, THEMES, TONES } from './theme.js?v=981147db7c';
+import { isHex, normalizeHex } from './color.js?v=0a4c5a1113';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=0a4c5a1113';
+import { cleanUrl, slugify } from './safe.js?v=0a4c5a1113';
+import { cleanLayout } from './layouts.js?v=0a4c5a1113';
+import { FONT_PAIRS, TONES, findTheme } from './theme.js?v=0a4c5a1113';
 
 export const SCHEMA_VERSION = 1;
 
@@ -201,7 +202,9 @@ export function normalizeSite(input) {
       bodyFont: safeId(brand.bodyFont),
     },
     design: {
-      theme: Object.hasOwn(THEMES, design.theme) ? design.theme : 'daylight',
+      theme: findTheme(design.theme) ? design.theme : 'daylight',
+      // Structural choices made by hand, on top of the style's own.
+      layout: cleanLayout(design.layout),
       mode: oneOf(design.mode, ['', 'light', 'dark', 'auto'], ''),
       fonts: Object.hasOwn(FONT_PAIRS, design.fonts) ? design.fonts : '',
       corners: oneOf(design.corners, ['', 'sharp', 'soft', 'round'], ''),

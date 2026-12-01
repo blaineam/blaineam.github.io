@@ -1,7 +1,7 @@
 // A tiny element builder. Text always goes in as text nodes, never as HTML.
 // Strings are interface text and are translated; the owner's words use `raw`.
 
-import { tr } from './i18n.js?v=981147db7c';
+import { tr } from './i18n.js?v=0a4c5a1113';
 
 const SPOKEN = new Set(['placeholder', 'aria-label', 'title', 'alt']);
 // Boxes for addresses, codes and keys are not prose; do not spell-check them.
