@@ -38,6 +38,34 @@ const blocked = [];
 }
 const isBlocked = (path) => blocked.some((rule) => path.startsWith(rule));
 
+
+// Meta descriptions read best at 50-160 characters; longer ones are cut by search engines mid-thought.
+const decode = (v) => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+const encode = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const MAX = 160;
+const shorten = (text) => {
+  if (text.length <= MAX) return text;
+  const head = text.slice(0, MAX - 1);
+  // Prefer the end of a sentence, then a clause, then a word, but never cut below half the budget.
+  for (const mark of [/[.!?](?=\s)/g, /[;:—–](?=\s)|,(?=\s)/g]) {
+    let at = -1;
+    for (const m of head.matchAll(mark)) at = m.index;
+    if (at >= 70) return /[.!?]/.test(head[at]) ? head.slice(0, at + 1) : `${head.slice(0, at).trimEnd()}.`;
+  }
+  return `${head.slice(0, head.lastIndexOf(' ')).replace(/[\s,;:—–-]+$/, '')}…`;
+};
+const lengthen = (text) => {
+  const faq = /^Every question about (.+), answered\.$/.exec(text);
+  if (faq) return `Every question about ${faq[1]}, answered in one place: read it before you download or contact support.`;
+  if (text === 'Privacy Policy for We Miller apps and services') return 'The privacy policy for We Miller apps and services.';
+  return text;
+};
+const fixDescription = (html) => html.replace(/(<meta\s+name="description"\s+content=")([^"]*)(")/i, (all, a, value, c) => {
+  const text = decode(value);
+  const next = text.length > MAX ? shorten(text) : text.length < 50 ? lengthen(text) : text;
+  return next === text ? all : `${a}${encode(next)}${c}`;
+});
+
 const pages = [];
 const walk = (dir, rel) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -69,6 +97,12 @@ for (const rel of pages.sort()) {
   // A share image must be an absolute address: scrapers do not resolve it against the page.
   for (const name of ['og:image', 'twitter:image']) {
     out = out.replace(meta(name), (tag) => tag.replace(/(content=["'])([^"']+)/i, (all, head, value) => (/^(https?:)?\/\//i.test(value) || value.startsWith('data:') ? all : `${head}${new URL(value, url).href}`)));
+  }
+  out = fixDescription(out);
+  // A preview card style: a large image when the page has one.
+  if (!/name=["']twitter:card["']/i.test(out) && /property=["']og:title["']/i.test(out)) {
+    const at = out.toLowerCase().indexOf('</head>');
+    if (at !== -1) out = `${out.slice(0, at)}<meta name="twitter:card" content="${/property=["']og:image["']/i.test(out) ? 'summary_large_image' : 'summary'}">\n${out.slice(at)}`;
   }
   if (out !== html) {
     changed.push(`${rel || '/'}/index.html`);
