@@ -1,8 +1,8 @@
 // The wording Porchlight itself puts on published sites. Everything else on a
 // page is the owner's own. Translations are generated into locales-site.js.
 
-import { createTranslator, matchLanguage } from './i18n.js?v=7011357fa5';
-import { SITE_LOCALES } from './locales-site.js?v=7011357fa5';
+import { createTranslator, matchLanguage } from './i18n.js?v=4d20358cc9';
+import { SITE_LOCALES } from './locales-site.js?v=4d20358cc9';
 
 export const SITE_STRINGS = [
   'Skip to content', 'Menu', 'Main', 'Main menu', 'Footer', 'More links', 'Announcement', 'Quick action',
@@ -12,7 +12,7 @@ export const SITE_STRINGS = [
   'Open photo {0}', 'Scrollable photos', 'Photo viewer', 'Close', 'Previous photo', 'Next photo',
   'Your name', 'Your email', 'Message', 'Leave empty', 'Send message', 'Get directions',
   'First name', 'Email address', 'Sign me up',
-  'Made with Porchlight', 'Photos from Pexels', 'Pause background video', 'Play background video', 'We can’t find that page', 'It may have moved. The home page is a good place to start.', 'Go to the home page', 'Page not found',
+  'Made with Porchlight', 'Photos from Pexels', 'Sort photos', 'My order', 'Captions A to Z', 'Reverse order', 'Shuffle', 'Pause background video', 'Play background video', 'We can’t find that page', 'It may have moved. The home page is a good place to start.', 'Go to the home page', 'Page not found',
   'This page is private', 'Enter the password to see it.', 'Password', 'Open page', 'This page needs JavaScript to unlock.', 'Opening…',
   'Already bought it? Unlock here', 'Open the unlock link you were sent, or enter your personal code.', 'Email you bought it with', 'Your code', 'Unlock', 'Unlocking…', 'Save your file', 'Save {0}', 'Unlocking needs JavaScript.',
   'The file could not be downloaded. Try again.', 'Unlocked. Save your file somewhere safe.', 'Now enter the email address you bought it with.', 'This only works over a secure (https) address.',

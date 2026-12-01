@@ -2,7 +2,7 @@
 // arrive as soon as you are online; the saved copy answers when you are not.
 
 // Filled in when the editor is exported to a host that keeps scripts for long.
-const VERSION = '7011357fa5';
+const VERSION = '4d20358cc9';
 const CACHE = `porchlight-editor-v1${VERSION && `-${VERSION}`}`;
 const current = (name) => (VERSION && /\.(m?js|css)$/.test(name) ? `${name}?v=${VERSION}` : name);
 
