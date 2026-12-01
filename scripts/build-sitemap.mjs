@@ -19,7 +19,8 @@ const ORIGIN = 'https://wemiller.com';
 const CHECK = process.argv.includes('--check');
 
 // Folders that hold no pages of their own, or whose pages are not for search.
-const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'assets', 'i18n', 'og', 'photos', 'scripts', 'dotfiles', 'contingency', 'edit', 'pay', 'content', 'docs', 'shell', 'profiles']);
+const SKIP_DIRS = new Set(['.git', '.github', 'node_modules', 'assets', 'i18n', 'og', 'photos', 'scripts', 'contingency', 'edit', 'pay', 'content', 'docs', 'shell', 'profiles']);
+// (Only the top level: apps/haven/docs/ is a real page.)
 // Blade builds its own sitemap (nine languages), which robots.txt names.
 const SEPARATE = new Set(['tools/blade']);
 
@@ -66,10 +67,19 @@ const fixDescription = (html) => html.replace(/(<meta\s+name="description"\s+con
   return next === text ? all : `${a}${encode(next)}${c}`;
 });
 
+// A preview card style: a large image when the page has one.
+const addCard = (out) => {
+  if (/name=["']twitter:card["']/i.test(out) || !/property=["']og:title["']/i.test(out)) return out;
+  const at = out.toLowerCase().indexOf('</head>');
+  return at === -1 ? out : `${out.slice(0, at)}<meta name="twitter:card" content="${/property=["']og:image["']/i.test(out) ? 'summary_large_image' : 'summary'}">\n${out.slice(at)}`;
+};
+
 const pages = [];
+const others = [];   // pages that are not a folder's index.html: tags are fixed, but they are not listed
 const walk = (dir, rel) => {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name.startsWith('_') || SKIP_DIRS.has(entry.name)) continue;
+    if (entry.isFile() && entry.name.endsWith('.html') && entry.name !== 'index.html' && rel) others.push(rel ? `${rel}/${entry.name}` : entry.name);
+    if (!entry.isDirectory() || entry.name.startsWith('.') || entry.name.startsWith('_') || (!rel && SKIP_DIRS.has(entry.name))) continue;
     const next = rel ? `${rel}/${entry.name}` : entry.name;
     if (SEPARATE.has(next)) continue;
     walk(join(dir, entry.name), next);
@@ -99,16 +109,20 @@ for (const rel of pages.sort()) {
     out = out.replace(meta(name), (tag) => tag.replace(/(content=["'])([^"']+)/i, (all, head, value) => (/^(https?:)?\/\//i.test(value) || value.startsWith('data:') ? all : `${head}${new URL(value, url).href}`)));
   }
   out = fixDescription(out);
-  // A preview card style: a large image when the page has one.
-  if (!/name=["']twitter:card["']/i.test(out) && /property=["']og:title["']/i.test(out)) {
-    const at = out.toLowerCase().indexOf('</head>');
-    if (at !== -1) out = `${out.slice(0, at)}<meta name="twitter:card" content="${/property=["']og:image["']/i.test(out) ? 'summary_large_image' : 'summary'}">\n${out.slice(at)}`;
-  }
+  out = addCard(out);
   if (out !== html) {
     changed.push(`${rel || '/'}/index.html`);
     if (!CHECK) writeFileSync(file, out);
   }
   if (!isBlocked(`/${rel ? `${rel}/` : ''}`)) urls.push(url);
+}
+
+for (const file of others) {
+  const path = join(root, file);
+  const html = readFileSync(path, 'utf8');
+  if (/<meta[^>]+name=["']robots["'][^>]*noindex/i.test(html) || /<meta[^>]+http-equiv=["']refresh["']/i.test(html)) continue;
+  const out = addCard(fixDescription(html));
+  if (out !== html) { changed.push(file); if (!CHECK) writeFileSync(path, out); }
 }
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${u}</loc></url>`).join('\n')}\n</urlset>\n`;
