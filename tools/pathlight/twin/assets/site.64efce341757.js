@@ -1,8 +1,8 @@
 (function () {
 function enhance(window, scope) {
   const { document } = window;
-  // Porchlight's own wording, in the site's language when one is set.
-  const say = (text, ...values) => (window.porchlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  // Pathlight's own wording, in the site's language when one is set.
+  const say = (text, ...values) => (window.pathlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
   const root = document.body;
   const calm = Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
   const all = (selector) => [...scope.querySelectorAll(selector)];
@@ -308,7 +308,7 @@ function enhance(window, scope) {
       const next = now() === 'dark' ? 'light' : 'dark';
       root.dataset.theme = next;
       try {
-        window.localStorage.setItem('porchlight-theme', next);
+        window.localStorage.setItem('pathlight-theme', next);
       } catch {
         // Private windows may refuse; it still changes for this visit.
       }
@@ -479,8 +479,8 @@ function enhance(window, scope) {
 }
 function initSite(window, enhanceScope = enhance) {
   const { document } = window;
-  // Porchlight's own wording, in the site's language when one is set.
-  const say = (text, ...values) => (window.porchlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  // Pathlight's own wording, in the site's language when one is set.
+  const say = (text, ...values) => (window.pathlightText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
   const root = document.body;
   enhanceScope(window, document);
 
@@ -673,7 +673,7 @@ function initCheer(window, config, matches, today = new Date()) {
   const { document } = window;
   const item = config.always ? config.items[0] : config.items.find((x) => matches(x, today));
   if (!item || document.body.classList.contains('no-cheer')) return () => {};
-  const key = `porchlight-cheer-${item.id}-${today.getFullYear()}`;
+  const key = `pathlight-cheer-${item.id}-${today.getFullYear()}`;
   const remember = config.remember !== false;
   try {
     if (remember && window.localStorage.getItem(key) === 'off') return () => {};

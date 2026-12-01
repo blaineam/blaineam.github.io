@@ -98,7 +98,7 @@ TOOLS = [
     ("/tools/ark/",   "ARK"),
     ("/tools/blade/", "Blade"),
     ("/tools/monkr/", "Monkr"),
-    ("/tools/porchlight/", "Porchlight"),
+    ("/tools/pathlight/", "Pathlight"),
     ("/tools/tom/",   "Tom"),
 ]
 TOOL_PAGES = [
@@ -106,7 +106,7 @@ TOOL_PAGES = [
     ("tools/ark/index.html",          "/tools/ark/"),
     ("tools/ark/features/index.html", None),
     ("tools/monkr/index.html",        "/tools/monkr/"),
-    ("tools/porchlight/index.html",   "/tools/porchlight/"),
+    ("tools/pathlight/index.html",   "/tools/pathlight/"),
     ("tools/tom/index.html",          "/tools/tom/"),
 ]
 

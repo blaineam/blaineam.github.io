@@ -51,11 +51,11 @@ MIRRORED = {"apps/haven", "apps/blip", "apps/glint", "apps/lathe", "apps/shepher
 # stamped here, even with --mirrored.
 # Haven's web client is a release's own files, unpacked at deploy time and compared byte for byte
 # with that release: never stamped (its code sits in a folder named after its bytes).
-# Porchlight's editor is plain ES modules that import each other by bare relative
+# Pathlight's editor is plain ES modules that import each other by bare relative
 # path; stamping only some URLs would load the same module twice.
 SELF_STAMPED = {"tools/tom/app", "tools/monkr/app", "apps/haven/app",
-                "tools/porchlight/studio", "tools/porchlight/engine",
-                "tools/porchlight/twin"}
+                "tools/pathlight/studio", "tools/pathlight/engine",
+                "tools/pathlight/twin"}
 
 # Folders of our own ES modules that import each other, and the page that loads each of them.
 MODULE_TREES = {"edit/js": "edit/index.html"}

@@ -105,13 +105,13 @@ jobs:
           ref: main
           persist-credentials: false
 
-      # Porchlight's editor (studio/ + engine/) is served at /tools/porchlight/studio/;
-      # the marketing page at /tools/porchlight/ is authored here.
-      - name: Mirror Porchlight
+      # Pathlight's editor (studio/ + engine/) is served at /tools/pathlight/studio/;
+      # the marketing page at /tools/pathlight/ is authored here.
+      - name: Mirror Pathlight
         uses: actions/checkout@v4
         with:
-          repository: blaineam/porchlight
-          path: .mirror/porchlight
+          repository: blaineam/pathlight
+          path: .mirror/pathlight
           ref: main
           persist-credentials: false
 
@@ -252,11 +252,11 @@ jobs:
           rsync -av --delete --exclude='*.test.mjs' .mirror/tom/lib/ tools/tom/app/lib/
           node .mirror/tom/scripts/stamp.mjs tools/tom/app "$(git -C .mirror/tom rev-parse --short=8 HEAD)"
 
-          # Porchlight: its own script replaces only studio/ and engine/, keeping
+          # Pathlight: its own script replaces only studio/ and engine/, keeping
           # the marketing page beside them.
-          node .mirror/porchlight/scripts/export-editor.mjs tools/porchlight
+          node .mirror/pathlight/scripts/export-editor.mjs tools/pathlight
           # Its documentation site, rebuilt from the guides and the program itself.
-          node .mirror/porchlight/scripts/docs.mjs --root .mirror/porchlight --out tools/porchlight/docs --base https://wemiller.com/tools/porchlight/docs/ --check
+          node .mirror/pathlight/scripts/docs.mjs --root .mirror/pathlight --out tools/pathlight/docs --base https://wemiller.com/tools/pathlight/docs/ --check
 
           # Monkr: the built shell only (~0.6 MB; scripts/build-portfolio.sh drops the media).
           # SvelteKit names its bundles by content hash, so cache-bust.py leaves it alone too.
@@ -305,11 +305,11 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/porchlight/studio tools/porchlight/engine tools/porchlight/docs tools/blade.lock tools/ark i18n/tools.ark.*.json
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/pathlight/studio tools/pathlight/engine tools/pathlight/docs tools/blade.lock tools/ark i18n/tools.ark.*.json
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
-            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + porchlight + blade → /tools [skip ci]"
+            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + pathlight + blade → /tools [skip ci]"
             # deploy-pages commits regenerated posters to main too; a run that lands while this one
             # is building would otherwise reject the push. Only generated files on both sides.
             git pull --rebase origin main

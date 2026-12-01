@@ -1,4 +1,4 @@
-// Porchlight marketing page: goal tabs, the rotating hero and the copy button.
+// Pathlight marketing page: goal tabs, the rotating hero and the copy button.
 // Everything works as plain content without this script.
 (function () {
   'use strict';

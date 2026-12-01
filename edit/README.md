@@ -140,7 +140,7 @@ be changed without a GitHub token that only the repository's owner can create.
   A quick fix shows the text now and after, changes the draft only, and is refused if the text
   has changed since it was checked. The résumé suggestions (`js/coach/resume.js`) are rules of
   thumb and run in the browser. The logic in `js/coach/` is adapted from
-  [Porchlight](https://github.com/blaineam/porchlight) (AGPL-3.0). Not checked: colour contrast,
+  [Pathlight](https://github.com/blaineam/pathlight) (AGPL-3.0). Not checked: colour contrast,
   keyboard and screen-reader use, real timings, translations, app pages. Tests:
   `node --test edit/test/coach.test.mjs` (some read the generated `index.html` and
   `resume/index.html`).

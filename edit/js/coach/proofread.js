@@ -1,5 +1,5 @@
-// A few slips the browser's spelling checker does not underline. Adapted from Porchlight
-// (engine/proofread.js, AGPL-3.0, github.com/blaineam/porchlight), with a fix for each.
+// A few slips the browser's spelling checker does not underline. Adapted from Pathlight
+// (engine/proofread.js, AGPL-3.0, github.com/blaineam/pathlight), with a fix for each.
 
 // Scripts written without spaces between words need different rules.
 const UNSPACED = /[぀-ヿ㐀-鿿가-힯฀-๿]/;

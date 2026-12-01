@@ -1,6 +1,6 @@
 // Scores for search, accessibility, speed and safety, with quick fixes. They are this editor's
-// own estimates, not Lighthouse results. Adapted from Porchlight (engine/audit.js and
-// engine/seo.js, AGPL-3.0, github.com/blaineam/porchlight) to what this site edits.
+// own estimates, not Lighthouse results. Adapted from Pathlight (engine/audit.js and
+// engine/seo.js, AGPL-3.0, github.com/blaineam/pathlight) to what this site edits.
 //
 // Two kinds of check, and every one says which it is:
 //   'draft'      read from content/*.json as edited here, unsent changes included
