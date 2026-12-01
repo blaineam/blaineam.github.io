@@ -1,11 +1,11 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=130a524619';
-import { cleanUrl } from '../../../engine/safe.js?v=130a524619';
-import { button, h } from '../dom.js?v=130a524619';
-import { renderFields } from '../forms.js?v=130a524619';
-import { advancedControls } from './extras.js?v=130a524619';
-import { setPath } from '../store.js?v=130a524619';
+import { describeLink } from '../../../engine/icons.js?v=2ee0971c41';
+import { cleanUrl } from '../../../engine/safe.js?v=2ee0971c41';
+import { button, h } from '../dom.js?v=2ee0971c41';
+import { renderFields } from '../forms.js?v=2ee0971c41';
+import { advancedControls } from './extras.js?v=2ee0971c41';
+import { setPath } from '../store.js?v=2ee0971c41';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -24,6 +24,8 @@ export const SETTINGS_GROUPS = [
     f('backLabel', 'text', 'Back arrow label (optional)', { placeholder: 'All my projects' }),
     f('backHref', 'link', 'Back arrow goes to'),
     f('sticky', 'toggle', 'Keep the header visible while scrolling'),
+    f('themeSwitch', 'toggle', 'Let visitors switch between light and dark'),
+    f('search', 'toggle', 'Add a search box for visitors'),
     f('ctaLabel', 'text', 'Header button text'),
     f('ctaHref', 'link', 'Header button goes to'),
   ]],

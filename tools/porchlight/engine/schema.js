@@ -1,8 +1,8 @@
-import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=130a524619';
+import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=2ee0971c41';
 // One description per section type. It drives defaults, clean-up of loaded
 // files, and the forms in the editor, so the three cannot drift apart.
 
-import { ICON_NAMES } from './icons.js?v=130a524619';
+import { ICON_NAMES } from './icons.js?v=2ee0971c41';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const text = (key, label, extra) => f(key, 'text', label, extra);
@@ -40,6 +40,7 @@ export const PAGE_MENU_FIELDS = [
   list('links', 'Menu links', 'link', [text('label', 'Words'), link('href', 'Goes to')], { max: 8 }),
   text('ctaLabel', 'Button text'),
   link('ctaHref', 'Button goes to'),
+  toggle('tools', 'Show the site’s search and light/dark switch', false),
   text('floatLabel', 'Floating button text (optional)'),
   link('floatHref', 'Floating button goes to'),
   text('footerText', 'Footer line on this page'),

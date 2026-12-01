@@ -1,11 +1,11 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=130a524619';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=130a524619';
-import { cleanUrl, slugify } from './safe.js?v=130a524619';
-import { cleanLayout } from './layouts.js?v=130a524619';
-import { cleanCheer } from './cheer.js?v=130a524619';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=130a524619';
+import { isHex, normalizeHex } from './color.js?v=2ee0971c41';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=2ee0971c41';
+import { cleanUrl, slugify } from './safe.js?v=2ee0971c41';
+import { cleanLayout } from './layouts.js?v=2ee0971c41';
+import { cleanCheer } from './cheer.js?v=2ee0971c41';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=2ee0971c41';
 
 export const SCHEMA_VERSION = 1;
 
@@ -111,6 +111,7 @@ export function cleanPageMenu(raw) {
     links: cleanLinks(m.links),
     ctaLabel: str(m.ctaLabel).slice(0, 80),
     ctaHref: str(m.ctaHref),
+    tools: m.tools === true,
     floatLabel: str(m.floatLabel).slice(0, 80),
     floatHref: str(m.floatHref),
     footerText: str(m.footerText).slice(0, 400),
@@ -283,6 +284,9 @@ export function normalizeSite(input) {
       // '' follows the theme.
       style: oneOf(header.style, ['', 'bar', 'pill', 'centered', 'clear', 'none'], ''),
       sticky: header.sticky !== false,
+      // Visitor tools: a light and dark switch, and a search box.
+      themeSwitch: header.themeSwitch === true,
+      search: header.search === true,
       ctaLabel: str(header.ctaLabel),
       ctaHref: str(header.ctaHref),
       backLabel: str(header.backLabel),

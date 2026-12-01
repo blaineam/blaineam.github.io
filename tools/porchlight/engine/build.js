@@ -2,16 +2,18 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=130a524619';
-import { buildCss, designFontFiles } from './css.js?v=130a524619';
-import { embedDocument } from './embed-frame.js?v=130a524619';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=130a524619';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=130a524619';
-import { runtimeScript } from './runtime.js?v=130a524619';
-import { siteDictionary, siteText } from './site-text.js?v=130a524619';
-import { cheerConfig } from './cheer.js?v=130a524619';
-import { esc } from './safe.js?v=130a524619';
-import { buildPalette, resolveDesign } from './theme.js?v=130a524619';
+import { bestInk, ensureContrast } from './color.js?v=2ee0971c41';
+import { buildCss, designFontFiles } from './css.js?v=2ee0971c41';
+import { embedDocument } from './embed-frame.js?v=2ee0971c41';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=2ee0971c41';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=2ee0971c41';
+import { runtimeScript } from './runtime.js?v=2ee0971c41';
+import { searchIndex } from './search.js?v=2ee0971c41';
+import { THEME_SCRIPT } from './runtime.js?v=2ee0971c41';
+import { siteDictionary, siteText } from './site-text.js?v=2ee0971c41';
+import { cheerConfig } from './cheer.js?v=2ee0971c41';
+import { esc } from './safe.js?v=2ee0971c41';
+import { buildPalette, resolveDesign } from './theme.js?v=2ee0971c41';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -83,6 +85,18 @@ export async function buildSite(input, { read, readFont = async () => null, base
   const cheer = cheerConfig(site.cheer, siteText(site.meta.language));
   const js = runtimeScript({ locks, strings: siteDictionary(site.meta.language), cheer });
   const jsPath = `assets/site.${await shortHash(js)}.js`;
+  // Search words and the early theme note are written only when asked for.
+  let searchPath = '';
+  if (site.header.search) {
+    const index = JSON.stringify(searchIndex(site));
+    searchPath = `assets/search.${await shortHash(index)}.json`;
+    files.set(searchPath, index);
+  }
+  let themePath = '';
+  if (site.header.themeSwitch) {
+    themePath = `assets/theme.${await shortHash(THEME_SCRIPT)}.js`;
+    files.set(themePath, THEME_SCRIPT);
+  }
   // Pages that share a style share a stylesheet.
   const sheets = new Map();
   for (const page of site.pages) {
@@ -113,6 +127,8 @@ export async function buildSite(input, { read, readFont = async () => null, base
     ...(extras.css && { customCssHref: prefix + extras.css }),
     ...(extras.js && { customJsHref: prefix + extras.js }),
     jsHref: prefix + jsPath,
+    ...(searchPath && { searchHref: prefix + searchPath }),
+    ...(themePath && { themeHref: prefix + themePath }),
     siteUrl: url,
   });
 
