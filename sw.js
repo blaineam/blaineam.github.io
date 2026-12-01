@@ -14,13 +14,13 @@
  *   home page (assets/site.js) fills and empties a separate cache, wm-media-v1, which is read here as a fallback.
  * - Nothing is sent anywhere: this only ever talks to this site.
  *
- * The three tools that ship their own service worker keep it; this one leaves their folders alone.
+ * Tools that ship their own service worker (Blade, Tom, Monkr, …) keep it; this one leaves their folders alone.
  */
 const VERSION = '90dc11ae080a';   // rewritten by scripts/build-offline.mjs
 const PAGES = 'wm-pages-v1', FILES = 'wm-files-v1';
 // Haven's web client (a linked, end-to-end encrypted device) is left alone too: it is always loaded
 // from the network exactly as its release published it, never saved or answered by this worker.
-const OWN_WORKER = ['/tools/tom/app/', '/tools/monkr/app/', '/apps/shepherd/demo/', '/apps/haven/app/'];
+const OWN_WORKER = ['/tools/blade/', '/tools/tom/app/', '/tools/monkr/app/', '/apps/shepherd/demo/', '/apps/haven/app/'];
 const NEVER = ['/edit/', '/pay/', '/out/', '/scripts/', '/sw.js'];
 const LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(self.location.hostname);
 

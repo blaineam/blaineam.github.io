@@ -16,3 +16,6 @@ out/
 
 # The contingency note and anything else that must not be public before its time.
 content/private/
+
+# Built from tools/blade.lock at deploy time (deploy-pages.yml).
+tools/blade/

@@ -207,6 +207,24 @@ jobs:
           grep -q 'src="r/[0-9a-f]\{12\}/app.js"' apps/haven/app/index.html || { echo "::error::$tag predates the versioned layout"; exit 1; }
           echo "- Haven web client: $tag at /apps/haven/app/" >> "$GITHUB_STEP_SUMMARY"
 
+      # Blade at /tools/blade/, built from the commit pinned in tools/blade.lock (set by
+      # mirror-app-docs.yml after that commit passed its tests) and committed nowhere. After every
+      # step that rewrites pages: Blade versions its own files and runs its own offline worker.
+      # If it cannot be built the deploy fails and the site already live stays up.
+      - name: Add Blade
+        run: |
+          set -euo pipefail
+          sha=$(tr -d '[:space:]' < tools/blade.lock)
+          echo "$sha" | grep -Eq '^[0-9a-f]{40}$'
+          src="$RUNNER_TEMP/blade"
+          git init -q "$src"
+          git -C "$src" fetch -q --depth 1 https://github.com/blaineam/Blade.git "$sha"
+          git -C "$src" checkout -q FETCH_HEAD
+          (cd "$src" && npm ci --no-audit --no-fund && npm run build)
+          rm -rf tools/blade && cp -R "$src/dist" tools/blade
+          test -f tools/blade/index.html -a -f tools/blade/sw.js
+          echo "- Blade: ${sha:0:8} at /tools/blade/" >> "$GITHUB_STEP_SUMMARY"
+
       # upload-pages-artifact tars the whole checkout minus .git/.github, so drop what the site
       # never serves (the poster generator's node_modules, ~17 MB).
       - name: Drop build-only files from the Pages payload

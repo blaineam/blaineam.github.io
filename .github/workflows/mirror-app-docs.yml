@@ -149,6 +149,29 @@ jobs:
           npm ci --no-audit --no-fund
           ./scripts/build-portfolio.sh
 
+      # Blade (wemiller.com/tools/blade/) is built from github.com/blaineam/Blade. Its output is
+      # thousands of generated pages, so none of it is committed here: this job tests and builds
+      # Blade's main, and if that passes records the commit in tools/blade.lock. deploy-pages builds
+      # exactly that commit into the Pages artifact. A broken Blade leaves the previous pin, and
+      # never holds up the other mirrors.
+      - name: Check out Blade
+        uses: actions/checkout@v4
+        with:
+          repository: blaineam/Blade
+          path: .mirror/blade
+          ref: main
+          persist-credentials: false
+
+      - name: Test Blade and pin the passing commit
+        continue-on-error: true
+        working-directory: .mirror/blade
+        run: |
+          set -euo pipefail
+          npm ci --no-audit --no-fund
+          npm test
+          NO_OG=1 npm run build
+          git rev-parse HEAD > "$GITHUB_WORKSPACE/tools/blade.lock"
+
       # rsync with --delete keeps the mirror exactly in sync: if the app
       # repo renames/drops a file in docs/, the portfolio loses it too.
       # Filter rules:
@@ -266,11 +289,11 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/porchlight/studio tools/porchlight/engine
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/porchlight/studio tools/porchlight/engine tools/blade.lock
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
-            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + porchlight → /tools [skip ci]"
+            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + porchlight + blade → /tools [skip ci]"
             # deploy-pages commits regenerated posters to main too; a run that lands while this one
             # is building would otherwise reject the push. Only generated files on both sides.
             git pull --rebase origin main

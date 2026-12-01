@@ -3,3 +3,4 @@ Allow: /
 Disallow: /slides
 Disallow: /privacy
 Disallow: /terms
+Sitemap: https://wemiller.com/tools/blade/sitemap.xml

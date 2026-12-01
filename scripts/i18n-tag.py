@@ -101,7 +101,7 @@ SKIP_EXACT = {s.lower() for s in [
     "iCloud Keychain", "App Store", "Shortcuts", "App Intents", "QuickLook",
     "Face ID", "Touch ID",
     # extra site-specific proper nouns
-    "Blaine Miller", "Aperion", "Asteroic", "Monkr", "GitHub", "LinkedIn",
+    "Blaine Miller", "Aperion", "Asteroic", "Blade", "Monkr", "GitHub", "LinkedIn",
     "iOS", "iPadOS", "macOS", "watchOS", "visionOS", "Apple", "Swift",
     "SwiftUI", "MOA", "MIL", "TestFlight", "✨ Ari Helper",
     # the /tools/ crew and the platforms named there

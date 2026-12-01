@@ -96,6 +96,7 @@ def build_block(self_slug: str, up: str = "../") -> str:
 # /tools/: (page, the tool it belongs to — left out of its own footer).
 TOOLS = [
     ("/tools/ark/",   "ARK"),
+    ("/tools/blade/", "Blade"),
     ("/tools/monkr/", "Monkr"),
     ("/tools/porchlight/", "Porchlight"),
     ("/tools/tom/",   "Tom"),
