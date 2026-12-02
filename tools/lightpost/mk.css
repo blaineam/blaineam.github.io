@@ -97,6 +97,10 @@
 .mk-feature p { margin: 0; color: var(--tl-body); font-size: .96rem; line-height: 1.55; }
 
 /* ---- the look wall ---- */
+.mk-compare { display: grid; gap: 2rem; align-items: center; }
+@media (min-width: 960px) { .mk-compare { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 3.5rem; } }
+.mk-compare .mk-window { display: block; }
+.mk-compare .mk-window img { width: 100%; height: auto; display: block; }
 .mk-look { display: grid; gap: 2rem; align-items: center; }
 @media (min-width: 960px) { .mk-look { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 3.5rem; } }
 .mk-look ul { list-style: none; padding: 0; margin: 1.4rem 0 0; display: grid; gap: .7rem; }
