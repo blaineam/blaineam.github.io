@@ -380,7 +380,7 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/lightpost/studio tools/lightpost/engine tools/lightpost/docs tools/blade.lock tools/ark i18n/tools.ark.*.json tools/shoutfetti i18n/tools.shoutfetti*.json tools/snapeye
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/lightpost/studio tools/lightpost/engine tools/lightpost/docs tools/lightpost/index.html tools/blade.lock tools/ark i18n/tools.ark.*.json tools/shoutfetti i18n/tools.shoutfetti*.json tools/snapeye
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
