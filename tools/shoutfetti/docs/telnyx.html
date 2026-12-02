@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send through Telnyx · Shoutfetti docs</title>
+<meta name="description" content="A texting service that usually costs less per text than Twilio. Same US registration, set up in Shoutfetti with an API key.">
+<meta property="og:title" content="Send through Telnyx · Shoutfetti docs">
+<meta property="og:description" content="A texting service that usually costs less per text than Twilio. Same US registration, set up in Shoutfetti with an API key.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/telnyx.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/telnyx.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.e84ed42749.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li><li><a href="telnyx.html" aria-current="page"><span class="num">19</span>Send through Telnyx</a></li><li><a href="send-from-iphone.html"><span class="num">18</span>Send from your own iPhone</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="facebook-instagram.html"><span class="num">20</span>Post to Facebook and Instagram directly</a></li><li><a href="x.html"><span class="num">21</span>Post to X directly</a></li><li><a href="youtube.html"><span class="num">22</span>Post to YouTube directly</a></li><li><a href="repeating-sends.html"><span class="num">17</span>Repeating sends</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="send-through-telnyx">Send through Telnyx</h1>
+<p><strong>Telnyx</strong> is a texting service like Twilio. It usually charges a little less for each text, and costs about the same for the number each month. The US registration is the same: a business must be registered before it can text customers.</p>
+<aside class="callout callout--note"><p><strong>Not tried with a real Telnyx account.</strong> Shoutfetti's side is tested against a stand-in built from Telnyx's documentation. Telnyx's screens and prices change, so if one differs from what is written here, trust the screen, and tell us.</p></aside>
+<h2 id="is-this-right-for-you">Is this right for you?<a class="anchor" href="#is-this-right-for-you" aria-label="Link to this section">#</a></h2>
+<p>Choose Telnyx if you want a texting service, as with <a href="register-twilio.html">Twilio</a>, and a lower price per text matters. At a small list's volume, most of the cost is fixed (the number and registration fees), so the saving may be small. Check Telnyx's current price list before deciding.</p>
+<p>Choose <a href="send-from-iphone.html">your own iPhone</a> instead if you have only a few hundred customers and want texts from your real number.</p>
+<h2 id="what-is-different-from-twilio">What is different from Twilio<a class="anchor" href="#what-is-different-from-twilio" aria-label="Link to this section">#</a></h2>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Telnyx</th><th scope="col">Twilio</th></tr></thead><tbody><tr><td>Sending</td><td>Through its API, with an API key</td><td>Through its API, with an account SID and token</td></tr><tr><td>Replies</td><td>Sent to a webhook address you set in Telnyx</td><td>Same, set for you by Shoutfetti</td></tr><tr><td>Checking a message is genuine</td><td>A signed message, checked with Telnyx's public key</td><td>A signed message, checked with your token</td></tr><tr><td>Catching a STOP missed while this computer was off</td><td>Cannot look back. Telnyx blocks anyone who texted STOP and sends the message again later</td><td>Looks back through recent messages</td></tr><tr><td>Sending while this computer is off (Worker)</td><td>Not available</td><td>Available</td></tr><tr><td>Works while this computer is off</td><td>Replies wait in your Cloudflare Worker, if you use one</td><td>Same</td></tr></tbody></table></div>
+<p>The missed-STOP row matters. With Twilio, Shoutfetti can read back recent messages when it starts, so a STOP that arrived while the computer was off is never missed. Telnyx has no such list, so Shoutfetti depends on two things: <strong>Telnyx itself refuses to send to anyone who texted STOP</strong>, and it <strong>retries a message that it could not deliver</strong>. Keep your computer, or your Cloudflare Worker, on during campaigns.</p>
+<h2 id="step-1-make-an-account-and-buy-a-number">Step 1: Make an account and buy a number<a class="anchor" href="#step-1-make-an-account-and-buy-a-number" aria-label="Link to this section">#</a></h2>
+<ol><li>Sign up at Telnyx and finish their identity checks.</li><li>In the portal, search for and <strong>buy a number</strong> with texting. A local number needs a <a href="register-twilio.html#step-3-make-a-twilio-account-and-buy-a-number">10DLC registration</a>; a toll-free number needs toll-free verification instead.</li><li>Create a <strong>messaging profile</strong> and attach your number to it.</li></ol>
+<h2 id="step-2-register-your-business">Step 2: Register your business<a class="anchor" href="#step-2-register-your-business" aria-label="Link to this section">#</a></h2>
+<p>Texting customers needs a registered brand and campaign, as with Twilio. Run <code>npm run twilio-answers</code> to print a sheet of answers. Telnyx's forms ask for the same things (business details, what you send, how people opt in, and sample messages), so you can copy from it. The review takes days, so start early. Do not switch texting on until it is approved.</p>
+<h2 id="step-3-get-two-things-from-telnyx">Step 3: Get two things from Telnyx<a class="anchor" href="#step-3-get-two-things-from-telnyx" aria-label="Link to this section">#</a></h2>
+<p>In the Telnyx portal:</p>
+<ol><li>Create an <strong>API key</strong>. It starts with <code>KEY</code>. Copy it now: Telnyx shows it once.</li><li>Find your account's <strong>public key</strong>. It is 44 characters and is for checking that messages really come from Telnyx.</li></ol>
+<h2 id="step-4-connect-it-in-shoutfetti">Step 4: Connect it in Shoutfetti<a class="anchor" href="#step-4-connect-it-in-shoutfetti" aria-label="Link to this section">#</a></h2>
+<ol><li>Open <strong>Inbox</strong>, then <strong>Texting setup</strong>. Under <strong>How do texts get sent?</strong> choose <strong>Through Telnyx</strong>.</li><li>Under <strong>Telnyx account</strong>, enter the <strong>API key</strong>, your <strong>Telnyx phone number</strong>, and the <strong>public key</strong>, then press <strong>Save Telnyx details</strong>.</li><li>Press <strong>Test connection</strong>. It checks the key and that the number is on your account.</li></ol>
+<p>The key is stored encrypted and never shown again.</p>
+<h2 id="step-5-tell-telnyx-where-to-send-replies">Step 5: Tell Telnyx where to send replies<a class="anchor" href="#step-5-tell-telnyx-where-to-send-replies" aria-label="Link to this section">#</a></h2>
+<p>Shoutfetti shows an address ending in <code>/hooks/telnyx</code>. In the Telnyx portal, open your messaging profile and set its <strong>webhook URL</strong> to that address, with <strong>API version 2</strong>. Telnyx now sends it every reply, and a report on every text you send.</p>
+<p>If you use a Cloudflare Worker for your public pages, update it first by running <code>npm run setup</code>, so it passes Telnyx's messages on. Shoutfetti warns you if the Worker is too old.</p>
+<h2 id="step-6-stop-and-help">Step 6: STOP and HELP<a class="anchor" href="#step-6-stop-and-help" aria-label="Link to this section">#</a></h2>
+<p>Telnyx can answer STOP and HELP itself. Under <strong>Texting setup</strong>, <strong>Who answers STOP and HELP?</strong> should say <strong>Telnyx (usual)</strong>. If you turned Telnyx's own replies off, choose <strong>Shoutfetti</strong>, so people always get one answer, not none or two.</p>
+<h2 id="step-7-switch-texting-on">Step 7: Switch texting on<a class="anchor" href="#step-7-switch-texting-on" aria-label="Link to this section">#</a></h2>
+<p>Tick the box saying Telnyx has approved your campaign and press <strong>Switch real texting on</strong>. Send the first message to <strong>only yourself and one friend</strong>.</p>
+<h2 id="if-something-does-not-work">If something does not work<a class="anchor" href="#if-something-does-not-work" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>&quot;That number is not on this Telnyx account.&quot;</strong> The number is typed differently, or belongs to another Telnyx account. Copy it from the portal.</li><li><strong>Test connection says 401 or 403.</strong> The API key is wrong, or was made for another account. Make a new one.</li><li><strong>Replies do not appear.</strong> Check the webhook address in your messaging profile, that it uses API version 2, and that the public key was pasted whole. A reply that is not signed by that key is refused.</li><li><strong>A text shows &quot;undelivered&quot;.</strong> Telnyx and the phone company said it could not be delivered. The reason shows next to it, with Telnyx's error code.</li><li><strong>The message was refused because the person texted STOP.</strong> Shoutfetti adds them to your stop list, and never texts them again.</li></ul>
+<p>See also: <a href="rules.html">Rules</a>, <a href="keeping-it-safe.html">Keeping it safe</a>, <a href="troubleshooting.html">Troubleshooting</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/19-telnyx.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="register-twilio.html" rel="prev"><small>Previous</small><span>Register for texting with Twilio</span></a><a class="pager__next" href="send-from-iphone.html" rel="next"><small>Next</small><span>Send from your own iPhone</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#is-this-right-for-you">Is this right for you?</a></li><li class="toc__2"><a href="#what-is-different-from-twilio">What is different from Twilio</a></li><li class="toc__2"><a href="#step-1-make-an-account-and-buy-a-number">Step 1: Make an account and buy a number</a></li><li class="toc__2"><a href="#step-2-register-your-business">Step 2: Register your business</a></li><li class="toc__2"><a href="#step-3-get-two-things-from-telnyx">Step 3: Get two things from Telnyx</a></li><li class="toc__2"><a href="#step-4-connect-it-in-shoutfetti">Step 4: Connect it in Shoutfetti</a></li><li class="toc__2"><a href="#step-5-tell-telnyx-where-to-send-replies">Step 5: Tell Telnyx where to send replies</a></li><li class="toc__2"><a href="#step-6-stop-and-help">Step 6: STOP and HELP</a></li><li class="toc__2"><a href="#step-7-switch-texting-on">Step 7: Switch texting on</a></li><li class="toc__2"><a href="#if-something-does-not-work">If something does not work</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.cc0dc4a1ef.js?v=60515c42" defer></script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post to X directly · Shoutfetti docs</title>
+<meta name="description" content="Connect your X account straight to X with a developer app of your own. X bills each post to that account, so know the cost first.">
+<meta property="og:title" content="Post to X directly · Shoutfetti docs">
+<meta property="og:description" content="Connect your X account straight to X with a developer app of your own. X bills each post to that account, so know the cost first.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/x.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/x.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.e84ed42749.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li><li><a href="telnyx.html"><span class="num">19</span>Send through Telnyx</a></li><li><a href="send-from-iphone.html"><span class="num">18</span>Send from your own iPhone</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="facebook-instagram.html"><span class="num">20</span>Post to Facebook and Instagram directly</a></li><li><a href="x.html" aria-current="page"><span class="num">21</span>Post to X directly</a></li><li><a href="youtube.html"><span class="num">22</span>Post to YouTube directly</a></li><li><a href="repeating-sends.html"><span class="num">17</span>Repeating sends</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="post-to-x-directly">Post to X directly</h1>
+<p>You can post to <strong>X</strong> without SmartPost. Shoutfetti talks to X itself, using an X developer app that you make once.</p>
+<aside class="callout callout--note"><p><strong>It is not free.</strong> X closed its free plan in February 2026. It now charges each post to your developer account, from credit you buy in advance. As this was written: <strong>about 1.5 cents for a post, and about 20 cents for a post that contains a link.</strong> A link made shorter does not count for less. Check X's own price page before you decide, because it changes. For most small businesses it comes to a few dollars a month, but a post with a link every day would be around $6.</p></aside>
+<aside class="callout callout--note"><p><strong>Not tried with a real X app.</strong> Shoutfetti's side is tested against a stand-in built from X's documentation. X changes its screens and rules often. If a screen differs from what is written here, trust the screen, and tell us.</p></aside>
+<h2 id="is-this-right-for-you">Is this right for you?<a class="anchor" href="#is-this-right-for-you" aria-label="Link to this section">#</a></h2>
+<p>Choose this if you post to X and would rather pay X a few cents than pay for SmartPost's plan that includes X. Keep <a href="social-and-calendar.html">SmartPost</a> if you also use it for other networks: you can use both. A post can mix direct accounts (X, Facebook, Instagram), but not direct accounts with SmartPost accounts.</p>
+<h2 id="what-it-can-and-cannot-do">What it can and cannot do<a class="anchor" href="#what-it-can-and-cannot-do" aria-label="Link to this section">#</a></h2>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col"></th><th scope="col">Direct to X</th></tr></thead><tbody><tr><td>Words</td><td>up to 280 characters. X may allow more on an account that has longer posts</td></tr><tr><td>Pictures</td><td>up to 4, 5 MB each</td></tr><tr><td>GIF or video</td><td>one, as the only attachment. A GIF up to 15 MB. A video up to 512 MB, about 2 minutes 20 seconds unless your account allows longer</td></tr><tr><td>Scheduling</td><td><strong>X cannot hold a post for later.</strong> Shoutfetti posts at the time, so it <strong>must be running</strong> then</td></tr></tbody></table></div>
+<h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
+<ul><li>An X account to post from.</li><li>A free <strong>X developer</strong> account, with <strong>credit</strong> added. Credit is paid in advance, and posts are taken from it.</li></ul>
+<h2 id="step-1-make-an-x-app">Step 1: Make an X app<a class="anchor" href="#step-1-make-an-x-app" aria-label="Link to this section">#</a></h2>
+<ol><li>Go to <strong>developer.x.com</strong> and sign in with the X account you want to post from. Accept the developer terms, and add a small amount of credit.</li><li>Create a <strong>Project</strong> and an <strong>App</strong> inside it.</li><li>Open the app's <strong>User authentication settings</strong> and set them up:
+<ul><li><strong>App permissions:</strong> Read and write.</li><li><strong>Type of App:</strong> the one for a web app, automated app or bot (a <em>confidential client</em>).</li><li><strong>Callback URI:</strong> the address Shoutfetti shows under <strong>Social, then Connection, then X, directly</strong>. It ends in <code>/api/social/x/callback</code> and must match exactly.</li><li><strong>Website URL:</strong> your sign-up page, or your own website.</li></ul></li><li>Open <strong>Keys and tokens</strong>. Under <strong>OAuth 2.0 Client ID and Client Secret</strong>, copy both. The secret is shown once.</li></ol>
+<h2 id="step-2-tell-shoutfetti-about-the-app">Step 2: Tell Shoutfetti about the app<a class="anchor" href="#step-2-tell-shoutfetti-about-the-app" aria-label="Link to this section">#</a></h2>
+<p>In Shoutfetti, open <strong>Social</strong>, then <strong>Connection</strong>. Under <strong>X, directly</strong>, enter the <strong>X client ID</strong> and <strong>X client secret</strong> and press <strong>Save app details</strong>. The secret is stored encrypted and never shown again.</p>
+<h2 id="step-3-log-in-with-x">Step 3: Log in with X<a class="anchor" href="#step-3-log-in-with-x" aria-label="Link to this section">#</a></h2>
+<p>Press <strong>Log in with X</strong>. X asks to let your app post for you. Allow it. You come back to Shoutfetti, and <strong>@your_name</strong> appears under <strong>Your accounts</strong>, marked <strong>direct</strong>.</p>
+<h2 id="step-4-post">Step 4: Post<a class="anchor" href="#step-4-post" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>New post</strong>, pick your X account, write the words, add a picture or video if you like, choose a time, and <strong>Review and schedule</strong>. The preview tells you the cost of the post.</p>
+<p><strong>Switch posting on</strong> under <strong>Social, then Connection</strong> when you are ready.</p>
+<h2 id="what-to-expect">What to expect<a class="anchor" href="#what-to-expect" aria-label="Link to this section">#</a></h2>
+<ul><li>Shoutfetti posts at the time, and <strong>keep it running</strong> until then. If the time passed while Shoutfetti was off, the post is <strong>not made late</strong>: it shows as failed with the reason, so an old offer never goes out.</li><li>Each post is asked for <strong>once</strong>. If X does not answer clearly, Shoutfetti does not ask again, because a second request would post it twice and bill you twice. The post shows as failed with &quot;it may or may not have been posted&quot;, and you check on X.</li><li>Shoutfetti keeps your login fresh by itself. X's logins last two hours and are renewed each time before a post.</li></ul>
+<h2 id="if-something-does-not-work">If something does not work<a class="anchor" href="#if-something-does-not-work" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>&quot;X says the developer account has no credit left.&quot;</strong> Add credit in the X developer portal. Then schedule the post again.</li><li><strong>&quot;X no longer accepts this sign-in.&quot;</strong> Someone removed the app from the X account, or the app's keys were reset. Press <strong>Connect again with X</strong>.</li><li><strong>The login page says the callback does not match.</strong> The Callback URI in the X app must be exactly the one Shoutfetti shows, including <code>https://</code> and no trailing slash.</li><li><strong>&quot;X answered 403.&quot;</strong> The app needs <strong>Read and write</strong> permission. Fix it in the X app, then press <strong>Connect again with X</strong>.</li><li><strong>A video failed.</strong> Use an MP4 under 512 MB, and a length your X account allows.</li></ul>
+<h2 id="keeping-it-safe">Keeping it safe<a class="anchor" href="#keeping-it-safe" aria-label="Link to this section">#</a></h2>
+<ul><li>The client secret and your login are stored encrypted on this computer, and never shown again. <strong>Disconnect</strong> removes them.</li><li>Shoutfetti only posts what you approved, and never repeats a post it cannot be sure about.</li><li>You can also remove the app in X at any time, under <strong>Settings, then Security and account access, then Apps and sessions</strong>.</li></ul>
+<p>See also: <a href="social-and-calendar.html">Social posts and the calendar</a>, <a href="facebook-instagram.html">Facebook and Instagram directly</a>, <a href="keeping-it-safe.html">Keeping it safe</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/21-x.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="facebook-instagram.html" rel="prev"><small>Previous</small><span>Post to Facebook and Instagram directly</span></a><a class="pager__next" href="youtube.html" rel="next"><small>Next</small><span>Post to YouTube directly</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#is-this-right-for-you">Is this right for you?</a></li><li class="toc__2"><a href="#what-it-can-and-cannot-do">What it can and cannot do</a></li><li class="toc__2"><a href="#what-you-need">What you need</a></li><li class="toc__2"><a href="#step-1-make-an-x-app">Step 1: Make an X app</a></li><li class="toc__2"><a href="#step-2-tell-shoutfetti-about-the-app">Step 2: Tell Shoutfetti about the app</a></li><li class="toc__2"><a href="#step-3-log-in-with-x">Step 3: Log in with X</a></li><li class="toc__2"><a href="#step-4-post">Step 4: Post</a></li><li class="toc__2"><a href="#what-to-expect">What to expect</a></li><li class="toc__2"><a href="#if-something-does-not-work">If something does not work</a></li><li class="toc__2"><a href="#keeping-it-safe">Keeping it safe</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.cc0dc4a1ef.js?v=60515c42" defer></script>
+</body>
+</html>
