@@ -55,7 +55,7 @@ jobs:
         # hands that missing version straight to semver and dies with
         # `Invalid Version:`, so every deploy since #34 has failed before
         # reaching the build. sharp 0.35.5 itself wants node >=20.9.
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "24"
           cache: "npm"
