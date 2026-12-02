@@ -1,6 +1,11 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## Store submission script hardening
+
+- `ms-submit.mjs` reads the package and the upload zip through one open file (no check-then-read gap)
+  and only uploads to an https Azure blob address. No change for the Helper itself.
+
 ## The Mac Helper is notarized
 
 - The two Mac programs (Apple silicon and Intel) are signed with a Developer ID certificate
