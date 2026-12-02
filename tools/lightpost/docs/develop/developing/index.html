@@ -11,9 +11,8 @@
 <meta property="og:description" content="Run, test and change Lightpost itself.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
 <body data-root="../../" data-search="../../assets/search.02f4dbd45f14.json">
 <a class="skip" href="#main">Skip to the page</a>
@@ -51,6 +50,7 @@
 <span class="k">gh</span> secret set ASC_API_ISSUER_ID <span class="n">--repo</span> OWNER/REPO</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
 <p>The Windows program is signed by <a href="https://signpath.org" rel="noopener">SignPath</a> (free for open source) once the project is approved. To turn it on: apply with the answers in <code>.signpath/APPLICATION.md</code>; in SignPath create the project <code>lightpost-helper</code>, paste <code>.signpath/artifact-configuration.xml</code> as its artifact configuration (slug <code>default</code>), create the signing policy <code>release-signing</code> with the pipeline policy in <code>.signpath/policy.yml</code>, and link the GitHub repository as the trusted build system. Then add the repository secret <code>SIGNPATH_API_TOKEN</code> and the repository variable <code>SIGNPATH_ORGANIZATION_ID</code>. Until both exist the workflow releases the Windows program unsigned and says so.</p>
 <p>The Windows program is also packed as a Microsoft Store package (<code>helper-msix/</code>, artifact <code>Helper-msix</code> of each run). It is unsigned, since the Store signs what it publishes, and it takes its identity from the repository variables <code>LIGHTPOST_MSIX_NAME</code>, <code>LIGHTPOST_MSIX_PUBLISHER</code>, <code>LIGHTPOST_MSIX_PUBLISHER_DISPLAY</code> and <code>LIGHTPOST_MSIX_DISPLAY_NAME</code> (Partner Center, Product identity). Reserve the app name there first, set the variables, run the workflow on the release tag, and upload the artifact in a new submission.</p>
+<p>The release workflow can also send the Store package to Microsoft. Set the repository variable <code>STORE_SUBMIT</code> to <code>draft</code> (prepare the submission, then press Submit in Partner Center) or <code>commit</code> (send it to certification), and add the Partner Center API secrets <code>STORE_TENANT_ID</code>, <code>STORE_SELLER_ID</code>, <code>STORE_CLIENT_ID</code> and <code>STORE_CLIENT_SECRET</code> (the Microsoft Entra app you use with the <code>msstore</code> tool; <code>msstore info</code> shows the ids on a configured Mac). Leave the variable unset to do nothing. The very first submission of an app needs its Partner Center pages (Properties, Pricing, Age ratings) filled by hand once; later submissions copy them from the last published one. Run it by hand with <code>node helper-msix/store/ms-submit.mjs &lt;package.msix&gt; [--commit]</code>.</p>
 <p>The fallback is to notarize by hand on a Mac after an unsigned release, which replaces the Mac programs and the checksums on it:</p>
 <figure class="code" data-lang="bash"><pre><code>SIGN_IDENTITY=&lt;certificate hash&gt; scripts/notarize-helper.sh helper-v0.2.0</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
 <h2 id="layout">Layout<a class="anchor" href="#layout" aria-label="Link to this heading">#</a></h2>
@@ -79,6 +79,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>
