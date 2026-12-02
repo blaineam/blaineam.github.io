@@ -1,12 +1,12 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=10be6cb92e';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=10be6cb92e';
-import { cleanUrl, slugify } from './safe.js?v=10be6cb92e';
-import { cleanLayout } from './layouts.js?v=10be6cb92e';
-import { cleanCheer } from './cheer.js?v=10be6cb92e';
-import { isSiteLanguage } from './languages.js?v=10be6cb92e';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=10be6cb92e';
+import { isHex, normalizeHex } from './color.js?v=cd3fc04fd7';
+import { MENU_FIELDS, SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=cd3fc04fd7';
+import { cleanUrl, slugify } from './safe.js?v=cd3fc04fd7';
+import { cleanLayout } from './layouts.js?v=cd3fc04fd7';
+import { cleanCheer } from './cheer.js?v=cd3fc04fd7';
+import { isSiteLanguage } from './languages.js?v=cd3fc04fd7';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=cd3fc04fd7';
 
 export const SCHEMA_VERSION = 1;
 
@@ -317,6 +317,7 @@ export function normalizeSite(input) {
       backLabel: str(header.backLabel),
       backHref: str(header.backHref),
     },
+    menu: cleanFields(MENU_FIELDS, s.menu),
     banner: { text: str(banner.text), href: str(banner.href) },
     cheer: cleanCheer(s.cheer),
     actionBar: { text: str(obj(s.actionBar).text), label: str(obj(s.actionBar).label), href: str(obj(s.actionBar).href) },
@@ -369,7 +370,7 @@ export function usedMediaIds(site) {
       Object.values(value).forEach(visit);
     }
   };
-  visit({ meta: site.meta, brand: site.brand, pages: site.pages, links: [site.header, site.footer, site.actionBar, site.banner] });
+  visit({ meta: site.meta, brand: site.brand, pages: site.pages, links: [site.header, site.footer, site.actionBar, site.banner], menu: site.menu });
   // Sealed pages cannot be searched, so they list their media openly.
   for (const page of site.pages) for (const id of page.protected?.media ?? []) if (Object.hasOwn(site.media, id)) used.add(id);
   return used;

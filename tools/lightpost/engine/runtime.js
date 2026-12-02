@@ -3,8 +3,8 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=10be6cb92e';
-import { createUnlocker } from './lock.js?v=10be6cb92e';
+import { cheerMatches, initCheer } from './cheer.js?v=cd3fc04fd7';
+import { createUnlocker } from './lock.js?v=cd3fc04fd7';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -603,6 +603,23 @@ export function initSite(window, enhanceScope = enhance) {
     box.replaceChildren(frame);
     frame.focus();
   });
+
+  // Mega menus: one open at a time, closed by Escape, a tap outside or choosing a link.
+  const panels = Array.from(document.querySelectorAll('.nav .mega'));
+  if (panels.length) {
+    const closeAll = (except) => { for (const p of panels) if (p !== except) p.open = false; };
+    for (const p of panels) p.addEventListener('toggle', () => { if (p.open) closeAll(p); });
+    document.addEventListener('keydown', (event) => {
+      const open = panels.find((p) => p.open);
+      if (event.key === 'Escape' && open) {
+        open.open = false;
+        open.querySelector('summary').focus();
+      }
+    });
+    document.addEventListener('click', (event) => {
+      for (const p of panels) if (p.open && (!p.contains(event.target) || event.target.closest('a'))) p.open = false;
+    });
+  }
 
   // Close the phone menu with Escape or a tap outside.
   const menu = document.querySelector('.menu-toggle');

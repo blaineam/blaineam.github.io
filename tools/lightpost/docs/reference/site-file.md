@@ -18,6 +18,7 @@ A Lightpost site is one file, `content/site.json`, and the pictures in `content/
   "languageAuto": "ask" (what to do when a visitor's device asks for another language you offer: "ask" shows a small notice, "switch" goes there on a first visit, "off"),
   "drafts": { "es": ["<key>"] } (translations that are machine drafts nobody has reviewed),
   "translations": { "es": { "<section id>.heading": "text", "<section id>.items.0.title": "text", "page.<page id>.title": "text", "site.footer.text": "text" } },
+  "menu":   { "items": [] } (the main menu: plain links, dropdowns and mega menus; see Main menu below; empty means your pages),
   "banner": { "text", "href" },
   "actionBar": { "text", "label", "href" },
   "commerce": { "currency" (like "USD") },

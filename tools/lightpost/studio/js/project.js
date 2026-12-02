@@ -1,13 +1,13 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite } from '../../engine/build.js?v=10be6cb92e';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=10be6cb92e';
-import { unlocker } from '../../engine/lock.js?v=10be6cb92e';
-import { sealSite } from '../../engine/private.js?v=10be6cb92e';
-import { createZip, readZip } from '../../engine/zip.js?v=10be6cb92e';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=10be6cb92e';
-import { EDIT_PAGE } from '../../engine/editpage.js?v=10be6cb92e';
+import { buildSite } from '../../engine/build.js?v=cd3fc04fd7';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=cd3fc04fd7';
+import { unlocker } from '../../engine/lock.js?v=cd3fc04fd7';
+import { sealSite } from '../../engine/private.js?v=cd3fc04fd7';
+import { createZip, readZip } from '../../engine/zip.js?v=cd3fc04fd7';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=cd3fc04fd7';
+import { EDIT_PAGE } from '../../engine/editpage.js?v=cd3fc04fd7';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';

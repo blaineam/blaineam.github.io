@@ -70,7 +70,13 @@ you rely on them.
 Works with a domain from any company (GoDaddy, Namecheap, Squarespace, Porkbun,
 Cloudflare and so on). It is a small program you run once on your own computer.
 It only talks to GitHub and to public DNS, with a key you paste for that one
-run, and saves nothing.
+run, and saves nothing. It shows itself in your browser's language (Chinese,
+Japanese, German, French, Spanish, Korean, Portuguese or Italian) and in English
+for any other.
+
+The Helper is useful after setup too. **Open the editor** runs the full editor on your own
+computer, and **Build and publish from a folder** builds a folder of files (for example one an
+assistant wrote for you), shows it to you, and publishes it to your repository once you confirm.
 
 1. Download the file for your system from the Lightpost
    [releases page](https://github.com/blaineam/lightpost/releases) (names start
@@ -97,9 +103,9 @@ Cloudflare's domain buying is still in beta and sells only some endings
 (.com, .org, .dev and others; not every country ending). If a name is not offered,
 buy it anywhere and use the second choice.
 
-The program is not signed with a paid certificate, so the first time your
-computer may warn you. On Windows choose **More info** then **Run anyway**. On a
-Mac, open **System Settings → Privacy & Security** and press **Open Anyway**.
+The Mac programs are signed and notarized by Apple, so they open without a warning.
+The Windows and Linux programs are not signed with a paid certificate, so on Windows
+your computer may warn you the first time: choose **More info** then **Run anyway**.
 The checksum file on the releases page lets you confirm the download.
 
 After that, edit your website from anywhere at `https://your-domain/edit/`.

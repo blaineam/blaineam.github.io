@@ -1,16 +1,16 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=10be6cb92e';
-import { checkoutInfo } from './commerce.js?v=10be6cb92e';
-import { parseAudio, parseVideo } from './embeds.js?v=10be6cb92e';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=10be6cb92e';
-import { cleanUrl } from './safe.js?v=10be6cb92e';
-import { SECTIONS } from './schema.js?v=10be6cb92e';
-import { languageName } from './languages.js?v=10be6cb92e';
-import { translationStatus } from './translate.js?v=10be6cb92e';
-import { findSecrets } from './secrets.js?v=10be6cb92e';
-import { buildPalette, resolveDesign } from './theme.js?v=10be6cb92e';
+import { contrast } from './color.js?v=cd3fc04fd7';
+import { checkoutInfo } from './commerce.js?v=cd3fc04fd7';
+import { parseAudio, parseVideo } from './embeds.js?v=cd3fc04fd7';
+import { MEDIA_PATH, usedMediaIds } from './model.js?v=cd3fc04fd7';
+import { cleanUrl } from './safe.js?v=cd3fc04fd7';
+import { SECTIONS } from './schema.js?v=cd3fc04fd7';
+import { languageName } from './languages.js?v=cd3fc04fd7';
+import { translationStatus } from './translate.js?v=cd3fc04fd7';
+import { findSecrets } from './secrets.js?v=cd3fc04fd7';
+import { buildPalette, resolveDesign } from './theme.js?v=cd3fc04fd7';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */
@@ -77,6 +77,12 @@ export function checkSite(site, { sizes = new Map() } = {}) {
   };
 
   checkLink(site.header.ctaHref, {}, 'Header button');
+  site.menu.items.forEach((x) => {
+    checkLink(x.panel === 'none' ? x.href : '', {}, `Menu “${x.label}”`);
+    checkLink(x.panel === 'mega' ? x.featureHref : '', {}, `Menu “${x.label}” featured button`);
+    for (const g of x.groups) for (const l of g.links) checkLink(x.panel === 'none' ? '' : l.href, {}, `Menu “${x.label}” → ${l.label || 'link'}`);
+    if (x.panel !== 'none' && !x.groups.some((g) => g.links.some((l) => l.label && l.href))) add('warning', `Menu “${x.label}” opens a panel but has no links in it.`);
+  });
   checkLink(site.banner.href, {}, 'Announcement bar');
   site.social.forEach((s, i) => checkLink(s.url, {}, `Social link ${i + 1}`));
 

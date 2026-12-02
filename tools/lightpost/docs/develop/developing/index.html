@@ -11,11 +11,10 @@
 <meta property="og:description" content="Run, test and change Lightpost itself.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.f64c563b9442.json">
+<body data-root="../../" data-search="../../assets/search.02f4dbd45f14.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -41,6 +40,16 @@
 <span class="k">node</span> scripts/build-locales.mjs      # rebuild language files after editing translations/
 <span class="k">node</span> scripts/extract-strings.mjs    # list every translatable string
 <span class="k">node</span> scripts/docs.mjs <span class="n">--check</span>       # build the documentation site into docs-site/ and fail on a broken link</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
+<h2 id="releasing-the-helper">Releasing the Helper<a class="anchor" href="#releasing-the-helper" aria-label="Link to this heading">#</a></h2>
+<p>Push a tag like <code>helper-v0.2.0</code>. The <code>Build Helper</code> workflow builds the five programs, signs and notarizes the two Mac ones on a Mac runner, and creates the release. Signing needs these repository secrets (Settings, Secrets and variables, Actions); without them the Mac programs are released unsigned and the run says so:</p>
+<ul><li><code>MACOS_CERTIFICATE</code>: your &quot;Developer ID Application&quot; certificate with its private key, exported from Keychain Access as a <code>.p12</code>, then base64 encoded.</li><li><code>MACOS_CERTIFICATE_PASSWORD</code>: the password you gave that export.</li><li><code>ASC_API_KEY_P8</code>: the contents of an App Store Connect API key file (<code>AuthKey_XXXX.p8</code>).</li><li><code>ASC_API_KEY_ID</code> and <code>ASC_API_ISSUER_ID</code>: that key's id and your issuer id.</li></ul>
+<figure class="code" data-lang="bash"><pre><code>base64 <span class="n">-i</span> DeveloperID.p12 | gh secret set MACOS_CERTIFICATE <span class="n">--repo</span> OWNER/REPO
+<span class="k">gh</span> secret set MACOS_CERTIFICATE_PASSWORD <span class="n">--repo</span> OWNER/REPO
+<span class="k">gh</span> secret set ASC_API_KEY_P8 <span class="n">--repo</span> OWNER/REPO &lt; AuthKey_XXXX.p8
+<span class="k">gh</span> secret set ASC_API_KEY_ID <span class="n">--repo</span> OWNER/REPO
+<span class="k">gh</span> secret set ASC_API_ISSUER_ID <span class="n">--repo</span> OWNER/REPO</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
+<p>The fallback is to notarize by hand on a Mac after an unsigned release, which replaces the Mac programs and the checksums on it:</p>
+<figure class="code" data-lang="bash"><pre><code>SIGN_IDENTITY=&lt;certificate hash&gt; scripts/notarize-helper.sh helper-v0.2.0</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
 <h2 id="layout">Layout<a class="anchor" href="#layout" aria-label="Link to this heading">#</a></h2>
 <div class="table"><table><thead><tr><th>Path</th><th>Contents</th></tr></thead><tbody><tr><td><code>engine/</code></td><td>Content model and schema, themes and contrast, renderer, styles, visitor script, build, SEO, audit, QR, PDF, ZIP, encryption</td></tr><tr><td><code>studio/js/</code></td><td>Editor: store and history, project/persistence, GitHub client, preview, forms, panels</td></tr><tr><td><code>translations/</code></td><td>Source translations keyed by English text</td></tr><tr><td><code>tests/unit</code>, <code>tests/dom</code></td><td><code>node:test</code> (jsdom for the editor)</td></tr><tr><td><code>tests/e2e</code></td><td>Playwright with axe-core</td></tr></tbody></table></div>
 <h2 id="rules-that-must-not-regress">Rules that must not regress<a class="anchor" href="#rules-that-must-not-regress" aria-label="Link to this heading">#</a></h2>
@@ -55,7 +64,7 @@
       <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="../../help/changelog/"><small>Previous</small><span>Changelog</span></a><span></span></nav>
     </footer>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#commands">Commands</a></li><li class="toc__2"><a href="#layout">Layout</a></li><li class="toc__2"><a href="#rules-that-must-not-regress">Rules that must not regress</a></li><li class="toc__2"><a href="#adding-interface-text">Adding interface text</a></li><li class="toc__2"><a href="#test-notes">Test notes</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#commands">Commands</a></li><li class="toc__2"><a href="#releasing-the-helper">Releasing the Helper</a></li><li class="toc__2"><a href="#layout">Layout</a></li><li class="toc__2"><a href="#rules-that-must-not-regress">Rules that must not regress</a></li><li class="toc__2"><a href="#adding-interface-text">Adding interface text</a></li><li class="toc__2"><a href="#test-notes">Test notes</a></li></ul></aside>
 </div>
 <footer class="site-foot"><p>Lightpost is free and open source (AGPL-3.0). <a href="https://github.com/blaineam/lightpost" rel="noopener">Source</a> · <a href="../../llms.txt">For AI assistants</a></p></footer>
 <dialog class="finder" data-finder aria-label="Search the documentation">
@@ -67,6 +76,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>

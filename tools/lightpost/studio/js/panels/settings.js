@@ -1,12 +1,13 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=10be6cb92e';
-import { cleanUrl } from '../../../engine/safe.js?v=10be6cb92e';
-import { button, h } from '../dom.js?v=10be6cb92e';
-import { renderFields } from '../forms.js?v=10be6cb92e';
-import { advancedControls } from './extras.js?v=10be6cb92e';
-import { languageControls } from './languages.js?v=10be6cb92e';
-import { setPath } from '../store.js?v=10be6cb92e';
+import { describeLink } from '../../../engine/icons.js?v=cd3fc04fd7';
+import { MENU_FIELDS } from '../../../engine/schema.js?v=cd3fc04fd7';
+import { cleanUrl } from '../../../engine/safe.js?v=cd3fc04fd7';
+import { button, h } from '../dom.js?v=cd3fc04fd7';
+import { renderFields } from '../forms.js?v=cd3fc04fd7';
+import { advancedControls } from './extras.js?v=cd3fc04fd7';
+import { languageControls } from './languages.js?v=cd3fc04fd7';
+import { setPath } from '../store.js?v=cd3fc04fd7';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -31,6 +32,7 @@ export const SETTINGS_GROUPS = [
     f('ctaLabel', 'text', 'Header button text'),
     f('ctaHref', 'link', 'Header button goes to'),
   ]],
+  ['Main menu', 'menu', MENU_FIELDS],
   ['Announcement bar', 'banner', [
     f('text', 'text', 'Announcement', { placeholder: 'Closed for the holidays until January 2' }),
     f('href', 'link', 'Announcement links to (optional)'),

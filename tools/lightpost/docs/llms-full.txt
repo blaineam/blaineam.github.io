@@ -463,7 +463,13 @@ you rely on them.
 Works with a domain from any company (GoDaddy, Namecheap, Squarespace, Porkbun,
 Cloudflare and so on). It is a small program you run once on your own computer.
 It only talks to GitHub and to public DNS, with a key you paste for that one
-run, and saves nothing.
+run, and saves nothing. It shows itself in your browser's language (Chinese,
+Japanese, German, French, Spanish, Korean, Portuguese or Italian) and in English
+for any other.
+
+The Helper is useful after setup too. **Open the editor** runs the full editor on your own
+computer, and **Build and publish from a folder** builds a folder of files (for example one an
+assistant wrote for you), shows it to you, and publishes it to your repository once you confirm.
 
 1. Download the file for your system from the Lightpost
    [releases page](https://github.com/blaineam/lightpost/releases) (names start
@@ -490,9 +496,9 @@ Cloudflare's domain buying is still in beta and sells only some endings
 (.com, .org, .dev and others; not every country ending). If a name is not offered,
 buy it anywhere and use the second choice.
 
-The program is not signed with a paid certificate, so the first time your
-computer may warn you. On Windows choose **More info** then **Run anyway**. On a
-Mac, open **System Settings → Privacy & Security** and press **Open Anyway**.
+The Mac programs are signed and notarized by Apple, so they open without a warning.
+The Windows and Linux programs are not signed with a paid certificate, so on Windows
+your computer may warn you the first time: choose **More info** then **Run anyway**.
 The checksum file on the releases page lets you confirm the download.
 
 After that, edit your website from anywhere at `https://your-domain/edit/`.
@@ -542,6 +548,20 @@ the rest of your site. **This page’s own menu and footer** gives it a name,
 icon, links, a button and a footer of its own. Visitors still get a way back to
 your home page. Password pages can have their own style but not their own menu,
 because a menu could not be kept secret.
+
+## A menu with dropdowns and mega menus
+
+By default the top of your site lists your pages. To arrange it yourself, open **Settings**, then **Main menu**, and add an entry for each thing you want in the menu (up to eight).
+
+Each entry is one of three kinds:
+
+- **A plain link** goes straight to a page or website.
+- **A simple dropdown list** opens a short list of links.
+- **A mega menu** opens a wide panel of columns. Give each column a heading and up to twelve links, each with a few words under it if you like. Add a featured picture, a few words and a button on the side to promote something.
+
+Links can go to pages of your site or to any other website. Use the arrows to move entries, columns and links; the order you see is the order visitors see. For a mega menu you can also choose whether it is as wide as its columns or the whole width of the page, and whether it lines up with the left, the centre or the right.
+
+On a phone the same menu becomes a list that opens section by section. The footer shows the same links without the panels. Remove every entry to go back to the automatic list of pages. A page with its own menu (see above) keeps using that.
 
 ## Finer touches
 
@@ -1456,6 +1476,7 @@ A Lightpost site is one file, `content/site.json`, and the pictures in `content/
   "languageAuto": "ask" (what to do when a visitor's device asks for another language you offer: "ask" shows a small notice, "switch" goes there on a first visit, "off"),
   "drafts": { "es": ["<key>"] } (translations that are machine drafts nobody has reviewed),
   "translations": { "es": { "<section id>.heading": "text", "<section id>.items.0.title": "text", "page.<page id>.title": "text", "site.footer.text": "text" } },
+  "menu":   { "items": [] } (the main menu: plain links, dropdowns and mega menus; see Main menu below; empty means your pages),
   "banner": { "text", "href" },
   "actionBar": { "text", "label", "href" },
   "commerce": { "currency" (like "USD") },
@@ -4197,6 +4218,47 @@ Source: https://wemiller.com/tools/lightpost/docs/help/glossary/
 
 Source: https://wemiller.com/tools/lightpost/docs/help/changelog/
 
+## The Mac Helper is notarized
+
+- The two Mac programs (Apple silicon and Intel) are signed with a Developer ID certificate
+  and notarized by Apple, so they open without a warning. `scripts/notarize-helper.sh` does it
+  for a release; the checksums are regenerated to match.
+
+## The Helper also edits and builds your site
+
+- **Open the editor** from the Helper: the full Lightpost editor runs on your computer with a
+  live preview, tied to your own GitHub repository. It keeps its own address, so it can
+  remember your settings like your website's own editor does.
+- **Build and publish from a folder**: point the Helper at a folder that holds `content/`
+  (for example one written by an assistant). It builds the site to look at, lists anything worth
+  fixing, and publishes it to your repository as one commit; GitHub then builds the website.
+  Publishing replaces what is online, so it asks you to confirm first.
+- The editor and the folder preview are separate websites on separate addresses, so nothing
+  they run can reach the Helper page or its key. The new words are translated like the rest.
+
+## The Helper speaks your language
+
+- The Lightpost Helper's page, its progress messages, its errors and the DNS steps it shows
+  now appear in the language of your browser: Chinese (Simplified), Japanese, German, French,
+  Spanish, Korean, Brazilian Portuguese and Italian. Anything else stays in English.
+- The same translation check that covers the editor now covers the Helper, so no new Helper
+  words can ship untranslated.
+
+## Mega menus and a menu you arrange
+
+- **Settings, Main menu** replaces the automatic list of pages in the header with entries you
+  arrange. Each entry is a plain link, a simple dropdown, or a **mega menu**: a wide panel of
+  columns (each with a heading, and links with a few words under them) and an optional featured
+  picture with a button.
+- Links go to pages of your site or to any other website. Move entries, columns and links with
+  the arrows; choose whether a mega menu is as wide as its columns or the whole width, and
+  whether it lines up left, centred or right.
+- Works without scripts (tap or keyboard), closes with Escape or a tap outside, opens one at a
+  time, and becomes an accordion in the phone menu. The footer lists the same links without
+  the panels. Leave it empty to keep the automatic page list. A page's own menu still wins.
+- Words in the menu are translated with the rest of the site; the checker flags broken menu
+  links and empty panels. The editor's new labels are translated into all eight languages.
+
 ## Put my website online (guided, no server of ours)
 
 - The Publish tab now has **Put my website online**. After connecting, one press turns on
@@ -4411,6 +4473,29 @@ npm run test:e2e                    # real browsers: accessibility, layout, secu
 node scripts/build-locales.mjs      # rebuild language files after editing translations/
 node scripts/extract-strings.mjs    # list every translatable string
 node scripts/docs.mjs --check       # build the documentation site into docs-site/ and fail on a broken link
+```
+
+## Releasing the Helper
+
+Push a tag like `helper-v0.2.0`. The `Build Helper` workflow builds the five programs, signs and notarizes the two Mac ones on a Mac runner, and creates the release. Signing needs these repository secrets (Settings, Secrets and variables, Actions); without them the Mac programs are released unsigned and the run says so:
+
+- `MACOS_CERTIFICATE`: your "Developer ID Application" certificate with its private key, exported from Keychain Access as a `.p12`, then base64 encoded.
+- `MACOS_CERTIFICATE_PASSWORD`: the password you gave that export.
+- `ASC_API_KEY_P8`: the contents of an App Store Connect API key file (`AuthKey_XXXX.p8`).
+- `ASC_API_KEY_ID` and `ASC_API_ISSUER_ID`: that key's id and your issuer id.
+
+```bash
+base64 -i DeveloperID.p12 | gh secret set MACOS_CERTIFICATE --repo OWNER/REPO
+gh secret set MACOS_CERTIFICATE_PASSWORD --repo OWNER/REPO
+gh secret set ASC_API_KEY_P8 --repo OWNER/REPO < AuthKey_XXXX.p8
+gh secret set ASC_API_KEY_ID --repo OWNER/REPO
+gh secret set ASC_API_ISSUER_ID --repo OWNER/REPO
+```
+
+The fallback is to notarize by hand on a Mac after an unsigned release, which replaces the Mac programs and the checksums on it:
+
+```bash
+SIGN_IDENTITY=<certificate hash> scripts/notarize-helper.sh helper-v0.2.0
 ```
 
 ## Layout

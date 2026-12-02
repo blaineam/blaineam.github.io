@@ -1,6 +1,47 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## The Mac Helper is notarized
+
+- The two Mac programs (Apple silicon and Intel) are signed with a Developer ID certificate
+  and notarized by Apple, so they open without a warning. `scripts/notarize-helper.sh` does it
+  for a release; the checksums are regenerated to match.
+
+## The Helper also edits and builds your site
+
+- **Open the editor** from the Helper: the full Lightpost editor runs on your computer with a
+  live preview, tied to your own GitHub repository. It keeps its own address, so it can
+  remember your settings like your website's own editor does.
+- **Build and publish from a folder**: point the Helper at a folder that holds `content/`
+  (for example one written by an assistant). It builds the site to look at, lists anything worth
+  fixing, and publishes it to your repository as one commit; GitHub then builds the website.
+  Publishing replaces what is online, so it asks you to confirm first.
+- The editor and the folder preview are separate websites on separate addresses, so nothing
+  they run can reach the Helper page or its key. The new words are translated like the rest.
+
+## The Helper speaks your language
+
+- The Lightpost Helper's page, its progress messages, its errors and the DNS steps it shows
+  now appear in the language of your browser: Chinese (Simplified), Japanese, German, French,
+  Spanish, Korean, Brazilian Portuguese and Italian. Anything else stays in English.
+- The same translation check that covers the editor now covers the Helper, so no new Helper
+  words can ship untranslated.
+
+## Mega menus and a menu you arrange
+
+- **Settings, Main menu** replaces the automatic list of pages in the header with entries you
+  arrange. Each entry is a plain link, a simple dropdown, or a **mega menu**: a wide panel of
+  columns (each with a heading, and links with a few words under them) and an optional featured
+  picture with a button.
+- Links go to pages of your site or to any other website. Move entries, columns and links with
+  the arrows; choose whether a mega menu is as wide as its columns or the whole width, and
+  whether it lines up left, centred or right.
+- Works without scripts (tap or keyboard), closes with Escape or a tap outside, opens one at a
+  time, and becomes an accordion in the phone menu. The footer lists the same links without
+  the panels. Leave it empty to keep the automatic page list. A page's own menu still wins.
+- Words in the menu are translated with the rest of the site; the checker flags broken menu
+  links and empty panels. The editor's new labels are translated into all eight languages.
+
 ## Put my website online (guided, no server of ours)
 
 - The Publish tab now has **Put my website online**. After connecting, one press turns on
