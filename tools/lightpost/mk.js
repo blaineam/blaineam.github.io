@@ -63,4 +63,26 @@
       }, function () {});
     });
   }
+
+  // The Helper: offer the right download first. Mac chips cannot be told apart, so both stay.
+  var dl = document.getElementById('mk-dl');
+  if (dl) {
+    var ua = navigator.userAgent || '';
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    var touch = navigator.maxTouchPoints > 1;
+    var os = null;
+    if (/Android|iPhone|iPad|iPod/i.test(ua) || (/Mac/i.test(plat) && touch)) os = 'phone';
+    else if (/Win/i.test(plat) || /Windows/i.test(ua)) os = 'win';
+    else if (/Mac/i.test(plat) || /Mac OS X/i.test(ua)) os = 'mac';
+    else if (/Linux|X11|CrOS/i.test(plat + ua)) os = 'linux';
+    if (os === 'phone') {
+      dl.classList.add('is-phone');
+      document.getElementById('mk-dl-phone').hidden = false;
+    } else if (os) {
+      var first = dl.querySelector('li[data-os="' + os + '"]');
+      if (first) { first.classList.add('is-first'); dl.classList.add('is-detected'); }
+      // Linux on ARM: the ARM file goes first.
+      if (os === 'linux' && /aarch64|arm/i.test(plat + ua)) { var l = first.querySelectorAll('a'); if (l[1]) first.insertBefore(l[1], l[0]); }
+    }
+  }
 })();
