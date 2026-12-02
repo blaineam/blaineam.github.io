@@ -16,7 +16,7 @@
 <script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
 <link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
 </head>
-<body data-root="" data-search="assets/search.05620a3d4f.js">
+<body data-root="" data-search="assets/search.df222d6673.js">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top" role="banner">
   <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -64,11 +64,11 @@ npm run setup</code></pre><button type="button" class="copy" data-copy aria-labe
 <p>More detail is in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLOUDFLARE.md" rel="noopener">Public pages on Cloudflare Workers</a>.</p>
 <p>Next: <a href="register-twilio.html">Register for texting with Twilio</a>.</p>
 <h2 id="send-while-this-computer-is-off">Send while this computer is off<a class="anchor" href="#send-while-this-computer-is-off" aria-label="Link to this section">#</a></h2>
-<p>Optional, and for texts only for now. Once you approve a send, the Worker can send it on schedule, so your computer can sleep. You still write and approve on the computer.</p>
-<ol><li>Run <code>npm run setup</code> once to update your Worker. It adds a once-a-minute timer.</li><li>In Shoutfetti, open <strong>Inbox</strong>, then <strong>Texting setup</strong>, then <strong>Send while this computer is off</strong>.</li><li>Tick <strong>Let the Cloudflare Worker send my approved texts</strong> and press <strong>Save settings</strong>. The page says <strong>Ready</strong> when it is set.</li></ol>
+<p>Optional, for texts and for email. Once you approve a send, the Worker can send it on schedule, so your computer can sleep. You still write and approve on the computer.</p>
+<ol><li>Run <code>npm run setup</code> once to update your Worker. It adds a once-a-minute timer.</li><li>In Shoutfetti, open <strong>Inbox</strong>, then <strong>Texting setup</strong> (for texts) or <strong>Email setup</strong> (for email), then find <strong>Send while this computer is off</strong>.</li><li>Tick <strong>Let the Cloudflare Worker send my approved texts</strong> (or <strong>email</strong>) and press <strong>Save settings</strong>. The page says <strong>Ready</strong> when it is set. You can switch texts and email on separately.</li></ol>
 <p>From then on, <strong>Check and send</strong> says <em>It will be sent from Cloudflare, so this computer may go to sleep</em>. History shows <strong>From Cloudflare</strong> next to those sends.</p>
-<p><strong>What the Worker keeps.</strong> Your Twilio sign-in and only the people in each approved batch, both sealed, and it clears each message as soon as it is sent. It does not get your contact list. <strong>STOP still works at once</strong>, even with the computer off.</p>
-<p><strong>Honest limits.</strong> On Cloudflare's free plan it sends about 10 to 15 texts a minute. A send that gets no clear answer from Twilio pauses and is never repeated for you. Anyone who controls your Cloudflare account could read what is waiting. More in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLOUDFLARE.md#sending-while-your-computer-is-off" rel="noopener">Cloudflare Worker notes</a>. Email still sends from your computer.</p>
+<p><strong>What the Worker keeps.</strong> Your Twilio sign-in (or your mail server's) and only the people in each approved batch, both sealed, and it clears each message as soon as it is sent. It does not get your contact list. <strong>STOP still works at once</strong>, even with the computer off. For email, the unsubscribe link in a waiting message works at once too.</p>
+<p><strong>Honest limits.</strong> On Cloudflare's free plan it sends about 10 to 15 messages a minute. A send that gets no clear answer pauses and is never repeated for you. Email needs a mail server on port 587 or 465 (Cloudflare does not allow port 25). Bounce and spam reports, and unsubscribes sent by replying, wait for your computer to be on. Anyone who controls your Cloudflare account could read what is waiting. More in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLOUDFLARE.md#sending-while-your-computer-is-off" rel="noopener">Cloudflare Worker notes</a>.</p>
     </article>
     <footer class="doc__foot">
       <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/03-public-pages-cloudflare.md" rel="noopener">View this page on GitHub</a></p>
