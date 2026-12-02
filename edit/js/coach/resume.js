@@ -1,7 +1,7 @@
 // Résumé coaching for content/resume.json. It runs on this device, nothing is sent anywhere,
 // and every suggestion can be ignored. The rules follow widely taught practice: lead with
-// action, show results, stay brief and skimmable. Adapted from Pathlight
-// (engine/resume-coach.js, AGPL-3.0, github.com/blaineam/pathlight).
+// action, show results, stay brief and skimmable. Adapted from Lightpost
+// (engine/resume-coach.js, AGPL-3.0, github.com/blaineam/lightpost).
 
 const ACTION_VERBS = new Set('achieved accelerated administered advised analyzed analysed architected automated built championed coached collaborated completed composed conducted consolidated coordinated created cut delivered deployed designed developed devised directed doubled drove earned eliminated engineered established evaluated executed expanded facilitated founded generated grew guided halved headed identified implemented improved increased initiated installed integrated introduced invented launched led maintained managed mentored migrated modernized modernised negotiated operated optimized optimised orchestrated organized organised oversaw owned partnered performed pioneered planned prepared presented prioritized prioritised produced programmed published raised rebuilt reduced redesigned refactored reorganized reorganised repaired replaced researched resolved restored revamped saved scaled secured served shipped simplified sold solved spearheaded standardized standardised started streamlined strengthened supervised supported taught tested trained transformed tripled unified upgraded won wrote'.split(' '));
 

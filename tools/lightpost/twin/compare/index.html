@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Side by side</title>
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<header>
+<h1>Side by side</h1>
+<label>Page <select id="page"><option value="home">Home</option><option value="es">Enter Space</option></select></label>
+<label><input type="checkbox" id="together" checked> Scroll together</label>
+<label>Show as <select id="size"><option value="1280">Computer</option><option value="390">Phone</option></select></label>
+</header>
+<main>
+<figure><figcaption><b>Original</b>, coded by hand <a id="link-a" target="_blank" rel="noopener">Open</a></figcaption><div class="box"><iframe id="a" title="Original"></iframe></div></figure>
+<figure><figcaption><b>Copy</b>, made with Lightpost <a id="link-b" target="_blank" rel="noopener">Open</a></figcaption><div class="box"><iframe id="b" title="Lightpost copy"></iframe></div></figure>
+</main>
+</body>
+</html>
