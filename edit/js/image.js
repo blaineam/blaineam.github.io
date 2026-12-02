@@ -1,8 +1,8 @@
 // Turns a picked image into a web-sized file with no metadata, entirely in the browser.
 // Drawing onto a canvas and re-encoding drops EXIF, GPS and every other embedded tag; the
 // fields worth keeping (capture date, camera, exposure) are read first by exif.js.
-import { readExif } from './exif.js?v=47461dc0';
-import { drawWatermark } from './watermark.js?v=47461dc0';
+import { readExif } from './exif.js?v=70d05982';
+import { drawWatermark } from './watermark.js?v=70d05982';
 
 export const MAX_SIDE = 2400;   // the repo's photographs are at most 2400 px on the long side
 export const WEBP_QUALITY = 0.82;

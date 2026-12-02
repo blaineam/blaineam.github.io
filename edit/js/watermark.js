@@ -12,7 +12,7 @@
 // The PNG is looked for in two places: a file chosen on this device (kept in this browser's
 // IndexedDB), then edit/watermark.png (the owner's signature, 1105 px wide; at 2400 px it is
 // drawn 540 px wide, so it is always scaled down).
-import { blobs } from './db.js?v=47461dc0';
+import { blobs } from './db.js?v=70d05982';
 
 export const PLACE = { width: 0.225, right: 0.0092, bottom: 0.0058, opacity: 0.82 };
 const KEY = 'device:watermark';

@@ -1,6 +1,6 @@
 // Reads the published pages from this site's own address (the editor's Content-Security-Policy
 // allows nothing else) and weighs what a phone downloads to show the first screen of each.
-import { pageFacts } from './page.js?v=47461dc0';
+import { pageFacts } from './page.js?v=70d05982';
 
 export const PAGES = [{ name: 'Home page', path: '' }, { name: 'Résumé page', path: 'resume/' }];
 
