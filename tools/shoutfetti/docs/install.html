@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Install · Shoutfetti docs</title>
+<meta name="description" content="Install Shoutfetti with one line in Terminal, then answer a few questions.">
+<meta property="og:title" content="Install · Shoutfetti docs">
+<meta property="og:description" content="Install Shoutfetti with one line in Terminal, then answer a few questions.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/install.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/install.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html" aria-current="page"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="install">Install</h1>
+<p>You will paste one line into Terminal. Setup then asks a few questions and does the rest. It never uses <code>sudo</code> and never texts, emails or posts anything.</p>
+<aside class="callout callout--note"><p><strong>How well this is tested.</strong> The app is tested on macOS. Setup's questions and commands are tested against a pretend computer, and its &quot;this computer only&quot; choice has been run for real. Setup has never created a real Cloudflare tunnel or deployed a real Worker. Those steps follow Cloudflare's own instructions.</p></aside>
+<h2 id="before-you-start">Before you start<a class="anchor" href="#before-you-start" aria-label="Link to this section">#</a></h2>
+<p>Do these on the Mac that will run Shoutfetti.</p>
+<ol><li>Turn on <strong>FileVault</strong> (System Settings, then Privacy and Security). Your customers' details are stored on this computer, and FileVault protects them.</li><li>Set the Mac to <strong>never sleep while plugged in</strong> (System Settings, under Energy or Battery). Keep it plugged in.</li><li>Know that a closed laptop lid normally means sleep. Leave the lid open, or use a desktop Mac.</li></ol>
+<p>If your Mac restarts after a power cut or an update, it waits at the sign-in screen. Shoutfetti starts when you sign in, not before.</p>
+<h2 id="install-it">Install it<a class="anchor" href="#install-it" aria-label="Link to this section">#</a></h2>
+<ol><li>Open <strong>Terminal</strong>. Press Command and Space, type <code>Terminal</code>, press Return.</li><li>Copy this line, paste it into Terminal, and press Return:
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>curl -fsSL https://raw.githubusercontent.com/blaineam/Shoutfetti/main/install.sh | sh</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure></li></ol>
+<ol><li>Wait. It will:
+<ul><li>get <a href="glossary.html#nodejs">Node.js</a> if you do not have it, checking it against Node's published checksums;</li><li>download Shoutfetti into a folder called <code>Shoutfetti</code> in your home folder;</li><li>install its parts;</li><li>start the setup questions.</li></ul></li><li>Answer the questions. See the next section.</li><li>When setup finishes, your browser opens with the setup code already filled in. Follow the screen to create your <a href="glossary.html#passkey">passkey</a>.</li><li>Save your <a href="keeping-it-safe.html#recovery-codes">recovery codes</a> and your <a href="keeping-it-safe.html#the-backup-key">backup key</a>.</li></ol>
+<p>To update later, run the same line again. If you want to read the installer first, it is <a href="https://github.com/blaineam/Shoutfetti/blob/main/install.sh" rel="noopener">install.sh on GitHub</a>.</p>
+<h2 id="the-setup-questions">The setup questions<a class="anchor" href="#the-setup-questions" aria-label="Link to this section">#</a></h2>
+<p>Setup works through four groups of questions. The first one decides the rest.</p>
+<ol><li><strong>How will you use it?</strong> Type 1, 2 or 3.
+<ul><li><strong>1</strong> Try it on this computer only. Only you can open it.</li><li><strong>2</strong> Use it for real, with the public pages on Cloudflare Workers. Recommended. Go on to <a href="public-pages-cloudflare.html">Public pages on Cloudflare</a>.</li><li><strong>3</strong> Use it for real, with your own web address, through a Cloudflare Tunnel. You need a <a href="glossary.html#domain-name">domain name</a> that already uses Cloudflare.</li></ul></li><li>For choice 2 or 3, setup connects to Cloudflare. It opens your browser to sign in the first time.</li><li>It saves your choice and builds the app.</li><li>On a Mac, it offers to run Shoutfetti in the background, starting whenever you sign in. Say yes. Then you never need a Terminal window open.</li><li>It checks the address and opens your browser.</li></ol>
+<aside class="callout callout--warn"><p><strong>Careful.</strong> Pick the address you will keep. Your passkeys belong to the address you open Shoutfetti at. If the address changes, your passkeys stop working and you need a recovery code to get back in.</p></aside>
+<p>With choice 3, setup never replaces a web address record that already exists, so a live website is safe. If it says Cloudflare would not point the address, that name already has a record. Use another name.</p>
+<h2 id="starting-and-stopping">Starting and stopping<a class="anchor" href="#starting-and-stopping" aria-label="Link to this section">#</a></h2>
+<p>If you let setup run Shoutfetti in the background, you rarely need these.</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Command</th><th scope="col">What it does</th></tr></thead><tbody><tr><td><code>npm start</code></td><td>Installs or updates the background service, then starts it</td></tr><tr><td><code>npm run status</code></td><td>Says whether it is running, and where its log is</td></tr><tr><td><code>npm run stop</code></td><td>Stops it, and keeps it from starting again. Your data stays</td></tr><tr><td><code>npm run serve</code></td><td>Runs it in this window until you press Control-C</td></tr></tbody></table></div>
+<p>Run these inside the Shoutfetti folder. In Terminal, type <code>cd ~/Shoutfetti</code> first.</p>
+<p>On a Mac, the background service runs a copy kept in <code>~/Library/Application Support/Shoutfetti</code>. After an update, run <code>npm start</code> again so the copy updates.</p>
+<h2 id="the-setup-guide-inside-the-app">The setup guide inside the app<a class="anchor" href="#the-setup-guide-inside-the-app" aria-label="Link to this section">#</a></h2>
+<p>The first time you sign in, a guide opens inside Shoutfetti. It asks what you want to use. Then it takes one thing at a time: your business name, contacts, social accounts, email and texting.</p>
+<ul><li><strong>Skip for now</strong> moves on.</li><li><strong>Finish later</strong> goes to Home. The guide remembers your place.</li><li>You can open it again from <strong>Settings</strong>, or from <strong>Getting started</strong> on Home.</li></ul>
+<h2 id="other-computers">Other computers<a class="anchor" href="#other-computers" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Linux.</strong> The one-line installer works on Linux too. It installs a background service with systemd. It has never been run on a real Linux computer, so expect to adjust. Run <code>loginctl enable-linger</code> to keep it running while you are signed out.</li><li><strong>Windows.</strong> The one-line installer does not support Windows, and there is no background service. We have not tested Windows. If you want to try, install <a href="https://nodejs.org" rel="noopener">Node.js</a> 24 or newer, download the code from <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>, then run <code>npm install</code> and <code>npm run setup</code>, and use <code>npm run serve</code> to run it.</li><li><strong>Docker.</strong> The Docker files exist but have not been built or run. See <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/INSTALL.md#on-linux-with-docker" rel="noopener">Installing, on Linux with Docker</a>.</li></ul>
+<h2 id="where-things-are-kept">Where things are kept<a class="anchor" href="#where-things-are-kept" aria-label="Link to this section">#</a></h2>
+<p>Everything lives in a <strong>data folder</strong>, <code>~/.shoutfetti</code> unless you choose another. It holds your database, your keys and your backups. Do not delete it. See <a href="keeping-it-safe.html">Keeping it safe</a>.</p>
+<p>For every setting you can change, see <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/INSTALL.md#settings" rel="noopener">Installing, settings</a>.</p>
+<p>Next: <a href="public-pages-cloudflare.html">Public pages on Cloudflare</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/02-install.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="start-here.html" rel="prev"><small>Previous</small><span>Start here</span></a><a class="pager__next" href="public-pages-cloudflare.html" rel="next"><small>Next</small><span>Public pages on Cloudflare</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#before-you-start">Before you start</a></li><li class="toc__2"><a href="#install-it">Install it</a></li><li class="toc__2"><a href="#the-setup-questions">The setup questions</a></li><li class="toc__2"><a href="#starting-and-stopping">Starting and stopping</a></li><li class="toc__2"><a href="#the-setup-guide-inside-the-app">The setup guide inside the app</a></li><li class="toc__2"><a href="#other-computers">Other computers</a></li><li class="toc__2"><a href="#where-things-are-kept">Where things are kept</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

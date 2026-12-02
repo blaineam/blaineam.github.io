@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Send your first text · Shoutfetti docs</title>
+<meta name="description" content="Write a message, preview it, test it on your own phone, then send it safely.">
+<meta property="og:title" content="Send your first text · Shoutfetti docs">
+<meta property="og:description" content="Write a message, preview it, test it on your own phone, then send it safely.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/first-text.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/first-text.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html" aria-current="page"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="send-your-first-text">Send your first text</h1>
+<p>You have approval from Twilio and a few contacts who said yes. Now you send a text. Go slowly the first time.</p>
+<aside class="callout callout--note"><p><strong>Nothing here has been tried with real Twilio or a real phone carrier.</strong> Shoutfetti is tested against a simulator. Treat your first real send as a test. Send to yourself first, then to one or two people who know it is a test.</p></aside>
+<h2 id="practice-first-with-no-risk">Practice first, with no risk<a class="anchor" href="#practice-first-with-no-risk" aria-label="Link to this section">#</a></h2>
+<p>You can rehearse the whole thing with a pretend Twilio. Nothing reaches a phone.</p>
+<ol><li>In Terminal, in the Shoutfetti folder, run:
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>npm run fake-twilio</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure></li></ol>
+<ol><li>It prints a start command and pretend account details. Run that command in a second Terminal window.</li><li>Open <strong>Inbox</strong>, then <strong>Texting setup</strong>, and enter the pretend details.</li><li>Switch texting on. The bar at the top says <strong>SIMULATED CARRIER</strong>.</li></ol>
+<p>If you want made-up people in it, run <code>npm run demo</code> first.</p>
+<h2 id="read-the-bar-at-the-top">Read the bar at the top<a class="anchor" href="#read-the-bar-at-the-top" aria-label="Link to this section">#</a></h2>
+<p>The bar at the top of every page tells you what is real.</p>
+<ul><li><strong>Practice mode.</strong> Nothing is texted, emailed or posted.</li><li><strong>Real texting is on.</strong> Pressing Send reaches real people, and may cost money.</li></ul>
+<h2 id="write-the-message">Write the message<a class="anchor" href="#write-the-message" aria-label="Link to this section">#</a></h2>
+<ol><li>Open <strong>Messages</strong>, then <strong>New text message</strong>.</li><li>Type your message.</li><li>To use someone's details, press <strong>+ Greeting</strong>, <strong>+ First name</strong> or <strong>+ Another detail</strong>. They show up as purple buttons. <strong>You never type brackets or codes.</strong></li><li>For each purple button, say what to use when a person does not have that detail. For a first name you might use &quot;friend&quot;. Or leave it blank.</li><li><strong>+ Optional sentence</strong> adds words that only some people see, such as a birthday line.</li><li>Choose a <strong>flyer</strong> if you want to send a picture. See <a href="flyers-and-labels.html">Flyers and labels</a>.</li><li>Choose <strong>who it is for</strong>: everyone, certain tags, or a birthday month.</li></ol>
+<p>Your business name and &quot;Reply STOP to unsubscribe&quot; are added for you.</p>
+<h2 id="preview-real-people">Preview real people<a class="anchor" href="#preview-real-people" aria-label="Link to this section">#</a></h2>
+<p><img class="img-light" alt="Previewing what one person will receive" src="images/preview-light.png?v=c0ad3171" width="1100" height="780" loading="lazy"><img class="img-dark" alt="" aria-hidden="true" src="images/preview-dark.png?v=e540f1b7" width="1100" height="780" loading="lazy"></p>
+<p>Use the preview arrows to flip through real contacts. Always check two:</p>
+<ul><li><strong>Fewest details.</strong> Does the text still make sense when details are missing?</li><li><strong>Longest.</strong> Does it still fit?</li></ul>
+<p>A final check blocks anything that still looks like a leftover placeholder.</p>
+<h2 id="test-on-your-own-phone">Test on your own phone<a class="anchor" href="#test-on-your-own-phone" aria-label="Link to this section">#</a></h2>
+<ol><li>Press <strong>Send this one to my phone as a test</strong>. It appears when real texting is on.</li><li>Look at it on your phone. Is the picture right? Do the links work?</li></ol>
+<h2 id="send-it">Send it<a class="anchor" href="#send-it" aria-label="Link to this section">#</a></h2>
+<ol><li>Press <strong>Review and send</strong>.</li><li>Check how many people will get it, and how many are skipped, and why.</li><li>Choose <strong>now</strong> or <strong>schedule it</strong>. You can also <strong>send in waves</strong>, a few people at a time.</li><li>Press <strong>Send</strong>.</li></ol>
+<p>Texts only go out during your allowed hours. If you press Send at night, they wait until morning. See <a href="rules.html#quiet-hours">Rules you must follow</a>.</p>
+<h2 id="watch-it-go">Watch it go<a class="anchor" href="#watch-it-go" aria-label="Link to this section">#</a></h2>
+<p>Open <strong>History</strong>. Each send is listed. You can <strong>Pause</strong>, <strong>Continue</strong> or <strong>Cancel</strong> one that is not finished.</p>
+<p>Shoutfetti pauses a send by itself if many texts fail, or several people opt out.</p>
+<p>If a text shows <strong>Unclear</strong>, Shoutfetti cannot tell whether it went out. Check Twilio's log before choosing <strong>Send again</strong>, or that person may get it twice.</p>
+<h2 id="replies">Replies<a class="anchor" href="#replies" aria-label="Link to this section">#</a></h2>
+<p><img class="img-light" alt="The inbox, with a message that may be asking to stop" src="images/inbox-light.png?v=26c8d809" width="1100" height="780" loading="lazy"><img class="img-dark" alt="" aria-hidden="true" src="images/inbox-dark.png?v=0a0724be" width="1100" height="780" loading="lazy"></p>
+<p>When real texting is on, customer replies are <strong>forwarded to your cell</strong>. The forwarded text shows their name and number.</p>
+<aside class="callout callout--warn"><p><strong>Careful.</strong> Replying to the forwarded message does not reach your customer. Tap their number and text them from your own phone.</p></aside>
+<ul><li><strong>STOP</strong> is handled for you, at once.</li><li>If someone writes something like &quot;please stop texting me&quot;, Shoutfetti <strong>holds</strong> campaign texts to them and asks you to decide. If you are unsure, opt them out.</li></ul>
+<h2 id="the-first-live-test">The first live test<a class="anchor" href="#the-first-live-test" aria-label="Link to this section">#</a></h2>
+<p>Before you text real customers, do this with your own phone and one helper:</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Test</th><th scope="col">You should see</th></tr></thead><tbody><tr><td>Sign up on your <code>/join</code> page, reply YES</td><td>A confirmation text, then &quot;subscribed&quot;. The contact shows as opted in</td></tr><tr><td>Text JOIN from another phone, reply YES</td><td>The same</td></tr><tr><td><strong>Test to my phone</strong> with a flyer</td><td>The picture arrives and looks right</td></tr><tr><td>Send a message to just your helper, using a tag</td><td>It arrives. History says delivered</td></tr><tr><td>Helper replies with ordinary words</td><td>It appears in the inbox and on your cell</td></tr><tr><td>Helper replies <strong>STOP</strong></td><td>They show as opted out, and exactly one confirmation reaches them</td></tr><tr><td>Helper replies <strong>HELP</strong></td><td>Exactly one help reply</td></tr><tr><td>Send to them again</td><td>They are skipped</td></tr></tbody></table></div>
+<p>Write down anything that differs. The full list, with what to settle, is in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/TEXTING.md#5-first-live-test" rel="noopener">Going live with texting</a>.</p>
+<h2 id="who-answers-stop-and-help">Who answers STOP and HELP<a class="anchor" href="#who-answers-stop-and-help" aria-label="Link to this section">#</a></h2>
+<p>By default <strong>Twilio</strong> answers STOP and HELP, and Shoutfetti stays quiet. You can see this under <strong>Inbox</strong>, <strong>Texting setup</strong>, <strong>Who answers STOP and HELP?</strong>. If people get two STOP replies, make sure it is set to Twilio.</p>
+<h2 id="how-sending-stays-safe">How sending stays safe<a class="anchor" href="#how-sending-stays-safe" aria-label="Link to this section">#</a></h2>
+<p>Just before each text, Shoutfetti checks again that real texting is still on, the send is not paused, the person is still opted in, and nothing looks like a leftover placeholder. It also reads recent incoming texts from Twilio, so a STOP that came in while your Mac was off is applied first. If it cannot check, it sends nothing. The full list is in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/TEXTING.md#how-sending-stays-safe" rel="noopener">Going live with texting</a>.</p>
+<p>Next: <a href="email.html">Email</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/06-first-text.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="contacts-and-consent.html" rel="prev"><small>Previous</small><span>Add contacts and get consent</span></a><a class="pager__next" href="email.html" rel="next"><small>Next</small><span>Email</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#practice-first-with-no-risk">Practice first, with no risk</a></li><li class="toc__2"><a href="#read-the-bar-at-the-top">Read the bar at the top</a></li><li class="toc__2"><a href="#write-the-message">Write the message</a></li><li class="toc__2"><a href="#preview-real-people">Preview real people</a></li><li class="toc__2"><a href="#test-on-your-own-phone">Test on your own phone</a></li><li class="toc__2"><a href="#send-it">Send it</a></li><li class="toc__2"><a href="#watch-it-go">Watch it go</a></li><li class="toc__2"><a href="#replies">Replies</a></li><li class="toc__2"><a href="#the-first-live-test">The first live test</a></li><li class="toc__2"><a href="#who-answers-stop-and-help">Who answers STOP and HELP</a></li><li class="toc__2"><a href="#how-sending-stays-safe">How sending stays safe</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

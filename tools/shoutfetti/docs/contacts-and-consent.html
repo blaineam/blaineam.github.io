@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add contacts and get consent · Shoutfetti docs</title>
+<meta name="description" content="Share your sign-up page, print QR code signs, let people text JOIN, and import a CSV of existing contacts.">
+<meta property="og:title" content="Add contacts and get consent · Shoutfetti docs">
+<meta property="og:description" content="Share your sign-up page, print QR code signs, let people text JOIN, and import a CSV of existing contacts.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/contacts-and-consent.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/contacts-and-consent.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html" aria-current="page"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="add-contacts-and-get-consent">Add contacts and get consent</h1>
+<p>You may only text people who asked for your texts. This page shows the ways they can ask, and how to bring in the contacts you already have.</p>
+<p>The key idea is simple. <strong>Only the customer can say yes to texts.</strong> You cannot tick a box for them. Shoutfetti records when they said yes, how, and the exact words they saw.</p>
+<h2 id="the-two-ways-people-say-yes">The two ways people say yes<a class="anchor" href="#the-two-ways-people-say-yes" aria-label="Link to this section">#</a></h2>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Way</th><th scope="col">What the customer does</th></tr></thead><tbody><tr><td><strong>Sign-up page</strong></td><td>Opens your link or scans your QR code, types their number, ticks the box, presses <strong>Yes, sign me up!</strong>, then replies <strong>YES</strong> to the text they get</td></tr><tr><td><strong>Text to join</strong></td><td>Texts the word <strong>JOIN</strong> to your business number, then replies <strong>YES</strong></td></tr></tbody></table></div>
+<p>The YES reply proves that the person really holds that phone. Until they send it, nothing marketing is sent.</p>
+<p>Anything else a customer texts you goes to your inbox. It never counts as consent.</p>
+<h2 id="your-sign-up-page">Your sign-up page<a class="anchor" href="#your-sign-up-page" aria-label="Link to this section">#</a></h2>
+<ol><li>Open <strong>Inbox</strong>, then <strong>Texting setup</strong>.</li><li>Find <strong>Your sign-up page</strong>.</li><li>Copy the link and share it. Put it on your website, in your social posts, in your email signature.</li></ol>
+<p><img class="img-light" alt="The sign-up page on a phone" src="images/signup-light.png?v=ca47c087" width="780" height="1688" loading="lazy"><img class="img-dark" alt="" aria-hidden="true" src="images/signup-dark.png?v=e19b189a" width="780" height="1688" loading="lazy"></p>
+<p>The page works in nine languages. It shows who is sending, what people get, how often, &quot;Msg &amp; data rates may apply&quot;, how to stop and get help, and links to your terms and privacy pages. Texting consent has its own box, separate from email consent, and it is never ticked for them.</p>
+<p>Until texting is switched on, the page says &quot;not open yet&quot;. See <a href="register-twilio.html">Register for texting</a>.</p>
+<h2 id="printable-signs-and-qr-codes">Printable signs and QR codes<a class="anchor" href="#printable-signs-and-qr-codes" aria-label="Link to this section">#</a></h2>
+<p>A QR code is a square picture that a phone camera turns into a link. Shoutfetti makes two:</p>
+<ul><li>One opens your <strong>sign-up page</strong>.</li><li>One opens the phone's messages app with your number and <strong>JOIN</strong> already typed in.</li></ul>
+<p>To make signs for a table, a window or a party:</p>
+<ol><li>Open <strong>Inbox</strong>, then <strong>Texting setup</strong>, then <strong>Your sign-up page</strong>.</li><li>Press <strong>Make printable signs</strong>.</li><li>Two ready-made flyers appear in <strong>Flyers</strong>. Open them to change the colors, size or words. Print them like any other flyer.</li></ol>
+<p>Each sign says who is sending, what people get, how often, the rates notice, STOP and HELP, and the terms and privacy addresses.</p>
+<aside class="callout callout--warn"><p><strong>Careful.</strong> Test both codes on an iPhone <strong>and</strong> an Android phone before you print a hundred copies. The text code looks like <code>sms:NUMBER?&amp;body=JOIN</code>. Some older phones ignore the pre-filled word, and the customer then has to type JOIN.</p></aside>
+<h2 id="text-to-join">Text-to-join<a class="anchor" href="#text-to-join" aria-label="Link to this section">#</a></h2>
+<p>The keyword is <strong>JOIN</strong>. Wherever you advertise it, add the full invitation, not just &quot;Text JOIN&quot;. Twilio requires it. <code>npm run twilio-answers</code> prints the wording, and it is also in <a href="register-twilio.html#wherever-you-advertise-join">Register for texting</a>.</p>
+<p>When someone texts JOIN, Shoutfetti replies with your business name, that the texts are recurring marketing, how often, the rates notice, and how to stop. It asks them to reply <strong>YES</strong>. A plain <strong>Y</strong> works too.</p>
+<h2 id="bring-in-the-contacts-you-already-have">Bring in the contacts you already have<a class="anchor" href="#bring-in-the-contacts-you-already-have" aria-label="Link to this section">#</a></h2>
+<p>You can import a list. Importing <strong>never</strong> opts anyone in. Imported people start as &quot;no consent&quot;, and they must still say yes themselves.</p>
+<ol><li>Open <strong>Import</strong>, then <strong>Import contacts</strong>.</li><li>Choose your file. A <strong>CSV</strong> (a spreadsheet saved as a plain table) or a <strong>vCard</strong> (<code>.vcf</code>) works.</li><li>Press <strong>Preview</strong>. Nothing changes yet.</li><li>Read the results.
+<ul><li><strong>Needs a look</strong> means someone might already be in your list. Tick <strong>Add as a new person</strong> only if they really are someone else.</li></ul></li><li>Press <strong>Apply</strong>.</li></ol>
+<p><img class="img-light" alt="Checking an import before applying it" src="images/import-light.png?v=9a1bf262" width="1100" height="780" loading="lazy"><img class="img-dark" alt="" aria-hidden="true" src="images/import-dark.png?v=f5597408" width="1100" height="780" loading="lazy"></p>
+<p>Importing the same file twice makes no duplicates.</p>
+<h3 id="what-the-csv-should-look-like">What the CSV should look like<a class="anchor" href="#what-the-csv-should-look-like" aria-label="Link to this section">#</a></h3>
+<p>The first row names the columns. Names are not case sensitive. A file can have up to 5,000 rows and 5 MB.</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Column</th><th scope="col">Notes</th></tr></thead><tbody><tr><td><code>first_name</code>, <code>last_name</code></td><td></td></tr><tr><td><code>preferred_name</code></td><td>What messages use, such as &quot;Debbie&quot; for &quot;Deborah&quot;</td></tr><tr><td><code>phone</code></td><td>A US number is assumed if there is no country code</td></tr><tr><td><code>email</code></td><td></td></tr><tr><td><code>birthday</code></td><td>Like <code>3/14</code>, <code>1980-03-14</code> or <code>March 14</code></td></tr><tr><td><code>tags</code></td><td>Separate with a semicolon, like <code>friends;vip</code></td></tr><tr><td><code>language</code></td><td><code>en</code>, <code>de</code>, <code>es</code>, <code>fr</code>, <code>it</code>, <code>ja</code>, <code>ko</code>, <code>pt-BR</code> or <code>zh-Hans</code></td></tr><tr><td><code>notes</code></td><td>Private. Never put in a message</td></tr></tbody></table></div>
+<p>There are more columns, such as address. See <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLI.md" rel="noopener">Command line and CSV</a> for the full list. The columns <code>sms_status</code> and <code>email_status</code> can only opt people <strong>out</strong>. No file can opt anyone in.</p>
+<p>To bring in contacts from an iPhone, export them as a vCard file, for example from Contacts at iCloud.com, then import that.</p>
+<h2 id="inviting-people-you-already-know">Inviting people you already know<a class="anchor" href="#inviting-people-you-already-know" aria-label="Link to this section">#</a></h2>
+<p>Shoutfetti never texts an existing contact first. To get them on your texting list:</p>
+<ol><li>Send them your sign-up link by email, social post or in person.</li><li>Or tell them to text <strong>JOIN</strong> to your business number.</li><li>They reply <strong>YES</strong>.</li></ol>
+<p>If someone tells you &quot;yes, text me&quot;, still send them the link. You cannot flip them to opted in yourself.</p>
+<p>You <strong>can</strong> opt someone out at any time, if they ask you in person or by phone. Open their contact and use the opt-out.</p>
+<h2 id="the-labels-on-a-contact">The labels on a contact<a class="anchor" href="#the-labels-on-a-contact" aria-label="Link to this section">#</a></h2>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Label</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>Text: opted in</td><td>They asked for your texts and confirmed</td></tr><tr><td>Text: no consent</td><td>You cannot send them marketing texts yet</td></tr><tr><td>Text: pending</td><td>They asked, but have not replied YES</td></tr><tr><td>Text: opted out</td><td>They said stop. Never text them</td></tr><tr><td>Text: undeliverable</td><td>Their number cannot receive texts</td></tr></tbody></table></div>
+<p>If you change someone's number, they need to opt in again.</p>
+<p><img class="img-light" alt="The contact list" src="images/contacts-light.png?v=483fc626" width="1100" height="780" loading="lazy"><img class="img-dark" alt="" aria-hidden="true" src="images/contacts-dark.png?v=5197d35b" width="1100" height="780" loading="lazy"></p>
+<p>Tap a contact to edit them or to see their consent history.</p>
+<h2 id="good-habits">Good habits<a class="anchor" href="#good-habits" aria-label="Link to this section">#</a></h2>
+<ul><li>Never add people from a list you got from someone else.</li><li>Never use these texts to recruit people to sell for you.</li><li>Text only what people signed up for, and no more often than your sign-up page says.</li></ul>
+<p>More in <a href="rules.html">Rules you must follow</a>.</p>
+<p>Next: <a href="first-text.html">Send your first text</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/05-contacts-and-consent.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="register-twilio.html" rel="prev"><small>Previous</small><span>Register for texting with Twilio</span></a><a class="pager__next" href="first-text.html" rel="next"><small>Next</small><span>Send your first text</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#the-two-ways-people-say-yes">The two ways people say yes</a></li><li class="toc__2"><a href="#your-sign-up-page">Your sign-up page</a></li><li class="toc__2"><a href="#printable-signs-and-qr-codes">Printable signs and QR codes</a></li><li class="toc__2"><a href="#text-to-join">Text-to-join</a></li><li class="toc__2"><a href="#bring-in-the-contacts-you-already-have">Bring in the contacts you already have</a></li><li class="toc__3"><a href="#what-the-csv-should-look-like">What the CSV should look like</a></li><li class="toc__2"><a href="#inviting-people-you-already-know">Inviting people you already know</a></li><li class="toc__2"><a href="#the-labels-on-a-contact">The labels on a contact</a></li><li class="toc__2"><a href="#good-habits">Good habits</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

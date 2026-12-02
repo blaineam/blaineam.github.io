@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social posts and the calendar · Shoutfetti docs</title>
+<meta name="description" content="Connect SmartPost, write and schedule social posts with pictures and video, and see everything on the calendar.">
+<meta property="og:title" content="Social posts and the calendar · Shoutfetti docs">
+<meta property="og:description" content="Connect SmartPost, write and schedule social posts with pictures and video, and see everything on the calendar.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/social-and-calendar.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/social-and-calendar.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html" aria-current="page"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="social-posts-and-the-calendar">Social posts and the calendar</h1>
+<p>Shoutfetti plans your posts and hands them to <a href="glossary.html#smartpost">SmartPost</a>, which publishes them to your accounts. You write, pick pictures, and choose a day. SmartPost does the posting.</p>
+<aside class="callout callout--note"><p><strong>Not tried with the real SmartPost.</strong> This was built from SmartPost's published description and tested against a pretend SmartPost. Follow the <a href="#first-live-test">first live test</a> before you rely on it.</p></aside>
+<p><img class="img-light" alt="Writing a social post, with a preview" src="images/social-composer-light.png?v=2102e0e1" width="1100" height="780" loading="lazy"><img class="img-dark" alt="" aria-hidden="true" src="images/social-composer-dark.png?v=f64cdda5" width="1100" height="780" loading="lazy"></p>
+<h2 id="connect-your-accounts">Connect your accounts<a class="anchor" href="#connect-your-accounts" aria-label="Link to this section">#</a></h2>
+<ol><li>Make a SmartPost account and connect your social accounts there.</li><li>In the SmartPost web app, open <strong>Settings</strong>, then <strong>API</strong>, and make a token with <strong>read and write</strong> access.</li><li>In Shoutfetti, open <strong>Social</strong>, then <strong>Accounts</strong>. Paste the token and press <strong>Connect</strong>.</li><li>Press <strong>Switch posting on</strong>.</li></ol>
+<p>Type the token in yourself. Do not email it or paste it in a chat. Connecting needs your passkey. The token is saved only if SmartPost accepts it, and it is stored encrypted.</p>
+<p>While posting is off, you can add pictures and video and save drafts. Nothing is sent.</p>
+<p>Your SmartPost plan decides what it will do for you. SmartPost says posting to X needs a Premium or Pro plan.</p>
+<h2 id="make-a-post">Make a post<a class="anchor" href="#make-a-post" aria-label="Link to this section">#</a></h2>
+<ol><li>Open <strong>Social</strong> and press <strong>New post</strong>. Or press the <strong>+</strong> on a day in the calendar.</li><li>Write your words.</li><li>Add pictures or video, pick <strong>From my library</strong>, or press <strong>Use a flyer</strong>.</li><li>Choose which accounts to post to. Each can have <strong>different words</strong>. Facebook and Instagram can post as a Story.</li><li>Look at the <strong>Preview</strong>.</li><li>Pick the day and time. It must be at least 5 minutes ahead and within a year.</li><li>Fix anything shown in red.</li><li>Press <strong>Review and schedule</strong>, check it, then <strong>Schedule post</strong>.</li></ol>
+<p><strong>Save draft</strong> keeps an idea on the calendar without sending it.</p>
+<p>Shoutfetti hands the post to SmartPost soon after you schedule it, not at the post's time. Once the calendar says <strong>Scheduled</strong>, SmartPost has it, and your computer can be off when it publishes. While it says <strong>Waiting to send</strong> or <strong>Uploading</strong>, keep Shoutfetti running.</p>
+<aside class="callout callout--warn"><p><strong>Careful.</strong> A post is public. A flyer that has personal details shows their fallback words, not a real name. Pictures and video are sent unchanged, so details like where a photo was taken may go with them. Remove those first if it matters.</p></aside>
+<h2 id="pictures-and-video">Pictures and video<a class="anchor" href="#pictures-and-video" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Pictures:</strong> JPEG, PNG or WebP up to 40 MB. GIF up to 15 MB, and a GIF must be the only attachment.</li><li><strong>Video:</strong> MP4, M4V, MOV or WebM, up to 500 MB and 5 minutes. A video must be the only attachment.</li><li>Some networks allow less. Bluesky takes video up to 60 seconds. Stories are 3 to 60 seconds. Shoutfetti tells you what each account allows.</li><li>Leave the page open until a video has finished being added.</li></ul>
+<p>The full table, network by network, is in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/SOCIAL.md#pictures" rel="noopener">Social posting</a>.</p>
+<h2 id="the-calendar">The calendar<a class="anchor" href="#the-calendar" aria-label="Link to this section">#</a></h2>
+<p>The calendar shows your posts, your texts and your emails together. Texts and emails have a small phone or envelope icon. Click one to see how it is going under <strong>History</strong>.</p>
+<p>To plan something for a day:</p>
+<ol><li>Press the <strong>+</strong> on that day. Only today and later days have one.</li><li>Choose <strong>Social post</strong>, <strong>Text message</strong> or <strong>Email</strong>.</li><li>For a text or email, write it as usual and press <strong>Check and send</strong>. The send box opens with <strong>Schedule it</strong> already chosen for that day at 10:00. Change the time if you like.</li><li>It now sits on the calendar. Pause or cancel it any time under <strong>History</strong>.</li></ol>
+<p>Texts still wait for your sending hours, so a text planned for 7:00 in the morning goes out when quiet hours end. Posts you made in SmartPost itself also show up, with a dotted edge. On a phone, the calendar is a list.</p>
+<h2 id="what-the-states-mean">What the states mean<a class="anchor" href="#what-the-states-mean" aria-label="Link to this section">#</a></h2>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">State</th><th scope="col">Meaning</th><th scope="col">What to do</th></tr></thead><tbody><tr><td>Draft</td><td>An idea. Never sent</td><td>Edit it when you are ready</td></tr><tr><td>Waiting to send, Uploading, Sending</td><td>On its way to SmartPost</td><td>Keep Shoutfetti running</td></tr><tr><td>Scheduled</td><td>SmartPost has it</td><td>Nothing</td></tr><tr><td>Published</td><td>It is out</td><td>Open the links to check</td></tr><tr><td>Partly published</td><td>Some accounts failed</td><td>Open the post to see which</td></tr><tr><td>Failed</td><td>It did not go out</td><td>Read the reason, then <strong>Use again as a new draft</strong></td></tr><tr><td>Needs your OK</td><td>It waited too long, or posting was switched off</td><td>Choose a new time, or cancel</td></tr><tr><td>Unclear</td><td>SmartPost may or may not have it</td><td>Look in SmartPost first</td></tr><tr><td>Cancelled</td><td>You removed it</td><td></td></tr></tbody></table></div>
+<p>Check <strong>Posts that need you</strong> on Home now and then.</p>
+<h3 id="unclear-posts">Unclear posts<a class="anchor" href="#unclear-posts" aria-label="Link to this section">#</a></h3>
+<p>If Shoutfetti cannot tell whether SmartPost got a post, it stops and asks. It never sends it again by itself. Look in SmartPost, then choose <strong>It is in SmartPost</strong>, <strong>Send again</strong> or <strong>Leave it</strong>. Check first, or the post may appear twice.</p>
+<h2 id="change-or-cancel-a-post">Change or cancel a post<a class="anchor" href="#change-or-cancel-a-post" aria-label="Link to this section">#</a></h2>
+<ul><li>Open a post on the calendar and press <strong>Edit post</strong> to change its words, files, accounts or time.</li><li><strong>Change time</strong> and <strong>Cancel post</strong> are on each post too.</li><li>Published posts must be removed on the network itself.</li><li><strong>Switch posting off</strong> holds everything still waiting on your computer. Posts SmartPost already has will still publish. Cancel those one by one.</li></ul>
+<aside class="callout callout--note"><p><strong>Fill in the settings again.</strong> When you edit a post that SmartPost already has, some settings come back empty, such as different words per account, YouTube's title, and TikTok's privacy choice. Fill them in again before you press <strong>Replace in SmartPost</strong>.</p></aside>
+<h2 id="youtube-and-tiktok">YouTube and TikTok<a class="anchor" href="#youtube-and-tiktok" aria-label="Link to this section">#</a></h2>
+<p>YouTube needs a <strong>title</strong> and a <strong>category number</strong>. TikTok needs a <strong>privacy number</strong>. SmartPost does not say what the numbers mean, so ask SmartPost, and check your first post on each network.</p>
+<h2 id="a-queue-that-fills-up">A queue that fills up<a class="anchor" href="#a-queue-that-fills-up" aria-label="Link to this section">#</a></h2>
+<p>SmartPost plans hold a limited number of scheduled posts, and each account in a post counts as one. If you want to plan further ahead, enter your plan's number under <strong>Social</strong>, <strong>Accounts</strong>, <strong>Room in SmartPost</strong>. Shoutfetti then waits when there is no room, and tries again about every hour. Keep it running while it waits.</p>
+<h2 id="many-posts-at-once">Many posts at once<a class="anchor" href="#many-posts-at-once" aria-label="Link to this section">#</a></h2>
+<p>One row of a CSV file is one post. See <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLI.md#social-posts" rel="noopener">Social posts from a file</a>.</p>
+<h2 id="practice-with-a-pretend-smartpost">Practice with a pretend SmartPost<a class="anchor" href="#practice-with-a-pretend-smartpost" aria-label="Link to this section">#</a></h2>
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>npm run fake-smartpost</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure>
+<p>It prints a pretend token and the command that starts Shoutfetti pointed at it. A banner says <strong>SIMULATED SMARTPOST</strong>. Use your demo folder (<code>npm run demo</code>), not your real data.</p>
+<h2 id="first-live-test">First live test<a class="anchor" href="#first-live-test" aria-label="Link to this section">#</a></h2>
+<p>Use an account you can safely post to, and delete the posts afterwards.</p>
+<ol><li>Connect, and check each account's network and name.</li><li>Switch posting on. Schedule a short post of words only, 10 minutes ahead, to one account. Check that it shows <strong>Scheduled</strong>, publishes at the right time, and then shows <strong>Published</strong> with a working link.</li><li>Try one picture, then one short video.</li><li>Change a post's time, check SmartPost, then cancel it and check again.</li></ol>
+<p>If anything differs, switch posting off and write down exactly what SmartPost showed.</p>
+<p>Next: <a href="flyers-and-labels.html">Flyers and labels</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/08-social-and-calendar.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="email.html" rel="prev"><small>Previous</small><span>Email</span></a><a class="pager__next" href="flyers-and-labels.html" rel="next"><small>Next</small><span>Flyers and labels</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#connect-your-accounts">Connect your accounts</a></li><li class="toc__2"><a href="#make-a-post">Make a post</a></li><li class="toc__2"><a href="#pictures-and-video">Pictures and video</a></li><li class="toc__2"><a href="#the-calendar">The calendar</a></li><li class="toc__2"><a href="#what-the-states-mean">What the states mean</a></li><li class="toc__3"><a href="#unclear-posts">Unclear posts</a></li><li class="toc__2"><a href="#change-or-cancel-a-post">Change or cancel a post</a></li><li class="toc__2"><a href="#youtube-and-tiktok">YouTube and TikTok</a></li><li class="toc__2"><a href="#a-queue-that-fills-up">A queue that fills up</a></li><li class="toc__2"><a href="#many-posts-at-once">Many posts at once</a></li><li class="toc__2"><a href="#practice-with-a-pretend-smartpost">Practice with a pretend SmartPost</a></li><li class="toc__2"><a href="#first-live-test">First live test</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

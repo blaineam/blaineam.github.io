@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping it safe · Shoutfetti docs</title>
+<meta name="description" content="Backups, your backup key, passkeys (adding and replacing one), and recovery codes.">
+<meta property="og:title" content="Keeping it safe · Shoutfetti docs">
+<meta property="og:description" content="Backups, your backup key, passkeys (adding and replacing one), and recovery codes.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/keeping-it-safe.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/keeping-it-safe.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html" aria-current="page"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="keeping-it-safe">Keeping it safe</h1>
+<p>Your customers trust you with their phone numbers. This page covers four things that keep that data safe, and keep you from being locked out: backups, the backup key, passkeys and recovery codes.</p>
+<h2 id="backups">Backups<a class="anchor" href="#backups" aria-label="Link to this section">#</a></h2>
+<p>Shoutfetti makes a backup by itself every day while it runs. Backups are encrypted, and the newest 30 are kept.</p>
+<p>A backup holds your contacts, consent records, messages, flyers, photos, fonts and social posts. It does <strong>not</strong> hold the social picture and video library. Those files are large, so you copy them yourself: they are in the <code>social-media</code> folder inside your <a href="glossary.html#data-folder">data folder</a>.</p>
+<p>To make one right now, open <strong>Settings</strong>, then <strong>Backups</strong>, and press <strong>Back up now</strong>. Check now and then that the list shows a recent backup.</p>
+<h3 id="put-backups-somewhere-else">Put backups somewhere else<a class="anchor" href="#put-backups-somewhere-else" aria-label="Link to this section">#</a></h3>
+<p>A backup on the same disk as your data does not survive that disk failing. Point backups at another drive or a synced folder with the <code>SHOUTFETTI_BACKUPS</code> setting. See <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/INSTALL.md#settings" rel="noopener">Installing, settings</a>.</p>
+<h2 id="the-backup-key">The backup key<a class="anchor" href="#the-backup-key" aria-label="Link to this section">#</a></h2>
+<p>Two key files live in your data folder (<code>~/.shoutfetti</code> unless you changed it).</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">File</th><th scope="col">What it opens</th><th scope="col">If you lose it</th></tr></thead><tbody><tr><td><code>backup.key</code></td><td>Your backups</td><td><strong>Your backups become useless</strong></td></tr><tr><td><code>secrets.key</code></td><td>Your saved Twilio token, mail passwords and SmartPost token</td><td>You enter those again. Nothing else is lost</td></tr></tbody></table></div>
+<p>Do this once, today:</p>
+<ol><li>Find <code>~/.shoutfetti/backup.key</code>.</li><li>Copy it somewhere safe that is <strong>not</strong> this Mac. A password manager is good.</li><li>Never keep it in the same place as the backups.</li></ol>
+<h2 id="restoring-a-backup">Restoring a backup<a class="anchor" href="#restoring-a-backup" aria-label="Link to this section">#</a></h2>
+<ol><li>Stop Shoutfetti: <code>npm run stop</code>.</li><li>Check the backup first. This changes nothing:
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>npm run cli -- admin restore /path/to/file.sfbackup</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure></li></ol>
+<ol><li><p>Restore it:</p>
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>npm run cli -- admin restore /path/to/file.sfbackup --apply</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure>
+<p>On a new computer, add <code>--key-file /path/to/your/saved/backup.key</code>.</p></li><li>Start again with <code>npm start</code>.</li></ol>
+<p>After a restore, real texting, email and social posting are all <strong>off</strong>, unfinished sends are cancelled, and everyone is signed out. Check Twilio for recent STOPs before you send anything. More in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/OPERATIONS.md#restoring" rel="noopener">Care and troubleshooting</a>.</p>
+<h2 id="passkeys">Passkeys<a class="anchor" href="#passkeys" aria-label="Link to this section">#</a></h2>
+<p>You sign in with a <a href="glossary.html#passkey">passkey</a>: Face ID, Touch ID or your computer's password, instead of a password you type. A passkey belongs to the device and the address you made it on.</p>
+<p>The first time, you also need a setup code. Setup puts it in your browser for you. If you need it again, run <code>npm run cli -- admin setup-code</code>. It only works before anyone has registered.</p>
+<h3 id="add-another-passkey">Add another passkey<a class="anchor" href="#add-another-passkey" aria-label="Link to this section">#</a></h3>
+<p>Do this for a second device, such as your iPad, or as a spare.</p>
+<ol><li>Sign in.</li><li>Open <strong>Settings</strong>.</li><li>Find the <strong>Sign-in</strong> box. Type a name for the new passkey, such as &quot;Kitchen iPad&quot;.</li><li>Press <strong>Add a passkey</strong> and follow what the device asks.</li></ol>
+<p>Now both devices can sign in.</p>
+<h3 id="replace-a-passkey">Replace a passkey<a class="anchor" href="#replace-a-passkey" aria-label="Link to this section">#</a></h3>
+<p>Say you got a new phone or computer.</p>
+<ol><li>Open Shoutfetti on the new device. If your passkeys sync (for example through iCloud Keychain or a password manager), it may sign in straight away.</li><li>If it does not, sign in on the old device, or choose <strong>Lost your passkey?</strong> on the new one and use a <a href="#recovery-codes">recovery code</a>.</li><li>Once you are signed in on the new device, open <strong>Settings</strong>, find the <strong>Sign-in</strong> box and <strong>add a passkey</strong> there, as above.</li><li>Sign out, then sign back in with the new passkey to prove it works.</li><li>In the <strong>Sign-in</strong> box, press <strong>Remove</strong> next to the old passkey, and confirm <strong>Remove this passkey?</strong>.</li></ol>
+<p>Always add the new one <strong>before</strong> you remove the old one. The <strong>Remove</strong> button stays greyed out while you have only one passkey.</p>
+<h3 id="remove-a-passkey">Remove a passkey<a class="anchor" href="#remove-a-passkey" aria-label="Link to this section">#</a></h3>
+<p>If a device is lost or sold, open <strong>Settings</strong>, find the passkey in the <strong>Sign-in</strong> box and press <strong>Remove</strong>. It can no longer sign in. You can also press <strong>Sign out other devices</strong>.</p>
+<aside class="callout callout--warn"><p><strong>Careful.</strong> Passkeys belong to your Shoutfetti address. If you change the address, your passkeys stop working. You will need a recovery code once, and then you add a new passkey. Pick an address and keep it.</p></aside>
+<h2 id="recovery-codes">Recovery codes<a class="anchor" href="#recovery-codes" aria-label="Link to this section">#</a></h2>
+<p><a href="glossary.html#recovery-code">Recovery codes</a> let you back in if you lose every passkey. You get a set when you first sign in. Each one works <strong>once</strong>.</p>
+<ol><li>Print them, or save them in a password manager.</li><li>Keep them away from this computer.</li></ol>
+<h3 id="using-a-recovery-code">Using a recovery code<a class="anchor" href="#using-a-recovery-code" aria-label="Link to this section">#</a></h3>
+<ol><li>On the sign-in page, choose <strong>Lost your passkey?</strong>.</li><li>Enter one recovery code.</li><li>Create a new passkey. Other devices are signed out.</li></ol>
+<h3 id="making-new-codes">Making new codes<a class="anchor" href="#making-new-codes" aria-label="Link to this section">#</a></h3>
+<p>In <strong>Settings</strong>, in the <strong>Sign-in</strong> box, press <strong>New recovery codes</strong>. The button shows how many you have left. The old codes stop working. Print the new ones straight away. They are shown only once.</p>
+<h3 id="if-you-have-no-codes-either">If you have no codes either<a class="anchor" href="#if-you-have-no-codes-either" aria-label="Link to this section">#</a></h3>
+<p>On the computer that runs Shoutfetti, in the Shoutfetti folder:</p>
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>npm run cli -- admin recovery-code</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure>
+<p>That makes a new one.</p>
+<h2 id="other-habits">Other habits<a class="anchor" href="#other-habits" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Watch it from outside.</strong> Shoutfetti cannot tell you its own computer is off. Point a free uptime monitor at <code>https://your-address/healthz</code>, which answers <code>ok</code>.</li><li><strong>Back up before you update.</strong></li><li><strong>Keep FileVault on.</strong> The database is not encrypted by itself.</li><li><strong>Moving to another computer?</strong> Switch texting off on the old one and stop it first, then see <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/OPERATIONS.md#moving-to-another-computer" rel="noopener">Care and troubleshooting</a>. Two running copies could both send.</li></ul>
+<p>For how your data is protected, see <a href="https://github.com/blaineam/Shoutfetti/blob/main/SECURITY.md" rel="noopener">Security</a>.</p>
+<p>Next: <a href="rules.html">Rules you must follow</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/10-keeping-it-safe.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="flyers-and-labels.html" rel="prev"><small>Previous</small><span>Flyers and labels</span></a><a class="pager__next" href="rules.html" rel="next"><small>Next</small><span>Rules you must follow</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#backups">Backups</a></li><li class="toc__3"><a href="#put-backups-somewhere-else">Put backups somewhere else</a></li><li class="toc__2"><a href="#the-backup-key">The backup key</a></li><li class="toc__2"><a href="#restoring-a-backup">Restoring a backup</a></li><li class="toc__2"><a href="#passkeys">Passkeys</a></li><li class="toc__3"><a href="#add-another-passkey">Add another passkey</a></li><li class="toc__3"><a href="#replace-a-passkey">Replace a passkey</a></li><li class="toc__3"><a href="#remove-a-passkey">Remove a passkey</a></li><li class="toc__2"><a href="#recovery-codes">Recovery codes</a></li><li class="toc__3"><a href="#using-a-recovery-code">Using a recovery code</a></li><li class="toc__3"><a href="#making-new-codes">Making new codes</a></li><li class="toc__3"><a href="#if-you-have-no-codes-either">If you have no codes either</a></li><li class="toc__2"><a href="#other-habits">Other habits</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

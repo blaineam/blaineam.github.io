@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email · Shoutfetti docs</title>
+<meta name="description" content="Connect an email service, set up your sending domain, and send your first email.">
+<meta property="og:title" content="Email · Shoutfetti docs">
+<meta property="og:description" content="Connect an email service, set up your sending domain, and send your first email.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/email.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/email.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html" aria-current="page"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="email">Email</h1>
+<p>Email works like texting, with a subject line. People opt in on your sign-up page by pressing a link in a confirmation email. Only people marked <strong>Email: opted in</strong> are ever emailed.</p>
+<aside class="callout callout--note"><p><strong>Nothing here has been tried with a real email service or mailbox.</strong> Shoutfetti is tested against a pretend mail server. Treat your first live use as a test, and send to yourself first.</p></aside>
+<p>Read <a href="rules.html#email-rules">Rules you must follow</a> before you send. Some companies limit how their sellers may email.</p>
+<h2 id="what-you-need">What you need<a class="anchor" href="#what-you-need" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>A domain you control</strong> for the From address, such as <code>hello@yourbusiness.com</code>. A free webmail address will not work well through a sending service.</li><li><strong>Email authentication</strong> for that domain: SPF, DKIM and DMARC. Your email service tells you what to add. See <a href="glossary.html#email-authentication">Email authentication</a>.</li><li><strong>A sending service</strong> with <a href="glossary.html#smtp">SMTP</a> access: Amazon SES, SendGrid, Gmail, iCloud Mail, Fastmail or another.</li><li><strong>A postal address</strong> to show in every marketing email. A street address, a post office box or a commercial mailbox are all fine.</li><li><strong>Your public address</strong> from <a href="public-pages-cloudflare.html">Public pages on Cloudflare</a>. Unsubscribe links point there.</li></ol>
+<h2 id="set-it-up">Set it up<a class="anchor" href="#set-it-up" aria-label="Link to this section">#</a></h2>
+<p>The setup guide in the app is the easy way.</p>
+<ol><li>Open <strong>Settings</strong>, then the setup guide. Or open <strong>Inbox</strong>, then <strong>Email setup</strong>.</li><li>Choose who sends your email. The guide fills in the server details for Amazon SES, SendGrid, Gmail, iCloud Mail or Fastmail, and says what kind of password you need.</li><li>Enter your From name and address, and your postal address.</li><li>Press <strong>Test the mail connection</strong>.</li><li>Add the SPF, DKIM and DMARC records your service tells you to, at the company that runs your domain name.</li></ol>
+<p>Gmail and iCloud limit how much you can send. Provider screens change, so follow their current instructions.</p>
+<h3 id="amazon-ses">Amazon SES<a class="anchor" href="#amazon-ses" aria-label="Link to this section">#</a></h3>
+<ul><li>Press <strong>Fill in for Amazon SES</strong>, then change the region in the server name.</li><li>Use <strong>SES SMTP credentials</strong>. They are separate from your AWS password and differ by region.</li><li>New accounts start in a <strong>sandbox</strong>: verified recipients only. Ask Amazon for production access, and choose marketing mail.</li><li>To learn about bounces and complaints, you publish them to an Amazon SNS topic and subscribe it to <code>https://your-address/hooks/ses</code>. Details are in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/EMAIL.md#amazon-ses" rel="noopener">Going live with email</a>.</li></ul>
+<h3 id="sendgrid">SendGrid<a class="anchor" href="#sendgrid" aria-label="Link to this section">#</a></h3>
+<ul><li>Press <strong>Fill in for SendGrid</strong>. The user name is literally <code>apikey</code>. The password is an API key with Mail Send permission.</li><li>Point SendGrid's event webhook at <code>https://your-address/hooks/sendgrid</code>, and turn on the signed webhook.</li><li>Turn off SendGrid's own unsubscribe footer and click tracking.</li></ul>
+<h3 id="the-unsubscribe-mailbox-optional">The unsubscribe mailbox (optional)<a class="anchor" href="#the-unsubscribe-mailbox-optional" aria-label="Link to this section">#</a></h3>
+<p>Connect a mailbox over IMAP and Shoutfetti reads, without changing anything, messages to your unsubscribe address, replies that ask to unsubscribe, and returned mail. A dedicated address works best. Many providers need an app password for IMAP.</p>
+<h2 id="switch-it-on">Switch it on<a class="anchor" href="#switch-it-on" aria-label="Link to this section">#</a></h2>
+<ol><li>Under <strong>Inbox</strong>, <strong>Email setup</strong>, save who the email is from.</li><li>Save the sending server and press <strong>Test the mail connection</strong>.</li><li>Tick the readiness box and press <strong>Switch real email on</strong>.</li><li>If you want email sign-ups, turn those on too.</li></ol>
+<h2 id="write-and-send">Write and send<a class="anchor" href="#write-and-send" aria-label="Link to this section">#</a></h2>
+<ol><li>Open <strong>Messages</strong>, then <strong>New email</strong>.</li><li>Write a <strong>Subject</strong> line. It can use contact buttons too. Say honestly what is inside.</li><li>Write the message. It works just like a <a href="first-text.html#write-the-message">text</a>.</li><li>Check the preview. Press <strong>In light mail</strong> and <strong>In dark mail</strong> to see both.</li><li>Press <strong>Send this one to my email as a test</strong>.</li><li>When it looks right, <strong>Review and send</strong>.</li></ol>
+<p>Your postal address and an unsubscribe link are added for you. There are no quiet hours for email, but there is a daily limit.</p>
+<h2 id="if-someone-agreed-another-way">If someone agreed another way<a class="anchor" href="#if-someone-agreed-another-way" aria-label="Link to this section">#</a></h2>
+<p>People normally opt in from your sign-up page. If someone agreed some other way, open their contact and press <strong>Record email opt-in</strong>. Write down how they agreed, the words they saw, and where your proof is.</p>
+<h2 id="unsubscribes-and-bounces">Unsubscribes and bounces<a class="anchor" href="#unsubscribes-and-bounces" aria-label="Link to this section">#</a></h2>
+<p>Unsubscribes, bounces and spam reports show up under <strong>Inbox</strong>. Ordinary replies arrive in your own email, as usual.</p>
+<p>Shoutfetti pauses a send if several emails bounce, get complaints or unsubscribe, or if sending keeps failing.</p>
+<h2 id="first-live-test">First live test<a class="anchor" href="#first-live-test" aria-label="Link to this section">#</a></h2>
+<p>Send to your own addresses at two different providers. You should see:</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Check</th><th scope="col">What to expect</th></tr></thead><tbody><tr><td>Sign up on <code>/join</code>, press Confirm</td><td>One confirmation email. The contact shows opted in</td></tr><tr><td><strong>Send as a test</strong></td><td>It arrives, not in spam. Flyer and links look right in light and dark</td></tr><tr><td>The mail app's own Unsubscribe button</td><td>The contact becomes opted out</td></tr><tr><td>The link at the bottom</td><td>Shows a button. Only pressing it unsubscribes</td></tr></tbody></table></div>
+<p>The full test, with what to settle, is in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/EMAIL.md#first-live-test" rel="noopener">Going live with email</a>.</p>
+<h2 id="practice-with-a-pretend-mail-server">Practice with a pretend mail server<a class="anchor" href="#practice-with-a-pretend-mail-server" aria-label="Link to this section">#</a></h2>
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>npm run fake-email</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure>
+<p>It prints the settings to enter under <strong>Inbox</strong>, <strong>Email setup</strong>: server <code>localhost</code>, port 2525, security None. The top bar says <strong>SIMULATED MAIL SERVER</strong>. Nothing is delivered.</p>
+<p>If email lands in spam, check SPF, DKIM and DMARC first. See <a href="troubleshooting.html">Troubleshooting</a>.</p>
+<p>Next: <a href="social-and-calendar.html">Social posts and the calendar</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/07-email.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="first-text.html" rel="prev"><small>Previous</small><span>Send your first text</span></a><a class="pager__next" href="social-and-calendar.html" rel="next"><small>Next</small><span>Social posts and the calendar</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#what-you-need">What you need</a></li><li class="toc__2"><a href="#set-it-up">Set it up</a></li><li class="toc__3"><a href="#amazon-ses">Amazon SES</a></li><li class="toc__3"><a href="#sendgrid">SendGrid</a></li><li class="toc__3"><a href="#the-unsubscribe-mailbox-optional">The unsubscribe mailbox (optional)</a></li><li class="toc__2"><a href="#switch-it-on">Switch it on</a></li><li class="toc__2"><a href="#write-and-send">Write and send</a></li><li class="toc__2"><a href="#if-someone-agreed-another-way">If someone agreed another way</a></li><li class="toc__2"><a href="#unsubscribes-and-bounces">Unsubscribes and bounces</a></li><li class="toc__2"><a href="#first-live-test">First live test</a></li><li class="toc__2"><a href="#practice-with-a-pretend-mail-server">Practice with a pretend mail server</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

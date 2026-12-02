@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moving to a Cloudflare Worker · Shoutfetti docs</title>
+<meta name="description" content="Move an install you already have onto a Cloudflare Worker without touching your data or passkeys.">
+<meta property="og:title" content="Moving to a Cloudflare Worker · Shoutfetti docs">
+<meta property="og:description" content="Move an install you already have onto a Cloudflare Worker without touching your data or passkeys.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/move-to-worker.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/move-to-worker.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html" aria-current="page"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="moving-to-a-cloudflare-worker">Moving to a Cloudflare Worker</h1>
+<p>Already running Shoutfetti on this computer only, or through a tunnel? You can move your public pages onto a <a href="glossary.html#worker">Worker</a> with one command. Your data, contacts, sign-in address and passkeys are <strong>not</strong> touched. You keep opening Shoutfetti where you always did. Only what customers and Twilio use changes.</p>
+<aside class="callout callout--note"><p><strong>Not tried on a real Cloudflare account.</strong> The Worker is tested on Cloudflare's local runtime only. See <a href="public-pages-cloudflare.html">Public pages on Cloudflare</a>.</p></aside>
+<h2 id="before-you-move">Before you move<a class="anchor" href="#before-you-move" aria-label="Link to this section">#</a></h2>
+<ol><li>Make a backup. Open <strong>Settings</strong>, then <strong>Backups</strong>, then <strong>Back up now</strong>.</li><li>Make sure your <a href="keeping-it-safe.html#the-backup-key">backup key</a> is saved somewhere other than this Mac.</li><li>Have a free Cloudflare account ready.</li><li>If you already registered with Twilio, read the last section of this page first. Texts and emails you already sent contain the old links.</li></ol>
+<h2 id="move">Move<a class="anchor" href="#move" aria-label="Link to this section">#</a></h2>
+<ol><li>In Terminal, go to the Shoutfetti folder and run:
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>cd ~/Shoutfetti
+npm run edge</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure></li></ol>
+<ol><li>Sign in to Cloudflare when your browser opens. This happens the first time only.</li><li>Give the Worker a name, and choose a <code>.workers.dev</code> address or your own domain.</li><li>Wait while it deploys. It then offers to restart the background service. Say yes.</li></ol>
+<p>It asks only the Worker questions. It does not ask about your sign-in address, and it does not change your data.</p>
+<p>If you use another data folder, run it like this:</p>
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>SHOUTFETTI_DATA=&quot;$HOME/.shoutfetti-two&quot; npm run edge</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure>
+<h2 id="two-things-only-you-can-do">Two things only you can do<a class="anchor" href="#two-things-only-you-can-do" aria-label="Link to this section">#</a></h2>
+<ol><li><strong>Connect incoming texts again.</strong> In Shoutfetti, open <strong>Inbox</strong>, then <strong>Texting setup</strong>, then <strong>Incoming texts</strong>, and press <strong>Connect incoming texts</strong>. Until you do, Twilio keeps sending replies to the old address.</li><li><strong>Check your Twilio registration.</strong> If you registered already, make sure it lists the new addresses for your sign-up, terms and privacy pages. If it does not, see <a href="register-twilio.html">Register for texting</a> and ask Twilio how to update them.</li></ol>
+<p>Links already texted or emailed to customers still point at the old address. They keep working only while the old address, such as a tunnel, stays up.</p>
+<h2 id="test-it">Test it<a class="anchor" href="#test-it" aria-label="Link to this section">#</a></h2>
+<ol><li>Open your new sign-up page in a private browser window.</li><li>Sign up with your own phone, and reply YES.</li><li>Check that the contact appears in Shoutfetti, and that the consent record is there.</li><li>Text STOP and confirm it applies.</li></ol>
+<h2 id="moving-back">Moving back<a class="anchor" href="#moving-back" aria-label="Link to this section">#</a></h2>
+<p>To go back, delete the <code>edge</code> entry from <code>config.json</code> in your data folder, and restart Shoutfetti.</p>
+<h2 id="update-the-worker-later">Update the Worker later<a class="anchor" href="#update-the-worker-later" aria-label="Link to this section">#</a></h2>
+<p>After you update Shoutfetti, run <code>npm run setup</code> again. It updates the Worker too.</p>
+<p>Reference: <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLOUDFLARE.md#moving-an-install-you-already-have" rel="noopener">Moving an install you already have</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/15-move-to-worker.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="glossary.html" rel="prev"><small>Previous</small><span>Glossary</span></a><a class="pager__next" href="hosted-mode.html" rel="next"><small>Next</small><span>Planned: hosted mode</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#before-you-move">Before you move</a></li><li class="toc__2"><a href="#move">Move</a></li><li class="toc__2"><a href="#two-things-only-you-can-do">Two things only you can do</a></li><li class="toc__2"><a href="#test-it">Test it</a></li><li class="toc__2"><a href="#moving-back">Moving back</a></li><li class="toc__2"><a href="#update-the-worker-later">Update the Worker later</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

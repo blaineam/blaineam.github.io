@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Register for texting with Twilio · Shoutfetti docs</title>
+<meta name="description" content="Step by step Twilio registration, with the exact answers for every field, printed for you by one command.">
+<meta property="og:title" content="Register for texting with Twilio · Shoutfetti docs">
+<meta property="og:description" content="Step by step Twilio registration, with the exact answers for every field, printed for you by one command.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/register-twilio.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/register-twilio.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html" aria-current="page"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="register-for-texting-with-twilio">Register for texting with Twilio</h1>
+<p>Before anyone can be texted, Twilio has to approve your business. That is a one-time job. It sounds scary, but it comes down to filling in three forms. Shoutfetti prints every answer for you, so you copy and paste.</p>
+<aside class="callout callout--note"><p><strong>Not tried with a real Twilio account.</strong> This follows Twilio's documentation as read on 2026-12-01. If a screen looks different from what is described here, trust the screen, and tell us.</p></aside>
+<h2 id="the-short-version">The short version<a class="anchor" href="#the-short-version" aria-label="Link to this section">#</a></h2>
+<ol><li>Check the <a href="rules.html">rules</a> fit your business.</li><li>Get your <a href="public-pages-cloudflare.html">public pages</a> live.</li><li>Make a Twilio account and buy a number.</li><li>Connect that number to Shoutfetti. Do <strong>not</strong> switch texting on yet.</li><li>Run <code>npm run twilio-answers</code>.</li><li>Copy the answers into Twilio's three forms: profile, brand, campaign.</li><li>Wait about five business days.</li><li>Switch texting on.</li></ol>
+<h2 id="step-1-check-your-business-is-allowed">Step 1: Check your business is allowed<a class="anchor" href="#step-1-check-your-business-is-allowed" aria-label="Link to this section">#</a></h2>
+<p>Twilio's rules restrict some kinds of businesses. If you sell for a direct-sales company, read <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/COMPLIANCE.md#1-open-risk-multi-level-marketing" rel="noopener">Compliance</a> first. It has a question to send Twilio, so you hear their answer before you pay for anything.</p>
+<p>Describe your business truthfully. A registration that hides something can be cancelled later, together with your number.</p>
+<h2 id="step-2-get-your-public-pages-live">Step 2: Get your public pages live<a class="anchor" href="#step-2-get-your-public-pages-live" aria-label="Link to this section">#</a></h2>
+<p>Twilio's reviewers will open your sign-up page. It must work, and it must be public. Follow <a href="public-pages-cloudflare.html">Public pages on Cloudflare</a> first.</p>
+<p>In Shoutfetti, also fill in:</p>
+<ol><li><strong>Settings:</strong> your business name.</li><li><strong>Inbox, then Texting setup:</strong> a contact email (it appears on your public pages), your own cell number for forwarded replies, and the most texts per month you will send anyone.</li></ol>
+<h2 id="step-3-make-a-twilio-account-and-buy-a-number">Step 3: Make a Twilio account and buy a number<a class="anchor" href="#step-3-make-a-twilio-account-and-buy-a-number" aria-label="Link to this section">#</a></h2>
+<p>Twilio's own screens change often, so we cannot show them here. In their Console:</p>
+<ol><li>Create an account.</li><li>Buy a <strong>local</strong> number that can send picture messages.</li></ol>
+<p>Do not buy a toll-free number if you sell for a direct-sales company. See <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/COMPLIANCE.md" rel="noopener">Compliance</a>.</p>
+<h3 id="what-it-costs">What it costs<a class="anchor" href="#what-it-costs" aria-label="Link to this section">#</a></h3>
+<p>Twilio charges for the number, the registration, each text and carrier fees. Prices change, so look at Twilio's page. Twilio shows its one-time brand fee on screen before you agree. Enter your rates under <strong>Settings</strong> in Shoutfetti to see estimates before each send.</p>
+<h2 id="step-4-connect-twilio-to-shoutfetti">Step 4: Connect Twilio to Shoutfetti<a class="anchor" href="#step-4-connect-twilio-to-shoutfetti" aria-label="Link to this section">#</a></h2>
+<ol><li>In Twilio's Console, find your <strong>Account SID</strong> and <strong>Auth Token</strong>. If you cannot spot them, search Twilio's help for &quot;Account SID&quot;. The Auth Token is like a password, so keep it private.</li><li>In Shoutfetti, open <strong>Inbox</strong>, then <strong>Texting setup</strong>. Or use the setup guide.</li><li>Paste the Account SID and Auth Token. Press <strong>Find my numbers</strong> and pick yours.</li><li>Press <strong>Save</strong>, then <strong>Test connection</strong>.</li></ol>
+<p>The token is stored encrypted and never shown again. <strong>Stop here.</strong> Do not tick the approval box or switch real texting on. That is for after Twilio says yes.</p>
+<h2 id="step-5-print-your-answers">Step 5: Print your answers<a class="anchor" href="#step-5-print-your-answers" aria-label="Link to this section">#</a></h2>
+<p>In Terminal, in the Shoutfetti folder:</p>
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>cd ~/Shoutfetti
+npm run twilio-answers</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure>
+<p>It prints every answer, already filled in with your business name, number and addresses. If something is missing, it starts with <strong>FIX THESE FIRST</strong> and tells you what to do. Fix those, then run it again.</p>
+<p>Keep the output open in Terminal while you work in Twilio's Console. Copy each answer into the matching field.</p>
+<h2 id="step-6-choose-your-path">Step 6: Choose your path<a class="anchor" href="#step-6-choose-your-path" aria-label="Link to this section">#</a></h2>
+<p>Twilio asks if your business has a <strong>tax ID</strong>, also called an <a href="glossary.html#ein">EIN</a>.</p>
+<ul><li><strong>No tax ID.</strong> You file under your own Social Security number, as many independent sellers do. Use the <strong>Sole Proprietor</strong> path. This guide is written for it.
+<ul><li>You get one campaign and <strong>one phone number</strong>.</li><li>You can send about 1,000 messages a day to T-Mobile customers, and about 3,000 across US carriers.</li><li>The brand needs a <a href="glossary.html#one-time-code">code texted</a> to <strong>your own</strong> US or Canadian mobile phone. It cannot be a Twilio number. Reply within 24 hours, or the brand stays unapproved.</li></ul></li><li><strong>A tax ID.</strong> Use Twilio's Standard or Low-Volume Standard path instead. Marketing is a choice there, and the form also asks for your website. Do not use the sole proprietor path if you have an EIN.</li></ul>
+<h2 id="step-7-fill-in-the-forms">Step 7: Fill in the forms<a class="anchor" href="#step-7-fill-in-the-forms" aria-label="Link to this section">#</a></h2>
+<p>Twilio's path is <strong>Messaging, then Regulatory Compliance, then Onboarding</strong>. There are three parts.</p>
+<h3 id="part-1-the-starter-profile">Part 1: The starter profile<a class="anchor" href="#part-1-the-starter-profile" aria-label="Link to this section">#</a></h3>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">What to put</th></tr></thead><tbody><tr><td>Profile Name</td><td>Your name or your business name</td></tr><tr><td>First name, Last name</td><td>The real name of the owner. Twilio compares it with the brand</td></tr><tr><td>Email address</td><td>An email you actually read. Not a disposable one</td></tr><tr><td>Phone number</td><td>The owner's own number. Any line type</td></tr><tr><td>Address</td><td>A US or Canadian address. A home address is accepted</td></tr></tbody></table></div>
+<h3 id="part-2-the-brand">Part 2: The brand<a class="anchor" href="#part-2-the-brand" aria-label="Link to this section">#</a></h3>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">What to put</th></tr></thead><tbody><tr><td>Brand type</td><td><strong>Sole Proprietor</strong>. Fixed on this path</td></tr><tr><td>Brand name</td><td>Your business name, or your first and last name. A &quot;doing business as&quot; name is fine</td></tr><tr><td>Vertical (optional)</td><td><strong>RETAIL</strong>. There is no direct-sales choice, and this is the closest fit</td></tr><tr><td>Mobile number for the code</td><td><strong>Your own</strong> US or Canadian mobile. Twilio texts it a code</td></tr></tbody></table></div>
+<p>Twilio shows the one-time brand fee here. Read it before you agree.</p>
+<h3 id="part-3-the-campaign">Part 3: The campaign<a class="anchor" href="#part-3-the-campaign" aria-label="Link to this section">#</a></h3>
+<p>This is the part that fails most often, so it matters that the answers are good. <code>npm run twilio-answers</code> writes them for you. Copy them as printed.</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">Field</th><th scope="col">What it wants</th><th scope="col">Limits</th></tr></thead><tbody><tr><td>Use case</td><td><strong>Sole Proprietor</strong>. It is the only choice on this path</td><td></td></tr><tr><td>Messaging Service</td><td><strong>Create a new one</strong>. Use a new, empty service</td><td>One number per campaign</td></tr><tr><td>Campaign description</td><td>Who sends, to whom, and why. Say these are marketing texts to your own customers who signed up. One word like &quot;Marketing&quot; is rejected</td><td>40 to 4,096 characters</td></tr><tr><td>How do end-users consent?</td><td>Both ways people opt in (web form and text JOIN), the exact words they agree to, and the YES step</td><td>40 to 2,048</td></tr><tr><td>Sample messages</td><td>Two to five real ones. Each has your business name, an opt-out (&quot;Reply STOP to unsubscribe&quot;), and <code>[square brackets]</code> for parts that change</td><td>20 to 1,024 each</td></tr><tr><td>Embedded links</td><td>Tick yes if a sample has a link</td><td></td></tr><tr><td>Phone numbers in messages</td><td>Tick it only if a message contains one</td><td></td></tr><tr><td>Direct lending, age-gated</td><td>No, no</td><td></td></tr><tr><td>Privacy Policy URL</td><td>Your <code>/privacy</code> address</td><td>Must open without signing in</td></tr><tr><td>Terms and Conditions URL</td><td>Your <code>/terms</code> address</td><td>Must open without signing in</td></tr><tr><td>Opt-in keywords</td><td><code>JOIN</code></td><td></td></tr><tr><td>Opt-in message</td><td>The text sent after someone texts JOIN. It has your business name, the word &quot;recurring&quot;, HELP and STOP</td><td>20 to 320</td></tr><tr><td>Opt-out and help</td><td>Leave Twilio's defaults on</td><td></td></tr></tbody></table></div>
+<p>The printout also shows the character count against each limit, so you know before Twilio does.</p>
+<p>Twilio reviewers will open your sign-up page. Shoutfetti's <code>/join</code> page is built to pass: a mobile number field, an unticked consent box, a plain description, how often you text, &quot;Msg &amp; data rates may apply&quot;, HELP and STOP, and links to your terms and privacy. See <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/TWILIO-FORM.md#the-web-form" rel="noopener">Filling in Twilio's registration</a> for the nine requirements, checked one by one.</p>
+<aside class="callout callout--tip"><p><strong>Tip.</strong> If your sign-up form is not live when you register, Twilio asks for a public screenshot instead. Until you switch texting on, the form says &quot;not open yet&quot; and its button is greyed out. So register once your pages are live.</p></aside>
+<h2 id="step-8-wait">Step 8: Wait<a class="anchor" href="#step-8-wait" aria-label="Link to this section">#</a></h2>
+<p>Twilio says review takes up to about five business days. Nothing can be sent until the campaign is approved. Use the time to <a href="contacts-and-consent.html">add your contacts</a> and make some <a href="flyers-and-labels.html">flyers</a>.</p>
+<h2 id="step-9-switch-texting-on">Step 9: Switch texting on<a class="anchor" href="#step-9-switch-texting-on" aria-label="Link to this section">#</a></h2>
+<p>Once Twilio approves:</p>
+<ol><li>Back in Shoutfetti, open <strong>Inbox</strong>, then <strong>Texting setup</strong>.</li><li>Press <strong>Connect incoming texts</strong>. This changes one setting in Twilio: where your number delivers incoming texts. If the number already sends them somewhere else, you will see where, and must confirm.</li><li>Tick the approval box and press <strong>Switch real texting on</strong>.</li><li>Tick <strong>Accept sign-ups on the web form</strong> and save.</li></ol>
+<p>Then go to <a href="first-text.html">Send your first text</a>.</p>
+<h2 id="wherever-you-advertise-join">Wherever you advertise JOIN<a class="anchor" href="#wherever-you-advertise-join" aria-label="Link to this section">#</a></h2>
+<p>The printout also has a <strong>sign-up invitation</strong>. Use it on every flyer, post or sign that says &quot;Text JOIN&quot;. Twilio wants the number to text, how often, the rates notice, HELP, STOP and links to terms and privacy every time, not just &quot;Text JOIN&quot;. The <a href="contacts-and-consent.html#printable-signs-and-qr-codes">printable signs</a> in Shoutfetti already have all of it.</p>
+<h2 id="if-twilio-says-no">If Twilio says no<a class="anchor" href="#if-twilio-says-no" aria-label="Link to this section">#</a></h2>
+<p>Everything else still works: contacts, flyers, email and social. Twilio will say why. Fix it and apply again. If you cannot get approved, see <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/ROADMAP.md#if-twilio-or-the-carriers-say-no" rel="noopener">Roadmap, if Twilio says no</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/04-register-twilio.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="public-pages-cloudflare.html" rel="prev"><small>Previous</small><span>Public pages on Cloudflare</span></a><a class="pager__next" href="contacts-and-consent.html" rel="next"><small>Next</small><span>Add contacts and get consent</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#the-short-version">The short version</a></li><li class="toc__2"><a href="#step-1-check-your-business-is-allowed">Step 1: Check your business is allowed</a></li><li class="toc__2"><a href="#step-2-get-your-public-pages-live">Step 2: Get your public pages live</a></li><li class="toc__2"><a href="#step-3-make-a-twilio-account-and-buy-a-number">Step 3: Make a Twilio account and buy a number</a></li><li class="toc__3"><a href="#what-it-costs">What it costs</a></li><li class="toc__2"><a href="#step-4-connect-twilio-to-shoutfetti">Step 4: Connect Twilio to Shoutfetti</a></li><li class="toc__2"><a href="#step-5-print-your-answers">Step 5: Print your answers</a></li><li class="toc__2"><a href="#step-6-choose-your-path">Step 6: Choose your path</a></li><li class="toc__2"><a href="#step-7-fill-in-the-forms">Step 7: Fill in the forms</a></li><li class="toc__3"><a href="#part-1-the-starter-profile">Part 1: The starter profile</a></li><li class="toc__3"><a href="#part-2-the-brand">Part 2: The brand</a></li><li class="toc__3"><a href="#part-3-the-campaign">Part 3: The campaign</a></li><li class="toc__2"><a href="#step-8-wait">Step 8: Wait</a></li><li class="toc__2"><a href="#step-9-switch-texting-on">Step 9: Switch texting on</a></li><li class="toc__2"><a href="#wherever-you-advertise-join">Wherever you advertise JOIN</a></li><li class="toc__2"><a href="#if-twilio-says-no">If Twilio says no</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>

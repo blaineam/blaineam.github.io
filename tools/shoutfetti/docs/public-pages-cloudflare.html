@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Public pages on Cloudflare · Shoutfetti docs</title>
+<meta name="description" content="Put your sign-up page on a free Cloudflare Worker, so customers can reach it even when your computer is off.">
+<meta property="og:title" content="Public pages on Cloudflare · Shoutfetti docs">
+<meta property="og:description" content="Put your sign-up page on a free Cloudflare Worker, so customers can reach it even when your computer is off.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/public-pages-cloudflare.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/public-pages-cloudflare.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.878e51a89f.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html" aria-current="page"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="public-pages-on-cloudflare">Public pages on Cloudflare</h1>
+<p>Texting needs a public web address. Twilio, and your customers, have to be able to open your sign-up page, your terms and your privacy page. The easiest way to get one is a <a href="glossary.html#worker">Cloudflare Worker</a>. It is free, and you have nothing to host.</p>
+<aside class="callout callout--note"><p><strong>Not tried on a real account.</strong> The Worker is tested on Cloudflare's local test runtime, not on a real Cloudflare account. The setup steps follow Cloudflare's documentation. Expect to fix something on the first real deploy, and tell us what.</p></aside>
+<h2 id="what-lives-where">What lives where<a class="anchor" href="#what-lives-where" aria-label="Link to this section">#</a></h2>
+<p>Shoutfetti itself stays on your computer. Only the part the public touches goes to Cloudflare.</p>
+<div class="table" role="region" aria-label="Table" tabindex="0"><table><thead><tr><th scope="col">On Cloudflare (the Worker)</th><th scope="col">On your computer</th></tr></thead><tbody><tr><td>Sign-up form, terms and privacy pages, in nine languages</td><td>The app: contacts, flyers, messages, sending</td></tr><tr><td>Pictures that Twilio fetches for picture texts (kept 3 days)</td><td>Your database, backups and keys</td></tr><tr><td>A mailbox that catches sign-ups, replies, delivery reports and email unsubscribes</td><td>Every check that matters: Twilio's signature, consent, limits</td></tr></tbody></table></div>
+<p>Your computer only ever <strong>dials out</strong> to the Worker. Nothing connects in. So you open no ports and change no router settings.</p>
+<p>You open Shoutfetti itself at <code>http://localhost:8787</code>. Only you can reach that address.</p>
+<h2 id="set-it-up">Set it up<a class="anchor" href="#set-it-up" aria-label="Link to this section">#</a></h2>
+<p>You need a free Cloudflare account. If you do not have one yet, make one at <a href="https://www.cloudflare.com" rel="noopener">cloudflare.com</a>. Setup will open the sign-in page for you.</p>
+<ol><li>In Terminal, go to the Shoutfetti folder and run setup:
+<figure class="code" data-lang="sh"><pre tabindex="0"><code>cd ~/Shoutfetti
+npm run setup</code></pre><button type="button" class="copy" data-copy aria-label="Copy this code">Copy</button></figure></li></ol>
+<ol><li>When it asks how you will use Shoutfetti, type <strong>2</strong> and press Return.</li><li>Sign in to Cloudflare when your browser opens. Allow what it asks. This happens the first time only.</li><li>Give the Worker a name, such as <code>my-shop</code>. Setup suggests one.</li><li>Choose the address style:
+<ul><li><strong>A <code>.workers.dev</code> address</strong> is the easy choice.</li><li><strong>Your own domain</strong> looks more established to Twilio's reviewers. It costs nothing extra if the domain is already on Cloudflare.</li></ul></li><li>Wait. Setup makes a small database and storage, sends the Worker to Cloudflare, gives it a secret key, and saves the key on your computer.</li><li>Setup finishes the same way as before: it builds the app, offers the background service, and opens your browser.</li></ol>
+<p>Nothing is texted, emailed or posted during setup.</p>
+<aside class="callout callout--tip"><p><strong>Tip.</strong> Choose the address you will keep. If you switch later, every link you already texted or emailed points at the old address, and your Twilio registration does too.</p></aside>
+<h2 id="after-you-update-shoutfetti">After you update Shoutfetti<a class="anchor" href="#after-you-update-shoutfetti" aria-label="Link to this section">#</a></h2>
+<p>Run <code>npm run setup</code> again. It updates the Worker too. The app checks that the two match and tells you if they do not.</p>
+<h2 id="two-things-only-you-can-do-later">Two things only you can do later<a class="anchor" href="#two-things-only-you-can-do-later" aria-label="Link to this section">#</a></h2>
+<p>When you get to <a href="register-twilio.html">texting</a>, you will need to:</p>
+<ol><li>Tell Twilio to deliver replies to your Worker. In Shoutfetti, open <strong>Inbox</strong>, then <strong>Texting setup</strong>, then <strong>Incoming texts</strong>, and press <strong>Connect incoming texts</strong>.</li><li>Check that your Twilio registration lists your Worker's addresses (your sign-up, terms and privacy pages).</li></ol>
+<h2 id="is-it-safe">Is it safe?<a class="anchor" href="#is-it-safe" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>The key.</strong> A secret key on your computer lets it read the mailbox and publish pages. Without the key, the Worker refuses everything private.</li><li><strong>Sending waits for the mailbox.</strong> Nothing is texted or emailed unless the mailbox was read in the last minute. So if someone replied STOP while your computer was off, that is applied <strong>before</strong> anything else goes out. If the Worker cannot be reached, sending pauses. Social posting is not affected.</li><li><strong>The Worker holds none of your passwords.</strong> Not your Twilio token, not your email passwords.</li><li><strong>Limits.</strong> The form allows 6 tries an hour per visitor, and a hidden trap catches robots.</li></ul>
+<h2 id="what-cloudflare-can-see">What Cloudflare can see<a class="anchor" href="#what-cloudflare-can-see" aria-label="Link to this section">#</a></h2>
+<p>Sign-ups and incoming texts pass through Cloudflare. A phone number, email, name, birthday or the words of a text sit in its database until your computer collects them. That is usually a few seconds, and at most 14 days if your computer is off. Page visits show up in Cloudflare's normal logs.</p>
+<p>Your terms and privacy pages say your texting provider, carriers and email provider receive phone numbers. If you use a Worker, consider naming Cloudflare too. This is not legal advice. Changing the wording of those pages is not yet possible in the app.</p>
+<h2 id="the-other-choice-your-own-address-with-a-tunnel">The other choice: your own address with a tunnel<a class="anchor" href="#the-other-choice-your-own-address-with-a-tunnel" aria-label="Link to this section">#</a></h2>
+<p>Choice 3 in setup serves the public pages from your own computer, through a Cloudflare Tunnel, on a web address you own. It needs a domain already on Cloudflare, and your computer must be on for customers to reach your sign-up page. Most people should choose the Worker instead. The steps and the dashboard clicks are in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/INSTALL.md#the-public-address" rel="noopener">Installing, the public address</a>.</p>
+<p>Do not put a Cloudflare Access login in front of the whole address. Twilio and your customers need to reach the sign-up pages.</p>
+<h2 id="free-plan-limits">Free plan limits<a class="anchor" href="#free-plan-limits" aria-label="Link to this section">#</a></h2>
+<p>Cloudflare's free plan allows 100,000 Worker requests a day. Your computer asks the mailbox about every 5 seconds, which is about 17,000 a day. Check <a href="https://developers.cloudflare.com/workers/platform/limits/" rel="noopener">Cloudflare's current limits</a> in case they changed.</p>
+<p>More detail is in <a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/CLOUDFLARE.md" rel="noopener">Public pages on Cloudflare Workers</a>.</p>
+<p>Next: <a href="register-twilio.html">Register for texting with Twilio</a>.</p>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/03-public-pages-cloudflare.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="install.html" rel="prev"><small>Previous</small><span>Install</span></a><a class="pager__next" href="register-twilio.html" rel="next"><small>Next</small><span>Register for texting with Twilio</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#what-lives-where">What lives where</a></li><li class="toc__2"><a href="#set-it-up">Set it up</a></li><li class="toc__2"><a href="#after-you-update-shoutfetti">After you update Shoutfetti</a></li><li class="toc__2"><a href="#two-things-only-you-can-do-later">Two things only you can do later</a></li><li class="toc__2"><a href="#is-it-safe">Is it safe?</a></li><li class="toc__2"><a href="#what-cloudflare-can-see">What Cloudflare can see</a></li><li class="toc__2"><a href="#the-other-choice-your-own-address-with-a-tunnel">The other choice: your own address with a tunnel</a></li><li class="toc__2"><a href="#free-plan-limits">Free plan limits</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.4d785bfa89.js?v=224cf1e5" defer></script>
+</body>
+</html>
