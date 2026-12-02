@@ -242,7 +242,7 @@ jobs:
         run: rm -rf scripts/node_modules
 
       - name: Configure Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       # retention-days: 1 caps billed Actions storage — the default is 90
        # days, which caused unexpired `github-pages` artifacts (~420 MB each)
