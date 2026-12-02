@@ -1,12 +1,12 @@
-# Pathlight documentation
+# Lightpost documentation
 
-> Pathlight is a free, open-source (AGPL-3.0) website builder. One file, content/site.json, and the pictures in content/media/ become a fast, accessible static website that publishes to GitHub Pages, Cloudflare or Amazon S3. An AI assistant can build a whole site with it by following the rules in the first AI page below.
+> Lightpost is a free, open-source (AGPL-3.0) website builder. One file, content/site.json, and the pictures in content/media/ become a fast, accessible static website that publishes to GitHub Pages, Cloudflare or Amazon S3. An AI assistant can build a whole site with it by following the rules in the first AI page below.
 
 ---
 
 # Start here: your website in four steps
 
-Source: https://wemiller.com/tools/pathlight/docs/start/quick-start/
+Source: https://wemiller.com/tools/lightpost/docs/start/quick-start/
 
 You do not need to know any code. Take it one step at a time.
 
@@ -19,7 +19,7 @@ A **static website**: a set of ready-made pages. It is fast, hard to break into
 
 | Thing | Cost |
 |---|---|
-| Pathlight | Free |
+| Lightpost | Free |
 | Hosting on GitHub Pages or Cloudflare | Free for ordinary small sites, within their limits |
 | A free address like `yourname.github.io` or `yourname.pages.dev` | Free |
 | Your own address like `yourname.com` (optional) | A yearly fee paid to the company you buy it from |
@@ -30,7 +30,7 @@ a number.
 
 ## Step 1: Try it, without signing up for anything
 
-1. Open the Pathlight editor. Whoever sent you this can give you the link, or
+1. Open the Lightpost editor. Whoever sent you this can give you the link, or
    use the one on the project's home page.
 2. Type your name or business name.
 3. Pick the starting point that looks closest to what you want. You can change
@@ -45,7 +45,7 @@ Your work saves automatically **in that browser, on that device**.
   stand out.
 - **Design** tab: each card shows *your* home page in that look. Click one.
 - **Brand** tab: add your logo and colours. You cannot make unreadable text:
-  Pathlight adjusts shades until they pass accessibility contrast rules.
+  Lightpost adjusts shades until they pass accessibility contrast rules.
 - **Photos** tab: add pictures and give each a short description for people who
   cannot see them.
 - **Pages** tab: add, reorder or remove sections.
@@ -64,12 +64,12 @@ Choose one:
 
 | If you want… | Follow |
 |---|---|
-| To edit from any computer or phone, press one button to publish | [Publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md) (recommended) |
-| The quickest possible start, by dragging one file | [Publish with Cloudflare](https://wemiller.com/tools/pathlight/docs/publish/cloudflare.md) |
-| To use Amazon Web Services | [Publish with Amazon S3](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md) |
-| Not to put it on the public internet at all | [Offline and private](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md) |
+| To edit from any computer or phone, press one button to publish | [Publish with GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md) (recommended) |
+| The quickest possible start, by dragging one file | [Publish with Cloudflare](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md) |
+| To use Amazon Web Services | [Publish with Amazon S3](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md) |
+| Not to put it on the public internet at all | [Offline and private](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md) |
 
-Afterwards, if you like: [use your own domain](https://wemiller.com/tools/pathlight/docs/publish/your-own-domain.md).
+Afterwards, if you like: [use your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md).
 
 ## Keep it safe
 
@@ -79,24 +79,24 @@ kept and can be restored.
 
 ## More guides
 
-- [Design, photos and video](https://wemiller.com/tools/pathlight/docs/build/looks-photos-video.md)
-- [Selling and locked downloads](https://wemiller.com/tools/pathlight/docs/build/selling.md)
-- [Funnels, email lists and getting found](https://wemiller.com/tools/pathlight/docs/build/funnels-and-growth.md)
-- [Résumé and business cards](https://wemiller.com/tools/pathlight/docs/build/resume-and-cards.md)
-- [When something goes wrong](https://wemiller.com/tools/pathlight/docs/help/troubleshooting.md)
+- [Design, photos and video](https://wemiller.com/tools/lightpost/docs/build/looks-photos-video.md)
+- [Selling and locked downloads](https://wemiller.com/tools/lightpost/docs/build/selling.md)
+- [Funnels, email lists and getting found](https://wemiller.com/tools/lightpost/docs/build/funnels-and-growth.md)
+- [Résumé and business cards](https://wemiller.com/tools/lightpost/docs/build/resume-and-cards.md)
+- [When something goes wrong](https://wemiller.com/tools/lightpost/docs/help/troubleshooting.md)
 
 
 ---
 
-# How Pathlight works
+# How Lightpost works
 
-Source: https://wemiller.com/tools/pathlight/docs/start/how-it-works/
+Source: https://wemiller.com/tools/lightpost/docs/start/how-it-works/
 
-Everything in Pathlight comes down to a few ideas. Once you know them, the editor, the settings and the command line all make sense.
+Everything in Lightpost comes down to a few ideas. Once you know them, the editor, the settings and the command line all make sense.
 
 ## One file and a folder of pictures
 
-A website is described by **one file**, `content/site.json`, and the pictures, videos and sounds in `content/media/`. That is all of it. The editor writes the file for you as you click and type; an AI assistant or a person with a text editor can write it directly. Nothing about your site lives on a Pathlight server, because there is no Pathlight server.
+A website is described by **one file**, `content/site.json`, and the pictures, videos and sounds in `content/media/`. That is all of it. The editor writes the file for you as you click and type; an AI assistant or a person with a text editor can write it directly. Nothing about your site lives on a Lightpost server, because there is no Lightpost server.
 
 > **Tip:** Because the site is only a file and a folder, you can keep it in a Git repository, back it up by copying it, and move it between hosts whenever you like.
 
@@ -104,18 +104,18 @@ A website is described by **one file**, `content/site.json`, and the pictures, v
 
 A site is a list of **pages**. The first page is your home page. Each page has a title, an address (its *slug*) and a list of **sections**, stacked from top to bottom.
 
-A section is one block of the page: a welcome banner, some words, a photo gallery, a price list, a contact form. There are [28 kinds](https://wemiller.com/tools/pathlight/docs/reference/sections.md). You add them, reorder them, hide them and delete them. Every section can have its own background, spacing and entrance.
+A section is one block of the page: a welcome banner, some words, a photo gallery, a price list, a contact form. There are [28 kinds](https://wemiller.com/tools/lightpost/docs/reference/sections.md). You add them, reorder them, hide them and delete them. Every section can have its own background, spacing and entrance.
 
 ## Style, layout and fine-tuning
 
 How the site looks is separate from what it says.
 
-- A **style** is a family (lettering, shapes, headers, cards) in a palette (colours), such as `broadsheet--ink`. There are [960](https://wemiller.com/tools/pathlight/docs/reference/styles.md).
-- A **layout part** swaps one piece of a style, such as the headings or the cards, without changing the rest. See [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md).
+- A **style** is a family (lettering, shapes, headers, cards) in a palette (colours), such as `broadsheet--ink`. There are [960](https://wemiller.com/tools/lightpost/docs/reference/styles.md).
+- A **layout part** swaps one piece of a style, such as the headings or the cards, without changing the rest. See [layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md).
 - **Fine-tuning** adjusts light or dark, lettering, corners, buttons and motion.
 - A page can have its **own look and menu** when it should feel different.
 
-Whatever you choose, Pathlight checks every text and background pairing and adjusts colours so text stays readable.
+Whatever you choose, Lightpost checks every text and background pairing and adjusts colours so text stays readable.
 
 ## Pictures are owned media
 
@@ -140,10 +140,10 @@ The finished site is **static**: ordinary files that any host can serve. There i
 
 | Host | Cost | Good for |
 |---|---|---|
-| [GitHub Pages](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md) | Free | Editing from any device with one-button publishing. Recommended. |
-| [Cloudflare Pages](https://wemiller.com/tools/pathlight/docs/publish/cloudflare.md) | Free | The quickest start: drag one file. |
-| [Amazon S3](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md) | Pay as you go | People who already use AWS. |
-| Offline | Free | A site you never put online. See [private and offline](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md). |
+| [GitHub Pages](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md) | Free | Editing from any device with one-button publishing. Recommended. |
+| [Cloudflare Pages](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md) | Free | The quickest start: drag one file. |
+| [Amazon S3](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md) | Pay as you go | People who already use AWS. |
+| Offline | Free | A site you never put online. See [private and offline](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md). |
 
 ## Privacy and safety
 
@@ -153,16 +153,16 @@ The finished site is **static**: ordinary files that any host can serve. There i
 
 ## Next
 
-- Make a site: [quick start](https://wemiller.com/tools/pathlight/docs/start/quick-start.md).
-- Look something up: [the site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md).
-- Ask an AI to do it: [build with AI](https://wemiller.com/tools/pathlight/docs/ai/build-with-ai.md).
+- Make a site: [quick start](https://wemiller.com/tools/lightpost/docs/start/quick-start.md).
+- Look something up: [the site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md).
+- Ask an AI to do it: [build with AI](https://wemiller.com/tools/lightpost/docs/ai/build-with-ai.md).
 
 
 ---
 
 # Publish with GitHub (recommended)
 
-Source: https://wemiller.com/tools/pathlight/docs/publish/github-pages/
+Source: https://wemiller.com/tools/lightpost/docs/publish/github-pages/
 
 You will end up with a free website and an editor you can open on any computer,
 tablet or phone. You only set this up once. Allow about 15 minutes.
@@ -173,7 +173,7 @@ where this says, look nearby for similar words.
 > **Good to know:** free GitHub Pages hosting needs a **public** repository.
 > That means anyone could read the files your website is made from. Never put
 > anything secret in your site. (Password-protected pages are encrypted even in
-> those files, see [private pages](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md).)
+> those files, see [private pages](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md).)
 
 ## 1. Make a GitHub account
 
@@ -181,9 +181,9 @@ Go to <https://github.com/signup>. Your username becomes part of your free web
 address, so choose one you are happy to share. Turn on two-factor sign-in when
 GitHub offers it.
 
-## 2. Make your own copy of Pathlight
+## 2. Make your own copy of Lightpost
 
-1. Open <https://github.com/blaineam/pathlight>.
+1. Open <https://github.com/blaineam/lightpost>.
 2. Press **Use this template**, then **Create a new repository**.
 3. **Repository name:** this becomes the end of your address. `my-website` gives
    you `https://yourname.github.io/my-website/`.
@@ -231,7 +231,7 @@ The editor tells you when the new version is live.
 
 Open your `…/studio/` address on any device. Choose **Open my website from
 GitHub** and paste a token (you can make one per device). If you changed your
-site on two devices, Pathlight asks which version to keep. The other one stays
+site on two devices, Lightpost asks which version to keep. The other one stays
 under **Earlier versions**.
 
 ## If your token is lost or stolen
@@ -244,14 +244,14 @@ one.
 
 GitHub's published limits at the time of writing: a published site of up to
 1 GB, a soft limit of 100 GB of visitor traffic a month, and single files no
-larger than 100 MB. Pathlight keeps each upload under 25 MB. GitHub Pages is
+larger than 100 MB. Lightpost keeps each upload under 25 MB. GitHub Pages is
 not meant for running a large online business; read GitHub's current terms if
 you plan to sell a lot.
 
-## Getting new Pathlight features
+## Getting new Lightpost features
 
-**Actions** → **Update Pathlight** → **Run workflow**. It replaces the program
-and leaves your website content alone. The update comes from the main Pathlight
+**Actions** → **Update Lightpost** → **Run workflow**. It replaces the program
+and leaves your website content alone. The update comes from the main Lightpost
 repository, so only run it if you trust that source.
 
 
@@ -259,7 +259,7 @@ repository, so only run it if you trust that source.
 
 # Publish with Cloudflare
 
-Source: https://wemiller.com/tools/pathlight/docs/publish/cloudflare/
+Source: https://wemiller.com/tools/lightpost/docs/publish/cloudflare/
 
 Two ways. Pick one.
 
@@ -282,7 +282,7 @@ by drag and drop cannot later be switched to the Git method; make a new one.
 
 ## B. Connect your GitHub repository (updates by itself)
 
-First follow steps 1 and 2 of [Publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md).
+First follow steps 1 and 2 of [Publish with GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md).
 Then:
 
 1. In Cloudflare: **Workers & Pages** → **Create application** → follow the link
@@ -297,7 +297,7 @@ Then:
 Now every **Publish** in the editor updates Cloudflare too. Connect the editor
 with a token as in steps 4 and 5 of the GitHub guide.
 
-Cloudflare reads the `_headers` file Pathlight includes, which adds extra
+Cloudflare reads the `_headers` file Lightpost includes, which adds extra
 security and caching settings.
 
 ## Cloudflare now also offers "Workers"
@@ -312,10 +312,10 @@ still work.
 
 # Publish with Amazon S3 and CloudFront
 
-Source: https://wemiller.com/tools/pathlight/docs/publish/amazon-s3/
+Source: https://wemiller.com/tools/lightpost/docs/publish/amazon-s3/
 
 This is the most technical option. If you are unsure, use
-[GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md) or [Cloudflare](https://wemiller.com/tools/pathlight/docs/publish/cloudflare.md).
+[GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md) or [Cloudflare](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md).
 
 > Amazon can charge money. Read the current
 > [CloudFront pricing page](https://aws.amazon.com/cloudfront/pricing/) first.
@@ -326,7 +326,7 @@ This is the most technical option. If you are unsure, use
 
 1. In the S3 console, create a bucket. **Leave "Block all public access" on.**
    Visitors will reach it only through CloudFront.
-2. In the Pathlight editor, **Download my website (.zip)**, unzip it, and upload
+2. In the Lightpost editor, **Download my website (.zip)**, unzip it, and upload
    everything inside (not the folder itself) to the bucket.
 
 ## 2. Create the CloudFront distribution
@@ -387,7 +387,7 @@ editor.
 |---|---|
 | `S3_BUCKET` | `my-website-bucket` |
 | `AWS_REGION` | `us-east-1` |
-| `AWS_ROLE_ARN` | `arn:aws:iam::123456789012:role/pathlight-publish` |
+| `AWS_ROLE_ARN` | `arn:aws:iam::123456789012:role/lightpost-publish` |
 | `CLOUDFRONT_DISTRIBUTION_ID` | `E1234567890` |
 
 Each publish now uploads to S3 and refreshes CloudFront. **The upload deletes
@@ -399,7 +399,7 @@ its own.
 
 # Use your own domain
 
-Source: https://wemiller.com/tools/pathlight/docs/publish/your-own-domain/
+Source: https://wemiller.com/tools/lightpost/docs/publish/your-own-domain/
 
 A domain is your own address, such as `rosasbakery.com`. It is optional. You pay
 a yearly fee to a registrar. These steps use Cloudflare Registrar, which says it
@@ -458,7 +458,7 @@ middle. (GitHub's documentation does not cover Cloudflare's proxy.)
 Compare these numbers with GitHub's current "custom domain" documentation before
 you rely on them.
 
-## 3. Tell Pathlight
+## 3. Tell Lightpost
 
 In the editor: **Settings** → **Publishing** → **Your own domain**, type it (for
 example `www.rosasbakery.com`), and **Publish**. This makes link previews, your
@@ -474,7 +474,7 @@ forward `hello@yourname.com` to an inbox you already have.
 
 # Design, photos and video
 
-Source: https://wemiller.com/tools/pathlight/docs/build/looks-photos-video/
+Source: https://wemiller.com/tools/lightpost/docs/build/looks-photos-video/
 
 ## Themes
 
@@ -492,7 +492,7 @@ permission from people or owners shown, so use your own photos for your real
 site.
 
 **Artwork:** where a design wants a picture and you have not added one,
-Pathlight paints one from your colours and name. **Shuffle artwork** gives you a
+Lightpost paints one from your colours and name. **Shuffle artwork** gives you a
 different set. You can switch it off.
 
 ## A page with its own style or menu
@@ -521,7 +521,7 @@ because a menu could not be kept secret.
 - **Gallery:** category buttons as one rounded group. **Questions:** a compact
   list. **Call to action:** a line under the copy box's title. **This page's own
   menu:** a soft, dark floating button.
-- **Welcome banner:** a handwritten line, links in the sentence (`[words](https://wemiller.com/tools/pathlight/docs/address)`),
+- **Welcome banner:** a handwritten line, links in the sentence (`[words](https://wemiller.com/tools/lightpost/docs/address)`),
   quick links, key numbers, and “Set the words low and to the left”.
 - **Cards:** *Showcase* for projects, *Quiet link tiles* for a set of places to
   go, *A line of short facts* for reassurance.
@@ -606,7 +606,7 @@ of your site. [Pexels' licence](https://www.pexels.com/license/) has a few
 limits; for example, don't suggest that anyone pictured endorses you.
 
 **Unsplash:** its rules do not allow this kind of built-in search without a
-server in the middle, and Pathlight has none. Download a photo from
+server in the middle, and Lightpost has none. Download a photo from
 [unsplash.com](https://unsplash.com), then use **Upload from this device**.
 
 ## Video and audio
@@ -653,7 +653,7 @@ Open any section, then **Design this section**:
 
 # Visitor tools
 
-Source: https://wemiller.com/tools/pathlight/docs/build/visitor-tools/
+Source: https://wemiller.com/tools/lightpost/docs/build/visitor-tools/
 
 Small helpers for the people who visit your site. Each is optional, needs no account, and sends nothing to any third party.
 
@@ -678,7 +678,7 @@ How it behaves:
 - **Hidden pages** (unlisted, private, locked) are never put in the search data, so they can never be found, even by looking at the files.
 - The search data is built when you publish, as one small file the browser fetches only when someone opens search. Nothing is sent anywhere.
 
-Search is written in the site's own language. Its few words ("Search this site", "3 results") are available in [nine languages](https://wemiller.com/tools/pathlight/docs/reference/languages.md).
+Search is written in the site's own language. Its few words ("Search this site", "3 results") are available in [nine languages](https://wemiller.com/tools/lightpost/docs/reference/languages.md).
 
 ## Light and dark switch
 
@@ -700,14 +700,14 @@ A gallery can start with the first 8 to 24 photos and show a **Show all photogra
 
 ## Pages with their own menu
 
-A page with its own menu leaves the site's search and light/dark switch out, unless you tick **Show the site's search and light/dark switch** in that menu. See [a page's own style and menu](https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu.md).
+A page with its own menu leaves the site's search and light/dark switch out, unless you tick **Show the site's search and light/dark switch** in that menu. See [a page's own style and menu](https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu.md).
 
 
 ---
 
 # Holiday cheer
 
-Source: https://wemiller.com/tools/pathlight/docs/build/holiday-cheer/
+Source: https://wemiller.com/tools/lightpost/docs/build/holiday-cheer/
 
 Holiday cheer decorates your site for the seasons: strings of lights, drifting snow, falling leaves, a short greeting. It can follow a **calendar** or be **switched on by hand**, and it never needs you to publish again.
 
@@ -721,7 +721,7 @@ In the editor, open **Design**, then **Holiday cheer**.
 
 ## Occasions
 
-Pathlight knows [18 occasions](https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions.md), from New Year to winter. Each has a greeting you can rewrite, optional dates, and a choice of what drifts by.
+Lightpost knows [18 occasions](https://wemiller.com/tools/lightpost/docs/reference/holiday-occasions.md), from New Year to winter. Each has a greeting you can rewrite, optional dates, and a choice of what drifts by.
 
 - **Dates** are `MM-DD` to repeat every year (`12-24`), or `YYYY-MM-DD` for one time only (`2027-03-14`). Leave them empty to use the usual dates.
 - **Easter** and **US Thanksgiving** are calculated.
@@ -758,7 +758,7 @@ Snow, confetti, hearts, petals, leaves, stars, clovers, rising lanterns, firefli
 | `mode` | `off`, `schedule` or `on`. |
 | `now` | With `mode: "on"`, the occasion to show. |
 | `lights`, `falling`, `greet` | Show the string of lights, the drifting shapes, the greeting. |
-| `items[].id` | An occasion id from the [list](https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions.md). |
+| `items[].id` | An occasion id from the [list](https://wemiller.com/tools/lightpost/docs/reference/holiday-occasions.md). |
 | `items[].from`, `to` | Dates, as above. Empty uses the usual dates. |
 | `items[].greeting`, `effect` | Your words; what drifts by. Empty uses the occasion's own. |
 
@@ -769,7 +769,7 @@ To keep one page free of decorations, set `"noCheer": true` on that page.
 
 # Contact forms, maps and social profiles
 
-Source: https://wemiller.com/tools/pathlight/docs/build/contact-maps-social/
+Source: https://wemiller.com/tools/lightpost/docs/build/contact-maps-social/
 
 Everything here works on a static site, with nothing to host.
 
@@ -777,7 +777,7 @@ Everything here works on a static site, with nothing to host.
 
 In a **Contact** section, turn on **Add a form that opens the visitor's email app** and give your email address. Visitors fill in their name, email and message; their own email app opens with the message ready to send to you.
 
-- Nothing is sent by Pathlight, and no server sees the message.
+- Nothing is sent by Lightpost, and no server sees the message.
 - It needs the visitor to have an email app set up. On a phone or a computer with a browser-only mail account it may do nothing, so also show your email address in the section (the default).
 - It is hidden when the layout is **Big buttons, no form**.
 
@@ -816,7 +816,7 @@ The **Social profiles** section shows them big, as a row of icons or as cards wi
 
 # More than one language
 
-Source: https://wemiller.com/tools/pathlight/docs/build/more-than-one-language/
+Source: https://wemiller.com/tools/lightpost/docs/build/more-than-one-language/
 
 Show the same website in several languages. Visitors choose theirs from a menu at the top, and search engines are told which page is which.
 
@@ -827,7 +827,7 @@ In the editor, open **Settings → Languages**, choose **Add a language**, then 
 - Your site's own language is set under **About your site**. It stays at the usual addresses.
 - Each added language gets its own folder: `/es/`, `/fr/about/`, `/pt-BR/`. Every page is published in every language.
 - A menu with the languages' own names (Español, Français, 日本語) appears in the header. It works without scripts.
-- The small words Pathlight adds itself (search, buttons, directions, greetings) switch language too, in [nine languages](https://wemiller.com/tools/pathlight/docs/reference/languages.md); other languages show them in English.
+- The small words Lightpost adds itself (search, buttons, directions, greetings) switch language too, in [nine languages](https://wemiller.com/tools/lightpost/docs/reference/languages.md); other languages show them in English.
 
 ## What gets translated
 
@@ -850,7 +850,7 @@ Or write or paste each text in the **Translate** view. It lists the texts in the
 
 ## Right to left languages
 
-Arabic (`ar`), Hebrew (`he`), Persian (`fa`) and Urdu (`ur`) are written from right to left. Add one like any other language, or write your whole site in one (**Settings → About your site**). Pathlight then:
+Arabic (`ar`), Hebrew (`he`), Persian (`fa`) and Urdu (`ur`) are written from right to left. Add one like any other language, or write your whole site in one (**Settings → About your site**). Lightpost then:
 
 - sets `dir="rtl"` on the page and loads a small extra stylesheet that mirrors what has to change: spacing, borders, rounded corners, positions, shadows and arrows (a button's → becomes ←). Left-to-right pages never load it.
 - keeps letters joined: spacing between letters is switched off for Arabic, Persian and Urdu, and slanted text is shown upright, because neither suits those scripts.
@@ -862,7 +862,7 @@ Mixed text works: English names and numbers inside Arabic sentences sit in the r
 
 ## Choosing the visitor's language
 
-When a visitor's device is set to a language you offer, Pathlight can help them find it. Choose under **Settings → Languages → When a visitor's device uses another language**:
+When a visitor's device is set to a language you offer, Lightpost can help them find it. Choose under **Settings → Languages → When a visitor's device uses another language**:
 
 - **Offer it with a small notice** (the default). A small bar, written in their language, says the page is also available there, with a button to go and a button to stay. It shows once a visit and does not move anyone by itself, so it is kind to search engines.
 - **Switch them automatically.** A first-time visitor arriving from elsewhere goes straight to their language, once. Someone already browsing your site is never moved.
@@ -902,7 +902,7 @@ When your site has a public address, every page gets a `hreflang` link to its tw
 }
 ```
 
-A key is where the text lives: a section id and its setting (`<section id>.items.0.title`), a page (`page.<page id>.title`, `.seoTitle`, `.description`) or the whole site (`site.header.ctaLabel`, `site.footer.text`, `site.banner.text`). Unknown keys are ignored, so a translation can only replace text that exists. The [reference](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) lists the settings.
+A key is where the text lives: a section id and its setting (`<section id>.items.0.title`), a page (`page.<page id>.title`, `.seoTitle`, `.description`) or the whole site (`site.header.ctaLabel`, `site.footer.text`, `site.banner.text`). Unknown keys are ignored, so a translation can only replace text that exists. The [reference](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) lists the settings.
 
 ## Not yet
 
@@ -916,11 +916,11 @@ A key is where the text lives: a section id and its setting (`<section id>.items
 
 # Selling
 
-Source: https://wemiller.com/tools/pathlight/docs/build/selling/
+Source: https://wemiller.com/tools/lightpost/docs/build/selling/
 
 Your website never handles card numbers. The checkout page belongs to Stripe,
 PayPal or another payment company. **Never paste a secret key** into your site;
-Pathlight blocks the common kinds.
+Lightpost blocks the common kinds.
 
 ## Get a payment link
 
@@ -956,7 +956,7 @@ device** before it is saved, and only the encrypted copy is ever published.
 
 ### Your seller key
 
-The first time, Pathlight makes a **seller key**. Put it in a password manager.
+The first time, Lightpost makes a **seller key**. Put it in a password manager.
 
 - It never goes into your website, your repository or your backups.
 - You need it to make links and codes on another device.
@@ -1003,7 +1003,7 @@ Unlock pages carry no analytics or custom scripts.
 
 # Funnels, email lists, forms and getting found
 
-Source: https://wemiller.com/tools/pathlight/docs/build/funnels-and-growth/
+Source: https://wemiller.com/tools/lightpost/docs/build/funnels-and-growth/
 
 ## A simple funnel
 
@@ -1019,7 +1019,7 @@ Start from the **Free-download funnel** or **Sales page** starters, or in the
 Also available: a countdown to a **real** date (it says so when the date passes;
 it never restarts), pricing packages, a comparison table, customer quotes,
 questions and answers, an announcement bar and a button that follows visitors.
-Pathlight deliberately has no pop-ups or fake urgency.
+Lightpost deliberately has no pop-ups or fake urgency.
 
 ## Forms and email lists
 
@@ -1037,7 +1037,7 @@ Services that require their own script or a hidden security token in the form
 may not work this way; check their documentation.
 
 A free download offered on an unlisted thank-you page is **not protected**:
-anyone with the address can get it. Use a [locked download](https://wemiller.com/tools/pathlight/docs/build/selling.md) if
+anyone with the address can get it. Use a [locked download](https://wemiller.com/tools/lightpost/docs/build/selling.md) if
 that matters.
 
 **Email law:** ask clearly for permission, say what you will send, include an
@@ -1060,7 +1060,7 @@ visitors came from. Sign-up forms pass those tags to your service.
    your own words.
 2. Publish.
 3. **Grow** tab: add your site to Google Search Console and Bing Webmaster Tools.
-   Paste their verification codes into Pathlight, publish, press Verify there,
+   Paste their verification codes into Lightpost, publish, press Verify there,
    then submit your `sitemap.xml`.
 4. A local business should also claim Google Business Profile, Apple Business
    Connect and Bing Places.
@@ -1071,7 +1071,7 @@ No tool can promise a search ranking. Useful, honest pages matter most.
 
 ## Scores
 
-The four scores are Pathlight's own estimates. After publishing, use **Grow** →
+The four scores are Lightpost's own estimates. After publishing, use **Grow** →
 **Google PageSpeed Insights** for Google's real Lighthouse test. Automatic checks
 cannot find every accessibility problem: also try your site with a keyboard only.
 
@@ -1080,7 +1080,7 @@ cannot find every accessibility problem: also try your site with a keyboard only
 
 # Private pages, offline use and advanced options
 
-Source: https://wemiller.com/tools/pathlight/docs/build/private-and-offline/
+Source: https://wemiller.com/tools/lightpost/docs/build/private-and-offline/
 
 ## Unlisted pages
 
@@ -1123,7 +1123,7 @@ financial or legally protected information.
 Undo has no limit and survives closing the browser. **Drafts** (Publish tab) are
 named copies. Only what is on screen gets published.
 
-## Using Pathlight without the internet
+## Using Lightpost without the internet
 
 **In your browser:** after you have opened the editor once from your website, it
 works offline in that browser, and you can install it like an app if your browser
@@ -1150,7 +1150,7 @@ from a web address (`localhost` or `https`).
 ## Editing the file by hand
 
 Your whole site is `content/site.json` plus `content/media/`. It is safe to edit;
-Pathlight cleans up anything it does not recognise.
+Lightpost cleans up anything it does not recognise.
 
 ## Custom HTML embeds
 
@@ -1179,7 +1179,7 @@ unlock pages.
 
 # Résumé and business cards
 
-Source: https://wemiller.com/tools/pathlight/docs/build/resume-and-cards/
+Source: https://wemiller.com/tools/lightpost/docs/build/resume-and-cards/
 
 ## Online résumé
 
@@ -1230,7 +1230,7 @@ the blue dashes.
 
 These were checked in November 2026. Printers change templates and have other
 products and paper sizes, so compare with the current template. MorningPrint's
-safe margin could not be confirmed; Pathlight keeps text 0.125 in inside the
+safe margin could not be confirmed; Lightpost keeps text 0.125 in inside the
 cut. The Europe and "other" presets are common values rather than any one
 company's.
 
@@ -1252,12 +1252,12 @@ page 2.
 
 ---
 
-# Building a website with Pathlight (instructions for AI assistants)
+# Building a website with Lightpost (instructions for AI assistants)
 
-Source: https://wemiller.com/tools/pathlight/docs/ai/build-with-ai/
+Source: https://wemiller.com/tools/lightpost/docs/ai/build-with-ai/
 
 Someone has given you this repository and asked you to build their website.
-Pathlight turns one file, `content/site.json`, and the pictures in
+Lightpost turns one file, `content/site.json`, and the pictures in
 `content/media/` into a fast, accessible static website. You write that file.
 You need Node.js 20 or newer. Nothing has to be installed.
 
@@ -1312,7 +1312,7 @@ npm start
   add `--force`; ask first.
 - Replace every sample word and photo. Delete sections they do not need.
 - `check` lists errors (fix them all) and warnings (fix them, or tell the owner
-  why not). It catches settings Pathlight would silently ignore, so **run it
+  why not). It catches settings Lightpost would silently ignore, so **run it
   after every edit**.
 - When you have finished replacing pictures, `node scripts/ai.mjs tidy` deletes
   the ones nothing uses, including unused samples. It only touches
@@ -1327,7 +1327,7 @@ npm start
   say it is ready.
 
 Every section, field, style and option is listed in
-[docs/ai/reference.md](https://wemiller.com/tools/pathlight/docs/reference/site-file.md). Read it before editing.
+[docs/ai/reference.md](https://wemiller.com/tools/lightpost/docs/reference/site-file.md). Read it before editing.
 
 ## Translating the site
 
@@ -1344,13 +1344,13 @@ keeping the meaning, tone and any `*starred*` words. Do not translate links,
 prices or names of products. Texts with a link in them are not listed: leave
 them. Everything you add is marked as a **draft**; tell the owner to read the
 drafts over in the editor (Settings, Languages) before publishing, or use
-`--reviewed` only when they have. See [docs/18-more-than-one-language.md](https://wemiller.com/tools/pathlight/docs/build/more-than-one-language.md).
+`--reviewed` only when they have. See [docs/18-more-than-one-language.md](https://wemiller.com/tools/lightpost/docs/build/more-than-one-language.md).
 
 ## Selling things
 
 A product's buy button needs an `https://` payment link from the owner's own
 Stripe, PayPal or similar account (see
-[docs/07-selling.md](https://wemiller.com/tools/pathlight/docs/build/selling.md)).
+[docs/07-selling.md](https://wemiller.com/tools/lightpost/docs/build/selling.md)).
 It cannot be an email address. To take orders by email or phone instead, use a
 `plans` section, or any button, with a `mailto:` or `tel:` link.
 
@@ -1378,7 +1378,7 @@ It cannot be an email address. To take orders by email or phone instead, use a
 
 ## Designing well
 
-- Pick one style that suits them, then change little. Pathlight keeps text
+- Pick one style that suits them, then change little. Lightpost keeps text
   readable whatever colours you choose.
 - Lead with their best photo and one clear sentence. One main button per screen.
 - Short sections. Vary them: words, pictures, cards, a quote only if it is real.
@@ -1391,16 +1391,16 @@ It cannot be an email address. To take orders by email or phone instead, use a
 Tell them, plainly: what you built, what you wrote yourself that they should
 check, what is still missing, and how to change it later (the editor, or by
 asking you). For publishing, follow
-[docs/01-start-here.md](https://wemiller.com/tools/pathlight/docs/start/quick-start.md) with them.
+[docs/01-start-here.md](https://wemiller.com/tools/lightpost/docs/start/quick-start.md) with them.
 
 
 ---
 
 # The site file
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/site-file/
+Source: https://wemiller.com/tools/lightpost/docs/reference/site-file/
 
-A Pathlight site is one file, `content/site.json`, and the pictures in `content/media/`. The editor writes it; you can also write it by hand or have an AI assistant write it. `node scripts/ai.mjs check` tells you about any setting Pathlight would ignore.
+A Lightpost site is one file, `content/site.json`, and the pictures in `content/media/`. The editor writes it; you can also write it by hand or have an AI assistant write it. `node scripts/ai.mjs check` tells you about any setting Lightpost would ignore.
 
 ```json
 {
@@ -1456,57 +1456,57 @@ Colours are adjusted where needed so text always stays readable.
 }
 ```
 
-Next: [sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md), [styles](https://wemiller.com/tools/pathlight/docs/reference/styles.md), [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md).
+Next: [sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md), [styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md), [layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md).
 
 
 ---
 
 # Sections
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/
 
 A page is a list of sections. There are 29 kinds. Each page here lists every setting, with a starting point you can copy.
 
 | Section | Type | Good for |
 |---|---|---|
-| [Welcome banner](https://wemiller.com/tools/pathlight/docs/reference/sections/hero.md) | `hero` | The big first thing visitors see. |
-| [Text](https://wemiller.com/tools/pathlight/docs/reference/sections/text.md) | `text` | A heading with paragraphs. |
-| [Picture and text](https://wemiller.com/tools/pathlight/docs/reference/sections/media.md) | `media` | A photo next to a few paragraphs. |
-| [Photo gallery](https://wemiller.com/tools/pathlight/docs/reference/sections/gallery.md) | `gallery` | Many photos, with a full-screen viewer. |
-| [Tabs](https://wemiller.com/tools/pathlight/docs/reference/sections/tabs.md) | `tabs` | Several panels in one space, switched by tapping a tab. |
-| [Cards](https://wemiller.com/tools/pathlight/docs/reference/sections/cards.md) | `cards` | Services, features or team members side by side. |
-| [Link list](https://wemiller.com/tools/pathlight/docs/reference/sections/links.md) | `links` | Big tappable buttons, like a link-in-bio page. |
-| [Shop](https://wemiller.com/tools/pathlight/docs/reference/sections/products.md) | `products` | Products with Stripe or PayPal buy buttons. |
-| [Slideshow](https://wemiller.com/tools/pathlight/docs/reference/sections/slideshow.md) | `slideshow` | Swipeable slides: photos, announcements or featured work. |
-| [Before and after](https://wemiller.com/tools/pathlight/docs/reference/sections/compare.md) | `compare` | Drag a handle to compare two photos. |
-| [Packages and pricing](https://wemiller.com/tools/pathlight/docs/reference/sections/plans.md) | `plans` | Compare offers side by side, each with a button. |
-| [Steps and timeline](https://wemiller.com/tools/pathlight/docs/reference/sections/steps.md) | `steps` | How it works, a schedule or your story over time. |
-| [Moving word band](https://wemiller.com/tools/pathlight/docs/reference/sections/ribbon.md) | `ribbon` | A big strip of words that glides as visitors scroll. |
-| [Email sign-up](https://wemiller.com/tools/pathlight/docs/reference/sections/signup.md) | `signup` | Grow a mailing list or give away a free download. |
-| [Countdown](https://wemiller.com/tools/pathlight/docs/reference/sections/countdown.md) | `countdown` | Time left until a real date: a launch, event or deadline. |
-| [Locked download](https://wemiller.com/tools/pathlight/docs/reference/sections/unlock.md) | `unlock` | Sell a file. Only people with a key or code can open it. |
-| [Custom HTML embed](https://wemiller.com/tools/pathlight/docs/reference/sections/html.md) | `html` | Advanced: paste a widget’s code. It runs in a sealed box, never in the editor. |
-| [Comparison table](https://wemiller.com/tools/pathlight/docs/reference/sections/table.md) | `table` | Compare plans, products or you against the alternatives. |
-| [Résumé](https://wemiller.com/tools/pathlight/docs/reference/sections/resume.md) | `resume` | An online CV that also saves as a clean PDF, with a built-in coach. |
-| [Video](https://wemiller.com/tools/pathlight/docs/reference/sections/video.md) | `video` | YouTube, Vimeo, or a short clip of your own. |
-| [Music and audio](https://wemiller.com/tools/pathlight/docs/reference/sections/audio.md) | `audio` | Spotify, SoundCloud, or your own recording. |
-| [Kind words](https://wemiller.com/tools/pathlight/docs/reference/sections/quotes.md) | `quotes` | Reviews and testimonials. |
-| [Menu or price list](https://wemiller.com/tools/pathlight/docs/reference/sections/menu.md) | `menu` | Dishes, services and prices. |
-| [Highlights](https://wemiller.com/tools/pathlight/docs/reference/sections/stats.md) | `stats` | A few big numbers or facts. |
-| [Logo row](https://wemiller.com/tools/pathlight/docs/reference/sections/logos.md) | `logos` | Partners, press or brands you work with. |
-| [Questions and answers](https://wemiller.com/tools/pathlight/docs/reference/sections/faq.md) | `faq` | Tap a question to reveal the answer. |
-| [Social profiles](https://wemiller.com/tools/pathlight/docs/reference/sections/social.md) | `social` | Icons that link to your profiles, chosen for you from each address. |
-| [Contact](https://wemiller.com/tools/pathlight/docs/reference/sections/contact.md) | `contact` | How to reach you, opening hours and a form. |
-| [Call to action](https://wemiller.com/tools/pathlight/docs/reference/sections/cta.md) | `cta` | A bold nudge to do one thing. |
+| [Welcome banner](https://wemiller.com/tools/lightpost/docs/reference/sections/hero.md) | `hero` | The big first thing visitors see. |
+| [Text](https://wemiller.com/tools/lightpost/docs/reference/sections/text.md) | `text` | A heading with paragraphs. |
+| [Picture and text](https://wemiller.com/tools/lightpost/docs/reference/sections/media.md) | `media` | A photo next to a few paragraphs. |
+| [Photo gallery](https://wemiller.com/tools/lightpost/docs/reference/sections/gallery.md) | `gallery` | Many photos, with a full-screen viewer. |
+| [Tabs](https://wemiller.com/tools/lightpost/docs/reference/sections/tabs.md) | `tabs` | Several panels in one space, switched by tapping a tab. |
+| [Cards](https://wemiller.com/tools/lightpost/docs/reference/sections/cards.md) | `cards` | Services, features or team members side by side. |
+| [Link list](https://wemiller.com/tools/lightpost/docs/reference/sections/links.md) | `links` | Big tappable buttons, like a link-in-bio page. |
+| [Shop](https://wemiller.com/tools/lightpost/docs/reference/sections/products.md) | `products` | Products with Stripe or PayPal buy buttons. |
+| [Slideshow](https://wemiller.com/tools/lightpost/docs/reference/sections/slideshow.md) | `slideshow` | Swipeable slides: photos, announcements or featured work. |
+| [Before and after](https://wemiller.com/tools/lightpost/docs/reference/sections/compare.md) | `compare` | Drag a handle to compare two photos. |
+| [Packages and pricing](https://wemiller.com/tools/lightpost/docs/reference/sections/plans.md) | `plans` | Compare offers side by side, each with a button. |
+| [Steps and timeline](https://wemiller.com/tools/lightpost/docs/reference/sections/steps.md) | `steps` | How it works, a schedule or your story over time. |
+| [Moving word band](https://wemiller.com/tools/lightpost/docs/reference/sections/ribbon.md) | `ribbon` | A big strip of words that glides as visitors scroll. |
+| [Email sign-up](https://wemiller.com/tools/lightpost/docs/reference/sections/signup.md) | `signup` | Grow a mailing list or give away a free download. |
+| [Countdown](https://wemiller.com/tools/lightpost/docs/reference/sections/countdown.md) | `countdown` | Time left until a real date: a launch, event or deadline. |
+| [Locked download](https://wemiller.com/tools/lightpost/docs/reference/sections/unlock.md) | `unlock` | Sell a file. Only people with a key or code can open it. |
+| [Custom HTML embed](https://wemiller.com/tools/lightpost/docs/reference/sections/html.md) | `html` | Advanced: paste a widget’s code. It runs in a sealed box, never in the editor. |
+| [Comparison table](https://wemiller.com/tools/lightpost/docs/reference/sections/table.md) | `table` | Compare plans, products or you against the alternatives. |
+| [Résumé](https://wemiller.com/tools/lightpost/docs/reference/sections/resume.md) | `resume` | An online CV that also saves as a clean PDF, with a built-in coach. |
+| [Video](https://wemiller.com/tools/lightpost/docs/reference/sections/video.md) | `video` | YouTube, Vimeo, or a short clip of your own. |
+| [Music and audio](https://wemiller.com/tools/lightpost/docs/reference/sections/audio.md) | `audio` | Spotify, SoundCloud, or your own recording. |
+| [Kind words](https://wemiller.com/tools/lightpost/docs/reference/sections/quotes.md) | `quotes` | Reviews and testimonials. |
+| [Menu or price list](https://wemiller.com/tools/lightpost/docs/reference/sections/menu.md) | `menu` | Dishes, services and prices. |
+| [Highlights](https://wemiller.com/tools/lightpost/docs/reference/sections/stats.md) | `stats` | A few big numbers or facts. |
+| [Logo row](https://wemiller.com/tools/lightpost/docs/reference/sections/logos.md) | `logos` | Partners, press or brands you work with. |
+| [Questions and answers](https://wemiller.com/tools/lightpost/docs/reference/sections/faq.md) | `faq` | Tap a question to reveal the answer. |
+| [Social profiles](https://wemiller.com/tools/lightpost/docs/reference/sections/social.md) | `social` | Icons that link to your profiles, chosen for you from each address. |
+| [Contact](https://wemiller.com/tools/lightpost/docs/reference/sections/contact.md) | `contact` | How to reach you, opening hours and a form. |
+| [Call to action](https://wemiller.com/tools/lightpost/docs/reference/sections/cta.md) | `cta` | A bold nudge to do one thing. |
 
-Settings that work on every section (background, spacing, entrance) are on [one shared page](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md).
+Settings that work on every section (background, spacing, entrance) are on [one shared page](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md).
 
 
 ---
 
 # Settings every section shares
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/common-settings/
+Source: https://wemiller.com/tools/lightpost/docs/reference/common-settings/
 
 A section is `{ "type": "…", …settings }`. These work on all of them.
 
@@ -1543,14 +1543,14 @@ Wrap words in a heading in `*stars*` to highlight them: `"Pots made *slowly*"`.
 
 ## A page's own style and menu
 
-A page may have its own `look` and `menu`, to dress it differently from the rest of the site. See [a page's own style and menu](https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu.md).
+A page may have its own `look` and `menu`, to dress it differently from the rest of the site. See [a page's own style and menu](https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu.md).
 
 
 ---
 
 # A page’s own style and menu
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu/
+Source: https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu/
 
 Most sites use one style throughout. A page can break away: a product page, a landing page for a campaign, a private page.
 
@@ -1562,7 +1562,7 @@ Most sites use one style throughout. A page can break away: a product page, a la
 "look": { "theme": "midnight--ink", "mode": "dark", "corners": "round" }
 ```
 
-It takes `theme`, `layout`, `mode`, `fonts`, `corners`, `buttons`, `motion`, `eyebrow`, `type`, `titles`, `light` and `colors`, with the same choices as [styles](https://wemiller.com/tools/pathlight/docs/reference/styles.md).
+It takes `theme`, `layout`, `mode`, `fonts`, `corners`, `buttons`, `motion`, `eyebrow`, `type`, `titles`, `light` and `colors`, with the same choices as [styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md).
 
 ## `menu`
 
@@ -1605,9 +1605,9 @@ In the editor: open a page, then **This page's own style** and **This page's own
 
 # Styles
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/styles/
+Source: https://wemiller.com/tools/lightpost/docs/reference/styles/
 
-Pathlight has 960 ready-made styles. A style is a **family** (the structure and feel: lettering, shapes, headers, cards) joined to a **palette** (the colours), written `family--palette`, for example `broadsheet--ink`. Set it in `design.theme`.
+Lightpost has 960 ready-made styles. A style is a **family** (the structure and feel: lettering, shapes, headers, cards) joined to a **palette** (the colours), written `family--palette`, for example `broadsheet--ink`. Set it in `design.theme`.
 
 Colours are checked so text is always readable, whatever you pick. To search the library, use `node scripts/ai.mjs styles dark food`, or the **Styles** tab in the editor.
 
@@ -1813,14 +1813,14 @@ These go over any style, in `design`:
 | `titles` | `""` `accent` |
 | `light` | `""` `none` |
 
-See also [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md) and [looks, photos and video](https://wemiller.com/tools/pathlight/docs/build/looks-photos-video.md).
+See also [layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md) and [looks, photos and video](https://wemiller.com/tools/lightpost/docs/build/looks-photos-video.md).
 
 
 ---
 
 # Layout parts
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/layouts/
+Source: https://wemiller.com/tools/lightpost/docs/reference/layouts/
 
 `design.layout` swaps one part of a style at a time over any style. Each part is one of a few choices. Leave a part out to keep the style's own.
 
@@ -1999,7 +1999,7 @@ Source: https://wemiller.com/tools/pathlight/docs/reference/layouts/
 
 # Icons and backgrounds
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/icons-and-backgrounds/
+Source: https://wemiller.com/tools/lightpost/docs/reference/icons-and-backgrounds/
 
 ## Backgrounds
 
@@ -2016,7 +2016,7 @@ Use these names wherever a field asks for an icon:
 
 # Goals, designs and starters
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/goals-and-starters/
+Source: https://wemiller.com/tools/lightpost/docs/reference/goals-and-starters/
 
 `node scripts/ai.mjs start --goal ID --design ID --name "Name"` writes a complete sample site, ready to edit.
 
@@ -2112,9 +2112,9 @@ Weddings, reunions, fundraisers and parties.
 
 # Holiday occasions and effects
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions/
+Source: https://wemiller.com/tools/lightpost/docs/reference/holiday-occasions/
 
-Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer guide](https://wemiller.com/tools/pathlight/docs/build/holiday-cheer.md).
+Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer guide](https://wemiller.com/tools/lightpost/docs/build/holiday-cheer.md).
 
 ## Occasions
 
@@ -2160,9 +2160,9 @@ Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer gu
 
 # Languages
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/languages/
+Source: https://wemiller.com/tools/lightpost/docs/reference/languages/
 
-The editor, and the small pieces of wording Pathlight puts on a published site (search, buttons, greetings), are available in:
+The editor, and the small pieces of wording Lightpost puts on a published site (search, buttons, greetings), are available in:
 
 | Code | Language |
 |---|---|
@@ -2176,14 +2176,14 @@ The editor, and the small pieces of wording Pathlight puts on a published site (
 | `pt-BR` | Português (Brasil) |
 | `it` | Italiano |
 
-Sites can also be published in 28 more languages, including right to left ones (Arabic, Hebrew, Persian, Urdu): set the site's language in `meta.language`, and add more with [more than one language](https://wemiller.com/tools/pathlight/docs/build/more-than-one-language.md). Your own words are yours to write in any language; Pathlight does not translate them. To correct or add a translation, edit `translations/<code>.json` and run `node scripts/build-locales.mjs`.
+Sites can also be published in 28 more languages, including right to left ones (Arabic, Hebrew, Persian, Urdu): set the site's language in `meta.language`, and add more with [more than one language](https://wemiller.com/tools/lightpost/docs/build/more-than-one-language.md). Your own words are yours to write in any language; Lightpost does not translate them. To correct or add a translation, edit `translations/<code>.json` and run `node scripts/build-locales.mjs`.
 
 
 ---
 
 # Command line
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/command-line/
+Source: https://wemiller.com/tools/lightpost/docs/reference/command-line/
 
 Needs only Node.js 20 or newer. Nothing to install.
 
@@ -2193,9 +2193,9 @@ Needs only Node.js 20 or newer. Nothing to install.
 | `node scripts/ai.mjs start --goal ID --design ID --name "Name"` | Writes a complete sample site in `content/`. |
 | `node scripts/ai.mjs start --starter ID --name "Name"` | Starts from a plainer starter. |
 | `node scripts/ai.mjs photo PATH --id ID --alt "What it shows"` | Adds a picture and removes its hidden location and camera details. |
-| `node scripts/ai.mjs styles [words]` | Searches the [style library](https://wemiller.com/tools/pathlight/docs/reference/styles.md). |
+| `node scripts/ai.mjs styles [words]` | Searches the [style library](https://wemiller.com/tools/lightpost/docs/reference/styles.md). |
 | `node scripts/ai.mjs reference` | Prints every section and setting. |
-| `node scripts/ai.mjs translate CODE` | Lists the texts a language still needs, as JSON. With `--apply FILE`, adds translations from a file, marked as drafts. See [more than one language](https://wemiller.com/tools/pathlight/docs/build/more-than-one-language.md). |
+| `node scripts/ai.mjs translate CODE` | Lists the texts a language still needs, as JSON. With `--apply FILE`, adds translations from a file, marked as drafts. See [more than one language](https://wemiller.com/tools/lightpost/docs/build/more-than-one-language.md). |
 | `node scripts/ai.mjs check` | Finds mistakes before you build. |
 | `node scripts/ai.mjs tidy` | Deletes pictures nothing uses. |
 | `npm run build` | Writes the website to `dist/`. |
@@ -2206,7 +2206,7 @@ Needs only Node.js 20 or newer. Nothing to install.
 
 ## check
 
-`check` lists **errors**, which you must fix, and **warnings**, which you should fix or knowingly keep. It catches settings Pathlight would silently ignore, so run it after every edit. `npm run build` still succeeds when content has mistakes, so `check` is the gate before publishing.
+`check` lists **errors**, which you must fix, and **warnings**, which you should fix or knowingly keep. It catches settings Lightpost would silently ignore, so run it after every edit. `npm run build` still succeeds when content has mistakes, so `check` is the gate before publishing.
 
 ## photo
 
@@ -2222,7 +2222,7 @@ Needs only Node.js 20 or newer. Nothing to install.
 
 # Welcome banner (hero)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/hero/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/hero/
 
 The big first thing visitors see.
 
@@ -2290,18 +2290,18 @@ In `content/site.json`, a section is an object with `"type": "hero"` and the set
 | `value` | text |  | Number |
 | `label` | text |  | What it counts |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Text (text)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/text/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/text/
 
 A heading with paragraphs.
 
@@ -2326,18 +2326,18 @@ In `content/site.json`, a section is an object with `"type": "text"` and the set
 | `body` | Markdown |  | Text. **bold**, *italic*, [link text](https://…), lines starting with "- " make a list. |
 | `align2` | choice | `left` `center` `statement` | Layout |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Picture and text (media)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/media/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/media/
 
 A photo next to a few paragraphs.
 
@@ -2383,18 +2383,18 @@ In `content/site.json`, a section is an object with `"type": "media"` and the se
 | `href` | link |  | Goes to |
 | `style` | choice | `primary` `secondary` `link` | Look |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Photo gallery (gallery)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/gallery/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/gallery/
 
 Many photos, with a full-screen viewer.
 
@@ -2455,18 +2455,18 @@ In `content/site.json`, a section is an object with `"type": "gallery"` and the 
 | `caption` | text |  | Caption (optional) |
 | `category` | text |  | Category (optional) |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Tabs (tabs)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/tabs/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/tabs/
 
 Several panels in one space, switched by tapping a tab.
 
@@ -2515,18 +2515,18 @@ In `content/site.json`, a section is an object with `"type": "tabs"` and the set
 | `text` | Markdown |  | Words. **bold**, *italic*, [link text](https://…), lines starting with "- " make a list. |
 | `image` | picture id |  | Picture (optional) |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Cards (cards)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/cards/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/cards/
 
 Services, features or team members side by side.
 
@@ -2610,18 +2610,18 @@ In `content/site.json`, a section is an object with `"type": "cards"` and the se
 | `href` | link |  | Goes to |
 | `style` | choice | `primary` `secondary` `link` | Look |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Link list (links)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/links/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/links/
 
 Big tappable buttons, like a link-in-bio page.
 
@@ -2670,18 +2670,18 @@ In `content/site.json`, a section is an object with `"type": "links"` and the se
 | `icon` | choice | `""` `link` `email` `phone` `message` `pin` `clock` `instagram` `facebook` `youtube` `tiktok` `x` `threads` `linkedin` `github` `pinterest` `music` `camera` `cart` `calendar` `star` `heart` `gift` `download` `sparkle` `coffee` `leaf` `paw` `scissors` `wrench` `sun` `moon` `mountain` `cake` `flower` `anchor` `bolt` `house` `brush` `grid` `globe` `book` `puzzle` `gauge` `terminal` `search` | Icon |
 | `featured` | true or false |  | Highlight this one |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Shop (products)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/products/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/products/
 
 Products with Stripe or PayPal buy buttons.
 
@@ -2759,18 +2759,18 @@ In `content/site.json`, a section is an object with `"type": "products"` and the
 | `label` | text |  | Choice (for example “Large”) |
 | `url` | payment link |  | Payment link |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Slideshow (slideshow)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/slideshow/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/slideshow/
 
 Swipeable slides: photos, announcements or featured work.
 
@@ -2830,18 +2830,18 @@ In `content/site.json`, a section is an object with `"type": "slideshow"` and th
 | `href` | link |  | Button goes to |
 | `linkLabel` | text |  | Button text |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Before and after (compare)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/compare/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/compare/
 
 Drag a handle to compare two photos.
 
@@ -2874,18 +2874,18 @@ In `content/site.json`, a section is an object with `"type": "compare"` and the 
 | `afterLabel` | text |  | Label for the second |
 | `caption` | text |  | Caption |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Packages and pricing (plans)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/plans/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/plans/
 
 Compare offers side by side, each with a button.
 
@@ -2964,18 +2964,18 @@ In `content/site.json`, a section is an object with `"type": "plans"` and the se
 | `highlight` | true or false |  | Mark as the recommended choice |
 | `badge` | text |  | Badge |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Steps and timeline (steps)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/steps/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/steps/
 
 How it works, a schedule or your story over time.
 
@@ -3036,18 +3036,18 @@ In `content/site.json`, a section is an object with `"type": "steps"` and the se
 | `image` | picture id |  | Small picture (grouped by year only) |
 | `story` | text |  | More, shown when tapped (year-beside-grid only) |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Moving word band (ribbon)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/ribbon/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/ribbon/
 
 A big strip of words that glides as visitors scroll.
 
@@ -3086,18 +3086,18 @@ In `content/site.json`, a section is an object with `"type": "ribbon"` and the s
 |---|---|---|---|
 | `text` | text |  | Word or short phrase |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Email sign-up (signup)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/signup/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/signup/
 
 Grow a mailing list or give away a free download.
 
@@ -3139,18 +3139,18 @@ In `content/site.json`, a section is an object with `"type": "signup"` and the s
 | `consent` | text |  | Permission sentence people must tick |
 | `fineprint` | text |  | Reassurance under the button |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Countdown (countdown)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/countdown/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/countdown/
 
 Time left until a real date: a launch, event or deadline.
 
@@ -3189,18 +3189,18 @@ In `content/site.json`, a section is an object with `"type": "countdown"` and th
 | `href` | link |  | Goes to |
 | `style` | choice | `primary` `secondary` `link` | Look |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Locked download (unlock)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/unlock/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/unlock/
 
 Sell a file. Only people with a key or code can open it.
 
@@ -3233,18 +3233,18 @@ In `content/site.json`, a section is an object with `"type": "unlock"` and the s
 | `buyUrl` | payment link |  | Payment link. Stripe or PayPal. After payment, send buyers to your unlock link. |
 | `buttonLabel` | text |  | Buy button text |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Custom HTML embed (html)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/html/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/html/
 
 Advanced: paste a widget’s code. It runs in a sealed box, never in the editor.
 
@@ -3271,18 +3271,18 @@ In `content/site.json`, a section is an object with `"type": "html"` and the set
 | `title` | text |  | Describe it (for screen readers) |
 | `size` | choice | `medium` `small` `large` `xlarge` | Height |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Comparison table (table)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/table/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/table/
 
 Compare plans, products or you against the alternatives.
 
@@ -3333,18 +3333,18 @@ In `content/site.json`, a section is an object with `"type": "table"` and the se
 | `label` | text |  | What is compared |
 | `values` | text |  | One answer per column, separated by \| |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Résumé (resume)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/resume/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/resume/
 
 An online CV that also saves as a clean PDF, with a built-in coach.
 
@@ -3466,18 +3466,18 @@ In `content/site.json`, a section is an object with `"type": "resume"` and the s
 | `title` | text |  | Title |
 | `detail` | text |  | Issuer or year |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Video (video)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/video/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/video/
 
 YouTube, Vimeo, or a short clip of your own.
 
@@ -3508,18 +3508,18 @@ In `content/site.json`, a section is an object with `"type": "video"` and the se
 | `caption` | text |  | Caption |
 | `title` | text |  | Describe the video (for screen readers) |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Music and audio (audio)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/audio/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/audio/
 
 Spotify, SoundCloud, or your own recording.
 
@@ -3546,18 +3546,18 @@ In `content/site.json`, a section is an object with `"type": "audio"` and the se
 | `file` | audio id |  | Or upload audio |
 | `caption` | text |  | Caption |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Kind words (quotes)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/quotes/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/quotes/
 
 Reviews and testimonials.
 
@@ -3596,18 +3596,18 @@ In `content/site.json`, a section is an object with `"type": "quotes"` and the s
 | `detail` | text |  | Their role or town |
 | `image` | picture id |  | Their photo |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Menu or price list (menu)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/menu/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/menu/
 
 Dishes, services and prices.
 
@@ -3660,18 +3660,18 @@ In `content/site.json`, a section is an object with `"type": "menu"` and the set
 | `price` | text |  | Price |
 | `description` | text |  | Description |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Highlights (stats)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/stats/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/stats/
 
 A few big numbers or facts.
 
@@ -3712,18 +3712,18 @@ In `content/site.json`, a section is an object with `"type": "stats"` and the se
 | `value` | text |  | Big text |
 | `label` | text |  | What it means |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Logo row (logos)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/logos/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/logos/
 
 Partners, press or brands you work with.
 
@@ -3754,18 +3754,18 @@ In `content/site.json`, a section is an object with `"type": "logos"` and the se
 | `name` | text |  | Name |
 | `href` | link |  | Link (optional) |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Questions and answers (faq)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/faq/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/faq/
 
 Tap a question to reveal the answer.
 
@@ -3813,18 +3813,18 @@ In `content/site.json`, a section is an object with `"type": "faq"` and the sett
 | `href` | link |  | Goes to |
 | `style` | choice | `primary` `secondary` `link` | Look |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Social profiles (social)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/social/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/social/
 
 Icons that link to your profiles, chosen for you from each address.
 
@@ -3867,18 +3867,18 @@ In `content/site.json`, a section is an object with `"type": "social"` and the s
 | `url` | link |  | Profile link. Instagram, YouTube, Bluesky, Mastodon, LinkedIn and many more. The icon is chosen for you. |
 | `name` | text |  | Name shown (optional) |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Contact (contact)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/contact/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/contact/
 
 How to reach you, opening hours and a form.
 
@@ -3929,18 +3929,18 @@ In `content/site.json`, a section is an object with `"type": "contact"` and the 
 | `days` | text |  | Days |
 | `times` | text |  | Times |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Call to action (cta)
 
-Source: https://wemiller.com/tools/pathlight/docs/reference/sections/cta/
+Source: https://wemiller.com/tools/lightpost/docs/reference/sections/cta/
 
 A bold nudge to do one thing.
 
@@ -3990,20 +3990,20 @@ In `content/site.json`, a section is an object with `"type": "cta"` and the sett
 | `href` | link |  | Goes to |
 | `style` | choice | `primary` `secondary` `link` | Look |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)
 
 
 ---
 
 # Frequently asked questions
 
-Source: https://wemiller.com/tools/pathlight/docs/help/faq/
+Source: https://wemiller.com/tools/lightpost/docs/help/faq/
 
-## Is Pathlight really free?
+## Is Lightpost really free?
 
 Yes. It is open source under the AGPL-3.0 licence. Hosting on GitHub Pages or Cloudflare Pages is free. A custom domain name costs what your registrar charges, usually about ten to twenty dollars a year.
 
@@ -4013,15 +4013,15 @@ No. You click on words and type, and add sections from a menu. The command line 
 
 ## Where is my website stored?
 
-In **your** GitHub repository, in your Cloudflare project or Amazon account, or on your own computer. Pathlight has no server holding your data.
+In **your** GitHub repository, in your Cloudflare project or Amazon account, or on your own computer. Lightpost has no server holding your data.
 
 ## Can I edit from my phone?
 
-Yes, if you [publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md). The editor is published with your site at `/studio/`, so any device you sign in on can edit it.
+Yes, if you [publish with GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md). The editor is published with your site at `/studio/`, so any device you sign in on can edit it.
 
 ## Will it work without internet?
 
-Yes. The editor works offline once loaded, and you can build a site that is [meant to be used offline](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md).
+Yes. The editor works offline once loaded, and you can build a site that is [meant to be used offline](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md).
 
 ## Does it track my visitors?
 
@@ -4029,23 +4029,23 @@ No. A site has no analytics or third-party scripts unless you add them. Search, 
 
 ## Can I sell things?
 
-Yes. Add a shop section with products and link each to a checkout from your own Stripe, PayPal or similar account. See [selling](https://wemiller.com/tools/pathlight/docs/build/selling.md). Pathlight never touches the money.
+Yes. Add a shop section with products and link each to a checkout from your own Stripe, PayPal or similar account. See [selling](https://wemiller.com/tools/lightpost/docs/build/selling.md). Lightpost never touches the money.
 
 ## Can I protect a page with a password?
 
-Yes. The page is encrypted before it is published, so the words are not in the files. Set it up in the editor; editing the JSON cannot protect a page. See [private and offline](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md).
+Yes. The page is encrypted before it is published, so the words are not in the files. Set it up in the editor; editing the JSON cannot protect a page. See [private and offline](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md).
 
 ## Is the site accessible?
 
-Pathlight is tested against accessibility rules on every change: contrast, keyboard use, screen readers and reduced motion. You still need to describe your pictures and write clear words; `check` and the **Scores** tab remind you.
+Lightpost is tested against accessibility rules on every change: contrast, keyboard use, screen readers and reduced motion. You still need to describe your pictures and write clear words; `check` and the **Scores** tab remind you.
 
 ## Which languages are supported?
 
-The editor and the small words on your site are available in [nine languages](https://wemiller.com/tools/pathlight/docs/reference/languages.md). You write your own content in any language.
+The editor and the small words on your site are available in [nine languages](https://wemiller.com/tools/lightpost/docs/reference/languages.md). You write your own content in any language.
 
 ## Can an AI build my site?
 
-Yes. Give your assistant the repository and ask it to follow [Build with AI](https://wemiller.com/tools/pathlight/docs/ai/build-with-ai.md). It asks you questions, writes the site file, and runs `check` before anything is published. You approve every word.
+Yes. Give your assistant the repository and ask it to follow [Build with AI](https://wemiller.com/tools/lightpost/docs/ai/build-with-ai.md). It asks you questions, writes the site file, and runs `check` before anything is published. You approve every word.
 
 ## How do I get the latest version?
 
@@ -4053,14 +4053,14 @@ Use the **Update** action in your repository, or pull the latest `engine/`, `stu
 
 ## Where do I report a problem?
 
-On the [issue tracker](https://github.com/blaineam/pathlight/issues). For something that is not working yet, see [troubleshooting](https://wemiller.com/tools/pathlight/docs/help/troubleshooting.md) first.
+On the [issue tracker](https://github.com/blaineam/lightpost/issues). For something that is not working yet, see [troubleshooting](https://wemiller.com/tools/lightpost/docs/help/troubleshooting.md) first.
 
 
 ---
 
 # When something goes wrong
 
-Source: https://wemiller.com/tools/pathlight/docs/help/troubleshooting/
+Source: https://wemiller.com/tools/lightpost/docs/help/troubleshooting/
 
 **My changes are not on the website.** Wait two minutes, then reload while
 holding Shift. In your repository, open **Actions** and look at the latest
@@ -4070,7 +4070,7 @@ holding Shift. In your repository, open **Actions** and look at the latest
 **GitHub Actions**.
 
 **"GitHub did not accept the access token."** It expired or was deleted. Make a
-new one ([step 4](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md)).
+new one ([step 4](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md)).
 
 **"The token is not allowed to do that."** It needs **Contents: Read and write**,
 and your website repository must be selected.
@@ -4088,10 +4088,10 @@ keep it. Use **Earlier versions** or a backup file.
 again and publish.
 
 **My domain shows an error.** DNS changes can take a day. Check the records in
-[Use your own domain](https://wemiller.com/tools/pathlight/docs/publish/your-own-domain.md) and that the cloud is grey.
+[Use your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md) and that the cloud is grey.
 
 **Inner pages fail on Amazon.** Add the CloudFront Function in
-[the S3 guide](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md).
+[the S3 guide](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md).
 
 **A form does nothing.** Check the form service address and field names, and the
 service's own spam folder.
@@ -4100,7 +4100,7 @@ service's own spam folder.
 restore an earlier version, then publish.
 
 Still stuck? Open an issue at
-<https://github.com/blaineam/pathlight/issues>. **Never include a token, a
+<https://github.com/blaineam/lightpost/issues>. **Never include a token, a
 password or your seller key.**
 
 
@@ -4108,7 +4108,7 @@ password or your seller key.**
 
 # Glossary
 
-Source: https://wemiller.com/tools/pathlight/docs/help/glossary/
+Source: https://wemiller.com/tools/lightpost/docs/help/glossary/
 
 **Alt text.** A short description of a picture, for people who cannot see it and for search engines.
 
@@ -4116,21 +4116,21 @@ Source: https://wemiller.com/tools/pathlight/docs/help/glossary/
 
 **Build.** Turning your site file and pictures into the finished website in `dist/`.
 
-**Cheer.** Seasonal decorations such as lights, snow and a greeting. See [holiday cheer](https://wemiller.com/tools/pathlight/docs/build/holiday-cheer.md).
+**Cheer.** Seasonal decorations such as lights, snow and a greeting. See [holiday cheer](https://wemiller.com/tools/lightpost/docs/build/holiday-cheer.md).
 
 **Content folder.** `content/`: your site file and media. The only folder you change.
 
-**Contrast.** The difference in brightness between text and its background. Pathlight keeps it high enough for everyone to read.
+**Contrast.** The difference in brightness between text and its background. Lightpost keeps it high enough for everyone to read.
 
-**Domain.** An address such as `www.example.com`. See [your own domain](https://wemiller.com/tools/pathlight/docs/publish/your-own-domain.md).
+**Domain.** An address such as `www.example.com`. See [your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md).
 
 **Editor.** The visual page where you click and type. Also called the studio.
 
-**Family.** The structure and feel of a [style](https://wemiller.com/tools/pathlight/docs/reference/styles.md): lettering, shapes, headers and cards.
+**Family.** The structure and feel of a [style](https://wemiller.com/tools/lightpost/docs/reference/styles.md): lettering, shapes, headers and cards.
 
-**GitHub Pages.** Free website hosting from GitHub. See [publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md).
+**GitHub Pages.** Free website hosting from GitHub. See [publish with GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md).
 
-**Layout part.** One piece of a style that can be swapped, such as headings or cards. See [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md).
+**Layout part.** One piece of a style that can be swapped, such as headings or cards. See [layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md).
 
 **Media.** Pictures, video and audio in `content/media/`.
 
@@ -4138,9 +4138,9 @@ Source: https://wemiller.com/tools/pathlight/docs/help/glossary/
 
 **Page.** One address on your site, made of sections.
 
-**Section.** One block on a page. See [sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md).
+**Section.** One block on a page. See [sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md).
 
-**Site file.** `content/site.json`, which describes the whole site. See [the site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md).
+**Site file.** `content/site.json`, which describes the whole site. See [the site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md).
 
 **Slug.** The last part of a page's address: `about` in `example.com/about/`.
 
@@ -4155,7 +4155,7 @@ Source: https://wemiller.com/tools/pathlight/docs/help/glossary/
 
 # Changelog
 
-Source: https://wemiller.com/tools/pathlight/docs/help/changelog/
+Source: https://wemiller.com/tools/lightpost/docs/help/changelog/
 
 ## Right to left
 
@@ -4203,7 +4203,7 @@ Source: https://wemiller.com/tools/pathlight/docs/help/changelog/
   holiday occasions and languages. It has search, light and dark themes, a page
   menu and copy buttons.
 - For AI assistants: `llms.txt`, `llms-full.txt` and a Markdown copy of every page.
-- New guides: how Pathlight works, visitor tools, holiday cheer, questions and
+- New guides: how Lightpost works, visitor tools, holiday cheer, questions and
   answers, and a glossary. Fixed a broken link in `AGENTS.md`.
 - Build it with `node scripts/docs.mjs`.
 
@@ -4327,9 +4327,9 @@ First release.
 
 ---
 
-# Developing Pathlight
+# Developing Lightpost
 
-Source: https://wemiller.com/tools/pathlight/docs/develop/developing/
+Source: https://wemiller.com/tools/lightpost/docs/develop/developing/
 
 No framework and no runtime dependencies: plain ES modules that run unchanged in
 the browser and in Node.

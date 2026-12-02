@@ -1,8 +1,8 @@
-<!-- The site file · https://wemiller.com/tools/pathlight/docs/reference/site-file/ -->
+<!-- The site file · https://wemiller.com/tools/lightpost/docs/reference/site-file/ -->
 
 # The site file
 
-A Pathlight site is one file, `content/site.json`, and the pictures in `content/media/`. The editor writes it; you can also write it by hand or have an AI assistant write it. `node scripts/ai.mjs check` tells you about any setting Pathlight would ignore.
+A Lightpost site is one file, `content/site.json`, and the pictures in `content/media/`. The editor writes it; you can also write it by hand or have an AI assistant write it. `node scripts/ai.mjs check` tells you about any setting Lightpost would ignore.
 
 ```json
 {
@@ -58,4 +58,4 @@ Colours are adjusted where needed so text always stays readable.
 }
 ```
 
-Next: [sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md), [styles](https://wemiller.com/tools/pathlight/docs/reference/styles.md), [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md).
+Next: [sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md), [styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md), [layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md).

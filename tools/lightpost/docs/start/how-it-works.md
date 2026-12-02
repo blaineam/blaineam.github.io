@@ -1,12 +1,12 @@
-<!-- How Pathlight works · https://wemiller.com/tools/pathlight/docs/start/how-it-works/ -->
+<!-- How Lightpost works · https://wemiller.com/tools/lightpost/docs/start/how-it-works/ -->
 
-# How Pathlight works
+# How Lightpost works
 
-Everything in Pathlight comes down to a few ideas. Once you know them, the editor, the settings and the command line all make sense.
+Everything in Lightpost comes down to a few ideas. Once you know them, the editor, the settings and the command line all make sense.
 
 ## One file and a folder of pictures
 
-A website is described by **one file**, `content/site.json`, and the pictures, videos and sounds in `content/media/`. That is all of it. The editor writes the file for you as you click and type; an AI assistant or a person with a text editor can write it directly. Nothing about your site lives on a Pathlight server, because there is no Pathlight server.
+A website is described by **one file**, `content/site.json`, and the pictures, videos and sounds in `content/media/`. That is all of it. The editor writes the file for you as you click and type; an AI assistant or a person with a text editor can write it directly. Nothing about your site lives on a Lightpost server, because there is no Lightpost server.
 
 > **Tip:** Because the site is only a file and a folder, you can keep it in a Git repository, back it up by copying it, and move it between hosts whenever you like.
 
@@ -14,18 +14,18 @@ A website is described by **one file**, `content/site.json`, and the pictures, v
 
 A site is a list of **pages**. The first page is your home page. Each page has a title, an address (its *slug*) and a list of **sections**, stacked from top to bottom.
 
-A section is one block of the page: a welcome banner, some words, a photo gallery, a price list, a contact form. There are [28 kinds](https://wemiller.com/tools/pathlight/docs/reference/sections.md). You add them, reorder them, hide them and delete them. Every section can have its own background, spacing and entrance.
+A section is one block of the page: a welcome banner, some words, a photo gallery, a price list, a contact form. There are [28 kinds](https://wemiller.com/tools/lightpost/docs/reference/sections.md). You add them, reorder them, hide them and delete them. Every section can have its own background, spacing and entrance.
 
 ## Style, layout and fine-tuning
 
 How the site looks is separate from what it says.
 
-- A **style** is a family (lettering, shapes, headers, cards) in a palette (colours), such as `broadsheet--ink`. There are [960](https://wemiller.com/tools/pathlight/docs/reference/styles.md).
-- A **layout part** swaps one piece of a style, such as the headings or the cards, without changing the rest. See [layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md).
+- A **style** is a family (lettering, shapes, headers, cards) in a palette (colours), such as `broadsheet--ink`. There are [960](https://wemiller.com/tools/lightpost/docs/reference/styles.md).
+- A **layout part** swaps one piece of a style, such as the headings or the cards, without changing the rest. See [layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md).
 - **Fine-tuning** adjusts light or dark, lettering, corners, buttons and motion.
 - A page can have its **own look and menu** when it should feel different.
 
-Whatever you choose, Pathlight checks every text and background pairing and adjusts colours so text stays readable.
+Whatever you choose, Lightpost checks every text and background pairing and adjusts colours so text stays readable.
 
 ## Pictures are owned media
 
@@ -50,10 +50,10 @@ The finished site is **static**: ordinary files that any host can serve. There i
 
 | Host | Cost | Good for |
 |---|---|---|
-| [GitHub Pages](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md) | Free | Editing from any device with one-button publishing. Recommended. |
-| [Cloudflare Pages](https://wemiller.com/tools/pathlight/docs/publish/cloudflare.md) | Free | The quickest start: drag one file. |
-| [Amazon S3](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md) | Pay as you go | People who already use AWS. |
-| Offline | Free | A site you never put online. See [private and offline](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md). |
+| [GitHub Pages](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md) | Free | Editing from any device with one-button publishing. Recommended. |
+| [Cloudflare Pages](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md) | Free | The quickest start: drag one file. |
+| [Amazon S3](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md) | Pay as you go | People who already use AWS. |
+| Offline | Free | A site you never put online. See [private and offline](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md). |
 
 ## Privacy and safety
 
@@ -63,6 +63,6 @@ The finished site is **static**: ordinary files that any host can serve. There i
 
 ## Next
 
-- Make a site: [quick start](https://wemiller.com/tools/pathlight/docs/start/quick-start.md).
-- Look something up: [the site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md).
-- Ask an AI to do it: [build with AI](https://wemiller.com/tools/pathlight/docs/ai/build-with-ai.md).
+- Make a site: [quick start](https://wemiller.com/tools/lightpost/docs/start/quick-start.md).
+- Look something up: [the site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md).
+- Ask an AI to do it: [build with AI](https://wemiller.com/tools/lightpost/docs/ai/build-with-ai.md).

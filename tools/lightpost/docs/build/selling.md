@@ -1,10 +1,10 @@
-<!-- Selling · https://wemiller.com/tools/pathlight/docs/build/selling/ -->
+<!-- Selling · https://wemiller.com/tools/lightpost/docs/build/selling/ -->
 
 # Selling
 
 Your website never handles card numbers. The checkout page belongs to Stripe,
 PayPal or another payment company. **Never paste a secret key** into your site;
-Pathlight blocks the common kinds.
+Lightpost blocks the common kinds.
 
 ## Get a payment link
 
@@ -40,7 +40,7 @@ device** before it is saved, and only the encrypted copy is ever published.
 
 ### Your seller key
 
-The first time, Pathlight makes a **seller key**. Put it in a password manager.
+The first time, Lightpost makes a **seller key**. Put it in a password manager.
 
 - It never goes into your website, your repository or your backups.
 - You need it to make links and codes on another device.

@@ -1,13 +1,13 @@
 // "Scores" and "Grow": how good the site is, quick fixes, and how to get it
 // noticed.
 
-import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=0b64469880';
-import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=0b64469880';
-import { analysePage } from '../../../engine/seo.js?v=0b64469880';
-import { button, check, field, h, input, select } from '../dom.js?v=0b64469880';
-import { renderFields } from '../forms.js?v=0b64469880';
-import { setPath } from '../store.js?v=0b64469880';
-import { box, copyRow } from './extras.js?v=0b64469880';
+import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=58f5e6310c';
+import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=58f5e6310c';
+import { analysePage } from '../../../engine/seo.js?v=58f5e6310c';
+import { button, check, field, h, input, select } from '../dom.js?v=58f5e6310c';
+import { renderFields } from '../forms.js?v=58f5e6310c';
+import { setPath } from '../store.js?v=58f5e6310c';
+import { box, copyRow } from './extras.js?v=58f5e6310c';
 
 const external = (href, text, attrs = {}) => h('a', { href, target: '_blank', rel: 'noopener', ...attrs }, text);
 const grade = (score) => (score >= 90 ? 'good' : score >= 50 ? 'fair' : 'poor');
@@ -65,7 +65,7 @@ export function scoresPanel(app) {
 
   return [
     h('h2', {}, 'Scores'),
-    h('p', { class: 'help' }, 'Pathlight’s own estimates, in the spirit of Google Lighthouse. After publishing, use the Grow tab to run Google’s real test.'),
+    h('p', { class: 'help' }, 'Lightpost’s own estimates, in the spirit of Google Lighthouse. After publishing, use the Grow tab to run Google’s real test.'),
     button('Fill in missing titles and descriptions', () => fixAllSeo(app), { class: 'wide' }),
     result,
   ];

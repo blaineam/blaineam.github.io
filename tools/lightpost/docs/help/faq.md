@@ -1,8 +1,8 @@
-<!-- Frequently asked questions · https://wemiller.com/tools/pathlight/docs/help/faq/ -->
+<!-- Frequently asked questions · https://wemiller.com/tools/lightpost/docs/help/faq/ -->
 
 # Frequently asked questions
 
-## Is Pathlight really free?
+## Is Lightpost really free?
 
 Yes. It is open source under the AGPL-3.0 licence. Hosting on GitHub Pages or Cloudflare Pages is free. A custom domain name costs what your registrar charges, usually about ten to twenty dollars a year.
 
@@ -12,15 +12,15 @@ No. You click on words and type, and add sections from a menu. The command line 
 
 ## Where is my website stored?
 
-In **your** GitHub repository, in your Cloudflare project or Amazon account, or on your own computer. Pathlight has no server holding your data.
+In **your** GitHub repository, in your Cloudflare project or Amazon account, or on your own computer. Lightpost has no server holding your data.
 
 ## Can I edit from my phone?
 
-Yes, if you [publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md). The editor is published with your site at `/studio/`, so any device you sign in on can edit it.
+Yes, if you [publish with GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md). The editor is published with your site at `/studio/`, so any device you sign in on can edit it.
 
 ## Will it work without internet?
 
-Yes. The editor works offline once loaded, and you can build a site that is [meant to be used offline](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md).
+Yes. The editor works offline once loaded, and you can build a site that is [meant to be used offline](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md).
 
 ## Does it track my visitors?
 
@@ -28,23 +28,23 @@ No. A site has no analytics or third-party scripts unless you add them. Search, 
 
 ## Can I sell things?
 
-Yes. Add a shop section with products and link each to a checkout from your own Stripe, PayPal or similar account. See [selling](https://wemiller.com/tools/pathlight/docs/build/selling.md). Pathlight never touches the money.
+Yes. Add a shop section with products and link each to a checkout from your own Stripe, PayPal or similar account. See [selling](https://wemiller.com/tools/lightpost/docs/build/selling.md). Lightpost never touches the money.
 
 ## Can I protect a page with a password?
 
-Yes. The page is encrypted before it is published, so the words are not in the files. Set it up in the editor; editing the JSON cannot protect a page. See [private and offline](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md).
+Yes. The page is encrypted before it is published, so the words are not in the files. Set it up in the editor; editing the JSON cannot protect a page. See [private and offline](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md).
 
 ## Is the site accessible?
 
-Pathlight is tested against accessibility rules on every change: contrast, keyboard use, screen readers and reduced motion. You still need to describe your pictures and write clear words; `check` and the **Scores** tab remind you.
+Lightpost is tested against accessibility rules on every change: contrast, keyboard use, screen readers and reduced motion. You still need to describe your pictures and write clear words; `check` and the **Scores** tab remind you.
 
 ## Which languages are supported?
 
-The editor and the small words on your site are available in [nine languages](https://wemiller.com/tools/pathlight/docs/reference/languages.md). You write your own content in any language.
+The editor and the small words on your site are available in [nine languages](https://wemiller.com/tools/lightpost/docs/reference/languages.md). You write your own content in any language.
 
 ## Can an AI build my site?
 
-Yes. Give your assistant the repository and ask it to follow [Build with AI](https://wemiller.com/tools/pathlight/docs/ai/build-with-ai.md). It asks you questions, writes the site file, and runs `check` before anything is published. You approve every word.
+Yes. Give your assistant the repository and ask it to follow [Build with AI](https://wemiller.com/tools/lightpost/docs/ai/build-with-ai.md). It asks you questions, writes the site file, and runs `check` before anything is published. You approve every word.
 
 ## How do I get the latest version?
 
@@ -52,4 +52,4 @@ Use the **Update** action in your repository, or pull the latest `engine/`, `stu
 
 ## Where do I report a problem?
 
-On the [issue tracker](https://github.com/blaineam/pathlight/issues). For something that is not working yet, see [troubleshooting](https://wemiller.com/tools/pathlight/docs/help/troubleshooting.md) first.
+On the [issue tracker](https://github.com/blaineam/lightpost/issues). For something that is not working yet, see [troubleshooting](https://wemiller.com/tools/lightpost/docs/help/troubleshooting.md) first.

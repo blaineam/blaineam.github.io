@@ -1,4 +1,4 @@
-<!-- Design, photos and video · https://wemiller.com/tools/pathlight/docs/build/looks-photos-video/ -->
+<!-- Design, photos and video · https://wemiller.com/tools/lightpost/docs/build/looks-photos-video/ -->
 
 # Design, photos and video
 
@@ -18,7 +18,7 @@ permission from people or owners shown, so use your own photos for your real
 site.
 
 **Artwork:** where a design wants a picture and you have not added one,
-Pathlight paints one from your colours and name. **Shuffle artwork** gives you a
+Lightpost paints one from your colours and name. **Shuffle artwork** gives you a
 different set. You can switch it off.
 
 ## A page with its own style or menu
@@ -47,7 +47,7 @@ because a menu could not be kept secret.
 - **Gallery:** category buttons as one rounded group. **Questions:** a compact
   list. **Call to action:** a line under the copy box's title. **This page's own
   menu:** a soft, dark floating button.
-- **Welcome banner:** a handwritten line, links in the sentence (`[words](https://wemiller.com/tools/pathlight/docs/address)`),
+- **Welcome banner:** a handwritten line, links in the sentence (`[words](https://wemiller.com/tools/lightpost/docs/address)`),
   quick links, key numbers, and “Set the words low and to the left”.
 - **Cards:** *Showcase* for projects, *Quiet link tiles* for a set of places to
   go, *A line of short facts* for reassurance.
@@ -132,7 +132,7 @@ of your site. [Pexels' licence](https://www.pexels.com/license/) has a few
 limits; for example, don't suggest that anyone pictured endorses you.
 
 **Unsplash:** its rules do not allow this kind of built-in search without a
-server in the middle, and Pathlight has none. Download a photo from
+server in the middle, and Lightpost has none. Download a photo from
 [unsplash.com](https://unsplash.com), then use **Upload from this device**.
 
 ## Video and audio

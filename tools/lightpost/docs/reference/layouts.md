@@ -1,4 +1,4 @@
-<!-- Layout parts · https://wemiller.com/tools/pathlight/docs/reference/layouts/ -->
+<!-- Layout parts · https://wemiller.com/tools/lightpost/docs/reference/layouts/ -->
 
 # Layout parts
 

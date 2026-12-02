@@ -1,4 +1,4 @@
-<!-- A page’s own style and menu · https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu/ -->
+<!-- A page’s own style and menu · https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu/ -->
 
 # A page's own style and menu
 
@@ -12,7 +12,7 @@ Most sites use one style throughout. A page can break away: a product page, a la
 "look": { "theme": "midnight--ink", "mode": "dark", "corners": "round" }
 ```
 
-It takes `theme`, `layout`, `mode`, `fonts`, `corners`, `buttons`, `motion`, `eyebrow`, `type`, `titles`, `light` and `colors`, with the same choices as [styles](https://wemiller.com/tools/pathlight/docs/reference/styles.md).
+It takes `theme`, `layout`, `mode`, `fonts`, `corners`, `buttons`, `motion`, `eyebrow`, `type`, `titles`, `light` and `colors`, with the same choices as [styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md).
 
 ## `menu`
 

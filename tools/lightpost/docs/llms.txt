@@ -1,92 +1,92 @@
-# Pathlight
+# Lightpost
 
-> Pathlight is a free, open-source (AGPL-3.0) website builder. One file, content/site.json, and the pictures in content/media/ become a fast, accessible static website that publishes to GitHub Pages, Cloudflare or Amazon S3. An AI assistant can build a whole site with it by following the rules in the first AI page below.
+> Lightpost is a free, open-source (AGPL-3.0) website builder. One file, content/site.json, and the pictures in content/media/ become a fast, accessible static website that publishes to GitHub Pages, Cloudflare or Amazon S3. An AI assistant can build a whole site with it by following the rules in the first AI page below.
 
-Every page is Markdown. The whole documentation as one file: [llms-full.txt](https://wemiller.com/tools/pathlight/docs/llms-full.txt).
+Every page is Markdown. The whole documentation as one file: [llms-full.txt](https://wemiller.com/tools/lightpost/docs/llms-full.txt).
 
 ## Start
 
-- [Start here: your website in four steps](https://wemiller.com/tools/pathlight/docs/start/quick-start.md): Make and publish a website in about fifteen minutes, with no technical knowledge.
-- [How Pathlight works](https://wemiller.com/tools/pathlight/docs/start/how-it-works.md): Sites, pages, sections, pictures, the editor and the build, explained in one sitting.
+- [Start here: your website in four steps](https://wemiller.com/tools/lightpost/docs/start/quick-start.md): Make and publish a website in about fifteen minutes, with no technical knowledge.
+- [How Lightpost works](https://wemiller.com/tools/lightpost/docs/start/how-it-works.md): Sites, pages, sections, pictures, the editor and the build, explained in one sitting.
 
 ## Publish
 
-- [Publish with GitHub (recommended)](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md): The recommended way: free hosting, edit from any device, one button to publish.
-- [Publish with Cloudflare](https://wemiller.com/tools/pathlight/docs/publish/cloudflare.md): The quickest start: drag one file onto Cloudflare Pages.
-- [Publish with Amazon S3 and CloudFront](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md): Host on Amazon Web Services with CloudFront.
-- [Use your own domain](https://wemiller.com/tools/pathlight/docs/publish/your-own-domain.md): Use an address like www.yourname.com.
+- [Publish with GitHub (recommended)](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md): The recommended way: free hosting, edit from any device, one button to publish.
+- [Publish with Cloudflare](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md): The quickest start: drag one file onto Cloudflare Pages.
+- [Publish with Amazon S3 and CloudFront](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md): Host on Amazon Web Services with CloudFront.
+- [Use your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md): Use an address like www.yourname.com.
 
 ## Build your site
 
-- [Design, photos and video](https://wemiller.com/tools/pathlight/docs/build/looks-photos-video.md): Styles, fine-tuning, photographs, video and per-page looks.
-- [Visitor tools](https://wemiller.com/tools/pathlight/docs/build/visitor-tools.md): Site-wide search, a light and dark switch, copy buttons and more for your visitors.
-- [Holiday cheer](https://wemiller.com/tools/pathlight/docs/build/holiday-cheer.md): Seasonal lights, falling snow, greetings and more, on a schedule or on demand.
-- [Contact forms, maps and social profiles](https://wemiller.com/tools/pathlight/docs/build/contact-maps-social.md): A form that opens the email app, form services, map links and embeds, and social profile icons.
-- [More than one language](https://wemiller.com/tools/pathlight/docs/build/more-than-one-language.md): Publish the site in several languages, with a switcher and search-engine links.
-- [Selling](https://wemiller.com/tools/pathlight/docs/build/selling.md): Products, payment links and locked downloads.
-- [Funnels, email lists, forms and getting found](https://wemiller.com/tools/pathlight/docs/build/funnels-and-growth.md): Email sign-ups, countdowns, search engines and getting found.
-- [Private pages, offline use and advanced options](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md): Password pages, offline sites and advanced options.
-- [Résumé and business cards](https://wemiller.com/tools/pathlight/docs/build/resume-and-cards.md): Résumés, business cards and QR codes.
+- [Design, photos and video](https://wemiller.com/tools/lightpost/docs/build/looks-photos-video.md): Styles, fine-tuning, photographs, video and per-page looks.
+- [Visitor tools](https://wemiller.com/tools/lightpost/docs/build/visitor-tools.md): Site-wide search, a light and dark switch, copy buttons and more for your visitors.
+- [Holiday cheer](https://wemiller.com/tools/lightpost/docs/build/holiday-cheer.md): Seasonal lights, falling snow, greetings and more, on a schedule or on demand.
+- [Contact forms, maps and social profiles](https://wemiller.com/tools/lightpost/docs/build/contact-maps-social.md): A form that opens the email app, form services, map links and embeds, and social profile icons.
+- [More than one language](https://wemiller.com/tools/lightpost/docs/build/more-than-one-language.md): Publish the site in several languages, with a switcher and search-engine links.
+- [Selling](https://wemiller.com/tools/lightpost/docs/build/selling.md): Products, payment links and locked downloads.
+- [Funnels, email lists, forms and getting found](https://wemiller.com/tools/lightpost/docs/build/funnels-and-growth.md): Email sign-ups, countdowns, search engines and getting found.
+- [Private pages, offline use and advanced options](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md): Password pages, offline sites and advanced options.
+- [Résumé and business cards](https://wemiller.com/tools/lightpost/docs/build/resume-and-cards.md): Résumés, business cards and QR codes.
 
 ## Build with AI
 
-- [Building a website with Pathlight (instructions for AI assistants)](https://wemiller.com/tools/pathlight/docs/ai/build-with-ai.md): The instructions an AI assistant follows to build a site with Pathlight.
+- [Building a website with Lightpost (instructions for AI assistants)](https://wemiller.com/tools/lightpost/docs/ai/build-with-ai.md): The instructions an AI assistant follows to build a site with Lightpost.
 
 ## Reference
 
-- [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md): Everything in content/site.json: meta, brand, design, header, footer, pages and media.
-- [Sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md): The 29 kinds of section you can put on a page.
-- [Settings every section shares](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): Background, spacing, entrance, anchors, links and highlighted words, which work on every section.
-- [A page’s own style and menu](https://wemiller.com/tools/pathlight/docs/reference/page-style-and-menu.md): Give one page its own look, menu and footer.
-- [Styles](https://wemiller.com/tools/pathlight/docs/reference/styles.md): 960 ready-made styles: 120 families, each in the palettes that suit it.
-- [Layout parts](https://wemiller.com/tools/pathlight/docs/reference/layouts.md): Swap the opening, header, headings, frames, cards, rhythm and buttons of any style, one part at a time.
-- [Icons and backgrounds](https://wemiller.com/tools/pathlight/docs/reference/icons-and-backgrounds.md): The built-in icon names and animated or painted section backgrounds.
-- [Goals, designs and starters](https://wemiller.com/tools/pathlight/docs/reference/goals-and-starters.md): Every goal and ready-made sample site you can start from.
-- [Holiday occasions and effects](https://wemiller.com/tools/pathlight/docs/reference/holiday-occasions.md): The seasons and holidays built into holiday cheer, and its falling effects.
-- [Languages](https://wemiller.com/tools/pathlight/docs/reference/languages.md): The editor and the words on your published site are available in nine languages.
-- [Command line](https://wemiller.com/tools/pathlight/docs/reference/command-line.md): Every command: start, photo, styles, reference, check, tidy, build and the local editor.
-- [Welcome banner (hero)](https://wemiller.com/tools/pathlight/docs/reference/sections/hero.md): The big first thing visitors see.
-- [Text (text)](https://wemiller.com/tools/pathlight/docs/reference/sections/text.md): A heading with paragraphs.
-- [Picture and text (media)](https://wemiller.com/tools/pathlight/docs/reference/sections/media.md): A photo next to a few paragraphs.
-- [Photo gallery (gallery)](https://wemiller.com/tools/pathlight/docs/reference/sections/gallery.md): Many photos, with a full-screen viewer.
-- [Tabs (tabs)](https://wemiller.com/tools/pathlight/docs/reference/sections/tabs.md): Several panels in one space, switched by tapping a tab.
-- [Cards (cards)](https://wemiller.com/tools/pathlight/docs/reference/sections/cards.md): Services, features or team members side by side.
-- [Link list (links)](https://wemiller.com/tools/pathlight/docs/reference/sections/links.md): Big tappable buttons, like a link-in-bio page.
-- [Shop (products)](https://wemiller.com/tools/pathlight/docs/reference/sections/products.md): Products with Stripe or PayPal buy buttons.
-- [Slideshow (slideshow)](https://wemiller.com/tools/pathlight/docs/reference/sections/slideshow.md): Swipeable slides: photos, announcements or featured work.
-- [Before and after (compare)](https://wemiller.com/tools/pathlight/docs/reference/sections/compare.md): Drag a handle to compare two photos.
-- [Packages and pricing (plans)](https://wemiller.com/tools/pathlight/docs/reference/sections/plans.md): Compare offers side by side, each with a button.
-- [Steps and timeline (steps)](https://wemiller.com/tools/pathlight/docs/reference/sections/steps.md): How it works, a schedule or your story over time.
-- [Moving word band (ribbon)](https://wemiller.com/tools/pathlight/docs/reference/sections/ribbon.md): A big strip of words that glides as visitors scroll.
-- [Email sign-up (signup)](https://wemiller.com/tools/pathlight/docs/reference/sections/signup.md): Grow a mailing list or give away a free download.
-- [Countdown (countdown)](https://wemiller.com/tools/pathlight/docs/reference/sections/countdown.md): Time left until a real date: a launch, event or deadline.
-- [Locked download (unlock)](https://wemiller.com/tools/pathlight/docs/reference/sections/unlock.md): Sell a file. Only people with a key or code can open it.
-- [Custom HTML embed (html)](https://wemiller.com/tools/pathlight/docs/reference/sections/html.md): Advanced: paste a widget’s code. It runs in a sealed box, never in the editor.
-- [Comparison table (table)](https://wemiller.com/tools/pathlight/docs/reference/sections/table.md): Compare plans, products or you against the alternatives.
-- [Résumé (resume)](https://wemiller.com/tools/pathlight/docs/reference/sections/resume.md): An online CV that also saves as a clean PDF, with a built-in coach.
-- [Video (video)](https://wemiller.com/tools/pathlight/docs/reference/sections/video.md): YouTube, Vimeo, or a short clip of your own.
-- [Music and audio (audio)](https://wemiller.com/tools/pathlight/docs/reference/sections/audio.md): Spotify, SoundCloud, or your own recording.
-- [Kind words (quotes)](https://wemiller.com/tools/pathlight/docs/reference/sections/quotes.md): Reviews and testimonials.
-- [Menu or price list (menu)](https://wemiller.com/tools/pathlight/docs/reference/sections/menu.md): Dishes, services and prices.
-- [Highlights (stats)](https://wemiller.com/tools/pathlight/docs/reference/sections/stats.md): A few big numbers or facts.
-- [Logo row (logos)](https://wemiller.com/tools/pathlight/docs/reference/sections/logos.md): Partners, press or brands you work with.
-- [Questions and answers (faq)](https://wemiller.com/tools/pathlight/docs/reference/sections/faq.md): Tap a question to reveal the answer.
-- [Social profiles (social)](https://wemiller.com/tools/pathlight/docs/reference/sections/social.md): Icons that link to your profiles, chosen for you from each address.
-- [Contact (contact)](https://wemiller.com/tools/pathlight/docs/reference/sections/contact.md): How to reach you, opening hours and a form.
-- [Call to action (cta)](https://wemiller.com/tools/pathlight/docs/reference/sections/cta.md): A bold nudge to do one thing.
+- [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md): Everything in content/site.json: meta, brand, design, header, footer, pages and media.
+- [Sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md): The 29 kinds of section you can put on a page.
+- [Settings every section shares](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): Background, spacing, entrance, anchors, links and highlighted words, which work on every section.
+- [A page’s own style and menu](https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu.md): Give one page its own look, menu and footer.
+- [Styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md): 960 ready-made styles: 120 families, each in the palettes that suit it.
+- [Layout parts](https://wemiller.com/tools/lightpost/docs/reference/layouts.md): Swap the opening, header, headings, frames, cards, rhythm and buttons of any style, one part at a time.
+- [Icons and backgrounds](https://wemiller.com/tools/lightpost/docs/reference/icons-and-backgrounds.md): The built-in icon names and animated or painted section backgrounds.
+- [Goals, designs and starters](https://wemiller.com/tools/lightpost/docs/reference/goals-and-starters.md): Every goal and ready-made sample site you can start from.
+- [Holiday occasions and effects](https://wemiller.com/tools/lightpost/docs/reference/holiday-occasions.md): The seasons and holidays built into holiday cheer, and its falling effects.
+- [Languages](https://wemiller.com/tools/lightpost/docs/reference/languages.md): The editor and the words on your published site are available in nine languages.
+- [Command line](https://wemiller.com/tools/lightpost/docs/reference/command-line.md): Every command: start, photo, styles, reference, check, tidy, build and the local editor.
+- [Welcome banner (hero)](https://wemiller.com/tools/lightpost/docs/reference/sections/hero.md): The big first thing visitors see.
+- [Text (text)](https://wemiller.com/tools/lightpost/docs/reference/sections/text.md): A heading with paragraphs.
+- [Picture and text (media)](https://wemiller.com/tools/lightpost/docs/reference/sections/media.md): A photo next to a few paragraphs.
+- [Photo gallery (gallery)](https://wemiller.com/tools/lightpost/docs/reference/sections/gallery.md): Many photos, with a full-screen viewer.
+- [Tabs (tabs)](https://wemiller.com/tools/lightpost/docs/reference/sections/tabs.md): Several panels in one space, switched by tapping a tab.
+- [Cards (cards)](https://wemiller.com/tools/lightpost/docs/reference/sections/cards.md): Services, features or team members side by side.
+- [Link list (links)](https://wemiller.com/tools/lightpost/docs/reference/sections/links.md): Big tappable buttons, like a link-in-bio page.
+- [Shop (products)](https://wemiller.com/tools/lightpost/docs/reference/sections/products.md): Products with Stripe or PayPal buy buttons.
+- [Slideshow (slideshow)](https://wemiller.com/tools/lightpost/docs/reference/sections/slideshow.md): Swipeable slides: photos, announcements or featured work.
+- [Before and after (compare)](https://wemiller.com/tools/lightpost/docs/reference/sections/compare.md): Drag a handle to compare two photos.
+- [Packages and pricing (plans)](https://wemiller.com/tools/lightpost/docs/reference/sections/plans.md): Compare offers side by side, each with a button.
+- [Steps and timeline (steps)](https://wemiller.com/tools/lightpost/docs/reference/sections/steps.md): How it works, a schedule or your story over time.
+- [Moving word band (ribbon)](https://wemiller.com/tools/lightpost/docs/reference/sections/ribbon.md): A big strip of words that glides as visitors scroll.
+- [Email sign-up (signup)](https://wemiller.com/tools/lightpost/docs/reference/sections/signup.md): Grow a mailing list or give away a free download.
+- [Countdown (countdown)](https://wemiller.com/tools/lightpost/docs/reference/sections/countdown.md): Time left until a real date: a launch, event or deadline.
+- [Locked download (unlock)](https://wemiller.com/tools/lightpost/docs/reference/sections/unlock.md): Sell a file. Only people with a key or code can open it.
+- [Custom HTML embed (html)](https://wemiller.com/tools/lightpost/docs/reference/sections/html.md): Advanced: paste a widget’s code. It runs in a sealed box, never in the editor.
+- [Comparison table (table)](https://wemiller.com/tools/lightpost/docs/reference/sections/table.md): Compare plans, products or you against the alternatives.
+- [Résumé (resume)](https://wemiller.com/tools/lightpost/docs/reference/sections/resume.md): An online CV that also saves as a clean PDF, with a built-in coach.
+- [Video (video)](https://wemiller.com/tools/lightpost/docs/reference/sections/video.md): YouTube, Vimeo, or a short clip of your own.
+- [Music and audio (audio)](https://wemiller.com/tools/lightpost/docs/reference/sections/audio.md): Spotify, SoundCloud, or your own recording.
+- [Kind words (quotes)](https://wemiller.com/tools/lightpost/docs/reference/sections/quotes.md): Reviews and testimonials.
+- [Menu or price list (menu)](https://wemiller.com/tools/lightpost/docs/reference/sections/menu.md): Dishes, services and prices.
+- [Highlights (stats)](https://wemiller.com/tools/lightpost/docs/reference/sections/stats.md): A few big numbers or facts.
+- [Logo row (logos)](https://wemiller.com/tools/lightpost/docs/reference/sections/logos.md): Partners, press or brands you work with.
+- [Questions and answers (faq)](https://wemiller.com/tools/lightpost/docs/reference/sections/faq.md): Tap a question to reveal the answer.
+- [Social profiles (social)](https://wemiller.com/tools/lightpost/docs/reference/sections/social.md): Icons that link to your profiles, chosen for you from each address.
+- [Contact (contact)](https://wemiller.com/tools/lightpost/docs/reference/sections/contact.md): How to reach you, opening hours and a form.
+- [Call to action (cta)](https://wemiller.com/tools/lightpost/docs/reference/sections/cta.md): A bold nudge to do one thing.
 
 ## Help
 
-- [Frequently asked questions](https://wemiller.com/tools/pathlight/docs/help/faq.md): Short answers to the questions people ask most.
-- [When something goes wrong](https://wemiller.com/tools/pathlight/docs/help/troubleshooting.md): When something goes wrong.
-- [Glossary](https://wemiller.com/tools/pathlight/docs/help/glossary.md): The words Pathlight uses, in plain language.
-- [Changelog](https://wemiller.com/tools/pathlight/docs/help/changelog.md): What changed, newest first.
+- [Frequently asked questions](https://wemiller.com/tools/lightpost/docs/help/faq.md): Short answers to the questions people ask most.
+- [When something goes wrong](https://wemiller.com/tools/lightpost/docs/help/troubleshooting.md): When something goes wrong.
+- [Glossary](https://wemiller.com/tools/lightpost/docs/help/glossary.md): The words Lightpost uses, in plain language.
+- [Changelog](https://wemiller.com/tools/lightpost/docs/help/changelog.md): What changed, newest first.
 
 ## Contribute
 
-- [Developing Pathlight](https://wemiller.com/tools/pathlight/docs/develop/developing.md): Run, test and change Pathlight itself.
+- [Developing Lightpost](https://wemiller.com/tools/lightpost/docs/develop/developing.md): Run, test and change Lightpost itself.
 
 ## Optional
 
-- [Full documentation in one file](https://wemiller.com/tools/pathlight/docs/llms-full.txt): every page, in order
-- [Source code](https://github.com/blaineam/pathlight): AGPL-3.0
+- [Full documentation in one file](https://wemiller.com/tools/lightpost/docs/llms-full.txt): every page, in order
+- [Source code](https://github.com/blaineam/lightpost): AGPL-3.0

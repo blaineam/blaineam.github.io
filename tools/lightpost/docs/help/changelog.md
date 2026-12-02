@@ -1,4 +1,4 @@
-<!-- Changelog · https://wemiller.com/tools/pathlight/docs/help/changelog/ -->
+<!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
 ## Right to left
@@ -47,7 +47,7 @@
   holiday occasions and languages. It has search, light and dark themes, a page
   menu and copy buttons.
 - For AI assistants: `llms.txt`, `llms-full.txt` and a Markdown copy of every page.
-- New guides: how Pathlight works, visitor tools, holiday cheer, questions and
+- New guides: how Lightpost works, visitor tools, holiday cheer, questions and
   answers, and a glossary. Fixed a broken link in `AGENTS.md`.
 - Build it with `node scripts/docs.mjs`.
 

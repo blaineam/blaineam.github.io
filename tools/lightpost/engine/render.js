@@ -1,21 +1,21 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=0b64469880';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=0b64469880';
-import { bulletsOf } from './resume-coach.js?v=0b64469880';
-import { parseAudio, parseVideo } from './embeds.js?v=0b64469880';
-import { describeLink, icon } from './icons.js?v=0b64469880';
-import { backgroundLayer } from './backdrops.js?v=0b64469880';
-import { layoutClasses } from './layouts.js?v=0b64469880';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=0b64469880';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=0b64469880';
-import { inline, markdown } from './markdown.js?v=0b64469880';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=0b64469880';
-import { isRtl } from './languages.js?v=0b64469880';
-import { rtlCss } from './rtl.js?v=0b64469880';
-import { siteText } from './site-text.js?v=0b64469880';
-import { buildPalette, resolveDesign } from './theme.js?v=0b64469880';
+import { artwork } from './art.js?v=58f5e6310c';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=58f5e6310c';
+import { bulletsOf } from './resume-coach.js?v=58f5e6310c';
+import { parseAudio, parseVideo } from './embeds.js?v=58f5e6310c';
+import { describeLink, icon } from './icons.js?v=58f5e6310c';
+import { backgroundLayer } from './backdrops.js?v=58f5e6310c';
+import { layoutClasses } from './layouts.js?v=58f5e6310c';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=58f5e6310c';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=58f5e6310c';
+import { inline, markdown } from './markdown.js?v=58f5e6310c';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=58f5e6310c';
+import { isRtl } from './languages.js?v=58f5e6310c';
+import { rtlCss } from './rtl.js?v=58f5e6310c';
+import { siteText } from './site-text.js?v=58f5e6310c';
+import { buildPalette, resolveDesign } from './theme.js?v=58f5e6310c';
 
 /**
  * @typedef {object} Context
@@ -888,7 +888,7 @@ function footer(h) {
   const { site, page } = h;
   const own = page.menu ?? blankPageMenu();
   const line = own.footerText || site.footer.text || `© ${new Date().getFullYear()} ${site.meta.name}`;
-  const credit = site.footer.showCredit ? `<p class="credit">${esc(h.t('Made with Pathlight'))}</p>` : '';
+  const credit = site.footer.showCredit ? `<p class="credit">${esc(h.t('Made with Lightpost'))}</p>` : '';
   const links = page.focus || own.footerLinks.length ? '' : navList(h);
   // The site's name, writ large: a signature to end each page on.
   const wordmark = page.focus || page.sections[0]?.type === 'links' ? '' : `<p class="wordmark" aria-hidden="true">${esc(site.meta.name)}</p>`;

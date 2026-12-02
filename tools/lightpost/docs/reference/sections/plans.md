@@ -1,4 +1,4 @@
-<!-- Packages and pricing (plans) · https://wemiller.com/tools/pathlight/docs/reference/sections/plans/ -->
+<!-- Packages and pricing (plans) · https://wemiller.com/tools/lightpost/docs/reference/sections/plans/ -->
 
 # Packages and pricing (`plans`)
 
@@ -79,8 +79,8 @@ In `content/site.json`, a section is an object with `"type": "plans"` and the se
 | `highlight` | true or false |  | Mark as the recommended choice |
 | `badge` | text |  | Badge |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)

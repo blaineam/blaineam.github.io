@@ -1,7 +1,7 @@
 // "Make it yours": a gentle checklist from sample site to finished website.
 
-import { guideSteps } from '../../../engine/goals.js?v=0b64469880';
-import { button, h } from '../dom.js?v=0b64469880';
+import { guideSteps } from '../../../engine/goals.js?v=58f5e6310c';
+import { button, h } from '../dom.js?v=58f5e6310c';
 
 export function guideBox(app) {
   if (!app.site.guide.goal || app.guideHidden) return null;

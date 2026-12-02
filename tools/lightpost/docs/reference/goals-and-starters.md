@@ -1,4 +1,4 @@
-<!-- Goals, designs and starters · https://wemiller.com/tools/pathlight/docs/reference/goals-and-starters/ -->
+<!-- Goals, designs and starters · https://wemiller.com/tools/lightpost/docs/reference/goals-and-starters/ -->
 
 # Goals, designs and starters
 

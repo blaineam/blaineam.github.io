@@ -1,4 +1,4 @@
-<!-- Start here: your website in four steps · https://wemiller.com/tools/pathlight/docs/start/quick-start/ -->
+<!-- Start here: your website in four steps · https://wemiller.com/tools/lightpost/docs/start/quick-start/ -->
 
 # Start here: your website in four steps
 
@@ -13,7 +13,7 @@ A **static website**: a set of ready-made pages. It is fast, hard to break into
 
 | Thing | Cost |
 |---|---|
-| Pathlight | Free |
+| Lightpost | Free |
 | Hosting on GitHub Pages or Cloudflare | Free for ordinary small sites, within their limits |
 | A free address like `yourname.github.io` or `yourname.pages.dev` | Free |
 | Your own address like `yourname.com` (optional) | A yearly fee paid to the company you buy it from |
@@ -24,7 +24,7 @@ a number.
 
 ## Step 1: Try it, without signing up for anything
 
-1. Open the Pathlight editor. Whoever sent you this can give you the link, or
+1. Open the Lightpost editor. Whoever sent you this can give you the link, or
    use the one on the project's home page.
 2. Type your name or business name.
 3. Pick the starting point that looks closest to what you want. You can change
@@ -39,7 +39,7 @@ Your work saves automatically **in that browser, on that device**.
   stand out.
 - **Design** tab: each card shows *your* home page in that look. Click one.
 - **Brand** tab: add your logo and colours. You cannot make unreadable text:
-  Pathlight adjusts shades until they pass accessibility contrast rules.
+  Lightpost adjusts shades until they pass accessibility contrast rules.
 - **Photos** tab: add pictures and give each a short description for people who
   cannot see them.
 - **Pages** tab: add, reorder or remove sections.
@@ -58,12 +58,12 @@ Choose one:
 
 | If you want… | Follow |
 |---|---|
-| To edit from any computer or phone, press one button to publish | [Publish with GitHub](https://wemiller.com/tools/pathlight/docs/publish/github-pages.md) (recommended) |
-| The quickest possible start, by dragging one file | [Publish with Cloudflare](https://wemiller.com/tools/pathlight/docs/publish/cloudflare.md) |
-| To use Amazon Web Services | [Publish with Amazon S3](https://wemiller.com/tools/pathlight/docs/publish/amazon-s3.md) |
-| Not to put it on the public internet at all | [Offline and private](https://wemiller.com/tools/pathlight/docs/build/private-and-offline.md) |
+| To edit from any computer or phone, press one button to publish | [Publish with GitHub](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md) (recommended) |
+| The quickest possible start, by dragging one file | [Publish with Cloudflare](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md) |
+| To use Amazon Web Services | [Publish with Amazon S3](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md) |
+| Not to put it on the public internet at all | [Offline and private](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md) |
 
-Afterwards, if you like: [use your own domain](https://wemiller.com/tools/pathlight/docs/publish/your-own-domain.md).
+Afterwards, if you like: [use your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md).
 
 ## Keep it safe
 
@@ -73,8 +73,8 @@ kept and can be restored.
 
 ## More guides
 
-- [Design, photos and video](https://wemiller.com/tools/pathlight/docs/build/looks-photos-video.md)
-- [Selling and locked downloads](https://wemiller.com/tools/pathlight/docs/build/selling.md)
-- [Funnels, email lists and getting found](https://wemiller.com/tools/pathlight/docs/build/funnels-and-growth.md)
-- [Résumé and business cards](https://wemiller.com/tools/pathlight/docs/build/resume-and-cards.md)
-- [When something goes wrong](https://wemiller.com/tools/pathlight/docs/help/troubleshooting.md)
+- [Design, photos and video](https://wemiller.com/tools/lightpost/docs/build/looks-photos-video.md)
+- [Selling and locked downloads](https://wemiller.com/tools/lightpost/docs/build/selling.md)
+- [Funnels, email lists and getting found](https://wemiller.com/tools/lightpost/docs/build/funnels-and-growth.md)
+- [Résumé and business cards](https://wemiller.com/tools/lightpost/docs/build/resume-and-cards.md)
+- [When something goes wrong](https://wemiller.com/tools/lightpost/docs/help/troubleshooting.md)

@@ -1,8 +1,8 @@
-import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=0b64469880';
+import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=58f5e6310c';
 // One description per section type. It drives defaults, clean-up of loaded
 // files, and the forms in the editor, so the three cannot drift apart.
 
-import { ICON_NAMES } from './icons.js?v=0b64469880';
+import { ICON_NAMES } from './icons.js?v=58f5e6310c';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const text = (key, label, extra) => f(key, 'text', label, extra);

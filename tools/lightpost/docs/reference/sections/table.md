@@ -1,4 +1,4 @@
-<!-- Comparison table (table) · https://wemiller.com/tools/pathlight/docs/reference/sections/table/ -->
+<!-- Comparison table (table) · https://wemiller.com/tools/lightpost/docs/reference/sections/table/ -->
 
 # Comparison table (`table`)
 
@@ -51,8 +51,8 @@ In `content/site.json`, a section is an object with `"type": "table"` and the se
 | `label` | text |  | What is compared |
 | `values` | text |  | One answer per column, separated by \| |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)

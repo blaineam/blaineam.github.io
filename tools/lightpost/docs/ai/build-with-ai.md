@@ -1,9 +1,9 @@
-<!-- Building a website with Pathlight (instructions for AI assistants) · https://wemiller.com/tools/pathlight/docs/ai/build-with-ai/ -->
+<!-- Building a website with Lightpost (instructions for AI assistants) · https://wemiller.com/tools/lightpost/docs/ai/build-with-ai/ -->
 
-# Building a website with Pathlight (instructions for AI assistants)
+# Building a website with Lightpost (instructions for AI assistants)
 
 Someone has given you this repository and asked you to build their website.
-Pathlight turns one file, `content/site.json`, and the pictures in
+Lightpost turns one file, `content/site.json`, and the pictures in
 `content/media/` into a fast, accessible static website. You write that file.
 You need Node.js 20 or newer. Nothing has to be installed.
 
@@ -58,7 +58,7 @@ npm start
   add `--force`; ask first.
 - Replace every sample word and photo. Delete sections they do not need.
 - `check` lists errors (fix them all) and warnings (fix them, or tell the owner
-  why not). It catches settings Pathlight would silently ignore, so **run it
+  why not). It catches settings Lightpost would silently ignore, so **run it
   after every edit**.
 - When you have finished replacing pictures, `node scripts/ai.mjs tidy` deletes
   the ones nothing uses, including unused samples. It only touches
@@ -73,7 +73,7 @@ npm start
   say it is ready.
 
 Every section, field, style and option is listed in
-[docs/ai/reference.md](https://wemiller.com/tools/pathlight/docs/reference/site-file.md). Read it before editing.
+[docs/ai/reference.md](https://wemiller.com/tools/lightpost/docs/reference/site-file.md). Read it before editing.
 
 ## Translating the site
 
@@ -90,13 +90,13 @@ keeping the meaning, tone and any `*starred*` words. Do not translate links,
 prices or names of products. Texts with a link in them are not listed: leave
 them. Everything you add is marked as a **draft**; tell the owner to read the
 drafts over in the editor (Settings, Languages) before publishing, or use
-`--reviewed` only when they have. See [docs/18-more-than-one-language.md](https://wemiller.com/tools/pathlight/docs/build/more-than-one-language.md).
+`--reviewed` only when they have. See [docs/18-more-than-one-language.md](https://wemiller.com/tools/lightpost/docs/build/more-than-one-language.md).
 
 ## Selling things
 
 A product's buy button needs an `https://` payment link from the owner's own
 Stripe, PayPal or similar account (see
-[docs/07-selling.md](https://wemiller.com/tools/pathlight/docs/build/selling.md)).
+[docs/07-selling.md](https://wemiller.com/tools/lightpost/docs/build/selling.md)).
 It cannot be an email address. To take orders by email or phone instead, use a
 `plans` section, or any button, with a `mailto:` or `tel:` link.
 
@@ -124,7 +124,7 @@ It cannot be an email address. To take orders by email or phone instead, use a
 
 ## Designing well
 
-- Pick one style that suits them, then change little. Pathlight keeps text
+- Pick one style that suits them, then change little. Lightpost keeps text
   readable whatever colours you choose.
 - Lead with their best photo and one clear sentence. One main button per screen.
 - Short sections. Vary them: words, pictures, cards, a quote only if it is real.
@@ -137,4 +137,4 @@ It cannot be an email address. To take orders by email or phone instead, use a
 Tell them, plainly: what you built, what you wrote yourself that they should
 check, what is still missing, and how to change it later (the editor, or by
 asking you). For publishing, follow
-[docs/01-start-here.md](https://wemiller.com/tools/pathlight/docs/start/quick-start.md) with them.
+[docs/01-start-here.md](https://wemiller.com/tools/lightpost/docs/start/quick-start.md) with them.

@@ -1,4 +1,4 @@
-<!-- Link list (links) · https://wemiller.com/tools/pathlight/docs/reference/sections/links/ -->
+<!-- Link list (links) · https://wemiller.com/tools/lightpost/docs/reference/sections/links/ -->
 
 # Link list (`links`)
 
@@ -49,8 +49,8 @@ In `content/site.json`, a section is an object with `"type": "links"` and the se
 | `icon` | choice | `""` `link` `email` `phone` `message` `pin` `clock` `instagram` `facebook` `youtube` `tiktok` `x` `threads` `linkedin` `github` `pinterest` `music` `camera` `cart` `calendar` `star` `heart` `gift` `download` `sparkle` `coffee` `leaf` `paw` `scissors` `wrench` `sun` `moon` `mountain` `cake` `flower` `anchor` `bolt` `house` `brush` `grid` `globe` `book` `puzzle` `gauge` `terminal` `search` | Icon |
 | `featured` | true or false |  | Highlight this one |
 
-Every section also takes the [settings common to all sections](https://wemiller.com/tools/pathlight/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
+Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
 
 ## See also
 
-[All sections](https://wemiller.com/tools/pathlight/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/pathlight/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/pathlight/docs/reference/styles.md)
+[All sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md) · [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md) · [Styles and layouts](https://wemiller.com/tools/lightpost/docs/reference/styles.md)

@@ -1,6 +1,6 @@
-<!-- Developing Pathlight · https://wemiller.com/tools/pathlight/docs/develop/developing/ -->
+<!-- Developing Lightpost · https://wemiller.com/tools/lightpost/docs/develop/developing/ -->
 
-# Developing Pathlight
+# Developing Lightpost
 
 No framework and no runtime dependencies: plain ES modules that run unchanged in
 the browser and in Node.

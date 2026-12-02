@@ -1,12 +1,12 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=0b64469880';
-import { cleanUrl } from '../../../engine/safe.js?v=0b64469880';
-import { button, h } from '../dom.js?v=0b64469880';
-import { renderFields } from '../forms.js?v=0b64469880';
-import { advancedControls } from './extras.js?v=0b64469880';
-import { languageControls } from './languages.js?v=0b64469880';
-import { setPath } from '../store.js?v=0b64469880';
+import { describeLink } from '../../../engine/icons.js?v=58f5e6310c';
+import { cleanUrl } from '../../../engine/safe.js?v=58f5e6310c';
+import { button, h } from '../dom.js?v=58f5e6310c';
+import { renderFields } from '../forms.js?v=58f5e6310c';
+import { advancedControls } from './extras.js?v=58f5e6310c';
+import { languageControls } from './languages.js?v=58f5e6310c';
+import { setPath } from '../store.js?v=58f5e6310c';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -38,7 +38,7 @@ export const SETTINGS_GROUPS = [
   ['Bottom of the page', 'footer', [
     f('text', 'text', 'Footer line', { placeholder: '© Your name' }),
     f('links', 'list', 'Extra footer links', { itemName: 'footer link', fields: [f('label', 'text', 'Name'), f('href', 'link', 'Goes to')] }),
-    f('showCredit', 'toggle', 'Add a small “Made with Pathlight” line'),
+    f('showCredit', 'toggle', 'Add a small “Made with Lightpost” line'),
     f('showSocial', 'toggle', 'Show my social links in the footer', true),
   ]],
   ['Selling', 'commerce', [

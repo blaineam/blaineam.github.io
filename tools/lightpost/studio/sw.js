@@ -2,8 +2,8 @@
 // arrive as soon as you are online; the saved copy answers when you are not.
 
 // Filled in when the editor is exported to a host that keeps scripts for long.
-const VERSION = '0b64469880';
-const CACHE = `pathlight-editor-v1${VERSION && `-${VERSION}`}`;
+const VERSION = '58f5e6310c';
+const CACHE = `lightpost-editor-v1${VERSION && `-${VERSION}`}`;
 const current = (name) => (VERSION && /\.(m?js|css)$/.test(name) ? `${name}?v=${VERSION}` : name);
 
 self.addEventListener('install', (event) => {
@@ -21,7 +21,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => event.waitUntil(
   (async () => {
     for (const name of await caches.keys()) {
-      if (/^(pathlight|porchlight)-editor-/.test(name) && name !== CACHE) await caches.delete(name);
+      if (/^(lightpost|pathlight|porchlight)-editor-/.test(name) && name !== CACHE) await caches.delete(name);
     }
     await self.clients.claim();
   })(),

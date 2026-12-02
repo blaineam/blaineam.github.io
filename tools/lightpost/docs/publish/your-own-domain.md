@@ -1,4 +1,4 @@
-<!-- Use your own domain · https://wemiller.com/tools/pathlight/docs/publish/your-own-domain/ -->
+<!-- Use your own domain · https://wemiller.com/tools/lightpost/docs/publish/your-own-domain/ -->
 
 # Use your own domain
 
@@ -59,7 +59,7 @@ middle. (GitHub's documentation does not cover Cloudflare's proxy.)
 Compare these numbers with GitHub's current "custom domain" documentation before
 you rely on them.
 
-## 3. Tell Pathlight
+## 3. Tell Lightpost
 
 In the editor: **Settings** → **Publishing** → **Your own domain**, type it (for
 example `www.rosasbakery.com`), and **Publish**. This makes link previews, your

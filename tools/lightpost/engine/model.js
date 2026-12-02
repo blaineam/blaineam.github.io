@@ -1,12 +1,12 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=0b64469880';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=0b64469880';
-import { cleanUrl, slugify } from './safe.js?v=0b64469880';
-import { cleanLayout } from './layouts.js?v=0b64469880';
-import { cleanCheer } from './cheer.js?v=0b64469880';
-import { isSiteLanguage } from './languages.js?v=0b64469880';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=0b64469880';
+import { isHex, normalizeHex } from './color.js?v=58f5e6310c';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=58f5e6310c';
+import { cleanUrl, slugify } from './safe.js?v=58f5e6310c';
+import { cleanLayout } from './layouts.js?v=58f5e6310c';
+import { cleanCheer } from './cheer.js?v=58f5e6310c';
+import { isSiteLanguage } from './languages.js?v=58f5e6310c';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=58f5e6310c';
 
 export const SCHEMA_VERSION = 1;
 
@@ -212,7 +212,7 @@ export function cleanMedia(raw) {
       name: str(e.name),
       alt: str(e.alt),
       decorative: e.decorative === true,
-      // One of the example photos that ship with Pathlight.
+      // One of the example photos that ship with Lightpost.
       ...(e.sample === true && { sample: true }),
       width: Math.max(0, Math.round(Number(e.width) || 0)),
       height: Math.max(0, Math.round(Number(e.height) || 0)),
@@ -228,7 +228,7 @@ export function cleanMedia(raw) {
 export function normalizeSite(input) {
   const s = obj(input);
   if (Number(s.version) > SCHEMA_VERSION) {
-    throw new Error('This site was saved by a newer version of Pathlight. Update Pathlight, then try again.');
+    throw new Error('This site was saved by a newer version of Lightpost. Update Lightpost, then try again.');
   }
   const meta = obj(s.meta);
   const brand = obj(s.brand);

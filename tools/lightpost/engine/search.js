@@ -1,10 +1,10 @@
 // What visitors can search: the words of every public page, collected when the
 // site is built. Nothing leaves the visitor's device.
 
-import { productPages } from './model.js?v=0b64469880';
-import { plainMarkdown } from './seo.js?v=0b64469880';
-import { SECTIONS } from './schema.js?v=0b64469880';
-import { plainText } from './safe.js?v=0b64469880';
+import { productPages } from './model.js?v=58f5e6310c';
+import { plainMarkdown } from './seo.js?v=58f5e6310c';
+import { SECTIONS } from './schema.js?v=58f5e6310c';
+import { plainText } from './safe.js?v=58f5e6310c';
 
 const TEXT = new Set(['text', 'textarea', 'markdown']);
 
