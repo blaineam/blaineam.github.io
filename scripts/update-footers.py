@@ -100,6 +100,7 @@ TOOLS = [
     ("/tools/monkr/", "Monkr"),
     ("/tools/lightpost/", "Lightpost"),
     ("/tools/shoutfetti/", "Shoutfetti"),
+    ("/tools/snapeye/", "SnapEye"),
     ("/tools/tom/",   "Tom"),
 ]
 TOOL_PAGES = [

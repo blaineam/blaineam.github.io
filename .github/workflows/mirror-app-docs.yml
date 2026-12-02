@@ -149,6 +149,18 @@ jobs:
           npm ci --no-audit --no-fund
           ./scripts/build-portfolio.sh
 
+      # SnapEye: its whole marketing site (landing, features, download, FAQ) comes from the repo's
+      # docs/ and is served at /tools/snapeye/. Nothing here is authored in this repo. A failed
+      # checkout leaves the previous copy in place.
+      - name: Mirror SnapEye
+        uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          repository: blaineam/SnapEye
+          path: .mirror/snapeye
+          ref: main
+          persist-credentials: false
+
       # Shoutfetti: the marketing pages (landing, features, pricing, FAQ, with their dictionaries) come
       # from the repo's docs/site/ and are served at /tools/shoutfetti/; its guide is built from
       # docs/guide/ by the repo's own script and served at /tools/shoutfetti/docs/. Nothing here is
@@ -318,6 +330,22 @@ jobs:
           python3 scripts/cache-bust.py --mirrored tools/shoutfetti
 
 
+      # SnapEye: only replaced when the checkout has its site, so a broken push upstream keeps what is
+      # already published. Its pages use relative links and name their own canonical address, so
+      # nothing needs rewriting; the stamps below are content hashes, like the other mirrors.
+      - name: Sync SnapEye
+        run: |
+          set -euo pipefail
+          src=.mirror/snapeye
+          if [ -f "$src/docs/index.html" ]; then
+            mkdir -p tools/snapeye
+            rsync -av --delete --exclude='CNAME' --exclude='*.md' "$src/docs/" tools/snapeye/
+            python3 scripts/update-footers.py
+            python3 scripts/cache-bust.py --mirrored tools/snapeye
+          else
+            echo "No SnapEye site in the checkout: keeping the published copy."
+          fi
+
       # Canonicalize the mirrored sites: the app repos may still name their old
       # <slug>.wemiller.com subdomains (which now only redirect here) in canonical / og /
       # hreflang tags. Every such URL is flipped to /apps/<slug>/ at mirror time, and a page
@@ -352,11 +380,11 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/lightpost/studio tools/lightpost/engine tools/lightpost/docs tools/blade.lock tools/ark i18n/tools.ark.*.json tools/shoutfetti i18n/tools.shoutfetti*.json
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/lightpost/studio tools/lightpost/engine tools/lightpost/docs tools/blade.lock tools/ark i18n/tools.ark.*.json tools/shoutfetti i18n/tools.shoutfetti*.json tools/snapeye
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
-            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + lightpost + shoutfetti + blade → /tools [skip ci]"
+            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + lightpost + shoutfetti + snapeye + blade → /tools [skip ci]"
             # deploy-pages commits regenerated posters to main too; a run that lands while this one
             # is building would otherwise reject the push. Only generated files on both sides.
             git pull --rebase origin main
