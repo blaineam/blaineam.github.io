@@ -1,8 +1,8 @@
 // The wording Pathlight itself puts on published sites. Everything else on a
 // page is the owner's own. Translations are generated into locales-site.js.
 
-import { createTranslator, matchLanguage } from './i18n.js?v=531ffab32d';
-import { SITE_LOCALES } from './locales-site.js?v=531ffab32d';
+import { createTranslator, matchLanguage } from './i18n.js?v=0b64469880';
+import { SITE_LOCALES } from './locales-site.js?v=0b64469880';
 
 export const SITE_STRINGS = [
   'Skip to content', 'Menu', 'Main', 'Main menu', 'Footer', 'More links', 'Announcement', 'Quick action',
@@ -26,10 +26,13 @@ export const SITE_STRINGS = [
   'Summary', 'Experience', 'Projects', 'Education', 'Skills', 'Certificates and awards', 'Save as PDF',
 ];
 
+/** The built-in wording for a language: one of the editor's languages, or a site-only one like Arabic. */
+const wordingFor = (language) => SITE_LOCALES[matchLanguage(language)] ?? SITE_LOCALES[String(language ?? '').toLowerCase().split('-')[0]] ?? null;
+
 /** The translator for a site's own language (English when unsupported). */
 export function siteText(language) {
-  return createTranslator(SITE_LOCALES[matchLanguage(language)] ?? {});
+  return createTranslator(wordingFor(language) ?? {});
 }
 
 /** What the visitor script needs, or null for English. */
-export const siteDictionary = (language) => SITE_LOCALES[matchLanguage(language)] ?? null;
+export const siteDictionary = (language) => wordingFor(language);

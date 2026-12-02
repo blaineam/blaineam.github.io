@@ -2,20 +2,21 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=531ffab32d';
-import { buildCss, designFontFiles } from './css.js?v=531ffab32d';
-import { embedDocument } from './embed-frame.js?v=531ffab32d';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=531ffab32d';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=531ffab32d';
-import { runtimeScript } from './runtime.js?v=531ffab32d';
-import { searchIndex } from './search.js?v=531ffab32d';
-import { THEME_SCRIPT } from './runtime.js?v=531ffab32d';
-import { siteDictionary, siteText } from './site-text.js?v=531ffab32d';
-import { cheerConfig } from './cheer.js?v=531ffab32d';
-import { esc } from './safe.js?v=531ffab32d';
-import { languageName } from './languages.js?v=531ffab32d';
-import { localizeSite } from './translate.js?v=531ffab32d';
-import { buildPalette, resolveDesign } from './theme.js?v=531ffab32d';
+import { bestInk, ensureContrast } from './color.js?v=0b64469880';
+import { buildCss, designFontFiles } from './css.js?v=0b64469880';
+import { embedDocument } from './embed-frame.js?v=0b64469880';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=0b64469880';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=0b64469880';
+import { runtimeScript } from './runtime.js?v=0b64469880';
+import { searchIndex } from './search.js?v=0b64469880';
+import { THEME_SCRIPT } from './runtime.js?v=0b64469880';
+import { siteDictionary, siteText } from './site-text.js?v=0b64469880';
+import { cheerConfig } from './cheer.js?v=0b64469880';
+import { esc } from './safe.js?v=0b64469880';
+import { isRtl, languageName } from './languages.js?v=0b64469880';
+import { rtlCss } from './rtl.js?v=0b64469880';
+import { localizeSite } from './translate.js?v=0b64469880';
+import { buildPalette, resolveDesign } from './theme.js?v=0b64469880';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -117,11 +118,20 @@ export async function buildSite(input, { read, readFont = async () => null, base
   }
   // Pages that share a style share a stylesheet.
   const sheets = new Map();
+  // Right to left languages get a second sheet that only mirrors what must change.
+  const mirrored = new Map();
+  const needsRtl = variants.some((v) => isRtl(v.code || site.meta.language));
   for (const page of site.pages) {
     const css = buildCss(pageView(site, page));
     const path = `assets/site.${await shortHash(css)}.css`;
     sheets.set(page, path);
     files.set(path, css);
+    if (needsRtl) {
+      const flipped = rtlCss(css);
+      const rtlPath = `assets/site.${await shortHash(flipped)}.rtl.css`;
+      mirrored.set(path, rtlPath);
+      files.set(rtlPath, flipped);
+    }
   }
   const cssPath = sheets.get(site.pages[0]) ?? '';
   files.set(jsPath, js);
@@ -148,6 +158,7 @@ export async function buildSite(input, { read, readFont = async () => null, base
     product: (slug) => `${prefix}${v.code ? `${v.code}/` : ''}product/${slug}/${index}`,
     offline,
     cssHref: prefix + sheet,
+    ...(mirrored.has(sheet) && { rtlHref: prefix + mirrored.get(sheet) }),
     ...(extras.css && { customCssHref: prefix + extras.css }),
     ...(extras.js && { customJsHref: prefix + extras.js }),
     jsHref: prefix + v.jsPath,

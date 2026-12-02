@@ -3,8 +3,8 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=531ffab32d';
-import { createUnlocker } from './lock.js?v=531ffab32d';
+import { cheerMatches, initCheer } from './cheer.js?v=0b64469880';
+import { createUnlocker } from './lock.js?v=0b64469880';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -280,7 +280,9 @@ export function enhance(window, scope) {
     });
     bar.addEventListener('keydown', (event) => {
       const at = buttons.indexOf(event.target);
-      const to = { ArrowRight: at + 1, ArrowLeft: at - 1, Home: 0, End: panels.length - 1 }[event.key];
+      // Tabs read from the right in right to left languages.
+      const step = document.documentElement.dir === 'rtl' ? -1 : 1;
+      const to = { ArrowRight: at + step, ArrowLeft: at - step, Home: 0, End: panels.length - 1 }[event.key];
       if (to === undefined) return;
       event.preventDefault();
       pick(to, true);
@@ -670,8 +672,9 @@ export function initSite(window, enhanceScope = enhance) {
       }
     });
     dialog.addEventListener('keydown', (event) => {
-      if (event.key === 'ArrowLeft') show(position - 1);
-      if (event.key === 'ArrowRight') show(position + 1);
+      const step = document.documentElement.dir === 'rtl' ? -1 : 1;
+      if (event.key === 'ArrowLeft') show(position - step);
+      if (event.key === 'ArrowRight') show(position + step);
     });
     let startX = null;
     dialog.addEventListener('pointerdown', (event) => {
@@ -680,7 +683,8 @@ export function initSite(window, enhanceScope = enhance) {
     dialog.addEventListener('pointerup', (event) => {
       const moved = startX === null ? 0 : event.clientX - startX;
       startX = null;
-      if (Math.abs(moved) > 60) show(position + (moved < 0 ? 1 : -1));
+      const step = document.documentElement.dir === 'rtl' ? -1 : 1;
+      if (Math.abs(moved) > 60) show(position + step * (moved < 0 ? 1 : -1));
     });
     dialog.addEventListener('close', () => playing(false));
     root.append(dialog);

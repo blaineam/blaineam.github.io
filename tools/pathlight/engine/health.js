@@ -1,16 +1,16 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=531ffab32d';
-import { checkoutInfo } from './commerce.js?v=531ffab32d';
-import { parseAudio, parseVideo } from './embeds.js?v=531ffab32d';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=531ffab32d';
-import { cleanUrl } from './safe.js?v=531ffab32d';
-import { SECTIONS } from './schema.js?v=531ffab32d';
-import { languageName } from './languages.js?v=531ffab32d';
-import { translationStatus } from './translate.js?v=531ffab32d';
-import { findSecrets } from './secrets.js?v=531ffab32d';
-import { buildPalette, resolveDesign } from './theme.js?v=531ffab32d';
+import { contrast } from './color.js?v=0b64469880';
+import { checkoutInfo } from './commerce.js?v=0b64469880';
+import { parseAudio, parseVideo } from './embeds.js?v=0b64469880';
+import { MEDIA_PATH, usedMediaIds } from './model.js?v=0b64469880';
+import { cleanUrl } from './safe.js?v=0b64469880';
+import { SECTIONS } from './schema.js?v=0b64469880';
+import { languageName } from './languages.js?v=0b64469880';
+import { translationStatus } from './translate.js?v=0b64469880';
+import { findSecrets } from './secrets.js?v=0b64469880';
+import { buildPalette, resolveDesign } from './theme.js?v=0b64469880';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */

@@ -1,11 +1,11 @@
 // More than one language: add a language, then write each text in it.
 
-import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=531ffab32d';
-import { SITE_LANGUAGES, languageName, machineCode } from '../../../engine/languages.js?v=531ffab32d';
-import { slugify } from '../../../engine/safe.js?v=531ffab32d';
-import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=531ffab32d';
-import { button, field, h, select, textarea } from '../dom.js?v=531ffab32d';
-import { raw, tr } from '../i18n.js?v=531ffab32d';
+import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=0b64469880';
+import { SITE_LANGUAGES, isRtl, languageName, machineCode } from '../../../engine/languages.js?v=0b64469880';
+import { slugify } from '../../../engine/safe.js?v=0b64469880';
+import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=0b64469880';
+import { button, field, h, select, textarea } from '../dom.js?v=0b64469880';
+import { raw, tr } from '../i18n.js?v=0b64469880';
 
 /** Spreadsheet buttons: a sheet for a translator, and their finished sheet back. */
 function sheetButtons(app, code) {
@@ -96,14 +96,14 @@ function translator(app, code) {
           'div',
           { class: 'translator__row' },
           h('p', { class: 'translator__label' }, x.label, x.where ? [' · ', raw(x.where)] : null, badge ? ' ' : null, badge),
-          h('p', { class: 'translator__original', lang: app.site.meta.language }, raw(x.value)),
+          h('p', { class: 'translator__original', lang: app.site.meta.language, dir: isRtl(app.site.meta.language) ? 'rtl' : 'ltr' }, raw(x.value)),
           field('Your translation', textarea(given[x.key] ?? '', (value) => {
             badge?.remove();
             app.update((d) => {
               d.translations[code][x.key] = value;
               d.drafts[code] = (d.drafts[code] ?? []).filter((key) => key !== x.key);
             }, { key: `translation.${code}.${x.key}` });
-          }, { rows: x.multiline ? 4 : 2, lang: code })),
+          }, { rows: x.multiline ? 4 : 2, lang: code, dir: isRtl(code) ? 'rtl' : 'ltr' })),
         );
       }),
     )),
