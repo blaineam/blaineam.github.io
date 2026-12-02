@@ -1,19 +1,19 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=1bb2b19888';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=1bb2b19888';
-import { bulletsOf } from './resume-coach.js?v=1bb2b19888';
-import { parseAudio, parseVideo } from './embeds.js?v=1bb2b19888';
-import { describeLink, icon } from './icons.js?v=1bb2b19888';
-import { backgroundLayer } from './backdrops.js?v=1bb2b19888';
-import { layoutClasses } from './layouts.js?v=1bb2b19888';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=1bb2b19888';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=1bb2b19888';
-import { inline, markdown } from './markdown.js?v=1bb2b19888';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=1bb2b19888';
-import { siteText } from './site-text.js?v=1bb2b19888';
-import { buildPalette, resolveDesign } from './theme.js?v=1bb2b19888';
+import { artwork } from './art.js?v=7935e0e13d';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=7935e0e13d';
+import { bulletsOf } from './resume-coach.js?v=7935e0e13d';
+import { parseAudio, parseVideo } from './embeds.js?v=7935e0e13d';
+import { describeLink, icon } from './icons.js?v=7935e0e13d';
+import { backgroundLayer } from './backdrops.js?v=7935e0e13d';
+import { layoutClasses } from './layouts.js?v=7935e0e13d';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=7935e0e13d';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=7935e0e13d';
+import { inline, markdown } from './markdown.js?v=7935e0e13d';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=7935e0e13d';
+import { siteText } from './site-text.js?v=7935e0e13d';
+import { buildPalette, resolveDesign } from './theme.js?v=7935e0e13d';
 
 /**
  * @typedef {object} Context
@@ -1007,7 +1007,7 @@ function shell(h, { title, description, main, robots, social: shared = '', path,
   const stats = ctx.editing || ctx.inlineCss || h.locks.size ? null : analyticsTag(site.analytics);
   const social = shared || (site.media[site.meta.socialImage] ? site.meta.socialImage : page.sections.find((s) => s.type === 'hero' && site.media[s.image])?.image);
   const socialUrl = social && ctx.siteUrl ? new URL(site.media[social].files.at(-1).path, ctx.siteUrl).href : '';
-  const canonical = ctx.siteUrl ? ctx.siteUrl + (path ?? `${ctx.langPrefix ?? ''}${page.slug ? `${page.slug}/` : ''}`) : '';
+  const canonical = ctx.siteUrl ? ctx.siteUrl + (ctx.langPrefix ?? '') + (path ?? (page.slug ? `${page.slug}/` : '')) : '';
   const logo = site.media[site.brand.logo];
   const favicon = logo ? ctx.asset(logo.files[0].path) : ctx.asset('favicon.svg');
   const themeColors = Object.entries(palette)

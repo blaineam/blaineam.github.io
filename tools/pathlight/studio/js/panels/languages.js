@@ -1,11 +1,11 @@
 // More than one language: add a language, then write each text in it.
 
-import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=1bb2b19888';
-import { SITE_LANGUAGES, languageName, machineCode } from '../../../engine/languages.js?v=1bb2b19888';
-import { slugify } from '../../../engine/safe.js?v=1bb2b19888';
-import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=1bb2b19888';
-import { button, field, h, select, textarea } from '../dom.js?v=1bb2b19888';
-import { raw, tr } from '../i18n.js?v=1bb2b19888';
+import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=7935e0e13d';
+import { SITE_LANGUAGES, languageName, machineCode } from '../../../engine/languages.js?v=7935e0e13d';
+import { slugify } from '../../../engine/safe.js?v=7935e0e13d';
+import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=7935e0e13d';
+import { button, field, h, select, textarea } from '../dom.js?v=7935e0e13d';
+import { raw, tr } from '../i18n.js?v=7935e0e13d';
 
 /** Spreadsheet buttons: a sheet for a translator, and their finished sheet back. */
 function sheetButtons(app, code) {
@@ -89,13 +89,13 @@ function translator(app, code) {
     ...groups.map((group) => h(
       'div',
       { class: 'translator__group' },
-      h('h5', {}, raw(group)),
+      h('h5', {}, group === 'Whole site' || group === 'Pictures' ? group : raw(group)),
       ...strings.filter((x) => x.group === group).map((x) => {
         const badge = drafts.includes(x.key) ? h('span', { class: 'translator__draft' }, 'Draft') : null;
         return h(
           'div',
           { class: 'translator__row' },
-          h('p', { class: 'translator__label' }, x.label, badge ? ' ' : null, badge),
+          h('p', { class: 'translator__label' }, x.label, x.where ? [' · ', raw(x.where)] : null, badge ? ' ' : null, badge),
           h('p', { class: 'translator__original', lang: app.site.meta.language }, raw(x.value)),
           field('Your translation', textarea(given[x.key] ?? '', (value) => {
             badge?.remove();

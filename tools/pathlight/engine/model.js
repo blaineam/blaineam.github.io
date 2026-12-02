@@ -1,12 +1,12 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=1bb2b19888';
-import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=1bb2b19888';
-import { cleanUrl, slugify } from './safe.js?v=1bb2b19888';
-import { cleanLayout } from './layouts.js?v=1bb2b19888';
-import { cleanCheer } from './cheer.js?v=1bb2b19888';
-import { isSiteLanguage } from './languages.js?v=1bb2b19888';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=1bb2b19888';
+import { isHex, normalizeHex } from './color.js?v=7935e0e13d';
+import { SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=7935e0e13d';
+import { cleanUrl, slugify } from './safe.js?v=7935e0e13d';
+import { cleanLayout } from './layouts.js?v=7935e0e13d';
+import { cleanCheer } from './cheer.js?v=7935e0e13d';
+import { isSiteLanguage } from './languages.js?v=7935e0e13d';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=7935e0e13d';
 
 export const SCHEMA_VERSION = 1;
 
@@ -390,8 +390,10 @@ export function productPages(site) {
       if (section.type !== 'products' || !section.detailPages || section.hidden || page.protected) continue;
       section.items.forEach((item, index) => {
         if (!item.name.trim()) return;
-        let slug = slugify(item.name, 'item');
-        for (let n = 2; taken.has(slug); n++) slug = `${slugify(item.name, 'item')}-${n}`;
+        // A translated copy carries the address its original had, so a product keeps one address in every language.
+        const base = item.slug || slugify(item.name, 'item');
+        let slug = base;
+        for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
         taken.add(slug);
         out.push({ slug, item, index, section, page });
       });

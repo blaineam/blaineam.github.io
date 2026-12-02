@@ -1,15 +1,15 @@
 // Controls for the richer features: locked downloads, private pages, product
 // spreadsheets, the résumé coach and the advanced code boxes.
 
-import { raw, tr } from '../i18n.js?v=1bb2b19888';
-import { productsFromCsv, productsToCsv } from '../../../engine/csv.js?v=1bb2b19888';
-import { unlocker } from '../../../engine/lock.js?v=1bb2b19888';
-import { customDomains } from '../../../engine/model.js?v=1bb2b19888';
-import { MIN_PASSWORD, openMedia, openPage } from '../../../engine/private.js?v=1bb2b19888';
-import { coachResume } from '../../../engine/resume-coach.js?v=1bb2b19888';
-import { slugify } from '../../../engine/safe.js?v=1bb2b19888';
-import { SECTIONS, cleanFields } from '../../../engine/schema.js?v=1bb2b19888';
-import { button, check, field, h, input, textarea } from '../dom.js?v=1bb2b19888';
+import { raw, tr } from '../i18n.js?v=7935e0e13d';
+import { productsFromCsv, productsToCsv } from '../../../engine/csv.js?v=7935e0e13d';
+import { unlocker } from '../../../engine/lock.js?v=7935e0e13d';
+import { customDomains } from '../../../engine/model.js?v=7935e0e13d';
+import { MIN_PASSWORD, openMedia, openPage } from '../../../engine/private.js?v=7935e0e13d';
+import { coachResume } from '../../../engine/resume-coach.js?v=7935e0e13d';
+import { slugify } from '../../../engine/safe.js?v=7935e0e13d';
+import { SECTIONS, cleanFields } from '../../../engine/schema.js?v=7935e0e13d';
+import { button, check, field, h, input, textarea } from '../dom.js?v=7935e0e13d';
 
 const toggleOpen = (app, key) => (event) => {
   if (event.target === event.currentTarget) app.open[event.target.open ? 'add' : 'delete'](key);
