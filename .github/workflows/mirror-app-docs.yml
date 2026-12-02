@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout portfolio
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: true
 
@@ -49,7 +49,7 @@ jobs:
       # inside the app repo is always `docs/`. Add more lines here to
       # onboard a new app — no other workflow changes needed.
       - name: Mirror Blip docs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/Blip
           path: .mirror/blip
@@ -57,7 +57,7 @@ jobs:
           persist-credentials: false
 
       - name: Mirror Glint docs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/Glint
           path: .mirror/glint
@@ -65,7 +65,7 @@ jobs:
           persist-credentials: false
 
       - name: Mirror Lathe docs
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/Lathe
           path: .mirror/lathe
@@ -77,7 +77,7 @@ jobs:
       # landing page). Follows the Blip/Glint pattern (a single rsync), not Haven's more complex
       # one, since Shepherd has no equivalent of Haven's relay install scripts.
       - name: Mirror Shepherd site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/shepherd
           path: .mirror/shepherd
@@ -87,7 +87,7 @@ jobs:
       # Haven's landing site lives in web/ (not docs/), and the site links to the
       # relay install scripts — both mirrored in the Haven block under "Sync into apps/".
       - name: Mirror Haven site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/haven
           path: .mirror/haven
@@ -98,7 +98,7 @@ jobs:
       # marketing page at /tools/tom/ is authored here. tom.wemiller.com now only
       # redirects to these paths.
       - name: Mirror Tom web app
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/Tom
           path: .mirror/tom
@@ -108,7 +108,7 @@ jobs:
       # Lightpost's editor (studio/ + engine/) is served at /tools/lightpost/studio/;
       # the marketing page at /tools/lightpost/ is authored here.
       - name: Mirror Lightpost
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/lightpost
           path: .mirror/lightpost
@@ -119,7 +119,7 @@ jobs:
       # /tools/monkr/app/. Its device frames and backgrounds (~145 MB) stay on
       # monkr.wemiller.com and load cross-origin, so they're left out of the checkout too.
       - name: Check out Monkr (without its media)
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/Monkr
           path: .mirror/monkr
@@ -157,7 +157,7 @@ jobs:
       # ARK's website lives in the ark repo's site/ (pages, assets and the i18n dictionaries);
       # it is served at /tools/ark/. Edit it there, not here.
       - name: Mirror ARK site
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/ark
           path: .mirror/ark
@@ -165,7 +165,7 @@ jobs:
           persist-credentials: false
 
       - name: Check out Blade
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: blaineam/Blade
           path: .mirror/blade

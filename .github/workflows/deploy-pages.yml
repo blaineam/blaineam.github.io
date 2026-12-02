@@ -40,7 +40,7 @@ jobs:
     steps:
       # Persist-credentials so the regeneration commit below can push back.
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           persist-credentials: true
           # `fetch-depth: 0` isn't needed — we only need HEAD for the
