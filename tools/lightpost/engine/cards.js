@@ -1,11 +1,11 @@
 // Business cards drawn from the website's own design: same palette (so the
 // contrast guarantee holds), lettering, logo and artwork.
 
-import { artwork } from './art.js?v=58f5e6310c';
-import { FONTS, FONT_PAIRS } from './fonts.js?v=58f5e6310c';
-import { qrSvg } from './qr.js?v=58f5e6310c';
-import { cleanUrl, esc, plainText } from './safe.js?v=58f5e6310c';
-import { buildPalette, resolveDesign } from './theme.js?v=58f5e6310c';
+import { artwork } from './art.js?v=10be6cb92e';
+import { FONTS, FONT_PAIRS } from './fonts.js?v=10be6cb92e';
+import { qrSvg } from './qr.js?v=10be6cb92e';
+import { cleanUrl, esc, plainText } from './safe.js?v=10be6cb92e';
+import { buildPalette, resolveDesign } from './theme.js?v=10be6cb92e';
 
 const MM = 1 / 25.4;
 /** Drawing units per inch. */

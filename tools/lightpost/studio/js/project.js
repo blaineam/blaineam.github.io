@@ -1,12 +1,13 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite } from '../../engine/build.js?v=58f5e6310c';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=58f5e6310c';
-import { unlocker } from '../../engine/lock.js?v=58f5e6310c';
-import { sealSite } from '../../engine/private.js?v=58f5e6310c';
-import { createZip, readZip } from '../../engine/zip.js?v=58f5e6310c';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=58f5e6310c';
+import { buildSite } from '../../engine/build.js?v=10be6cb92e';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=10be6cb92e';
+import { unlocker } from '../../engine/lock.js?v=10be6cb92e';
+import { sealSite } from '../../engine/private.js?v=10be6cb92e';
+import { createZip, readZip } from '../../engine/zip.js?v=10be6cb92e';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=10be6cb92e';
+import { EDIT_PAGE } from '../../engine/editpage.js?v=10be6cb92e';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';
@@ -287,6 +288,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
           if (copies.every(([, bytes]) => bytes)) {
             for (const [name, bytes] of copies) result.files.set(name, bytes);
             result.files.set('studio/manifest.json', JSON.stringify(manifest));
+            result.files.set('edit/index.html', EDIT_PAGE);
           }
         }
       }

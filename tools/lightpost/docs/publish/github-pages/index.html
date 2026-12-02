@@ -11,11 +11,10 @@
 <meta property="og:description" content="The recommended way: free hosting, edit from any device, one button to publish.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.e7bcc59ccbe8.json">
+<body data-root="../../" data-search="../../assets/search.f64c563b9442.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -40,16 +39,15 @@
 <h2 id="2-make-your-own-copy-of-lightpost">2. Make your own copy of Lightpost<a class="anchor" href="#2-make-your-own-copy-of-lightpost" aria-label="Link to this heading">#</a></h2>
 <ol><li>Open &lt;<a href="https://github.com/blaineam/lightpost&gt" rel="noopener">https://github.com/blaineam/lightpost&gt</a>;.</li><li>Press <strong>Use this template</strong>, then <strong>Create a new repository</strong>.</li><li><strong>Repository name:</strong> this becomes the end of your address. <code>my-website</code> gives you <code>https://yourname.github.io/my-website/</code>. Naming it exactly <code>yourname.github.io</code> gives you the shorter <code>https://yourname.github.io/</code>.</li><li>Choose <strong>Public</strong>.</li><li>Press <strong>Create repository from template</strong>.</li></ol>
 <h2 id="3-switch-on-free-hosting">3. Switch on free hosting<a class="anchor" href="#3-switch-on-free-hosting" aria-label="Link to this heading">#</a></h2>
-<ol><li>In your new repository, open <strong>Settings</strong>.</li><li>In the left column, under &quot;Code, planning, and automation&quot;, press <strong>Pages</strong>.</li><li>Under &quot;Build and deployment&quot;, set <strong>Source</strong> to <strong>GitHub Actions</strong>.</li><li>Open the <strong>Actions</strong> tab, choose <strong>Publish website</strong>, press <strong>Run workflow</strong>. (If GitHub asks you to enable workflows first, agree.)</li></ol>
-<p>After a minute or two your starter page is live. Add <code>studio/</code> to the end of its address to open <strong>your</strong> editor, for example <code>https://yourname.github.io/my-website/studio/</code>. Bookmark it.</p>
+<p>You do this from the editor in step 5: after you connect, press <strong>Turn on free hosting</strong>. It does the Pages settings and starts the first build for you.</p>
 <h2 id="4-make-an-access-token">4. Make an access token<a class="anchor" href="#4-make-an-access-token" aria-label="Link to this heading">#</a></h2>
 <p>A token is a limited password that lets the editor save to your website, and nothing else.</p>
-<ol><li>In the editor, open <strong>Publish</strong> and press <strong>Create your access token</strong>. It opens GitHub with most boxes already filled in.</li><li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick your website repository. This step matters: it limits what the token can touch.</li><li>Check that <strong>Contents</strong> is &quot;Read and write&quot; and <strong>Actions</strong> is &quot;Read-only&quot;.</li><li>Choose how long it lasts. When it expires, you make a new one the same way.</li><li>Press <strong>Generate token</strong> and copy it. GitHub shows it only once.</li></ol>
+<ol><li>In the editor, open <strong>Publish</strong> and press <strong>Create your access token</strong>. It opens GitHub with most boxes already filled in.</li><li>Under <strong>Repository access</strong>, choose <strong>Only select repositories</strong> and pick your website repository. This step matters: it limits what the token can touch.</li><li>Check that <strong>Contents</strong>, <strong>Pages</strong> and <strong>Actions</strong> are &quot;Read and write&quot;.</li><li>Choose how long it lasts. When it expires, you make a new one the same way.</li><li>Press <strong>Generate token</strong> and copy it. GitHub shows it only once.</li></ol>
 <h2 id="5-connect-and-publish">5. Connect and publish<a class="anchor" href="#5-connect-and-publish" aria-label="Link to this heading">#</a></h2>
-<ol><li>Back in the editor, type your repository as <code>yourname/my-website</code>.</li><li>Paste the token.</li><li>On a shared computer, <strong>untick</strong> &quot;Remember me on this device&quot;.</li><li>Press <strong>Connect</strong>, then <strong>Publish my website</strong>.</li></ol>
+<ol><li>Back in the editor, type your repository as <code>yourname/my-website</code>.</li><li>Paste the token.</li><li>On a shared computer, <strong>untick</strong> &quot;Remember me on this device&quot;.</li><li>Press <strong>Connect</strong>, then <strong>Turn on free hosting</strong> under <strong>Put my website online</strong>.</li><li>Press <strong>Publish my website</strong> whenever you change something.</li></ol>
 <p>The editor tells you when the new version is live.</p>
 <h2 id="editing-later-from-anywhere">Editing later, from anywhere<a class="anchor" href="#editing-later-from-anywhere" aria-label="Link to this heading">#</a></h2>
-<p>Open your <code>…/studio/</code> address on any device. Choose <strong>Open my website from GitHub</strong> and paste a token (you can make one per device). If you changed your site on two devices, Lightpost asks which version to keep. The other one stays under <strong>Earlier versions</strong>.</p>
+<p>Open your <code>…/edit/</code> address on any device. Choose <strong>Open my website from GitHub</strong> and paste a token (you can make one per device). If you changed your site on two devices, Lightpost asks which version to keep. The other one stays under <strong>Earlier versions</strong>.</p>
 <h2 id="if-your-token-is-lost-or-stolen">If your token is lost or stolen<a class="anchor" href="#if-your-token-is-lost-or-stolen" aria-label="Link to this heading">#</a></h2>
 <p>Go to GitHub → your picture → <strong>Settings</strong> → <strong>Developer settings</strong> → <strong>Personal access tokens</strong> → <strong>Fine-grained tokens</strong>, delete it, and make a new one.</p>
 <h2 id="free-plan-limits-worth-knowing">Free-plan limits worth knowing<a class="anchor" href="#free-plan-limits-worth-knowing" aria-label="Link to this heading">#</a></h2>
@@ -74,6 +72,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>

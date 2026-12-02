@@ -1,6 +1,33 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## Put my website online (guided, no server of ours)
+
+- The Publish tab now has **Put my website online**. After connecting, one press turns on
+  free GitHub Pages hosting (switching an older setup over) and starts the first build.
+- Your own domain: type it, and the editor tells GitHub, shows the exact records to add where
+  you bought it, checks them against public DNS (and spots a hidden "orange cloud" proxy),
+  then switches on the secure address once GitHub's certificate is ready.
+- Everything runs from your browser with your own token. Lightpost never hosts, stores or
+  sees a site, and never holds a domain. The access-token link now also asks for Pages and
+  Actions write.
+- **Lightpost Helper**: a small program per system (Windows, Mac, Linux; built by the
+  `Build Helper` workflow) run once on the owner's own computer. It opens a page, takes the
+  owner's GitHub token (and a Cloudflare token only if their domain is there). For any other
+  company it finds who runs the domain's DNS from the name servers, shows that company's sign-in
+  link and the records with Copy buttons, and keeps checking until they are right. With Cloudflare it
+  adds the domain and writes the DNS records (never silently replacing records that clash), turns on hosting, and switches
+  on the secure address when GitHub's certificate is ready. Listens on 127.0.0.1 only, checks
+  the host name and a per-run secret, saves nothing. A domain bought elsewhere gets its name servers.
+- New domains: the Helper searches Cloudflare Registrar (a name plus .net, .org, .co, .io), shows the
+  price for a year with nothing added, and on one explicit button buys it in the owner's own name
+  with auto-renew on, charged by Cloudflare to the card on their own account. The price must still
+  match what was shown, the details are checked before anything is bought, and GitHub is checked first.
+- Every site now has `/edit/`, a tiny page that opens the one copy of the editor, so editing from
+  anywhere is `your-domain/edit/` plus the owner's token.
+- The hosted-subscription program (`pro/`) is removed from the main line. It was never run
+  against live accounts and is kept in history at commit `e3452c4` if it is ever wanted.
+
 ## Right to left
 
 - Sites can be written in, or add, Arabic, Hebrew, Persian and Urdu. Pages get

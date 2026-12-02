@@ -1,10 +1,11 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=58f5e6310c';
-import { canPublish, checkSite } from '../../../engine/health.js?v=58f5e6310c';
-import { button, check, field, h, input } from '../dom.js?v=58f5e6310c';
-import { guessRepo, tokenUrl } from '../github.js?v=58f5e6310c';
+import { raw, tr } from '../i18n.js?v=10be6cb92e';
+import { canPublish, checkSite } from '../../../engine/health.js?v=10be6cb92e';
+import { button, check, field, h, input } from '../dom.js?v=10be6cb92e';
+import { guessRepo, tokenUrl } from '../github.js?v=10be6cb92e';
+import { onlineBox } from './online.js?v=10be6cb92e';
 
 export const GUIDES = 'https://github.com/blaineam/lightpost/blob/main/docs';
 
@@ -80,7 +81,6 @@ export function connectSteps(app, options) {
       { class: 'steps' },
       h('li', {}, external('https://github.com/signup', 'Create a free GitHub account'), ' if you do not have one.'),
       h('li', {}, external('https://github.com/blaineam/lightpost/generate', 'Make your own copy of Lightpost'), ' (“Create a new repository”). Choose Public: free hosting needs it.'),
-      h('li', {}, 'In your new repository open Settings → Pages and set “Source” to “GitHub Actions”.'),
       h('li', {}, external(tokenUrl(), 'Create your access token'), '. Under “Repository access” pick “Only select repositories” and choose your website. Press “Generate token” and copy it.'),
       h('li', {}, 'Paste the two things below.'),
     ),
@@ -175,6 +175,7 @@ export function publishPanel(app) {
       button(app.busy ? 'Publishing…' : 'Publish my website', () => app.publish(), { class: 'primary wide', disabled: !ready || app.busy }),
       ready ? null : h('p', { class: 'problem' }, 'Fix the items marked “Must fix” first.'),
       statusBox(app),
+      onlineBox(app),
       h(
         'div',
         { class: 'row' },

@@ -4,8 +4,8 @@
 //
 // Layer hooks receive `ctx` (see arrange.mjs) and play through ctx.play /
 // ctx.drum, which both synthesize and log MIDI events.
-import * as I from './instruments.mjs?v=679b1915';
-import { scale, mul, expdec, samples } from './dsp.mjs?v=679b1915';
+import * as I from './instruments.mjs?v=ceaf6d99';
+import { scale, mul, expdec, samples } from './dsp.mjs?v=ceaf6d99';
 
 const arpOf = (ch) => [...ch, ch[0] + 12];
 

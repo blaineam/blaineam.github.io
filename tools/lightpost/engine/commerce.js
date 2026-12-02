@@ -1,7 +1,7 @@
 // Selling on a static site: the checkout lives at Stripe or PayPal, so the site
 // never sees a card number and needs no server or secret key.
 
-import { cleanUrl } from './safe.js?v=58f5e6310c';
+import { cleanUrl } from './safe.js?v=10be6cb92e';
 
 const PROVIDERS = [
   { id: 'stripe', label: 'Stripe', hosts: ['buy.stripe.com', 'donate.stripe.com', 'book.stripe.com'] },

@@ -1,14 +1,14 @@
 // Branded QR codes that are guaranteed to stay scannable.
 
-import { tr } from '../i18n.js?v=58f5e6310c';
-import { publicUrl } from '../../../engine/build.js?v=58f5e6310c';
-import { qrSvg, safeQrColors } from '../../../engine/qr.js?v=58f5e6310c';
-import { slugify } from '../../../engine/safe.js?v=58f5e6310c';
-import { campaignUrl } from '../../../engine/toolbox.js?v=58f5e6310c';
-import { buildPalette, resolveDesign } from '../../../engine/theme.js?v=58f5e6310c';
-import { toBase64 } from '../github.js?v=58f5e6310c';
-import { mimeOf } from '../project.js?v=58f5e6310c';
-import { button, check, field, h, input, select } from '../dom.js?v=58f5e6310c';
+import { tr } from '../i18n.js?v=10be6cb92e';
+import { publicUrl } from '../../../engine/build.js?v=10be6cb92e';
+import { qrSvg, safeQrColors } from '../../../engine/qr.js?v=10be6cb92e';
+import { slugify } from '../../../engine/safe.js?v=10be6cb92e';
+import { campaignUrl } from '../../../engine/toolbox.js?v=10be6cb92e';
+import { buildPalette, resolveDesign } from '../../../engine/theme.js?v=10be6cb92e';
+import { toBase64 } from '../github.js?v=10be6cb92e';
+import { mimeOf } from '../project.js?v=10be6cb92e';
+import { button, check, field, h, input, select } from '../dom.js?v=10be6cb92e';
 
 export function qrTargets(site, liveUrl) {
   const base = publicUrl(site, liveUrl);

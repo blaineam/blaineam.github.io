@@ -11,11 +11,10 @@
 <meta property="og:description" content="Sites, pages, sections, pictures, the editor and the build, explained in one sitting.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.e7bcc59ccbe8.json">
+<body data-root="../../" data-search="../../assets/search.f64c563b9442.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -50,7 +49,7 @@
 <div class="table"><table><thead><tr><th></th><th>What it does</th><th>When it runs</th></tr></thead><tbody><tr><td><strong>The editor</strong> (<code>studio/</code>)</td><td>A visual page you click and type on. Saves your site to your browser, or to your GitHub repository.</td><td>In your browser.</td></tr><tr><td><strong>The build</strong> (<code>scripts/build.mjs</code>)</td><td>Turns <code>site.json</code> and your pictures into the finished website in <code>dist/</code>: HTML, one small style sheet, one small script, resized pictures, a sitemap and search data.</td><td>On your computer with <code>npm run build</code>, or automatically on GitHub when you publish.</td></tr></tbody></table></div>
 <p>The editor and the build share the same engine (<code>engine/</code>), so what you see in the editor is what the build makes.</p>
 <h2 id="what-gets-published">What gets published<a class="anchor" href="#what-gets-published" aria-label="Link to this heading">#</a></h2>
-<p>The finished site is <strong>static</strong>: ordinary files that any host can serve. There is no database to break and no server to patch. A published site has no tracking and loads no third-party scripts unless you add one. Optionally the editor itself is published at <code>/studio/</code> so you can edit from any device; it holds none of your private data.</p>
+<p>The finished site is <strong>static</strong>: ordinary files that any host can serve. There is no database to break and no server to patch. A published site has no tracking and loads no third-party scripts unless you add one. Optionally the editor itself is published at <code>/edit/</code> so you can edit from any device; it holds none of your private data.</p>
 <h2 id="where-it-can-live">Where it can live<a class="anchor" href="#where-it-can-live" aria-label="Link to this heading">#</a></h2>
 <div class="table"><table><thead><tr><th>Host</th><th>Cost</th><th>Good for</th></tr></thead><tbody><tr><td><a href="../../publish/github-pages/">GitHub Pages</a></td><td>Free</td><td>Editing from any device with one-button publishing. Recommended.</td></tr><tr><td><a href="../../publish/cloudflare/">Cloudflare Pages</a></td><td>Free</td><td>The quickest start: drag one file.</td></tr><tr><td><a href="../../publish/amazon-s3/">Amazon S3</a></td><td>Pay as you go</td><td>People who already use AWS.</td></tr><tr><td>Offline</td><td>Free</td><td>A site you never put online. See <a href="../../build/private-and-offline/">private and offline</a>.</td></tr></tbody></table></div>
 <h2 id="privacy-and-safety">Privacy and safety<a class="anchor" href="#privacy-and-safety" aria-label="Link to this heading">#</a></h2>
@@ -75,6 +74,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>

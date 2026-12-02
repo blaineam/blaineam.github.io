@@ -1,12 +1,12 @@
 // A what-you-see formatting box. People see styled text; the file stores the
 // same small, safe Markdown the renderer understands. No HTML is ever saved.
 
-import { tr } from './i18n.js?v=58f5e6310c';
-import { icon } from '../../engine/icons.js?v=58f5e6310c';
-import { BLOCK_STYLES, markdown } from '../../engine/markdown.js?v=58f5e6310c';
-import { accented } from '../../engine/render.js?v=58f5e6310c';
-import { cleanUrl } from '../../engine/safe.js?v=58f5e6310c';
-import { button, h, svg, uid } from './dom.js?v=58f5e6310c';
+import { tr } from './i18n.js?v=10be6cb92e';
+import { icon } from '../../engine/icons.js?v=10be6cb92e';
+import { BLOCK_STYLES, markdown } from '../../engine/markdown.js?v=10be6cb92e';
+import { accented } from '../../engine/render.js?v=10be6cb92e';
+import { cleanUrl } from '../../engine/safe.js?v=10be6cb92e';
+import { button, h, svg, uid } from './dom.js?v=10be6cb92e';
 
 const WRAPS = { STRONG: '**', B: '**', EM: '*', I: '*', U: '++', S: '~~', STRIKE: '~~', DEL: '~~', MARK: '==' };
 
@@ -366,7 +366,10 @@ export function richEditor({ value, onChange, ask, label }) {
   const links = new Map();
 
   const show = (text) => {
-    area.innerHTML = markdown(text) || '<p><br></p>';
+    // Parsed in an inert document, so nothing runs before it is adopted.
+    const parsed = area.ownerDocument.implementation.createHTMLDocument('');
+    parsed.body.innerHTML = markdown(text) || '<p><br></p>';
+    area.replaceChildren(...parsed.body.childNodes);
     typedLinks(area, text, links);
   };
   const read = () => toMarkdown(area, links);

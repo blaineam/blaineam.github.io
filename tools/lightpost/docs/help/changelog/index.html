@@ -11,11 +11,10 @@
 <meta property="og:description" content="What changed, newest first.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.e7bcc59ccbe8.json">
+<body data-root="../../" data-search="../../assets/search.f64c563b9442.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -32,6 +31,8 @@
     
     <article class="prose">
       <h1 id="changelog">Changelog</h1>
+<h2 id="put-my-website-online-guided-no-server-of-ours">Put my website online (guided, no server of ours)<a class="anchor" href="#put-my-website-online-guided-no-server-of-ours" aria-label="Link to this heading">#</a></h2>
+<ul><li>The Publish tab now has <strong>Put my website online</strong>. After connecting, one press turns on free GitHub Pages hosting (switching an older setup over) and starts the first build.</li><li>Your own domain: type it, and the editor tells GitHub, shows the exact records to add where you bought it, checks them against public DNS (and spots a hidden &quot;orange cloud&quot; proxy), then switches on the secure address once GitHub's certificate is ready.</li><li>Everything runs from your browser with your own token. Lightpost never hosts, stores or sees a site, and never holds a domain. The access-token link now also asks for Pages and Actions write.</li><li><strong>Lightpost Helper</strong>: a small program per system (Windows, Mac, Linux; built by the <code>Build Helper</code> workflow) run once on the owner's own computer. It opens a page, takes the owner's GitHub token (and a Cloudflare token only if their domain is there). For any other company it finds who runs the domain's DNS from the name servers, shows that company's sign-in link and the records with Copy buttons, and keeps checking until they are right. With Cloudflare it adds the domain and writes the DNS records (never silently replacing records that clash), turns on hosting, and switches on the secure address when GitHub's certificate is ready. Listens on 127.0.0.1 only, checks the host name and a per-run secret, saves nothing. A domain bought elsewhere gets its name servers.</li><li>New domains: the Helper searches Cloudflare Registrar (a name plus .net, .org, .co, .io), shows the price for a year with nothing added, and on one explicit button buys it in the owner's own name with auto-renew on, charged by Cloudflare to the card on their own account. The price must still match what was shown, the details are checked before anything is bought, and GitHub is checked first.</li><li>Every site now has <code>/edit/</code>, a tiny page that opens the one copy of the editor, so editing from anywhere is <code>your-domain/edit/</code> plus the owner's token.</li><li>The hosted-subscription program (<code>pro/</code>) is removed from the main line. It was never run against live accounts and is kept in history at commit <code>e3452c4</code> if it is ever wanted.</li></ul>
 <h2 id="right-to-left">Right to left<a class="anchor" href="#right-to-left" aria-label="Link to this heading">#</a></h2>
 <ul><li>Sites can be written in, or add, Arabic, Hebrew, Persian and Urdu. Pages get <code>dir=&quot;rtl&quot;</code> and a small mirrored stylesheet (only on those pages); arrows, corners, spacing and positions flip, letters stay joined, and sliders keep working. Built-in wording is available in Arabic and Hebrew.</li></ul>
 <h2 id="more-than-one-language">More than one language<a class="anchor" href="#more-than-one-language" aria-label="Link to this heading">#</a></h2>
@@ -69,7 +70,7 @@
       <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="../../help/glossary/"><small>Previous</small><span>Glossary</span></a><a class="pager__next" href="../../develop/developing/"><small>Next</small><span>Developing Lightpost</span></a></nav>
     </footer>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#right-to-left">Right to left</a></li><li class="toc__2"><a href="#more-than-one-language">More than one language</a></li><li class="toc__2"><a href="#forms-maps-social-profiles-and-simple-pages">Forms, maps, social profiles and simple pages</a></li><li class="toc__2"><a href="#documentation-site">Documentation site</a></li><li class="toc__2"><a href="#better-site-search">Better site search</a></li><li class="toc__2"><a href="#closer-still">Closer still</a></li><li class="toc__2"><a href="#visitor-tools">Visitor tools</a></li><li class="toc__2"><a href="#build-it-with-your-ai">Build it with your AI</a></li><li class="toc__2"><a href="#closer-to-a-hand-built-site">Closer to a hand-built site</a></li><li class="toc__2"><a href="#a-style-and-a-front-door-for-each-page">A style and a front door for each page</a></li><li class="toc__2"><a href="#holiday-cheer">Holiday cheer</a></li><li class="toc__2"><a href="#real-photos-in-every-sample">Real photos in every sample</a></li><li class="toc__2"><a href="#a-friendlier-editor">A friendlier editor</a></li><li class="toc__2"><a href="#security-and-reliability-fixes">Security and reliability fixes</a></li><li class="toc__2"><a href="#1-0-0-2026-11-30">1.0.0 — 2026-11-30</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#put-my-website-online-guided-no-server-of-ours">Put my website online (guided, no server of ours)</a></li><li class="toc__2"><a href="#right-to-left">Right to left</a></li><li class="toc__2"><a href="#more-than-one-language">More than one language</a></li><li class="toc__2"><a href="#forms-maps-social-profiles-and-simple-pages">Forms, maps, social profiles and simple pages</a></li><li class="toc__2"><a href="#documentation-site">Documentation site</a></li><li class="toc__2"><a href="#better-site-search">Better site search</a></li><li class="toc__2"><a href="#closer-still">Closer still</a></li><li class="toc__2"><a href="#visitor-tools">Visitor tools</a></li><li class="toc__2"><a href="#build-it-with-your-ai">Build it with your AI</a></li><li class="toc__2"><a href="#closer-to-a-hand-built-site">Closer to a hand-built site</a></li><li class="toc__2"><a href="#a-style-and-a-front-door-for-each-page">A style and a front door for each page</a></li><li class="toc__2"><a href="#holiday-cheer">Holiday cheer</a></li><li class="toc__2"><a href="#real-photos-in-every-sample">Real photos in every sample</a></li><li class="toc__2"><a href="#a-friendlier-editor">A friendlier editor</a></li><li class="toc__2"><a href="#security-and-reliability-fixes">Security and reliability fixes</a></li><li class="toc__2"><a href="#1-0-0-2026-11-30">1.0.0 — 2026-11-30</a></li></ul></aside>
 </div>
 <footer class="site-foot"><p>Lightpost is free and open source (AGPL-3.0). <a href="https://github.com/blaineam/lightpost" rel="noopener">Source</a> · <a href="../../llms.txt">For AI assistants</a></p></footer>
 <dialog class="finder" data-finder aria-label="Search the documentation">
@@ -81,6 +82,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>
