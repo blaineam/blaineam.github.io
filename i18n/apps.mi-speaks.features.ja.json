@@ -10,11 +10,9 @@
   "background-playback.efc5fb": "バックグラウンド再生",
   "blend-a-voice-of.efa3b0": "自分だけの声をブレンド",
   "built-in-helpful-tips.a104d6": "内蔵のヒントが各機能の使い方を案内し、Mi Speaks を最大限に活用できるようサポートします。",
-  "complete-privacy-all-processing.b37baf": "プライバシーは完全に保護。処理はすべてデバイス内で行われます。データの収集も追跡も外部への送信も一切ありません。手頃な価格で、プライバシーを第一に。",
   "comprehensive-security-audit-complet.9f66b8": "2026年4月に包括的なセキュリティ監査を完了",
   "download-on-the-app.a9096a": "App Storeからダウンロード",
   "every-speed-plus-turbo.35be35": "すべての速度と Turbo",
-  "every-voice-runs-locally.1555ee": "すべての音声はデバイス上で動作します。テキストがアップロードされることも、読み上げのためにサーバーへ送られることも、アカウントが必要になることもありません。だから Mi Speaks は、機内モードでも Wi-Fi 接続時とまったく同じように使えます。",
   "everything-mi-speaks-does.b2e17f": "Mi Speaks でできること",
   "export-to-an-audio.3357da": "オーディオファイルに書き出す",
   "faq.03688b": "よくある質問",
@@ -53,11 +51,13 @@
   "support.f32d5a": "応援する",
   "terms.a55a27": "利用規約",
   "transform-any-written-content.0d5682": "あらゆる文章を自然な音声に変換。画像やPDF、Webページからテキストを取り込むことも、アプリに直接入力することもできます。Mi Speaks なら、すべてのコンテンツを音声で楽しめます。",
-  "twenty-eight-neural-studio.78d344": "28種類のニューラル Studio Voices に加えて、デバイスにすでにあるシステム音声もすべて使えます。Apple の Enhanced・Premium のダウンロード音声も、ご自身の Personal Voice も。Mi Speaks はどれがどの種類かを明示するので、気づかないまま一番品質の低い声を使わされることはありません。",
   "twenty-eight-neural-voices.899e23": "アメリカ英語とイギリス英語、28種類のニューラル音声。8,200万パラメータのモデルが、お使いの iPhone 上で生成します。息づかいがあり、抑揚があり、「端末が読み上げている」感じがしません。Premium に含まれ、ダウンロードは一度だけです。",
   "twenty-eight-neural-voices.eb2f6a": "28種類のニューラル音声を、すべてiPhone上で生成します。データは一切アップロードされず、機内モードでも動作します。",
   "voices-reading-along-listening.eb0337": "声、読みながら追う機能、どこでも聴ける仕組み、プライバシーをひとまとめに。Premium の機能には App 内課金と記しています。",
   "your-book-on-its.3a3c23": "あなたの本に、専用のページを",
   "your-library-everywhere.5992da": "ライブラリをどこでも",
-  "zero-data-collection.939efa": "データ収集は一切なし"
+  "zero-data-collection.939efa": "データ収集は一切なし",
+  "every-studio-and-system.e9396c": "すべてのスタジオボイスとシステムボイスは端末上で動作します。テキストはアップロードされず、読み上げのためにサーバーへ送られることもなく、アカウントも不要です。つまり、機内モードでもWi-Fiと同じように動作します。唯一の例外は任意のものです。ElevenLabsの音声(プレミアム、ご自身のAPIキーを使用)は、読み上げるテキストをElevenLabsに送信しますが、許可した場合のみです。",
+  "mi-speaks-collects-nothing.799621": "Mi Speaksは何も収集せず、何も追跡しません。テキストが端末の外に出るのは、ElevenLabsの音声をオンにした場合だけです。",
+  "twenty-eight-neural-studio.6f14ab": "28種類のニューラルスタジオボイスに加え、端末にすでに入っているすべてのシステムボイス(Appleの拡張版・プレミアム版のダウンロードや、ご自身のパーソナルボイスを含む)が使えます。Mi Speaksはどれがどれかを教えてくれるので、最悪の声が初期設定で選ばれることはありません。プレミアムでは、ご自身のキーでご自身のElevenLabsの音声でも読み上げられます。"
 }

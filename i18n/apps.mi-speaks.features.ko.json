@@ -10,11 +10,9 @@
   "background-playback.efc5fb": "백그라운드 재생",
   "blend-a-voice-of.efa3b0": "나만의 목소리 섞기",
   "built-in-helpful-tips.a104d6": "앱에 내장된 유용한 팁이 각 기능을 안내하며 Mi Speaks를 최대한 활용할 수 있도록 도와줍니다.",
-  "complete-privacy-all-processing.b37baf": "완벽한 프라이버시—모든 처리가 기기에서 이루어집니다. 어떤 데이터도 수집·추적되거나 외부로 전송되지 않습니다. 합리적인 가격에 프라이버시를 최우선으로 합니다.",
   "comprehensive-security-audit-complet.9f66b8": "2026년 4월 종합 보안 감사 완료",
   "download-on-the-app.a9096a": "App Store에서 다운로드",
   "every-speed-plus-turbo.35be35": "모든 속도, 그리고 Turbo",
-  "every-voice-runs-locally.1555ee": "모든 음성은 기기에서 실행됩니다. 입력한 텍스트는 업로드되지도, 읽어 주기 위해 서버로 전송되지도 않으며, 계정도 필요 없습니다. 그래서 Mi Speaks는 비행기 모드에서도 Wi-Fi에 연결했을 때와 똑같이 작동합니다.",
   "everything-mi-speaks-does.b2e17f": "Mi Speaks로 할 수 있는 모든 것",
   "export-to-an-audio.3357da": "오디오 파일로 내보내기",
   "faq.03688b": "자주 묻는 질문",
@@ -53,11 +51,13 @@
   "support.f32d5a": "후원하기",
   "terms.a55a27": "이용약관",
   "transform-any-written-content.0d5682": "어떤 글이든 자연스러운 음성으로 바꿔보세요. 이미지, PDF, 웹 페이지에서 텍스트를 가져오거나 앱에 직접 입력할 수 있습니다. Mi Speaks는 모든 콘텐츠를 오디오로 즐길 수 있게 해줍니다.",
-  "twenty-eight-neural-studio.78d344": "28가지 뉴럴 Studio Voices에 더해, 기기에 이미 있는 모든 시스템 음성까지. Apple의 향상됨·프리미엄 다운로드 음성과 직접 만든 Personal Voice도 포함됩니다. Mi Speaks가 어떤 음성이 어떤 종류인지 알려 주므로, 기본값으로 가장 품질이 낮은 음성을 쓰게 되는 일은 없습니다.",
   "twenty-eight-neural-voices.899e23": "8,200만 파라미터 모델이 iPhone에서 직접 만들어 내는 28가지 뉴럴 음성, 미국식과 영국식 영어. 숨을 쉬고 문장을 끊어 읽으며, 더 이상 휴대폰이 읽어 주는 소리처럼 들리지 않습니다. Premium에 포함되며 한 번만 내려받으면 됩니다.",
   "twenty-eight-neural-voices.eb2f6a": "28가지 뉴럴 음성을 전부 iPhone에서 생성합니다. 어떤 데이터도 업로드되지 않으며 비행기 모드에서도 작동합니다.",
   "voices-reading-along-listening.eb0337": "음성, 따라 읽기, 어디서나 듣기, 개인정보 보호를 한곳에 모았습니다. Premium 기능에는 앱 내 구입이라고 표시해 두었습니다.",
   "your-book-on-its.3a3c23": "당신의 책을, 원래 페이지 그대로",
   "your-library-everywhere.5992da": "어디서나 내 보관함",
-  "zero-data-collection.939efa": "데이터 수집 전혀 없음"
+  "zero-data-collection.939efa": "데이터 수집 전혀 없음",
+  "every-studio-and-system.e9396c": "모든 스튜디오 음성과 시스템 음성은 기기 안에서 실행됩니다. 텍스트는 업로드되지 않고, 읽기 위해 서버로 전송되지 않으며, 계정도 필요 없습니다. 그래서 Mi Speaks는 비행기 모드에서도 Wi-Fi와 똑같이 작동합니다. 유일한 예외는 선택 사항입니다. ElevenLabs 음성(프리미엄, 본인의 API 키 사용)은 읽는 텍스트를 ElevenLabs로 보내며, 허용한 경우에만 그렇게 합니다.",
+  "mi-speaks-collects-nothing.799621": "Mi Speaks는 아무것도 수집하거나 추적하지 않습니다. 텍스트는 ElevenLabs 음성을 켠 경우에만 기기 밖으로 나갑니다.",
+  "twenty-eight-neural-studio.6f14ab": "28가지 뉴럴 스튜디오 음성과 함께, Apple의 향상 및 프리미엄 다운로드와 본인의 개인 음성을 포함해 기기에 이미 있는 모든 시스템 음성을 쓸 수 있습니다. Mi Speaks가 어느 것이 어느 것인지 알려 주므로 가장 나쁜 음성이 기본으로 선택되는 일은 없습니다. 프리미엄에서는 본인의 키로 본인의 ElevenLabs 음성으로도 읽을 수 있습니다."
 }

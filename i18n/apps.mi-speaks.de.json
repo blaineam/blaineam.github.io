@@ -27,10 +27,8 @@
   "mi-speaks-reads-a.2ea59c": "Mi Speaks liest das Inhaltsverzeichnis eines PDFs aus oder findet die Überschriften anhand des Seitenlayouts. Spring direkt vom Sperrbildschirm von Kapitel zu Kapitel.",
   "mi-speaks-reads-articles.d6e43e": "Mi Speaks liest Artikel, Bücher und PDFs Wort für Wort vor – vollständig auf deinem iPhone.",
   "michael.f8c38b": "Michael",
-  "no-every-voice-system.4a3674": "Nein. Jede Stimme – System- wie Studio-Stimme – läuft auf deinem Gerät, und bei Mi Speaks gibt es kein Konto, bei dem du dich anmelden müsstest. Wenn du die Bibliothekssynchronisierung von Premium aktivierst, laufen deine gespeicherten Vorlesetexte über dein eigenes iCloud Drive – das von Apple, nicht meines. Ich bekomme sie nie zu sehen.",
   "nothing-leaves-your-device.a74da2": "Nichts verlässt dein Gerät",
   "portfolio.036b18": "Portfolio",
-  "premium-adds-the-twenty.d4eb83": "Premium ergänzt die achtundzwanzig neuronalen Studio Voices, eine unbegrenzte Bibliothek gespeicherter Vorlesetexte, die über iCloud Drive auf allen deinen Geräten synchronisiert wird, den Audio-Export als Datei und die Turbo-Wiedergabegeschwindigkeiten. Es gibt Premium monatlich (4,99 $), jährlich (39,99 $) oder als einmaligen Lifetime-Kauf (99,99 $). Die Gratis-Version ist weder zeitlich noch in der Länge begrenzt: beliebiger Text, jede Systemstimme, drei gespeicherte Vorlesetexte.",
   "your-place-follows-you.aa3b11": "Deine Stelle folgt dir auf die Apple Watch. Mit Premium, einem In-App-Kauf, liest die Uhr auf dem iPhone vorbereitete Dokumente mit derselben Studio-Stimme vor.",
   "privacy.cf0148": "Datenschutz",
   "security-privacy.67a15f": "Sicherheit & Datenschutz",
@@ -65,5 +63,8 @@
   "overview.0efc2e": "Überblick",
   "pricing.a0d9bb": "Preise",
   "see-all-questions.237fee": "Alle Fragen ansehen",
-  "see-plans-and-prices.760c12": "Tarife und Preise ansehen"
+  "see-plans-and-prices.760c12": "Tarife und Preise ansehen",
+  "not-by-default-every.af576e": "Standardmäßig nicht. Jede Studio- und Systemstimme läuft auf deinem Gerät, und Mi Speaks hat kein Konto, bei dem du dich anmelden musst. Die einzige Ausnahme ist optional: Wenn du deinen eigenen ElevenLabs-API-Schlüssel hinzufügst (Premium) und es erlaubst, wird der vorgelesene Text an ElevenLabs gesendet, solange eine dessen Stimmen liest, und es werden deine ElevenLabs-Credits verbraucht. Wenn du die Bibliothekssynchronisierung von Premium einschaltest, laufen deine gespeicherten Vorträge über dein eigenes iCloud Drive – das von Apple, nicht meins. Ich sehe sie nie.",
+  "premium-adds-the-twenty.b0b852": "Premium bietet die achtundzwanzig neuronalen Studio-Stimmen, eine unbegrenzte Bibliothek gespeicherter Vorträge, die über iCloud Drive auf allen Geräten synchronisiert wird, Audioexport in eine Datei, Turbo-Wiedergabegeschwindigkeiten und die Möglichkeit, mit deinem eigenen API-Schlüssel deine eigenen ElevenLabs-Stimmen zu nutzen. Es gibt es monatlich (4,99 $), jährlich (39,99 $) oder als einmaligen Lifetime-Kauf (99,99 $). Die kostenlose Version ist zeitlich unbegrenzt und hat keine Längenbegrenzung: beliebiger Text, jede Systemstimme, drei gespeicherte Vorträge.",
+  "the-only-exception-is.130c77": "Die einzige Ausnahme wählst du selbst: ElevenLabs-Stimmen (Premium, mit deinem eigenen Schlüssel) senden den vorgelesenen Text an ElevenLabs, und zwar erst, nachdem du sie eingeschaltet hast."
 }

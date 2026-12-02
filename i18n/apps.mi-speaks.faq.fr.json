@@ -19,10 +19,8 @@
   "is-mi-speaks-available.cc6f02": "Mi Speaks est-il disponible dans l'Union européenne ?",
   "is-my-text-ever.1114b8": "Mon texte est-il téléversé ?",
   "mi-speaks-can-read.079199": "Mi Speaks peut lire n'importe quel contenu écrit : le texte que vous saisissez, le contenu d'autres apps, le texte extrait d'images et les fichiers PDF. Parfait pour les articles, les documents, les e-mails, les livres et bien plus encore.",
-  "no-every-voice-system.4a3674": "Non. Toutes les voix, qu'elles soient système ou Studio, fonctionnent sur votre appareil, et Mi Speaks n'a aucun compte auquel se connecter. Si vous activez la synchronisation de bibliothèque de Premium, vos lectures enregistrées transitent par votre propre iCloud Drive — celui d'Apple, pas le mien. Je ne les vois jamais.",
   "overview.0efc2e": "Aperçu",
   "portfolio.036b18": "Portfolio",
-  "premium-adds-the-twenty.d4eb83": "Premium ajoute les vingt-huit Studio Voices neuronales, une bibliothèque illimitée de lectures enregistrées synchronisée entre vos appareils via iCloud Drive, l'export audio vers un fichier et les vitesses de lecture Turbo. Il est proposé au mois (4,99 $), à l'année (39,99 $) ou en achat unique à vie (99,99 $). La version gratuite n'est pas limitée dans le temps ni en longueur : n'importe quel texte, n'importe quelle voix système, trois lectures enregistrées.",
   "pricing.a0d9bb": "Tarifs",
   "privacy-and-availability.134d7f": "Confidentialité et disponibilité",
   "privacy.cf0148": "Confidentialité",
@@ -39,5 +37,7 @@
   "yes-mi-speaks-highlights.298462": "Oui ! Mi Speaks surligne et suit les mots au fil de la lecture : plus facile de suivre le texte, de mieux comprendre et d'assimiler de nouveaux contenus.",
   "yes-mi-speaks-includes.7a0f2a": "Oui ! Mi Speaks intègre une puissante reconnaissance de texte capable d'extraire le texte des images et des fichiers PDF : écoutez facilement le contenu de vos photos, documents et numérisations.",
   "yes-mi-speaks-is.888a80": "Oui. Mi Speaks est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple.",
-  "yes-tap-prepare-full.918c5a": "Oui. Touchez Préparer tout le document et chaque phrase est rendue à l'avance : une voix Studio lit alors jusqu'au bout, écran verrouillé, dans une autre app ou en avion. Ce qui n'est pas encore prêt est lu avec la voix de votre système, pour que la lecture ne s'arrête jamais."
+  "yes-tap-prepare-full.918c5a": "Oui. Touchez Préparer tout le document et chaque phrase est rendue à l'avance : une voix Studio lit alors jusqu'au bout, écran verrouillé, dans une autre app ou en avion. Ce qui n'est pas encore prêt est lu avec la voix de votre système, pour que la lecture ne s'arrête jamais.",
+  "not-by-default-every.af576e": "Pas par défaut. Toutes les voix Studio et système fonctionnent sur ton appareil, et Mi Speaks n'a pas de compte auquel se connecter. La seule exception est facultative : si tu ajoutes ta propre clé d'API ElevenLabs (Premium) et que tu l'autorises, le texte lu est envoyé à ElevenLabs pendant qu'une de ses voix lit, et cela utilise tes crédits ElevenLabs. Si tu actives la synchronisation de la bibliothèque Premium, tes textes enregistrés transitent par ton propre iCloud Drive — celui d'Apple, pas le mien. Je ne les vois jamais.",
+  "premium-adds-the-twenty.b0b852": "Premium ajoute les vingt-huit voix neuronales Studio, une bibliothèque illimitée de textes enregistrés synchronisée entre tes appareils via iCloud Drive, l'export audio vers un fichier, les vitesses de lecture Turbo et la possibilité d'utiliser tes propres voix ElevenLabs avec ta propre clé d'API. Il est vendu au mois (4,99 $), à l'année (39,99 $) ou en achat unique à vie (99,99 $). La version gratuite n'est pas limitée dans le temps et n'a aucune limite de longueur : n'importe quel texte, n'importe quelle voix système, trois textes enregistrés."
 }

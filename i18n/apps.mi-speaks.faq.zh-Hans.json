@@ -19,10 +19,8 @@
   "is-mi-speaks-available.cc6f02": "Mi Speaks 在欧盟可以下载吗？",
   "is-my-text-ever.1114b8": "我的文字会被上传吗？",
   "mi-speaks-can-read.079199": "Mi Speaks 可以朗读任何书面内容，包括你输入的文字、来自其他 App 的内容、从图片中提取的文字以及 PDF 文件。非常适合文章、文档、邮件、书籍等。",
-  "no-every-voice-system.4a3674": "不会。无论是系统语音还是 Studio Voices，都在你的设备上运行，而且 Mi Speaks 根本没有可登录的账户。如果你开启高级版的书库同步，保存的朗读内容只会经由你自己的 iCloud Drive 传输——那是 Apple 的服务，不是我的。我永远看不到它们。",
   "overview.0efc2e": "概览",
   "portfolio.036b18": "作品集",
-  "premium-adds-the-twenty.d4eb83": "高级版增加 28 种神经网络 Studio Voices、通过 iCloud Drive 在各设备间同步的无限量朗读书库、导出为音频文件，以及 Turbo 播放速度。可按月（$4.99）、按年（$39.99）订阅，也可一次性买断终身使用（$99.99）。免费版没有时间限制，也没有长度限制：任意文本、任意系统语音、三条保存的朗读。",
   "pricing.a0d9bb": "价格",
   "privacy-and-availability.134d7f": "隐私与上架地区",
   "privacy.cf0148": "隐私",
@@ -39,5 +37,7 @@
   "yes-mi-speaks-highlights.298462": "当然可以！Mi Speaks 会在朗读时高亮并跟随当前词句，让你更容易跟上进度、提升理解力、学习新知识。",
   "yes-mi-speaks-includes.7a0f2a": "当然可以！Mi Speaks 内置强大的文字识别功能，可从图片和 PDF 文件中提取文本，轻松聆听照片、文档和扫描件中的内容。",
   "yes-mi-speaks-is.888a80": "是的。Mi Speaks 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。",
-  "yes-tap-prepare-full.918c5a": "会。点按“预先准备整篇文档”，每个句子都会提前生成，Studio 语音就能在锁屏、切到其他 App 或飞行途中一直读到最后。尚未准备好的部分会用你的系统语音朗读，所以朗读永远不会中断。"
+  "yes-tap-prepare-full.918c5a": "会。点按“预先准备整篇文档”，每个句子都会提前生成，Studio 语音就能在锁屏、切到其他 App 或飞行途中一直读到最后。尚未准备好的部分会用你的系统语音朗读，所以朗读永远不会中断。",
+  "not-by-default-every.af576e": "默认不会。所有 Studio 声音和系统声音都在你的设备上运行,Mi Speaks 也没有需要登录的账户。唯一的例外是可选的:如果你添加自己的 ElevenLabs API 密钥(高级版)并允许使用,在使用其声音朗读时,正在朗读的文本会发送给 ElevenLabs,并消耗你的 ElevenLabs 积分。如果你开启高级版的资料库同步,你保存的演讲稿会通过你自己的 iCloud Drive(是 Apple 的,不是我的)传输。我永远看不到它们。",
+  "premium-adds-the-twenty.b0b852": "高级版包含二十八种神经网络 Studio 声音、通过 iCloud Drive 在你的设备间同步的无限保存演讲稿资料库、音频导出为文件、Turbo 播放速度,以及用你自己的 API 密钥使用你自己的 ElevenLabs 声音的选项。可按月($4.99)、按年($39.99)或一次性终身购买($99.99)。免费版没有时间限制,也没有长度限制:任何文本、任何系统声音,可保存三篇演讲稿。"
 }

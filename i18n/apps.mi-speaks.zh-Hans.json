@@ -27,10 +27,8 @@
   "mi-speaks-reads-a.2ea59c": "Mi Speaks 会读取 PDF 自带的目录，或从页面排版中识别出标题。在锁屏上就能按章节跳转。",
   "mi-speaks-reads-articles.d6e43e": "Mi Speaks 为你朗读文章、书籍和 PDF，逐词进行，全部在你的 iPhone 上完成。",
   "michael.f8c38b": "Michael",
-  "no-every-voice-system.4a3674": "不会。无论是系统语音还是 Studio Voices，都在你的设备上运行，而且 Mi Speaks 根本没有可登录的账户。如果你开启高级版的书库同步，保存的朗读内容只会经由你自己的 iCloud Drive 传输——那是 Apple 的服务，不是我的。我永远看不到它们。",
   "nothing-leaves-your-device.a74da2": "没有任何内容会离开你的设备",
   "portfolio.036b18": "作品集",
-  "premium-adds-the-twenty.d4eb83": "高级版增加 28 种神经网络 Studio Voices、通过 iCloud Drive 在各设备间同步的无限量朗读书库、导出为音频文件，以及 Turbo 播放速度。可按月（$4.99）、按年（$39.99）订阅，也可一次性买断终身使用（$99.99）。免费版没有时间限制，也没有长度限制：任意文本、任意系统语音、三条保存的朗读。",
   "your-place-follows-you.aa3b11": "你的阅读位置会同步到 Apple Watch。有了 Premium（App 内购买），在 iPhone 上准备好的文档会在手表上用同样的 Studio 语音朗读。",
   "privacy.cf0148": "隐私",
   "security-privacy.67a15f": "安全与隐私",
@@ -65,5 +63,8 @@
   "overview.0efc2e": "概览",
   "pricing.a0d9bb": "价格",
   "see-all-questions.237fee": "查看所有问题",
-  "see-plans-and-prices.760c12": "查看方案与价格"
+  "see-plans-and-prices.760c12": "查看方案与价格",
+  "not-by-default-every.af576e": "默认不会。所有 Studio 声音和系统声音都在你的设备上运行,Mi Speaks 也没有需要登录的账户。唯一的例外是可选的:如果你添加自己的 ElevenLabs API 密钥(高级版)并允许使用,在使用其声音朗读时,正在朗读的文本会发送给 ElevenLabs,并消耗你的 ElevenLabs 积分。如果你开启高级版的资料库同步,你保存的演讲稿会通过你自己的 iCloud Drive(是 Apple 的,不是我的)传输。我永远看不到它们。",
+  "premium-adds-the-twenty.b0b852": "高级版包含二十八种神经网络 Studio 声音、通过 iCloud Drive 在你的设备间同步的无限保存演讲稿资料库、音频导出为文件、Turbo 播放速度,以及用你自己的 API 密钥使用你自己的 ElevenLabs 声音的选项。可按月($4.99)、按年($39.99)或一次性终身购买($99.99)。免费版没有时间限制,也没有长度限制:任何文本、任何系统声音,可保存三篇演讲稿。",
+  "the-only-exception-is.130c77": "唯一的例外由你自己选择:ElevenLabs 声音(高级版,使用你自己的密钥)会把正在朗读的文本发送给 ElevenLabs,而且只有在你开启之后才会这样做。"
 }

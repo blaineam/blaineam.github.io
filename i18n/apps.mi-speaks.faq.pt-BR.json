@@ -19,10 +19,8 @@
   "is-mi-speaks-available.cc6f02": "O Mi Speaks está disponível na União Europeia?",
   "is-my-text-ever.1114b8": "Meu texto é enviado para algum servidor?",
   "mi-speaks-can-read.079199": "O Mi Speaks pode ler qualquer conteúdo escrito, incluindo textos que você digita, conteúdo de outros apps, textos extraídos de imagens e arquivos PDF. Perfeito para artigos, documentos, e-mails, livros e muito mais.",
-  "no-every-voice-system.4a3674": "Não. Todas as vozes, tanto as do sistema quanto as Studio, funcionam no seu dispositivo, e o Mi Speaks não tem conta para fazer login. Se você ativar a sincronização da biblioteca do Premium, suas leituras salvas passam pelo seu próprio iCloud Drive — da Apple, não meu. Eu nunca as vejo.",
   "overview.0efc2e": "Visão geral",
   "portfolio.036b18": "Portfólio",
-  "premium-adds-the-twenty.d4eb83": "O Premium acrescenta as vinte e oito Studio Voices neurais, uma biblioteca ilimitada de leituras salvas sincronizada entre seus dispositivos via iCloud Drive, exportação de áudio para um arquivo e as velocidades de reprodução Turbo. É vendido por mês (US$ 4,99), por ano (US$ 39,99) ou como uma compra única vitalícia (US$ 99,99). A versão gratuita não tem prazo nem limite de tamanho: qualquer texto, qualquer voz do sistema, três leituras salvas.",
   "pricing.a0d9bb": "Preços",
   "privacy-and-availability.134d7f": "Privacidade e disponibilidade",
   "privacy.cf0148": "Privacidade",
@@ -39,5 +37,7 @@
   "yes-mi-speaks-highlights.298462": "Sim! O Mi Speaks destaca e acompanha as palavras faladas durante a leitura, facilitando seguir o texto, melhorar a compreensão e aprender novos conteúdos.",
   "yes-mi-speaks-includes.7a0f2a": "Sim! O Mi Speaks inclui um poderoso reconhecimento de texto capaz de extrair conteúdo de imagens e arquivos PDF, o que torna fácil ouvir textos de fotos, documentos e materiais digitalizados.",
   "yes-mi-speaks-is.888a80": "Sim. Mi Speaks está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece.",
-  "yes-tap-prepare-full.918c5a": "Sim. Toque em Preparar Documento Inteiro e cada frase é gerada antes, então uma voz Studio lê até o fim com a tela bloqueada, em outro app ou num voo. O que ainda não estiver pronto é lido com a voz do sistema, para que a leitura nunca pare."
+  "yes-tap-prepare-full.918c5a": "Sim. Toque em Preparar Documento Inteiro e cada frase é gerada antes, então uma voz Studio lê até o fim com a tela bloqueada, em outro app ou num voo. O que ainda não estiver pronto é lido com a voz do sistema, para que a leitura nunca pare.",
+  "not-by-default-every.af576e": "Não por padrão. Todas as vozes Studio e do sistema funcionam no seu dispositivo, e o Mi Speaks não tem conta para entrar. A única exceção é opcional: se você adicionar a sua própria chave de API da ElevenLabs (Premium) e permitir, o texto lido é enviado à ElevenLabs enquanto uma das vozes dela lê, e isso usa os seus créditos da ElevenLabs. Se você ativar a sincronização da biblioteca do Premium, seus discursos salvos passam pelo seu próprio iCloud Drive — o da Apple, não o meu. Eu nunca os vejo.",
+  "premium-adds-the-twenty.b0b852": "O Premium adiciona as vinte e oito vozes neurais Studio, uma biblioteca ilimitada de discursos salvos sincronizada entre seus dispositivos via iCloud Drive, exportação de áudio para um arquivo, velocidades de reprodução Turbo e a opção de usar suas próprias vozes da ElevenLabs com a sua própria chave de API. É vendido mensalmente ($4,99), anualmente ($39,99) ou como compra única vitalícia ($99,99). A versão gratuita não tem limite de tempo nem de tamanho: qualquer texto, qualquer voz do sistema, três discursos salvos."
 }

@@ -10,11 +10,9 @@
   "background-playback.efc5fb": "Reprodução em segundo plano",
   "blend-a-voice-of.efa3b0": "Misture uma voz só sua",
   "built-in-helpful-tips.a104d6": "Dicas úteis integradas orientam você pelos recursos e ajudam a aproveitar o Mi Speaks ao máximo.",
-  "complete-privacy-all-processing.b37baf": "Privacidade total — todo o processamento acontece no seu dispositivo. Nenhum dado é coletado, rastreado ou enviado para lugar algum. Acessível e focado na privacidade.",
   "comprehensive-security-audit-complet.9f66b8": "Auditoria de segurança completa concluída em abril de 2026",
   "download-on-the-app.a9096a": "Baixar na App Store",
   "every-speed-plus-turbo.35be35": "Todas as velocidades, mais o Turbo",
-  "every-voice-runs-locally.1555ee": "Todas as vozes funcionam localmente. Seu texto nunca é enviado, nunca vai para um servidor para ser falado e nunca exige uma conta — o que também significa que o Mi Speaks funciona igual no modo avião e no Wi-Fi.",
   "everything-mi-speaks-does.b2e17f": "Tudo o que o Mi Speaks faz",
   "export-to-an-audio.3357da": "Exportar para arquivo de áudio",
   "faq.03688b": "Perguntas frequentes",
@@ -53,11 +51,13 @@
   "support.f32d5a": "Apoiar",
   "terms.a55a27": "Termos",
   "transform-any-written-content.0d5682": "Transforme qualquer conteúdo escrito em uma fala com som natural. Importe texto de imagens, PDFs e páginas da web, ou digite direto no app. O Mi Speaks deixa todo o seu conteúdo acessível em áudio.",
-  "twenty-eight-neural-studio.78d344": "Vinte e oito Studio Voices neurais, além de todas as vozes do sistema que já estão no seu dispositivo — incluindo os downloads Aprimorada e Premium da Apple e sua própria Personal Voice. O Mi Speaks mostra qual é qual, para que você nunca receba a pior delas por padrão.",
   "twenty-eight-neural-voices.899e23": "Vinte e oito vozes neurais, americanas e britânicas, produzidas no seu iPhone por um modelo de oitenta e dois milhões de parâmetros. Elas respiram, elas fraseiam e deixam de soar como um celular lendo para você. Fazem parte do Premium, com um download único.",
   "twenty-eight-neural-voices.eb2f6a": "Vinte e oito vozes neurais, geradas inteiramente no seu iPhone. Nada é enviado para a nuvem e funcionam em modo avião.",
   "voices-reading-along-listening.eb0337": "Vozes, leitura acompanhada, ouvir em qualquer lugar e privacidade, tudo num só lugar. Os recursos Premium estão marcados como compras dentro do app.",
   "your-book-on-its.3a3c23": "Seu livro, na própria página",
   "your-library-everywhere.5992da": "Sua biblioteca, em todo lugar",
-  "zero-data-collection.939efa": "Zero coleta de dados"
+  "zero-data-collection.939efa": "Zero coleta de dados",
+  "every-studio-and-system.e9396c": "Todas as vozes Studio e do sistema funcionam localmente. Seu texto não é enviado, não vai a um servidor para ser falado e nunca exige uma conta — o que também significa que o Mi Speaks funciona do mesmo jeito no modo avião e no Wi-Fi. A única exceção é opcional: as vozes da ElevenLabs (Premium, com a sua própria chave de API) enviam o texto lido à ElevenLabs, e só quando você permite.",
+  "mi-speaks-collects-nothing.799621": "O Mi Speaks não coleta nada e não rastreia nada. Seu texto só sai do seu dispositivo se você ativar as vozes da ElevenLabs.",
+  "twenty-eight-neural-studio.6f14ab": "Vinte e oito vozes neurais Studio, mais todas as vozes do sistema que já estão no seu dispositivo — incluindo os downloads Aprimorados e Premium da Apple e a sua própria Voz Pessoal. O Mi Speaks diz qual é qual, para que você nunca receba a pior por padrão. O Premium também pode ler com as suas próprias vozes da ElevenLabs, com a sua própria chave."
 }

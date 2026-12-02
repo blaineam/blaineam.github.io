@@ -56,5 +56,11 @@
   "yes-ari-helper-connects.c3d7fd": "Sim. O Ari Helper se conecta ao Ollama para chat, visão e código, e ao ComfyUI e ao LocalAI para imagens e vídeo, rodando em qualquer computador seu com uma boa placa de vídeo. Seus dispositivos o acessam de forma privada pelo Tailscale. <a href=\"../home-ai-server/\">Siga o guia passo a passo (em inglês).</a>",
   "yes-ari-helper-is.0f9dc6": "Sim. Ari Helper está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece, exceto a China continental, que tem regras próprias para apps que geram conteúdo com IA.",
   "yes-when-using-local.7d1876": "Sim! Ao usar modelos locais no dispositivo ou o Ollama na sua rede, nenhum dado sai do seu dispositivo nem da sua rede local. O modo privado com bloqueio biométrico adiciona segurança extra para conversas sensíveis.",
-  "yes-you-can-share.13d3cb": "Sim! Você pode compartilhar conversas como belas imagens ou arquivos HTML, perfeitos para compartilhar ideias, trechos de código ou conteúdo criativo com amigos e colegas."
+  "yes-you-can-share.13d3cb": "Sim! Você pode compartilhar conversas como belas imagens ou arquivos HTML, perfeitos para compartilhar ideias, trechos de código ou conteúdo criativo com amigos e colegas.",
+  "can-ari-read-replies.6689cc": "O Ari pode ler as respostas com uma voz da ElevenLabs?",
+  "does-soundboard-use-my.71ec63": "O Soundboard usa meus créditos do Suno?",
+  "soundboard-is-where-ari.f6b284": "O Soundboard é onde o Ari faz música. Descreva uma música, ou escreva você mesmo a letra e o estilo, e o Ari a cria com a sua própria assinatura do Suno ou a sua própria chave da ElevenLabs. Você pode organizar as músicas em playlists, tocá-las em sequência e deixá-las tocando em segundo plano. Fica ao lado do Estúdio de Fotos e do Estúdio de Cinema.",
+  "what-is-soundboard.50d554": "O que é o Soundboard?",
+  "yes-if-you-have.f4f701": "Sim, se você tiver uma conta da ElevenLabs. Informe sua própria chave de API no Ari, e o texto lido é enviado à ElevenLabs com essa chave e usa seus créditos. Fica desativado até você adicionar a chave. As vozes do próprio Ari ficam no seu dispositivo.",
+  "yes-songs-are-made.eafbc8": "Sim. As músicas são criadas na sua própria conta do Suno e usam os créditos dela, e o Ari pergunta antes de gastar qualquer um. Quando você pede uma música ao assistente numa conversa, ele apenas propõe uma; nada é criado até você tocar em Criar. O Ari nunca vê a sua senha do Suno e não fica com nenhuma comissão."
 }

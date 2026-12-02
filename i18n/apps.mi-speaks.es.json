@@ -27,10 +27,8 @@
   "mi-speaks-reads-a.2ea59c": "Mi Speaks lee el índice del propio PDF o detecta los títulos a partir del diseño de la página. Salta de capítulo en capítulo desde la pantalla bloqueada.",
   "mi-speaks-reads-articles.d6e43e": "Mi Speaks lee en voz alta artículos, libros y PDF, palabra por palabra, por completo en tu iPhone.",
   "michael.f8c38b": "Michael",
-  "no-every-voice-system.4a3674": "No. Todas las voces, tanto las del sistema como las Studio, funcionan en tu dispositivo, y Mi Speaks no tiene ninguna cuenta en la que iniciar sesión. Si activas la sincronización de la biblioteca de Premium, tus lecturas guardadas viajan por tu propio iCloud Drive, el de Apple, no el mío. Yo nunca las veo.",
   "nothing-leaves-your-device.a74da2": "Nada sale de tu dispositivo",
   "portfolio.036b18": "Portafolio",
-  "premium-adds-the-twenty.d4eb83": "Premium añade las veintiocho Studio Voices neuronales, una biblioteca ilimitada de lecturas guardadas y sincronizadas entre tus dispositivos mediante iCloud Drive, exportación del audio a un archivo y velocidades de reproducción Turbo. Se vende de forma mensual (4,99 $), anual (39,99 $) o como compra única de por vida (99,99 $). La versión gratuita no caduca ni tiene límite de longitud: cualquier texto, cualquier voz del sistema y tres lecturas guardadas.",
   "your-place-follows-you.aa3b11": "Tu punto de lectura te acompaña al Apple Watch. Con Premium, una compra dentro de la app, los documentos preparados en el iPhone se leen allí con la misma voz Studio.",
   "privacy.cf0148": "Privacidad",
   "security-privacy.67a15f": "Seguridad y privacidad",
@@ -65,5 +63,8 @@
   "overview.0efc2e": "Resumen",
   "pricing.a0d9bb": "Precios",
   "see-all-questions.237fee": "Ver todas las preguntas",
-  "see-plans-and-prices.760c12": "Ver planes y precios"
+  "see-plans-and-prices.760c12": "Ver planes y precios",
+  "not-by-default-every.af576e": "No, por defecto no. Todas las voces Studio y del sistema funcionan en tu dispositivo, y Mi Speaks no tiene cuenta donde iniciar sesión. La única excepción es opcional: si añades tu propia clave de API de ElevenLabs (Premium) y lo permites, el texto que se lee se envía a ElevenLabs mientras lee una de sus voces y usa tus créditos de ElevenLabs. Si activas la sincronización de la biblioteca de Premium, tus discursos guardados viajan por tu propio iCloud Drive: el de Apple, no el mío. Yo nunca los veo.",
+  "premium-adds-the-twenty.b0b852": "Premium añade las veintiocho voces neuronales Studio, una biblioteca ilimitada de discursos guardados sincronizada entre tus dispositivos mediante iCloud Drive, exportación de audio a un archivo, velocidades de reproducción Turbo y la opción de usar tus propias voces de ElevenLabs con tu propia clave de API. Se vende mensualmente (4,99 $), anualmente (39,99 $) o como compra única de por vida (99,99 $). La versión gratuita no tiene límite de tiempo ni de longitud: cualquier texto, cualquier voz del sistema, tres discursos guardados.",
+  "the-only-exception-is.130c77": "La única excepción es una que tú eliges: las voces de ElevenLabs (Premium, con tu propia clave) envían el texto que se lee a ElevenLabs, y solo después de que las actives."
 }

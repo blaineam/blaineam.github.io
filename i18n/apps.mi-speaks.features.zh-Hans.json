@@ -10,11 +10,9 @@
   "background-playback.efc5fb": "后台播放",
   "blend-a-voice-of.efa3b0": "调配你自己的声音",
   "built-in-helpful-tips.a104d6": "内置的贴心提示会引导你了解各项功能，帮助你充分用好 Mi Speaks。",
-  "complete-privacy-all-processing.b37baf": "完全私密——所有处理都在你的设备上完成。不收集、不追踪，也不会发送任何数据。价格实惠，隐私至上。",
   "comprehensive-security-audit-complet.9f66b8": "全面安全审计已于 2026 年 4 月完成",
   "download-on-the-app.a9096a": "从 App Store 下载",
   "every-speed-plus-turbo.35be35": "所有速度，外加 Turbo",
-  "every-voice-runs-locally.1555ee": "所有语音都在本地运行。你的文字从不上传，从不发送到服务器去朗读，也不需要任何账户——这也意味着 Mi Speaks 在飞行模式下和连着 Wi-Fi 时表现完全一样。",
   "everything-mi-speaks-does.b2e17f": "Mi Speaks 能做的一切",
   "export-to-an-audio.3357da": "导出为音频文件",
   "faq.03688b": "常见问题",
@@ -53,11 +51,13 @@
   "support.f32d5a": "支持",
   "terms.a55a27": "条款",
   "transform-any-written-content.0d5682": "把任何文字内容变成自然流畅的语音。可从图片、PDF、网页导入文本，也可直接在应用内输入。Mi Speaks 让你的所有内容都能用听的。",
-  "twenty-eight-neural-studio.78d344": "28 种神经网络 Studio Voices，外加你设备上已有的每一种系统语音——包括 Apple 的“增强”和“高级”下载语音，以及你自己的 Personal Voice。Mi Speaks 会告诉你哪个是哪个，所以你绝不会被默认塞给最差的那一个。",
   "twenty-eight-neural-voices.899e23": "28 种神经网络语音，美式与英式，由一个 8200 万参数的模型在你的 iPhone 上生成。它们会换气，会断句，不再像一部手机在给你念稿。高级版功能，只需下载一次。",
   "twenty-eight-neural-voices.eb2f6a": "二十八种神经网络语音，完全在您的 iPhone 上生成。不上传任何内容，飞行模式下也能使用。",
   "voices-reading-along-listening.eb0337": "语音、跟读、随处收听和隐私，尽在一处。Premium 功能已标注为 App 内购买。",
   "your-book-on-its.3a3c23": "你的书，还在它自己的那一页上",
   "your-library-everywhere.5992da": "你的资料库，随处可用",
-  "zero-data-collection.939efa": "零数据收集"
+  "zero-data-collection.939efa": "零数据收集",
+  "every-studio-and-system.e9396c": "所有 Studio 声音和系统声音都在本地运行。你的文本不会被上传,也不会发送到服务器去朗读,更不需要账户——这也意味着 Mi Speaks 在飞行模式下和在 Wi-Fi 下的表现一样。唯一的例外是可选的:ElevenLabs 声音(高级版,使用你自己的 API 密钥)会把正在朗读的文本发送给 ElevenLabs,而且只有在你允许时才会这样做。",
+  "mi-speaks-collects-nothing.799621": "Mi Speaks 不收集任何数据,也不进行任何跟踪。只有在你开启 ElevenLabs 声音时,你的文本才会离开设备。",
+  "twenty-eight-neural-studio.6f14ab": "二十八种神经网络 Studio 声音,加上你设备上已有的所有系统声音——包括 Apple 的增强版和高级版下载,以及你自己的个人声音。Mi Speaks 会告诉你哪个是哪个,因此默认永远不会给你最差的那个。高级版还可以用你自己的 ElevenLabs 声音朗读,使用你自己的密钥。"
 }

@@ -56,5 +56,11 @@
   "yes-ari-helper-connects.c3d7fd": "可以。Ari Helper 可以连接 Ollama 来聊天、识图和写代码，也可以连接 ComfyUI 和 LocalAI 来生成图片和视频，它们运行在你自己的、配有好显卡的电脑上。你的设备通过 Tailscale 私密访问。<a href=\"../home-ai-server/\">查看分步设置指南（英文）</a>",
   "yes-ari-helper-is.0f9dc6": "是的。Ari Helper 现已在欧盟全境上架销售，法国也包括在内。除中国大陆外，Apple 提供的所有 App Store 国家和地区均可下载；中国大陆对生成式 AI 内容另有规定。",
   "yes-when-using-local.7d1876": "当然！使用本地设备端模型或局域网中的 Ollama 时，任何数据都不会离开你的设备或本地网络。私密模式配合生物识别锁定，为敏感对话再添一重保护。",
-  "yes-you-can-share.13d3cb": "当然！你可以将对话分享为精美的图片或 HTML 文件，非常适合与亲友和同事分享见解、代码片段或创意内容。"
+  "yes-you-can-share.13d3cb": "当然！你可以将对话分享为精美的图片或 HTML 文件，非常适合与亲友和同事分享见解、代码片段或创意内容。",
+  "can-ari-read-replies.6689cc": "Ari 可以用 ElevenLabs 的声音朗读回复吗?",
+  "does-soundboard-use-my.71ec63": "Soundboard 会使用我的 Suno 积分吗?",
+  "soundboard-is-where-ari.f6b284": "Soundboard 是 Ari 创作音乐的地方。描述一首歌,或自己写下歌词和风格,Ari 就会用你自己的 Suno 订阅或你自己的 ElevenLabs 密钥来制作。你可以把歌曲整理进播放列表、依次播放,并让它们在后台继续播放。它就在照片工作室和电影工作室旁边。",
+  "what-is-soundboard.50d554": "什么是 Soundboard?",
+  "yes-if-you-have.f4f701": "可以,只要你有 ElevenLabs 账户。在 Ari 中输入你自己的 API 密钥后,正在朗读的文本会用该密钥发送给 ElevenLabs,并消耗你的积分。添加密钥之前该功能是关闭的。Ari 自带的声音仍留在你的设备上。",
+  "yes-songs-are-made.eafbc8": "会。歌曲在你自己的 Suno 账户中制作并消耗其积分,Ari 在花费任何积分之前都会先询问。你在对话中让助手写一首歌时,它只会提出建议;在你点按“制作”之前不会生成任何内容。Ari 看不到你的 Suno 密码,也不抽成。"
 }
