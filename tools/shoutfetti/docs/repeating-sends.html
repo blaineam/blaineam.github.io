@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Repeating sends · Shoutfetti docs</title>
+<meta name="description" content="Send a message again by itself every month or week, or around a holiday: a birthday-month treat on the 1st, a sale before Black Friday.">
+<meta property="og:title" content="Repeating sends · Shoutfetti docs">
+<meta property="og:description" content="Send a message again by itself every month or week, or around a holiday: a birthday-month treat on the 1st, a sale before Black Friday.">
+<meta property="og:type" content="article">
+<link rel="canonical" href="https://wemiller.com/tools/shoutfetti/docs/repeating-sends.html">
+<meta property="og:url" content="https://wemiller.com/tools/shoutfetti/docs/repeating-sends.html">
+<meta property="og:image" content="https://wemiller.com/tools/shoutfetti/assets/og.jpg?v=61d1479f">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="color-scheme" content="light dark">
+<script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
+<link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
+</head>
+<body data-root="" data-search="assets/search.8070a2281d.js">
+<a class="skip" href="#main">Skip to the page</a>
+<header class="top" role="banner">
+  <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <a class="top__brand" href="index.html"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false"><g fill="currentColor"><rect x="3" y="4" width="5" height="3" rx="1" transform="rotate(-25 5.500 5.500)"/><rect x="15" y="3" width="5" height="3" rx="1" transform="rotate(30 17.500 4.500)"/><circle cx="12" cy="9" r="1.800"/><rect x="5" y="14" width="5" height="3" rx="1" transform="rotate(20 7.500 15.500)"/><circle cx="18" cy="14" r="2"/><rect x="11" y="17" width="5" height="3" rx="1" transform="rotate(-35 13.500 18.500)"/></g></svg><span>Shoutfetti <b>docs</b></span></a>
+  <button type="button" data-search-open aria-label="Search the documentation (shortcut: slash)"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.500 4.500" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
+  <a class="top__link" href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a><a class="top__link" href="https://github.com/blaineam/Shoutfetti" rel="noopener">GitHub</a>
+  <button type="button" data-theme-toggle aria-label="Switch between light and dark"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M20 14.500A8 8 0 0 1 9.500 4a8 8 0 1 0 10.500 10.500z" fill="currentColor"/></svg></button>
+</header>
+<div class="shell">
+  <nav class="nav" id="nav" aria-label="Guide"><a href="index.html">Overview</a><h2>Get set up</h2><ul><li><a href="start-here.html"><span class="num">01</span>Start here</a></li><li><a href="install.html"><span class="num">02</span>Install</a></li><li><a href="public-pages-cloudflare.html"><span class="num">03</span>Public pages on Cloudflare</a></li><li><a href="register-twilio.html"><span class="num">04</span>Register for texting with Twilio</a></li></ul><h2>Use it</h2><ul><li><a href="contacts-and-consent.html"><span class="num">05</span>Add contacts and get consent</a></li><li><a href="first-text.html"><span class="num">06</span>Send your first text</a></li><li><a href="email.html"><span class="num">07</span>Email</a></li><li><a href="social-and-calendar.html"><span class="num">08</span>Social posts and the calendar</a></li><li><a href="repeating-sends.html" aria-current="page"><span class="num">17</span>Repeating sends</a></li><li><a href="flyers-and-labels.html"><span class="num">09</span>Flyers and labels</a></li></ul><h2>Stay safe</h2><ul><li><a href="keeping-it-safe.html"><span class="num">10</span>Keeping it safe</a></li><li><a href="rules.html"><span class="num">11</span>Rules you must follow</a></li><li><a href="troubleshooting.html"><span class="num">12</span>Troubleshooting</a></li></ul><h2>Look things up</h2><ul><li><a href="faq.html"><span class="num">13</span>FAQ</a></li><li><a href="glossary.html"><span class="num">14</span>Glossary</a></li></ul><h2>Moving on</h2><ul><li><a href="move-to-worker.html"><span class="num">15</span>Moving to a Cloudflare Worker</a></li><li><a href="hosted-mode.html"><span class="num">16</span>Planned: hosted mode</a></li></ul></nav>
+  <main id="main" class="doc" tabindex="-1">
+    <article class="prose">
+<h1 id="repeating-sends">Repeating sends</h1>
+<p>A <strong>repeating send</strong> is a message that goes out again by itself, so you write it once. Use it for things like:</p>
+<ul><li>a birthday message on the <strong>1st of every month</strong>, to people whose birthday is that month;</li><li>a <strong>sale before Black Friday</strong>, a note before <strong>Mother's Day</strong>, a <strong>first day of spring</strong> offer, every year;</li><li>a weekly reminder every Friday.</li></ul>
+<aside class="callout callout--note"><p><strong>It sends without asking.</strong> Nobody checks each time before it goes out. That is how you asked for it to work, so it is worth five minutes to set up carefully. <a href="#what-keeps-it-safe">What keeps it safe</a> is below.</p></aside>
+<h2 id="set-one-up">Set one up<a class="anchor" href="#set-one-up" aria-label="Link to this section">#</a></h2>
+<ol><li>Write the message first, under <strong>Messages</strong>, the same way as any other. This is the message that will repeat.</li><li>Open <strong>Repeating sends</strong> (under <strong>More</strong> on a phone) and press <strong>New repeating send</strong>.</li><li>Pick the <strong>message</strong>. Give it a <strong>name</strong> if you like.</li><li>Choose <strong>how often</strong>:
+<ul><li><strong>Every month</strong>: a day from 1 to 28, or the last day.</li><li><strong>Every week</strong>: a day of the week.</li><li><strong>Around a holiday, every year</strong>: pick the holiday, and how many days <strong>before</strong> it to send. Shoutfetti works out the date each year, including Easter and Thanksgiving.</li><li><strong>On a date of your own, every year</strong>: a month and a day, and how many days before.</li></ul></li><li>Pick the <strong>time of day</strong>. The page shows the next times as you choose, so there is no surprise.</li><li>Choose <strong>who gets it</strong>: everyone the message is for, or <strong>people whose birthday is this month</strong> (or next month). Each time, Shoutfetti counts the month it is sending in.</li><li>Optionally set <strong>Stop after</strong>. Do this whenever the message mentions a price, a date or an offer.</li><li>Tick <strong>I understand this sends by itself every time</strong>, and press <strong>Start repeating</strong>.</li></ol>
+<p>The holidays are the common United States ones: New Year's Day, Valentine's Day, St. Patrick's Day, the first days of spring, summer, fall and winter, Easter, Mother's Day, Memorial Day, Father's Day, Independence Day, back to school, Labor Day, Halloween, Thanksgiving, Black Friday, Cyber Monday, Christmas Eve, Christmas and New Year's Eve. For any other day, use <strong>a date of your own</strong>.</p>
+<p>Repeating sends also appear on the <strong>calendar</strong>, with a dashed edge, so you can see the year ahead.</p>
+<h2 id="what-keeps-it-safe">What keeps it safe<a class="anchor" href="#what-keeps-it-safe" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>It is a normal send every time.</strong> Each time, Shoutfetti makes a fresh copy of your message and sends it exactly like any other send. People who have opted out since last time are left out, STOP still works, and texts keep to your sending hours and daily limit. Anyone who got the last one gets this one too.</li><li><strong>A time that was missed is skipped, not sent late.</strong> If your computer was off when it was due, and it is more than a day and a half past, Shoutfetti skips it and writes that down. A sale may be over, and an old message is worse than none.</li><li><strong>Your promise is watched.</strong> Your sign-up page tells customers how many texts to expect a month. If your repeating texts could add up to more, the page warns you.</li><li><strong>You can stop it any time.</strong> <strong>Pause</strong> a schedule, <strong>Skip the next one</strong> for one time only, give it an <strong>end date</strong>, or <strong>Delete</strong> it. A schedule that is paused sends nothing.</li><li><strong>Every time is written down.</strong> Under each schedule you see what happened the last few times: sent to how many people, or why it was skipped, such as texting being switched off or nobody being in the audience.</li><li><strong>It cannot send twice.</strong> A restart or a crash can cost you one occurrence. It can never send the same one twice.</li></ul>
+<h2 id="good-habits">Good habits<a class="anchor" href="#good-habits" aria-label="Link to this section">#</a></h2>
+<ul><li>Keep the message <strong>timeless</strong>, or add an end date. &quot;Our spring sale is on now&quot; is fine every year. &quot;20% off until the 14th&quot; is not.</li><li>Re-read the message and the audience a few times a year.</li><li>Use <strong>Skip the next one</strong> when you know an offer is not running.</li><li>Birthday messages: choose <strong>people whose birthday is this month</strong>, and send on the 1st or the 15th.</li></ul>
+<h2 id="what-it-does-not-do">What it does not do<a class="anchor" href="#what-it-does-not-do" aria-label="Link to this section">#</a></h2>
+<ul><li>It does not send reorder reminders on a customer's own reorder date. That is not built.</li><li>Holidays are the United States ones. Another country's holidays can be added as dates of your own.</li><li>It uses the first time zone you picked for sending hours. A schedule at 9 AM goes out at 9 AM there.</li><li>With a <a href="public-pages-cloudflare.html#send-while-this-computer-is-off">Cloudflare Worker sending for you</a>, the computer still has to be on when a repeating send <strong>comes due</strong>, because it is the computer that plans it. A time missed by more than a day and a half is skipped.</li></ul>
+    </article>
+    <footer class="doc__foot">
+      <p><a href="https://github.com/blaineam/Shoutfetti/blob/main/docs/guide/17-repeating-sends.md" rel="noopener">View this page on GitHub</a></p>
+      <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="social-and-calendar.html" rel="prev"><small>Previous</small><span>Social posts and the calendar</span></a><a class="pager__next" href="flyers-and-labels.html" rel="next"><small>Next</small><span>Flyers and labels</span></a></nav>
+    </footer>
+  </main>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#set-one-up">Set one up</a></li><li class="toc__2"><a href="#what-keeps-it-safe">What keeps it safe</a></li><li class="toc__2"><a href="#good-habits">Good habits</a></li><li class="toc__2"><a href="#what-it-does-not-do">What it does not do</a></li></ul></aside>
+</div>
+<footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
+<div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
+<dialog class="finder" data-finder aria-label="Search the documentation">
+  <div class="finder__body">
+    <label class="finder__label" for="finder-input">Search the documentation</label>
+    <input id="finder-input" type="search" autocomplete="off" placeholder="Try: STOP, passkey, Twilio" data-finder-input>
+    <ul class="finder__list" data-finder-list></ul>
+    <p class="finder__status" role="status" data-finder-status></p>
+    <button class="finder__close" type="button" data-finder-close>Close</button>
+  </div>
+</dialog>
+<script src="assets/docs.cc0dc4a1ef.js?v=60515c42" defer></script>
+</body>
+</html>

@@ -3,8 +3,8 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=cd3fc04fd7';
-import { createUnlocker } from './lock.js?v=cd3fc04fd7';
+import { cheerMatches, initCheer } from './cheer.js?v=d98de3a079';
+import { createUnlocker } from './lock.js?v=d98de3a079';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for

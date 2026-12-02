@@ -2,21 +2,21 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=cd3fc04fd7';
-import { buildCss, designFontFiles } from './css.js?v=cd3fc04fd7';
-import { embedDocument } from './embed-frame.js?v=cd3fc04fd7';
-import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=cd3fc04fd7';
-import { renderNotFound, renderPage, renderProduct } from './render.js?v=cd3fc04fd7';
-import { runtimeScript } from './runtime.js?v=cd3fc04fd7';
-import { searchIndex } from './search.js?v=cd3fc04fd7';
-import { THEME_SCRIPT } from './runtime.js?v=cd3fc04fd7';
-import { siteDictionary, siteText } from './site-text.js?v=cd3fc04fd7';
-import { cheerConfig } from './cheer.js?v=cd3fc04fd7';
-import { esc } from './safe.js?v=cd3fc04fd7';
-import { isRtl, languageName } from './languages.js?v=cd3fc04fd7';
-import { rtlCss } from './rtl.js?v=cd3fc04fd7';
-import { localizeSite } from './translate.js?v=cd3fc04fd7';
-import { buildPalette, resolveDesign } from './theme.js?v=cd3fc04fd7';
+import { bestInk, ensureContrast } from './color.js?v=d98de3a079';
+import { buildCss, designFontFiles } from './css.js?v=d98de3a079';
+import { embedDocument } from './embed-frame.js?v=d98de3a079';
+import { mediaPaths, normalizeSite, pageView, productPages, usedMediaIds } from './model.js?v=d98de3a079';
+import { renderNotFound, renderPage, renderProduct } from './render.js?v=d98de3a079';
+import { runtimeScript } from './runtime.js?v=d98de3a079';
+import { searchIndex } from './search.js?v=d98de3a079';
+import { THEME_SCRIPT } from './runtime.js?v=d98de3a079';
+import { siteDictionary, siteText } from './site-text.js?v=d98de3a079';
+import { cheerConfig } from './cheer.js?v=d98de3a079';
+import { esc } from './safe.js?v=d98de3a079';
+import { isRtl, languageName } from './languages.js?v=d98de3a079';
+import { rtlCss } from './rtl.js?v=d98de3a079';
+import { localizeSite } from './translate.js?v=d98de3a079';
+import { buildPalette, resolveDesign } from './theme.js?v=d98de3a079';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;

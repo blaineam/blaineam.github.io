@@ -1,7 +1,7 @@
 // QR Code (ISO/IEC 18004) byte-mode encoder plus branded SVG output.
 
-import { contrast, ensureContrast, luminance, normalizeHex } from './color.js?v=cd3fc04fd7';
-import { esc } from './safe.js?v=cd3fc04fd7';
+import { contrast, ensureContrast, luminance, normalizeHex } from './color.js?v=d98de3a079';
+import { esc } from './safe.js?v=d98de3a079';
 
 const LEVELS = { L: 0, M: 1, Q: 2, H: 3 };
 const FORMAT_BITS = [1, 0, 3, 2];

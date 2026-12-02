@@ -1,8 +1,8 @@
 // Starting points. Each is a complete, good-looking site that only needs the
 // owner's own words and photos.
 
-import { createPage, createSection, normalizeSite } from './model.js?v=cd3fc04fd7';
-import { addSamplePhotos } from './samples.js?v=cd3fc04fd7';
+import { createPage, createSection, normalizeSite } from './model.js?v=d98de3a079';
+import { addSamplePhotos } from './samples.js?v=d98de3a079';
 
 const s = (type, data = {}, extra = {}) => ({ ...createSection(type, data), ...extra });
 

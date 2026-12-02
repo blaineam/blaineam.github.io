@@ -1,21 +1,21 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=cd3fc04fd7';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=cd3fc04fd7';
-import { bulletsOf } from './resume-coach.js?v=cd3fc04fd7';
-import { parseAudio, parseVideo } from './embeds.js?v=cd3fc04fd7';
-import { describeLink, icon } from './icons.js?v=cd3fc04fd7';
-import { backgroundLayer } from './backdrops.js?v=cd3fc04fd7';
-import { layoutClasses } from './layouts.js?v=cd3fc04fd7';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=cd3fc04fd7';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=cd3fc04fd7';
-import { inline, markdown } from './markdown.js?v=cd3fc04fd7';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=cd3fc04fd7';
-import { isRtl } from './languages.js?v=cd3fc04fd7';
-import { rtlCss } from './rtl.js?v=cd3fc04fd7';
-import { siteText } from './site-text.js?v=cd3fc04fd7';
-import { buildPalette, resolveDesign } from './theme.js?v=cd3fc04fd7';
+import { artwork } from './art.js?v=d98de3a079';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=d98de3a079';
+import { bulletsOf } from './resume-coach.js?v=d98de3a079';
+import { parseAudio, parseVideo } from './embeds.js?v=d98de3a079';
+import { describeLink, icon } from './icons.js?v=d98de3a079';
+import { backgroundLayer } from './backdrops.js?v=d98de3a079';
+import { layoutClasses } from './layouts.js?v=d98de3a079';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=d98de3a079';
+import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=d98de3a079';
+import { inline, markdown } from './markdown.js?v=d98de3a079';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=d98de3a079';
+import { isRtl } from './languages.js?v=d98de3a079';
+import { rtlCss } from './rtl.js?v=d98de3a079';
+import { siteText } from './site-text.js?v=d98de3a079';
+import { buildPalette, resolveDesign } from './theme.js?v=d98de3a079';
 
 /**
  * @typedef {object} Context

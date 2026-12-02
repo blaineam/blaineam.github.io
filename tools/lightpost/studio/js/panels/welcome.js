@@ -1,13 +1,13 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js?v=cd3fc04fd7';
-import { icon } from '../../../engine/icons.js?v=cd3fc04fd7';
-import { STARTERS, createStarter } from '../../../engine/starters.js?v=cd3fc04fd7';
-import { findTheme } from '../../../engine/theme.js?v=cd3fc04fd7';
-import { button, field, h, input, svg } from '../dom.js?v=cd3fc04fd7';
-import { raw } from '../i18n.js?v=cd3fc04fd7';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=cd3fc04fd7';
-import { connectSteps } from './publish.js?v=cd3fc04fd7';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=d98de3a079';
+import { icon } from '../../../engine/icons.js?v=d98de3a079';
+import { STARTERS, createStarter } from '../../../engine/starters.js?v=d98de3a079';
+import { findTheme } from '../../../engine/theme.js?v=d98de3a079';
+import { button, field, h, input, svg } from '../dom.js?v=d98de3a079';
+import { raw } from '../i18n.js?v=d98de3a079';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=d98de3a079';
+import { connectSteps } from './publish.js?v=d98de3a079';
 
 function starterCard(app, id, starter, name) {
   const site = createStarter(id);

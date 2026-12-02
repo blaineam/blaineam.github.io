@@ -60,7 +60,14 @@ Your work saves automatically **in that browser, on that device**.
 
 ## Step 4: Put it online
 
-Choose one:
+**The easiest way: the Lightpost Helper.** If domains, hosting and "DNS" are new to you, start
+here. The Helper is a small free program you run once on your own computer. It finds and buys your
+own domain (or connects one you already have), turns on free hosting and sets up the technical
+settings, showing you each step and checking it for you. Download it from the Publish tab of the
+editor, or from the [releases page](https://github.com/blaineam/lightpost/releases/latest). See
+[your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md) for how it works.
+
+Or choose one of these:
 
 | If you want… | Follow |
 |---|---|
@@ -166,6 +173,11 @@ Source: https://wemiller.com/tools/lightpost/docs/publish/github-pages/
 
 You will end up with a free website and an editor you can open on any computer,
 tablet or phone. You only set this up once. Allow about 15 minutes.
+
+> **Prefer not to do this by hand?** The **Lightpost Helper** does the technical part for you
+> (it buys your domain, turns on hosting and sets up the settings, with every step explained).
+> Find it on the Publish tab of the editor, and read how it works in
+> [your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md). The steps below are the same thing done by hand.
 
 Button names on other companies' websites change now and then. If one is not
 where this says, look nearby for similar words.
@@ -4222,6 +4234,17 @@ Source: https://wemiller.com/tools/lightpost/docs/help/changelog/
 
 - `ms-submit.mjs` reads the package and the upload zip through one open file (no check-then-read gap)
   and only uploads to an https Azure blob address. No change for the Helper itself.
+
+## The editor points newcomers to the Helper
+
+- The **Publish** tab now leads, until you connect GitHub, with **The easy way: Lightpost
+  Helper**: what it does in plain words, a download button for your own system (Windows, Mac or
+  Linux, found automatically), the other systems, and a link to how it works. On a phone it says
+  to open the page on a computer.
+- When you reach "Your own domain" after turning on hosting, a short "Want it easier?" nudge
+  offers the Helper again. The do-it-yourself steps stay below.
+- The guides and README start with the Helper too. All of it is translated into the eight
+  editor languages.
 
 ## The Mac Helper is notarized
 

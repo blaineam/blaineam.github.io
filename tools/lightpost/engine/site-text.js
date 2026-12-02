@@ -1,8 +1,8 @@
 // The wording Lightpost itself puts on published sites. Everything else on a
 // page is the owner's own. Translations are generated into locales-site.js.
 
-import { createTranslator, matchLanguage } from './i18n.js?v=cd3fc04fd7';
-import { SITE_LOCALES } from './locales-site.js?v=cd3fc04fd7';
+import { createTranslator, matchLanguage } from './i18n.js?v=d98de3a079';
+import { SITE_LOCALES } from './locales-site.js?v=d98de3a079';
 
 export const SITE_STRINGS = [
   'Skip to content', 'Menu', 'Main', 'Main menu', 'Footer', 'More links', 'Announcement', 'Quick action',

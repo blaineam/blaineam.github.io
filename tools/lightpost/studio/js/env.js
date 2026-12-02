@@ -1,8 +1,8 @@
 // Everything the editor needs from the browser, in one injectable object.
 
-import { browserCodecs } from './codecs.js?v=cd3fc04fd7';
-import { frameLoader } from './preview.js?v=cd3fc04fd7';
-import { dbName, openDb } from './storage.js?v=cd3fc04fd7';
+import { browserCodecs } from './codecs.js?v=d98de3a079';
+import { frameLoader } from './preview.js?v=d98de3a079';
+import { dbName, openDb } from './storage.js?v=d98de3a079';
 
 export function filePicker(window) {
   return ({ accept = '', multiple = false } = {}) =>

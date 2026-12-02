@@ -1,7 +1,7 @@
 // A few slips the browser's spelling checker does not underline. Spelling
 // itself is checked by the browser, in the site's own language.
 
-import { plainMarkdown } from './seo.js?v=cd3fc04fd7';
+import { plainMarkdown } from './seo.js?v=d98de3a079';
 
 const KEYS = new Set(['heading', 'text', 'intro', 'body', 'title', 'description', 'quote', 'question', 'answer', 'caption', 'details', 'summary', 'bullets', 'name', 'label', 'headline', 'note', 'eyebrow']);
 // Scripts written without spaces between words need different rules.

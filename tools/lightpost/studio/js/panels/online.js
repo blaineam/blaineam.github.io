@@ -2,9 +2,10 @@
 // walks the owner through their own domain. Every call goes from this browser to
 // GitHub with the owner's own token, so Lightpost never sees or stores the site.
 
-import { button, field, h, input } from '../dom.js?v=cd3fc04fd7';
-import { DNS_PROBLEMS as WORDS, DNS_STEPS, checkDomain, cleanHost, detectProvider, dnsRecords } from '../domain.js?v=cd3fc04fd7';
-import { tr } from '../i18n.js?v=cd3fc04fd7';
+import { button, field, h, input } from '../dom.js?v=d98de3a079';
+import { DNS_PROBLEMS as WORDS, DNS_STEPS, checkDomain, cleanHost, detectProvider, dnsRecords } from '../domain.js?v=d98de3a079';
+import { tr } from '../i18n.js?v=d98de3a079';
+import { helperCard } from './helper.js?v=d98de3a079';
 
 const external = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
 
@@ -65,6 +66,7 @@ export function onlineBox(app) {
     const steps = [h('h4', {}, 'Your own domain (optional)')];
     if (!hosting.domain) {
       steps.push(
+        helperCard(app, { compact: true }),
         h(
           'ol',
           { class: 'steps' },

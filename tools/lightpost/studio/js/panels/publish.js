@@ -1,11 +1,12 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=cd3fc04fd7';
-import { canPublish, checkSite } from '../../../engine/health.js?v=cd3fc04fd7';
-import { button, check, field, h, input } from '../dom.js?v=cd3fc04fd7';
-import { guessRepo, tokenUrl } from '../github.js?v=cd3fc04fd7';
-import { onlineBox } from './online.js?v=cd3fc04fd7';
+import { raw, tr } from '../i18n.js?v=d98de3a079';
+import { canPublish, checkSite } from '../../../engine/health.js?v=d98de3a079';
+import { button, check, field, h, input } from '../dom.js?v=d98de3a079';
+import { guessRepo, tokenUrl } from '../github.js?v=d98de3a079';
+import { helperCard } from './helper.js?v=d98de3a079';
+import { onlineBox } from './online.js?v=d98de3a079';
 
 export const GUIDES = 'https://github.com/blaineam/lightpost/blob/main/docs';
 
@@ -200,7 +201,9 @@ export function publishPanel(app) {
     app.project.localMode
       ? h('div', {}, h('h3', {}, 'Save to this folder'), h('p', { class: 'help' }, 'You are running Lightpost on this computer. This writes your site into the content folder. No internet needed.'), button('Save to folder', () => app.saveToFolder(), { class: 'primary wide', disabled: !ready }))
       : null,
-    h('h3', {}, 'Publish from anywhere (recommended)'),
+    // Someone who has not connected yet is most likely new to all of this: lead with the easy way.
+    connection ? null : helperCard(app),
+    h('h3', {}, connection ? 'Publish from anywhere (recommended)' : 'Or set it up yourself'),
     h('p', { class: 'help' }, 'Free hosting on GitHub Pages, and you can edit from any computer, tablet or phone.'),
     ...online,
     h('h3', {}, 'Or download and upload it yourself'),

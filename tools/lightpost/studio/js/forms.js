@@ -1,13 +1,13 @@
 // Builds the editing form for any schema in engine/schema.js.
 
-import { raw, tr } from './i18n.js?v=cd3fc04fd7';
-import { checkoutInfo } from '../../engine/commerce.js?v=cd3fc04fd7';
-import { cleanFields, fieldDefault } from '../../engine/schema.js?v=cd3fc04fd7';
-import { cleanUrl } from '../../engine/safe.js?v=cd3fc04fd7';
-import { findSecrets } from '../../engine/secrets.js?v=cd3fc04fd7';
-import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=cd3fc04fd7';
-import { goodControl } from './panels/extras.js?v=cd3fc04fd7';
-import { headlineEditor, richEditor } from './richtext.js?v=cd3fc04fd7';
+import { raw, tr } from './i18n.js?v=d98de3a079';
+import { checkoutInfo } from '../../engine/commerce.js?v=d98de3a079';
+import { cleanFields, fieldDefault } from '../../engine/schema.js?v=d98de3a079';
+import { cleanUrl } from '../../engine/safe.js?v=d98de3a079';
+import { findSecrets } from '../../engine/secrets.js?v=d98de3a079';
+import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=d98de3a079';
+import { goodControl } from './panels/extras.js?v=d98de3a079';
+import { headlineEditor, richEditor } from './richtext.js?v=d98de3a079';
 
 /** Pages and page anchors, offered wherever a link can be typed. */
 export function linkChoices(site) {

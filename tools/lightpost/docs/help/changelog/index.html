@@ -11,11 +11,10 @@
 <meta property="og:description" content="What changed, newest first.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.da2c0b6eff5b.json">
+<body data-root="../../" data-search="../../assets/search.d45ea3e894d7.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -34,6 +33,8 @@
       <h1 id="changelog">Changelog</h1>
 <h2 id="store-submission-script-hardening">Store submission script hardening<a class="anchor" href="#store-submission-script-hardening" aria-label="Link to this heading">#</a></h2>
 <ul><li><code>ms-submit.mjs</code> reads the package and the upload zip through one open file (no check-then-read gap) and only uploads to an https Azure blob address. No change for the Helper itself.</li></ul>
+<h2 id="the-editor-points-newcomers-to-the-helper">The editor points newcomers to the Helper<a class="anchor" href="#the-editor-points-newcomers-to-the-helper" aria-label="Link to this heading">#</a></h2>
+<ul><li>The <strong>Publish</strong> tab now leads, until you connect GitHub, with <strong>The easy way: Lightpost Helper</strong>: what it does in plain words, a download button for your own system (Windows, Mac or Linux, found automatically), the other systems, and a link to how it works. On a phone it says to open the page on a computer.</li><li>When you reach &quot;Your own domain&quot; after turning on hosting, a short &quot;Want it easier?&quot; nudge offers the Helper again. The do-it-yourself steps stay below.</li><li>The guides and README start with the Helper too. All of it is translated into the eight editor languages.</li></ul>
 <h2 id="the-mac-helper-is-notarized">The Mac Helper is notarized<a class="anchor" href="#the-mac-helper-is-notarized" aria-label="Link to this heading">#</a></h2>
 <ul><li>The two Mac programs (Apple silicon and Intel) are signed with a Developer ID certificate and notarized by Apple, so they open without a warning. <code>scripts/notarize-helper.sh</code> does it for a release; the checksums are regenerated to match.</li></ul>
 <h2 id="the-helper-also-edits-and-builds-your-site">The Helper also edits and builds your site<a class="anchor" href="#the-helper-also-edits-and-builds-your-site" aria-label="Link to this heading">#</a></h2>
@@ -81,7 +82,7 @@
       <nav class="pager" aria-label="Previous and next"><a class="pager__prev" href="../../help/glossary/"><small>Previous</small><span>Glossary</span></a><a class="pager__next" href="../../develop/developing/"><small>Next</small><span>Developing Lightpost</span></a></nav>
     </footer>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#store-submission-script-hardening">Store submission script hardening</a></li><li class="toc__2"><a href="#the-mac-helper-is-notarized">The Mac Helper is notarized</a></li><li class="toc__2"><a href="#the-helper-also-edits-and-builds-your-site">The Helper also edits and builds your site</a></li><li class="toc__2"><a href="#the-helper-speaks-your-language">The Helper speaks your language</a></li><li class="toc__2"><a href="#mega-menus-and-a-menu-you-arrange">Mega menus and a menu you arrange</a></li><li class="toc__2"><a href="#put-my-website-online-guided-no-server-of-ours">Put my website online (guided, no server of ours)</a></li><li class="toc__2"><a href="#right-to-left">Right to left</a></li><li class="toc__2"><a href="#more-than-one-language">More than one language</a></li><li class="toc__2"><a href="#forms-maps-social-profiles-and-simple-pages">Forms, maps, social profiles and simple pages</a></li><li class="toc__2"><a href="#documentation-site">Documentation site</a></li><li class="toc__2"><a href="#better-site-search">Better site search</a></li><li class="toc__2"><a href="#closer-still">Closer still</a></li><li class="toc__2"><a href="#visitor-tools">Visitor tools</a></li><li class="toc__2"><a href="#build-it-with-your-ai">Build it with your AI</a></li><li class="toc__2"><a href="#closer-to-a-hand-built-site">Closer to a hand-built site</a></li><li class="toc__2"><a href="#a-style-and-a-front-door-for-each-page">A style and a front door for each page</a></li><li class="toc__2"><a href="#holiday-cheer">Holiday cheer</a></li><li class="toc__2"><a href="#real-photos-in-every-sample">Real photos in every sample</a></li><li class="toc__2"><a href="#a-friendlier-editor">A friendlier editor</a></li><li class="toc__2"><a href="#security-and-reliability-fixes">Security and reliability fixes</a></li><li class="toc__2"><a href="#1-0-0-2026-11-30">1.0.0 — 2026-11-30</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#store-submission-script-hardening">Store submission script hardening</a></li><li class="toc__2"><a href="#the-editor-points-newcomers-to-the-helper">The editor points newcomers to the Helper</a></li><li class="toc__2"><a href="#the-mac-helper-is-notarized">The Mac Helper is notarized</a></li><li class="toc__2"><a href="#the-helper-also-edits-and-builds-your-site">The Helper also edits and builds your site</a></li><li class="toc__2"><a href="#the-helper-speaks-your-language">The Helper speaks your language</a></li><li class="toc__2"><a href="#mega-menus-and-a-menu-you-arrange">Mega menus and a menu you arrange</a></li><li class="toc__2"><a href="#put-my-website-online-guided-no-server-of-ours">Put my website online (guided, no server of ours)</a></li><li class="toc__2"><a href="#right-to-left">Right to left</a></li><li class="toc__2"><a href="#more-than-one-language">More than one language</a></li><li class="toc__2"><a href="#forms-maps-social-profiles-and-simple-pages">Forms, maps, social profiles and simple pages</a></li><li class="toc__2"><a href="#documentation-site">Documentation site</a></li><li class="toc__2"><a href="#better-site-search">Better site search</a></li><li class="toc__2"><a href="#closer-still">Closer still</a></li><li class="toc__2"><a href="#visitor-tools">Visitor tools</a></li><li class="toc__2"><a href="#build-it-with-your-ai">Build it with your AI</a></li><li class="toc__2"><a href="#closer-to-a-hand-built-site">Closer to a hand-built site</a></li><li class="toc__2"><a href="#a-style-and-a-front-door-for-each-page">A style and a front door for each page</a></li><li class="toc__2"><a href="#holiday-cheer">Holiday cheer</a></li><li class="toc__2"><a href="#real-photos-in-every-sample">Real photos in every sample</a></li><li class="toc__2"><a href="#a-friendlier-editor">A friendlier editor</a></li><li class="toc__2"><a href="#security-and-reliability-fixes">Security and reliability fixes</a></li><li class="toc__2"><a href="#1-0-0-2026-11-30">1.0.0 — 2026-11-30</a></li></ul></aside>
 </div>
 <footer class="site-foot"><p>Lightpost is free and open source (AGPL-3.0). <a href="https://github.com/blaineam/lightpost" rel="noopener">Source</a> · <a href="../../llms.txt">For AI assistants</a></p></footer>
 <dialog class="finder" data-finder aria-label="Search the documentation">
@@ -93,6 +94,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>
