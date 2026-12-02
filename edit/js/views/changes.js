@@ -1,10 +1,10 @@
 // Pending changes: every file that would change, as a readable diff, the checks that must
 // pass, and the only button in the editor that writes anything.
-import { h, clear, field, btn, confirmBox, toast } from '../ui.js?v=70d05982';
-import { state, outputs, pendingCount, commitSummary, commit, discardFile, discardAll, clearNotices, photoMeta, dropAsset, fileUrl, publishToBranch, branchNameOk, compareUrl } from '../store.js?v=70d05982';
-import { validate } from '../validate.js?v=70d05982';
-import { lineDiff } from '../jsonpatch.js?v=70d05982';
-import { photoImg } from './photos.js?v=70d05982';
+import { h, clear, field, btn, confirmBox, toast } from '../ui.js?v=5b150546';
+import { state, outputs, pendingCount, commitSummary, commit, discardFile, discardAll, clearNotices, photoMeta, dropAsset, fileUrl, publishToBranch, branchNameOk, compareUrl } from '../store.js?v=5b150546';
+import { validate } from '../validate.js?v=5b150546';
+import { lineDiff } from '../jsonpatch.js?v=5b150546';
+import { photoImg } from './photos.js?v=5b150546';
 
 const kb = (n) => (n > 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB');
 const when = (t) => new Date(t).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });

@@ -1,11 +1,11 @@
 // Photos: the gallery as a grid, with search, the two set filters, an editor for each
 // photograph, drag-to-reorder and adding new pictures from files or the camera.
-import { h, clear, field, check, btn, sheet, confirmBox, toast, sortable, move, gripBtn, announce } from '../ui.js?v=70d05982';
-import { state, photoOrder, photoMeta, setPhotoMeta, applyPhotoOrder, clearPhotoOrder, addPhoto, removePhoto, restorePhoto, isPending, localPhotoUrl, draft, setPhotoWatermark, redoWatermarks } from '../store.js?v=70d05982';
-import { loadWatermark, setWatermarkFile } from '../watermark.js?v=70d05982';
-import { convertImage, canEncodeWebp, MAX_SIDE } from '../image.js?v=70d05982';
-import { settings } from '../settings.js?v=70d05982';
-import { pickMedia, photoItems, photoUpload } from './picker.js?v=70d05982';
+import { h, clear, field, check, btn, sheet, confirmBox, toast, sortable, move, gripBtn, announce } from '../ui.js?v=5b150546';
+import { state, photoOrder, photoMeta, setPhotoMeta, applyPhotoOrder, clearPhotoOrder, addPhoto, removePhoto, restorePhoto, isPending, localPhotoUrl, draft, setPhotoWatermark, redoWatermarks } from '../store.js?v=5b150546';
+import { loadWatermark, setWatermarkFile } from '../watermark.js?v=5b150546';
+import { convertImage, canEncodeWebp, MAX_SIDE } from '../image.js?v=5b150546';
+import { settings } from '../settings.js?v=5b150546';
+import { pickMedia, photoItems, photoUpload } from './picker.js?v=5b150546';
 
 // Luma, Nova, or both, puts a photo on the Luma & Nova page; each also has a page and a filter of their own.
 const TAGS = [['120', 'Landscape & sky'], ['luma', 'Luma'], ['nova', 'Nova']];

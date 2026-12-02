@@ -1,9 +1,9 @@
 // Projects: the timeline from content/projects.json, with add / edit / reorder.
-import { h, clear, field, check, btn, sheet, confirmBox, toast, sortable, move, gripBtn, lines } from '../ui.js?v=70d05982';
-import { state, draft, base, touch, putAsset, dropAsset, assetFor, fileUrl, listFolder } from '../store.js?v=70d05982';
-import { makeIcon, makeShot, ICON_SMALL, ICON_LARGE, SHOT_HEIGHT } from '../image.js?v=70d05982';
-import { settings } from '../settings.js?v=70d05982';
-import { pickMedia, fileItems } from './picker.js?v=70d05982';
+import { h, clear, field, check, btn, sheet, confirmBox, toast, sortable, move, gripBtn, lines } from '../ui.js?v=5b150546';
+import { state, draft, base, touch, putAsset, dropAsset, assetFor, fileUrl, listFolder } from '../store.js?v=5b150546';
+import { makeIcon, makeShot, ICON_SMALL, ICON_LARGE, SHOT_HEIGHT } from '../image.js?v=5b150546';
+import { settings } from '../settings.js?v=5b150546';
+import { pickMedia, fileItems } from './picker.js?v=5b150546';
 
 const IMG = /\.(jpe?g|png|webp|avif)$/i;
 const ID_OK = /^[a-z0-9][a-z0-9-]*$/;
