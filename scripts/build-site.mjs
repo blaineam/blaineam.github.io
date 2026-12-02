@@ -34,7 +34,15 @@ const exists = (p) => fs.existsSync(at(p));
 
 const esc = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
-const strip = (html) => String(html).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+// Attribute values that sit inside single quotes also need the apostrophe escaped.
+const escSq = (s) => esc(s).replace(/'/g, '&#39;');
+// JSON that is placed inside an inline <script>: no "<" or line separators can end or break the script.
+const scriptJson = (v) => JSON.stringify(v).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+const strip = (html) => {
+  let s = String(html);
+  for (let prev; prev !== s;) { prev = s; s = s.replace(/<[^>]+>/g, ''); }   // repeat: "<<b>b>" must not leave a tag
+  return s.replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+};
 
 // Same stamp scripts/cache-bust.py writes (first 8 hex of the file's SHA-1), so its pass over
 // the generated pages is a no-op.
@@ -431,7 +439,7 @@ const jsonLd = {
 // ?v=nova and ?v=luma are what the older domain redirects use. 404.html has the same list for paths.
 const DOG_WORDS = '^(dogs?|pets?|pups?|pupp(y|ies)|luma|nova|millers(\\.dog)?)$';
 const PHOTO_WORDS = '^(120(\\.media)?|photos?|photography)$';
-const bootScript = `(function(){var d=document.documentElement,q=new URLSearchParams(location.search),v=q.get("v"),m=q.get("mode"),h=${JSON.stringify(site.domains)}[location.hostname.toLowerCase()];var w=/${PHOTO_WORDS}/i.test(v||"")?"photo":/${DOG_WORDS}/i.test(v||"")?"luma":m==="hire"||m==="maker"?m:h||d.getAttribute("data-view");d.setAttribute("data-view",w);var u=d.getAttribute("data-pup");var hs=${JSON.stringify(Object.fromEntries(Object.keys(heroData).filter((v) => heroData[v][0]).map((v) => [v, heroData[v][0].set])))}[w==="luma"&&u?"pup-"+u:w];if(hs){var k=document.createElement("link");k.rel="preload";k.as="image";k.setAttribute("imagesrcset",hs);k.setAttribute("imagesizes","100vw");k.setAttribute("fetchpriority","high");document.head.appendChild(k)}d.classList.add("js");var th=null;try{th=localStorage.getItem("wm-theme");if(th==="light"||th==="dark")d.setAttribute("data-theme",th);else th=null}catch(e){}if(th?th==="light":(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))d.setAttribute("data-hero","light");try{var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))d.classList.add("lite")}catch(e){}})();`;
+const bootScript = `(function(){var d=document.documentElement,q=new URLSearchParams(location.search),v=q.get("v"),m=q.get("mode"),h=${scriptJson(site.domains)}[location.hostname.toLowerCase()];var w=/${PHOTO_WORDS}/i.test(v||"")?"photo":/${DOG_WORDS}/i.test(v||"")?"luma":m==="hire"||m==="maker"?m:h||d.getAttribute("data-view");d.setAttribute("data-view",w);var u=d.getAttribute("data-pup");var hs=${JSON.stringify(Object.fromEntries(Object.keys(heroData).filter((v) => heroData[v][0]).map((v) => [v, heroData[v][0].set])))}[w==="luma"&&u?"pup-"+u:w];if(hs){var k=document.createElement("link");k.rel="preload";k.as="image";k.setAttribute("imagesrcset",hs);k.setAttribute("imagesizes","100vw");k.setAttribute("fetchpriority","high");document.head.appendChild(k)}d.classList.add("js");var th=null;try{th=localStorage.getItem("wm-theme");if(th==="light"||th==="dark")d.setAttribute("data-theme",th);else th=null}catch(e){}if(th?th==="light":(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))d.setAttribute("data-hero","light");try{var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))d.classList.add("lite")}catch(e){}})();`;
 
 const profile = stamp('profile.jpg');
 const avatar = stamp('assets/avatar.jpg');   // 192 px copy of profile.jpg for the header and the tab icon (the full photo is 160 KB)
@@ -502,7 +510,7 @@ ${LANGS.map((l) => `  <link rel="alternate" hreflang="${l}" href="${site.origin}
   </header>
 
   <main id="main">
-    <section class="hero" id="top" data-hero='${esc(JSON.stringify(heroData))}'>
+    <section class="hero" id="top" data-hero='${escSq(JSON.stringify(heroData))}'>
       <div class="hero__media" aria-hidden="true">
         <img class="hero__img is-on" id="hero-a" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="" decoding="async">
         <noscript><img class="hero__img is-on" src="${stamp(hero0.thumb)}" srcset="${heroSrcset}" sizes="100vw" alt="" style="background:${hero0.c}"></noscript>
@@ -520,7 +528,7 @@ ${VIEWS.map((v) => `        <div class="hero__copy" data-views="${v}">${heroCopy
           </div>
         </div>`).join('\n')}
 
-        <p class="season" id="season" hidden data-views="maker photo luma" data-seasons='${esc(JSON.stringify(site.seasons))}' ${site.seasons.filter((s) => s.greet).map((s) => `data-g-${s.id}="${esc(t('season.' + s.id))}"`).join(' ')} data-i18n-attr="${site.seasons.filter((s) => s.greet).map((s) => `data-g-${s.id}:season.${s.id}`).join(';')}"></p>
+        <p class="season" id="season" hidden data-views="maker photo luma" data-seasons='${escSq(JSON.stringify(site.seasons))}' ${site.seasons.filter((s) => s.greet).map((s) => `data-g-${s.id}="${esc(t('season.' + s.id))}"`).join(' ')} data-i18n-attr="${site.seasons.filter((s) => s.greet).map((s) => `data-g-${s.id}:season.${s.id}`).join(';')}"></p>
 
         <div class="views" role="group" aria-label="${esc(t('view.label'))}" data-i18n-attr="aria-label:view.label">
           <span class="views__pill" aria-hidden="true"></span>

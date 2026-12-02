@@ -59,8 +59,9 @@ const squeeze = (s) => s.replace(/(.)\1{2,}/g, '$1$1');                 // fuuuu
 const single = (s) => s.replace(/(.)\1+/g, '$1');                       // fuuck → fuck, asss → as
 
 export function clean(text, max = 3000) {
-  return String(text == null ? '' : text).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁠-⁩﻿]/g, '')
-    .replace(/<[^>]*>/g, '').replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
+  let s = String(text == null ? '' : text).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f​-‏‪-‮⁠-⁩﻿]/g, '');
+  for (let prev; prev !== s;) { prev = s; s = s.replace(/<[^>]*>/g, ''); }   // repeat: "<<b>b>" must not leave a tag
+  return s.replace(/[ \t]+/g, ' ').replace(/\n{3,}/g, '\n\n').trim().slice(0, max);
 }
 
 export function rude(text) {

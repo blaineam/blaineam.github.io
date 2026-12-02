@@ -122,7 +122,9 @@ function xmpField(xmp, tag) {                       // only dc:title and dc:desc
   const m = new RegExp(`<dc:${tag}[^>]*>([\\s\\S]*?)</dc:${tag}>`).exec(xmp);
   if (!m) return '';
   const li = /<rdf:li[^>]*>([\s\S]*?)<\/rdf:li>/.exec(m[1]);
-  return entities((li ? li[1] : m[1]).replace(/<[^>]+>/g, ''));
+  let text = li ? li[1] : m[1];
+  for (let prev; prev !== text;) { prev = text; text = text.replace(/<[^>]+>/g, ''); }   // repeat: "<<b>b>" must not leave a tag
+  return entities(text);
 }
 function iptcFields(dv, [start, length]) {
   const out = {}, end = Math.min(dv.byteLength, start + length);

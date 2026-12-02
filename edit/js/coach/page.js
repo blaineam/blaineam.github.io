@@ -50,7 +50,8 @@ function unnamed(html, name) {
 
 /** @param {string} html @param {{origin?: string}} [options] */
 export function pageFacts(html, { origin = '' } = {}) {
-  const uncommented = html.replace(/<!--[\s\S]*?-->/g, '');
+  let uncommented = html;
+  for (let prev; prev !== uncommented;) { prev = uncommented; uncommented = uncommented.replace(/<!--[\s\S]*?-->/g, ''); }
   const scripts = tags(uncommented, 'script');
   const noCode = uncommented.replace(/(<(script|style)\b[^>]*>)[\s\S]*?<\/\2>/gi, '$1</$2>');
   const noscripts = [...noCode.matchAll(/<noscript\b[^>]*>([\s\S]*?)<\/noscript>/gi)].map((m) => m[1]).join('');

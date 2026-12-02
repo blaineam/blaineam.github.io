@@ -47,7 +47,7 @@ const slug = (s) => String(s || 'hiker').replace(/[^A-Za-z0-9_-]+/g, '-').slice(
 
 export function mountSend(el, { run, save = () => {}, hiker } = {}) {
   style();
-  const uid = 'send-' + Math.random().toString(36).slice(2, 8);
+  const uid = 'send-' + crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(0, 6);
   // The choices live in the run so they are remembered, but they are sent sealed, apart from the run itself.
   const c = (run.send = run.send && typeof run.send === 'object' ? run.send : {});
   c.pool = c.pool === true; c.now = c.now === true; c.public = c.public === true;

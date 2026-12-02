@@ -74,7 +74,7 @@ export async function mountRegister(el, { base } = {}) {
   style();
   const { entries, lights } = await loadRegister(base);
   el.textContent = '';
-  const uid = 'reg-' + Math.random().toString(36).slice(2, 8);
+  const uid = 'reg-' + crypto.getRandomValues(new Uint32Array(1))[0].toString(36).slice(0, 6);
   const wrap = h('section', { class: 'reg', 'aria-labelledby': `${uid}-h` }, h('h2', { id: `${uid}-h`, text: t('The trail register') }));
   el.append(wrap);
   if (!entries.length) {

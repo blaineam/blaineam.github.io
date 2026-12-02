@@ -134,7 +134,7 @@ function shell(el, ctx) {
   function go() {
     const ids = chips.get(), res = runShell(S, ids);
     ran = true; out.classList.remove('is-stale');
-    out.textContent = '$ ' + ['du -k *', ...ids.map((id) => S.pieces.find((x) => x.id === id).text)].join(' | ') + '\n' + (res.lines.length ? res.lines.map((l) => l.replace('\t', '  ')).join('\n') : t('(nothing came out)'));
+    out.textContent = '$ ' + ['du -k *', ...ids.map((id) => S.pieces.find((x) => x.id === id).text)].join(' | ') + '\n' + (res.lines.length ? res.lines.map((l) => l.replaceAll('\t', '  ')).join('\n') : t('(nothing came out)'));
     keep(p.runs, { cmd: ids, ok: res.ok }); ctx.save();
     if (res.ok) { p.cmd = ids; ctx.say(S.big ? t('That is it: the {n} biggest, in order. There was more than one way to get there.', v) : t('That is it: the {n} smallest, in order. There was more than one way to get there.', v), true); return ctx.done(2200); }
     ctx.say(res.lines.length ? t('It ran, but those are not the right files in the right order. Read the output against the list.') : t('It ran and printed nothing.'));
