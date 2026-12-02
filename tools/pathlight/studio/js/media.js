@@ -1,11 +1,11 @@
 // Turning whatever someone drops in into web-ready files: right-sized, modern
 // formats, stripped of camera metadata (including GPS location).
 
-import { rgbToHex } from '../../engine/color.js?v=7935e0e13d';
-import { shortHash } from '../../engine/build.js?v=7935e0e13d';
-import { unlocker } from '../../engine/lock.js?v=7935e0e13d';
-import { newId } from '../../engine/model.js?v=7935e0e13d';
-import { slugify } from '../../engine/safe.js?v=7935e0e13d';
+import { rgbToHex } from '../../engine/color.js?v=531ffab32d';
+import { shortHash } from '../../engine/build.js?v=531ffab32d';
+import { unlocker } from '../../engine/lock.js?v=531ffab32d';
+import { newId } from '../../engine/model.js?v=531ffab32d';
+import { slugify } from '../../engine/safe.js?v=531ffab32d';
 
 export const IMAGE_WIDTHS = [480, 960, 1600, 2400];
 export const MAX_FILE = 25 * 1024 * 1024;

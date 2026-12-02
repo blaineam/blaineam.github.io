@@ -24,7 +24,7 @@ Help local people find you, trust you and get in touch.
 |---|---|---|
 | `business-workshop--denim` | Friendly local service | Services, reviews and a quote button. |
 | `restaurant-farmstand--terracotta` | Café and restaurant | Menu, opening hours and directions. |
-| `business-boardroom--navy` | Professional practice | Calm and reassuring for advice and care. |
+| `business-boardroom--denim` | Professional practice | Calm and reassuring for advice and care. |
 
 ### Promote my brand (`brand`)
 
@@ -74,7 +74,7 @@ A beautiful home for photographs, art and projects.
 |---|---|---|
 | `portfolio-gallerywall--ink` | Gallery walls | Quiet and image first. |
 | `portfolio-darkroom--graphite` | Dark room | Photographs that glow on black. |
-| `portfolio-veranda--sand` | Studio | Soft and refined. |
+| `portfolio-veranda--lagoon` | Studio | Soft and refined. |
 
 ### Share an event (`event`)
 

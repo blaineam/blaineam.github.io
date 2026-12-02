@@ -2,8 +2,8 @@
 // designs filled with realistic sample content, and a checklist that walks
 // the owner from "a sample" to "unmistakably mine".
 
-import { usedMediaIds } from './model.js?v=7935e0e13d';
-import { createStarter } from './starters.js?v=7935e0e13d';
+import { usedMediaIds } from './model.js?v=531ffab32d';
+import { createStarter } from './starters.js?v=531ffab32d';
 
 const option = (starter, theme, label, note, photos) => ({ id: `${starter}-${theme}`, starter, theme, label, note, ...(photos !== undefined && { photos }) });
 
@@ -21,7 +21,7 @@ export const GOALS = [
     designs: [
       option('business', 'workshop--denim', 'Friendly local service', 'Services, reviews and a quote button.'),
       option('restaurant', 'farmstand--terracotta', 'Café and restaurant', 'Menu, opening hours and directions.'),
-      option('business', 'boardroom--navy', 'Professional practice', 'Calm and reassuring for advice and care.', 'desk'),
+      option('business', 'boardroom--denim', 'Professional practice', 'Calm and reassuring for advice and care.', 'desk'),
     ],
   },
   {
@@ -61,7 +61,7 @@ export const GOALS = [
     designs: [
       option('portfolio', 'gallerywall--ink', 'Gallery walls', 'Quiet and image first.'),
       option('portfolio', 'darkroom--graphite', 'Dark room', 'Photographs that glow on black.', 'night'),
-      option('portfolio', 'veranda--sand', 'Studio', 'Soft and refined.', 'coast'),
+      option('portfolio', 'veranda--lagoon', 'Studio', 'Soft and refined.', 'coast'),
     ],
   },
   {
