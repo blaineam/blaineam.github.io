@@ -277,6 +277,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      actions: read
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -297,18 +298,18 @@ jobs:
           set -uo pipefail
           # Haven's web client is unpacked at deploy time and committed nowhere, so no diff shows it.
           haven="--also https://wemiller.com/apps/haven/app/ --also https://wemiller.com/apps/haven/app/index.html"
-          case "$EVENT" in
-            push)
-              # The push, plus the bot's follow-up commit that re-stamps pages, both end at main's tip.
-              if gh api --paginate "repos/$REPO/compare/$BEFORE...main" -q '.files[].filename' > "$RUNNER_TEMP/changed.txt" 2>/dev/null; then
-                node scripts/purge-cloudflare.mjs --files "$RUNNER_TEMP/changed.txt" $haven
-              else
-                echo "Could not read the changed files; purging everything."
-                node scripts/purge-cloudflare.mjs --everything
-              fi ;;
-            workflow_dispatch)
-              node scripts/purge-cloudflare.mjs --everything ;;
-            *)
-              : > "$RUNNER_TEMP/changed.txt"
-              node scripts/purge-cloudflare.mjs --files "$RUNNER_TEMP/changed.txt" $haven ;;
-          esac
+          if [ "$EVENT" = workflow_dispatch ]; then
+            node scripts/purge-cloudflare.mjs --everything
+            exit $?
+          fi
+          # Everything since the last run that finished (deploy and purge both): a run that a newer
+          # push cancelled never purged its changes, so they are picked up here, not lost.
+          base=$(gh run list --repo "$REPO" --workflow deploy-pages.yml --status success --limit 1 \
+                   --json headSha -q '.[0].headSha' 2>/dev/null)
+          [ -n "$base" ] || base="$BEFORE"
+          if [ -n "$base" ] && gh api --paginate "repos/$REPO/compare/$base...main" -q '.files[].filename' > "$RUNNER_TEMP/changed.txt" 2>/dev/null; then
+            node scripts/purge-cloudflare.mjs --files "$RUNNER_TEMP/changed.txt" $haven
+          else
+            echo "Could not read the changed files; purging everything."
+            node scripts/purge-cloudflare.mjs --everything
+          fi
