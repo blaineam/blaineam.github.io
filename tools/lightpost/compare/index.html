@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One website, made two ways · Lightpost</title>
+<meta name="description" content="My personal website, coded by hand, next to a copy made with nothing but Lightpost's editor. If you can click and type, you can make a site like this.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://wemiller.com/tools/lightpost/compare/">
+<meta property="og:title" content="One website, made two ways">
+<meta property="og:description" content="Coded by hand on the left. Made with Lightpost's editor, no code, on the right. Free and open source.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wemiller.com/tools/lightpost/compare/">
+<meta property="og:image" content="https://wemiller.com/tools/lightpost/compare/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0f1222">
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="compare.css">
+<script src="compare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#views">Skip to the comparison</a>
+<header class="bar">
+  <a class="brand" href="../"><img src="../assets/icon.svg" alt="" width="32" height="32"><span>Lightpost</span></a>
+  <nav aria-label="Lightpost"><a href="../docs/">Docs</a><a class="btn btn--small" href="../studio/">Make yours, free</a></nav>
+</header>
+
+<section class="hero">
+  <p class="kicker">A real example</p>
+  <h1>One website, <em>made two ways.</em></h1>
+  <p class="lede">On the left is my personal website, coded by hand over many years. On the right is a copy of it made with nothing but Lightpost’s editor: no custom code. If you can click and type, you can make a site of this quality too.</p>
+  <ul class="facts">
+    <li>Free and open source</li>
+    <li>No account, no monthly fee</li>
+    <li>Publish to GitHub Pages, Cloudflare or Amazon S3</li>
+  </ul>
+</section>
+
+<section class="stage" id="views" aria-labelledby="stage-title">
+  <h2 id="stage-title" class="sr-only">Side by side</h2>
+  <div class="controls">
+    <div class="group" role="group" aria-label="Page">
+      <button type="button" data-page="home" aria-pressed="true">Home page</button>
+      <button type="button" data-page="es" aria-pressed="false">Enter Space page</button>
+    </div>
+    <div class="group" role="group" aria-label="Screen">
+      <button type="button" data-size="1280" aria-pressed="true">Computer</button>
+      <button type="button" data-size="390" aria-pressed="false">Phone</button>
+    </div>
+    <label class="check"><input type="checkbox" id="together" checked> Scroll both together</label>
+    <button type="button" class="share" id="share">Share this</button>
+  </div>
+  <div class="swap" role="group" aria-label="Which one to show">
+    <button type="button" data-show="a" aria-pressed="true">Coded by hand</button>
+    <button type="button" data-show="b" aria-pressed="false">Made with Lightpost</button>
+  </div>
+  <div class="panels" data-showing="a">
+    <figure class="panel" id="panel-a">
+      <figcaption><span><b>Coded by hand</b><small>wemiller.com</small></span><a id="open-a" target="_blank" rel="noopener">Open full size</a></figcaption>
+      <div class="box"><p class="loading" aria-hidden="true">Loading…</p><iframe id="a" title="My website, coded by hand" loading="lazy"></iframe></div>
+    </figure>
+    <figure class="panel" id="panel-b">
+      <figcaption><span><b>Made with Lightpost</b><small>the same site, built in the editor</small></span><a id="open-b" target="_blank" rel="noopener">Open full size</a></figcaption>
+      <div class="box"><p class="loading" aria-hidden="true">Loading…</p><iframe id="b" title="The same website, made with Lightpost" loading="lazy"></iframe></div>
+    </figure>
+  </div>
+  <p class="hint">Scroll inside either one, tap around, and try the Search box. Both are the live sites.</p>
+</section>
+
+<section class="notes">
+  <h2>What you’re looking at</h2>
+  <ul class="cards">
+    <li><h3>Real sections, no code</h3><p>Every part of the copy is a Lightpost section you can click and edit: the welcome banner, the filter tabs, the photo gallery, the timeline of projects.</p></li>
+    <li><h3>It looks after the details</h3><p>Text stays readable on any colour, the pages are fast and work with a keyboard, and the holiday lights and snow are one setting, not custom code.</p></li>
+    <li><h3>Yours to keep</h3><p>It makes ordinary files you own and can host anywhere for free. Edit from your phone or computer; nothing is locked in.</p></li>
+  </ul>
+  <details class="gap">
+    <summary>What isn’t the same yet</summary>
+    <p>Being honest about it: the copy doesn’t have my live night-sky planetarium, the sound switch, or the language switcher in the header yet, and the header is a little tighter. Those are things I built by hand for my own site. The rest, which is most of what a visitor sees, is made with Lightpost.</p>
+  </details>
+</section>
+
+<section class="cta">
+  <h2>Make a site like this</h2>
+  <p>Pick what your site is for, choose a finished design with real photos, click the words and type.</p>
+  <p class="actions"><a class="btn" href="../studio/">Build my website, free</a><a class="btn btn--ghost" href="../">See how it works</a><a class="btn btn--ghost" href="../docs/start/quick-start/">Read the beginner’s guide</a></p>
+</section>
+
+<footer class="foot"><p>Lightpost is free and open source (AGPL-3.0). <a href="https://github.com/blaineam/lightpost" rel="noopener">Source</a> · <a href="../docs/">Docs</a> · Made by <a href="/">Blaine Miller</a></p></footer>
+</body>
+</html>
