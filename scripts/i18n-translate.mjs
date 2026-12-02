@@ -49,6 +49,7 @@ const NEVER_TRANSLATE = [
   'Blaine Miller', 'Aperion', 'Monkr', 'Draw Things', 'Ollama', 'OpenAI',
   'Studio Voices', 'Personal Voice', 'Prepare for Offline', 'Smart Stack', 'Turbo',
   'Anthropic', 'Google Gemini', 'Grok', 'XAI', 'AWS Bedrock', 'MLX', 'MOA', 'MIL',
+  'Shoutfetti', 'Twilio', 'SmartPost', 'Amazon SES', 'SendGrid', 'Cloudflare', 'Terminal', 'JOIN', 'STOP', 'HELP', 'AGPL-3.0', 'CSV', 'vCard', 'SMTP', 'Avery',
   'iMessage', 'iCloud', 'Benro Polaris', 'Canon', 'TestFlight', 'GitHub', 'LinkedIn',
 ];
 

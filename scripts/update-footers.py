@@ -99,6 +99,7 @@ TOOLS = [
     ("/tools/blade/", "Blade"),
     ("/tools/monkr/", "Monkr"),
     ("/tools/lightpost/", "Lightpost"),
+    ("/tools/shoutfetti/", "Shoutfetti"),
     ("/tools/tom/",   "Tom"),
 ]
 TOOL_PAGES = [
@@ -107,6 +108,12 @@ TOOL_PAGES = [
     ("tools/ark/features/index.html", None),
     ("tools/monkr/index.html",        "/tools/monkr/"),
     ("tools/lightpost/index.html",   "/tools/lightpost/"),
+    # Mirrored from the Shoutfetti repo's docs/site/ (mirror-app-docs.yml); its footers are written
+    # here too so the mirror never has to carry a stale tools list.
+    ("tools/shoutfetti/index.html",           "/tools/shoutfetti/"),
+    ("tools/shoutfetti/features/index.html",  "/tools/shoutfetti/"),
+    ("tools/shoutfetti/pricing/index.html",   "/tools/shoutfetti/"),
+    ("tools/shoutfetti/faq/index.html",       "/tools/shoutfetti/"),
     ("tools/tom/index.html",          "/tools/tom/"),
 ]
 

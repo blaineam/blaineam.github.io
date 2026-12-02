@@ -149,6 +149,29 @@ jobs:
           npm ci --no-audit --no-fund
           ./scripts/build-portfolio.sh
 
+      # Shoutfetti: the marketing pages (landing, features, pricing, FAQ, with their dictionaries) come
+      # from the repo's docs/site/ and are served at /tools/shoutfetti/; its guide is built from
+      # docs/guide/ by the repo's own script and served at /tools/shoutfetti/docs/. Nothing here is
+      # authored in this repo. A failed checkout or build leaves the previous copy in place.
+      - name: Mirror Shoutfetti
+        uses: actions/checkout@v7
+        continue-on-error: true
+        with:
+          repository: blaineam/Shoutfetti
+          path: .mirror/shoutfetti
+          ref: main
+          persist-credentials: false
+
+      - name: Build the Shoutfetti guide
+        continue-on-error: true
+        working-directory: .mirror/shoutfetti
+        run: |
+          set -euo pipefail
+          # Node 22 strips types by default from 22.18; the flag covers 22.6 - 22.17.
+          node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/docs.ts \
+            --out dist-docs --base https://wemiller.com/tools/shoutfetti/docs/
+          touch dist-docs/.built-ok
+
       # Blade (wemiller.com/tools/blade/) is built from github.com/blaineam/Blade. Its output is
       # thousands of generated pages, so none of it is committed here: this job tests and builds
       # Blade's main, and if that passes records the commit in tools/blade.lock. deploy-pages builds
@@ -271,6 +294,30 @@ jobs:
           # in next time) and link back to the marketing page from the app's footer.
           python3 scripts/inject-tool-shell.py
 
+      # Shoutfetti: only replaced when its checkout and (for the guide) its build succeeded, so a
+      # broken push upstream keeps what is already published. docs/ is protected from the first rsync.
+      - name: Sync Shoutfetti
+        run: |
+          set -euo pipefail
+          src=.mirror/shoutfetti
+          if [ -f "$src/docs/site/index.html" ]; then
+            mkdir -p tools/shoutfetti
+            rsync -av --delete --filter='P docs/' --exclude='i18n/' --exclude='README.md' "$src/docs/site/" tools/shoutfetti/
+            cp "$src"/docs/site/i18n/tools.shoutfetti*.json i18n/
+          else
+            echo "No Shoutfetti site in the checkout: keeping the published copy."
+          fi
+          if [ -f "$src/dist-docs/.built-ok" ]; then
+            mkdir -p tools/shoutfetti/docs
+            rsync -av --delete --exclude='.built-ok' "$src/dist-docs/" tools/shoutfetti/docs/
+          else
+            echo "The Shoutfetti guide did not build: keeping the published copy."
+          fi
+          # The shared tool footers (ARK, Monkr, ... and Shoutfetti) come from the one list here.
+          python3 scripts/update-footers.py
+          python3 scripts/cache-bust.py --mirrored tools/shoutfetti
+
+
       # Canonicalize the mirrored sites: the app repos may still name their old
       # <slug>.wemiller.com subdomains (which now only redirect here) in canonical / og /
       # hreflang tags. Every such URL is flipped to /apps/<slug>/ at mirror time, and a page
@@ -305,11 +352,11 @@ jobs:
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/lightpost/studio tools/lightpost/engine tools/lightpost/docs tools/blade.lock tools/ark i18n/tools.ark.*.json
+          git add apps/blip apps/glint apps/haven apps/lathe apps/shepherd tools/tom/app tools/monkr/app tools/lightpost/studio tools/lightpost/engine tools/lightpost/docs tools/blade.lock tools/ark i18n/tools.ark.*.json tools/shoutfetti i18n/tools.shoutfetti*.json
           if git diff --cached --quiet; then
             echo "No upstream doc changes — nothing to mirror."
           else
-            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + lightpost + blade → /tools [skip ci]"
+            git commit -m "chore(mirror): sync blip/glint/haven/lathe/shepherd sites → /apps, tom + monkr + lightpost + shoutfetti + blade → /tools [skip ci]"
             # deploy-pages commits regenerated posters to main too; a run that lands while this one
             # is building would otherwise reject the push. Only generated files on both sides.
             git pull --rebase origin main

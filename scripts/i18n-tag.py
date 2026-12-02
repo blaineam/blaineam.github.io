@@ -46,6 +46,14 @@ PAGES += [
     ("tools/monkr/index.html", "tools.monkr", "https://wemiller.com/tools/monkr/", "bottom-left"),
     ("tools/lightpost/index.html", "tools.lightpost", "https://wemiller.com/tools/lightpost/", "bottom-left"),
     ("tools/tom/index.html", "tools.tom", "https://wemiller.com/tools/tom/", "bottom-left"),
+    # Shoutfetti is mirrored from the Shoutfetti repo (docs/site/, dictionaries in docs/site/i18n/).
+    ("tools/shoutfetti/index.html", "tools.shoutfetti", "https://wemiller.com/tools/shoutfetti/", "bottom-left"),
+    ("tools/shoutfetti/features/index.html", "tools.shoutfetti.features",
+     "https://wemiller.com/tools/shoutfetti/features/", "bottom-left"),
+    ("tools/shoutfetti/pricing/index.html", "tools.shoutfetti.pricing",
+     "https://wemiller.com/tools/shoutfetti/pricing/", "bottom-left"),
+    ("tools/shoutfetti/faq/index.html", "tools.shoutfetti.faq",
+     "https://wemiller.com/tools/shoutfetti/faq/", "bottom-left"),
 ]
 
 # Site pages outside /apps/ and /tools/ that wear the shared shell (assets/shell.js). The shell's own
@@ -107,6 +115,7 @@ SKIP_EXACT = {s.lower() for s in [
     # the /tools/ crew and the platforms named there
     "ARK", "Rocket", "Soren", "Knox", "Levi", "Hopps", "Claude", "Claude Code",
     "Google Play", "Microsoft Store", "Cloudflare", "Tailscale", "YouTube", "Product Hunt",
+    "Shoutfetti", "Twilio", "SmartPost", "Amazon SES", "SendGrid", "Lightpost",
 ]}
 
 WS = re.compile(r"\s+")
