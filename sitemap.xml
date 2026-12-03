@@ -84,23 +84,31 @@
   <url><loc>https://wemiller.com/tools/lightpost/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/ai/build-with-ai/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/build/bookings-and-events/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/contact-maps-social/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/funnels-and-growth/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/holiday-cheer/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/looks-photos-video/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/build/members-and-accounts/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/more-than-one-language/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/build/news-and-blog/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/build/polls-quizzes-and-games/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/private-and-offline/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/build/recipe-blog/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/resume-and-cards/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/selling/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/build/visitor-tools/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/develop/developing/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/develop/edge-api/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/help/changelog/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/help/faq/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/help/glossary/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/help/troubleshooting/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/publish/amazon-s3/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/publish/check-ups-and-updates/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/publish/cloudflare/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/publish/github-pages/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/publish/history-and-backup/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/publish/your-own-domain/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/command-line/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/common-settings/</loc></url>
@@ -111,35 +119,58 @@
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/layouts/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/account/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/audio/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/booking/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/calculator/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/cards/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/checklist/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/compare/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/contact/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/countdown/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/cta/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/datatable/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/events/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/eventtickets/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/faq/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/flashcards/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/gallery/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/helpdesk/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/hero/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/html/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/links/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/logos/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/media/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/memberfiles/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/memberlock/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/memory/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/menu/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/picker/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/plans/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/poll/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/posts/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/products/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/quiz/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/quotes/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/recipe/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/recipeindex/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/recipelist/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/registry/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/resume/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/ribbon/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/rsvp/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/signup/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/slideshow/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/social/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/stats/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/steps/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/survey/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/table/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/tabs/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/text/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/unlock/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/video/</loc></url>
+  <url><loc>https://wemiller.com/tools/lightpost/docs/reference/sections/wordgame/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/site-file/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/reference/styles/</loc></url>
   <url><loc>https://wemiller.com/tools/lightpost/docs/start/how-it-works/</loc></url>
