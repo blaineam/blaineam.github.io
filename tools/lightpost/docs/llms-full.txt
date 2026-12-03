@@ -280,6 +280,8 @@ Press **Publish my website**. Before anything is sent, a window called **What wi
 - pictures and files added, removed or changed
 - the menu, header, footer, design and site settings
 
+Under **Before you go live**, the same checks as the Publish tab list anything worth fixing (an empty page, leftover starter text, a missing description), each with its own **Show me**. They never stop you from publishing; only problems that must be fixed do.
+
 Press **Show me** beside a change to close the window and open that section in the editor. Press **Publish now** to go ahead, or **Not yet** to keep editing. If Lightpost cannot reach the online copy, it says so and you can still publish.
 
 ## Earlier versions and drafts
@@ -306,6 +308,10 @@ On the **Publish** tab, press **See earlier versions and drafts**. The list has:
 - Code in a backup is left out unless you knowingly keep it.
 
 If it passes, you are told what it holds (pages, pictures, drafts) and asked to confirm. The restored site replaces what is on screen and **Undo** brings your previous work back. Saved drafts are added next to your own; a draft that is different but has the same identity is kept as “… (restored)” and never overwrites yours.
+
+## Check a backup without restoring it
+
+**Check a backup file** opens a backup and shows what is inside: the site's name, when it was made, how many pages, picture files, drafts and listed versions it holds, and whether any picture files are missing. If a site is open, it also lists what is different from your site now. Nothing is changed, so it is a safe way to be sure a backup is good before you need it.
 
 ## Be reminded to back up
 
@@ -595,6 +601,7 @@ Two things happen on GitHub so you do not have to remember them: a weekly check 
 Every Monday, and whenever you choose **Actions, Check my website, Run workflow**, Lightpost visits your published website the way a visitor would and looks at:
 
 - every page, picture and file your site links to, for ones that do not open;
+- up to 60 links to other websites, flagged only when that website says the page is gone (“not found” or “gone”). A site that is busy, blocks robots or cannot be reached that day is left alone, so a link is never reported on a guess;
 - your sitemap, and whether every address in it works;
 - the security certificate (**HTTPS**) and, for your own domain, the date it must be renewed;
 - the hidden facts search engines read about your recipes, events, products, questions and posts: whether they are readable, and whether each has what it needs (a recipe needs ingredients and steps, an event needs a start date, a product needs a price, and so on). A post with no date is mentioned here, because search engines like a date;
@@ -607,7 +614,7 @@ It then opens **one** issue in your repository called "Your website check-up", w
 
 It does nothing until your site is published, and it does not run in copies that are not websites. To turn it off, add a repository variable named `HEALTHCHECK` with the value `off` (Settings, Secrets and variables, Actions, Variables). If it cannot find your address, add a variable named `SITE_URL`.
 
-The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. If your server reports the domain your member mail is sent from, the same check also looks up that domain's public mail records through a public DNS service: SPF and DMARC, and DKIM for Resend (other services name their record differently, so it says nothing about DKIM for them). Missing or doubled records are the usual reason member mail lands in spam. Those lines matter only if you use a members area or paid memberships, and say so.
+The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. If your server reports the domain your member mail is sent from, the same check also looks up that domain's public mail records through a public DNS service: SPF and DMARC, and DKIM for Resend and Brevo (Postmark gives every account its own record name, so for Postmark it explains where to confirm it instead). When a DKIM record is missing it walks you through adding it. When DMARC is missing it also shows the exact record to add (a TXT record named `_dmarc.` plus your domain, with the value `v=DMARC1; p=none`, which asks receivers to report but never to reject). Your mail service shows the SPF and DKIM records, because they differ by service. Missing or doubled records are the usual reason member mail lands in spam. Those lines matter only if you use a members area or paid memberships, and say so.
 
 ## A few questions to start
 
@@ -616,6 +623,8 @@ The first-run questions include one optional step, "Should visitors be able to d
 ## Updating Lightpost
 
 When a newer Lightpost exists, the editor shows a note in **Publish** and **Settings**. It only looks; it never gets in the way, and shows nothing if you are offline.
+
+When a newer version is ready, the notice also lists what changed in a few plain lines taken from the release description (as plain text, never as links or formatting). The full notes are one click away under **What is new**.
 
 To update: in the editor, open **Settings** and press **Open the update page** (or go to **Actions, Update Lightpost** on GitHub), then press **Run workflow**. **Open the check-up page** does the same for the weekly check.
 
@@ -879,11 +888,15 @@ Add a **Table** section for opening hours, a price list, a schedule or any grid 
 - **First column names each row** and **Shade every other row** change how it reads. **Column
   alignment** takes one word per column (`left | right | center`); leave it blank and columns of
   numbers line up on the right on their own.
+- **Keep the first column in view when scrolling sideways** pins the first column while the
+  rest of a wide table scrolls under it. It has no effect with the stacked phone layout.
+- **Last row is a total** makes the final row a bold footer. It stays at the bottom when
+  visitors sort or search. It needs at least two rows.
 - **Let visitors search the table** adds a search box above it. Rows without the typed words
   hide as they type. Without JavaScript the box stays out of the way and every row shows.
 - **Let visitors sort by a column** turns the column names into buttons. One tap sorts a
-  column from small to large, a second tap reverses it, a third restores your order. Numbers and
-  prices sort as numbers. It needs a header row, and the table prints in your order.
+  column from small to large, a second tap reverses it, a third restores your order. Numbers,
+  prices and dates sort by their value. It needs a header row, and the table prints in your order.
 - **Table title** is read aloud by screen readers before the table.
 - **On a phone** the table either scrolls sideways inside its own box or stacks each row, with the
   column names beside the values. The page itself never scrolls sideways.
@@ -1262,11 +1275,15 @@ At the event open the panel, pick the section, type the **Code at the door** and
 
 ## Gift registry
 
-Add **Gift registry** and list the gifts: name, a link to where to buy it, a price in words and how many you would like. Guests press **Reserve this gift** or **I bought this gift** and give their name and email. Nobody can take more than are left, so a gift is not bought twice. The page shows only what is left, never who chose it, so a gift can stay a surprise. Their browser remembers the choice so they can mark a reserved gift as bought or give it back. You see every choice, with names, in the editor. A gift is kept by its name: renaming one counts as a new gift. Tick **Group gift** for something people give towards together (a bike, a trip): there is no limit, each person says what they will give, the page shows only how many are chipping in, and you see each name and amount in the editor.
+Add **Gift registry** and list the gifts: name, a link to where to buy it, a price in words and how many you would like. Guests press **Reserve this gift** or **I bought this gift** and give their name and email. Nobody can take more than are left, so a gift is not bought twice. The page shows only what is left, never who chose it, so a gift can stay a surprise. Their browser remembers the choice so they can mark a reserved gift as bought or give it back. You see every choice, with names, in the editor. **Download thank-you list** and **Print the thank-you list** give one line for each guest with everything they chose (a reservation is marked as one, and a chipped-in amount is shown), with a tick box on the printed page for each note you write. A gift is kept by its name: renaming one counts as a new gift. Tick **Group gift** for something people give towards together (a bike, a trip): there is no limit, each person says what they will give, the page shows only how many are chipping in, and you see each name and amount in the editor.
 
 ## Your own calendar
 
 Under a Booking section's list, **Calendar address** is a private web address. Add it to Apple Calendar, Google Calendar or Outlook (as a subscribed calendar) and every booking shows up there, with the guest's name, room and contact details, and cancelled ones disappear. Anyone who has the address can read the bookings, so treat it like a password. If it was shared by mistake, press **Make a new address**: the old one stops working at once. Lightpost's server keeps no log of it.
+
+## Writing to your guests
+
+Under a guest list, **Message your guests** sends one email to everyone on it: the people who said yes (or everyone who answered), the people with a free or paid ticket (or everyone with an order), or the people with an upcoming booking. This is for messages about the event only (a changed time or place, parking, a reminder), **not for marketing or newsletters**: guests gave you their address for this event, and each email says so at the foot. Choose who, say where replies should go, write a subject and a message, and press **Send the message**; your site's name goes in the subject and each email ends with a plain line saying why the guest is getting it. A server sends to at most 500 people at a time, 10 times an hour and 1000 people a day, so a mistake or a stolen key cannot become a flood. The button asks you to press once more before anything goes out. Each person gets their own email from your own server, so guests never see each other, and you are told how many it reached. It needs the email service your server already uses for confirmations; without it the panel tells you so.
 
 ## Emails and reminders
 
@@ -1321,7 +1338,7 @@ Under **Results by score** add tiers ("From 80 percent: Well done"). The highest
 
 **Time limit.** Choose a limit from 30 seconds to 10 minutes. The clock starts when the visitor answers the first question, is shown in words (never colour alone), is announced at 30 and 10 seconds left, and ends the quiz with whatever has been answered. Anyone who ticks **I need more time** turns the clock off for good, so the limit never shuts out someone who needs longer.
 
-**Top scores board.** Tick **Show a top scores board** (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in **Results and answers**. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.
+**Top scores board.** Tick **Show a top scores board** (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in **Results and answers**, or press **Reset the top scores board** to start a new round: the names go, every answer and score stays. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.
 
 The right answers are part of the page, so someone who views the page source can find them. A quiz is for fun and learning, not for exams.
 
@@ -1363,6 +1380,7 @@ Use **Try it** at the top of the editor to use the section like a visitor. Answe
 ## For everyone
 
 - Keyboard: everything works with Tab, arrow keys, Space and Enter. Questions are real groups of buttons and fields with their question as the label, progress and results are announced to screen readers, and wrong or missing answers are said in words, not only shown in colour.
+- The test suite runs an automated accessibility check (axe) on every one of these sections in the states a visitor reaches. Colour contrast and a real screen reader are still worth a look on your own site.
 - Visitors who prefer less motion get no animation.
 - Printing a page prints the questions, cards, checklist and results as plain paper, without buttons.
 - Nothing here sets a cookie. A poll remembers its vote in the browser's own storage, and everything else only keeps what the visitor ticked or their best score, on their device.
@@ -1409,7 +1427,7 @@ These all need JavaScript and are switched on with the toggles in the form. With
 - **Change the servings.** The amounts follow. Fractions stay fractions (1 ½ cups), "2 eggs" becomes "3 eggs", and ranges stay ranges (2–3 cloves). Lines with no amount ("salt to taste") stay as written.
 - **US or metric.** Cups, spoons and ounces become millilitres and grams, and back. Visitors choose **As written**, **US** or **Metric**, and the choice is remembered on their device. Counted things (cloves, cans, slices) and pinches are scaled but never converted.
 - **Cook mode.** Large text, nothing else on the page, a tick box beside each ingredient and step, and the screen kept awake where the browser allows it (it says when it cannot). **Escape** or **Leave cook mode** goes back.
-- **Shopping list.** **Add to shopping list** adds the recipe at the servings shown. A visitor can add several recipes; the same ingredient is added up. They can tick items, copy the list, print it or clear it. Add a **Shopping list** section on a page of its own (the starter has one) and every recipe links to it; without one the list shows at the bottom of the recipe. It is kept in the visitor's browser only. Nothing is sent to anyone.
+- **Shopping list.** **Add to shopping list** adds the recipe at the servings shown. A visitor can add several recipes; the same ingredient is added up. They can tick items, copy the list, print it or clear it. Tick **Show a week planner** on the shopping list section and visitors can give each day of the week one of the recipes on their list (kept on their device, and printed with the list). Add a **Shopping list** section on a page of its own (the starter has one) and every recipe links to it; without one the list shows at the bottom of the recipe. It is kept in the visitor's browser only. Nothing is sent to anyone.
 - **Favourites.** **Save as a favourite** is kept on the visitor's device. In the index they can show only their favourites.
 - **Print.** **Print recipe** prints just the recipe card: no menu, header, footer, story or comments, with the ingredients and steps side by side so a recipe fits one page.
 
@@ -1501,6 +1519,10 @@ Tell your payment provider where to report. The Helper's **Members** settings ho
 When someone pays, they get access by themselves. A subscription keeps access until its paid period ends (plus three days' grace) and each renewal moves that date on, so access ends by itself even if a message is lost. A refund takes the access away. The account page shows their orders, their status and downloads, and their subscription with the renewal date.
 
 **Cancel, resume and update payment details** on the account page work like this: with your Stripe secret key in the Helper, your server cancels or resumes at the end of the period itself and opens Stripe's customer portal. Without it, the buttons open your own billing page (Stripe portal link or Gumroad membership page) that you give the Helper. Your server then learns the result from the provider's next message.
+
+## Course progress
+
+In a course or publication, each locked post (lesson) a member opens ends with a **Mark as done** button, which they can undo. Their account page lists what they have done under **Your progress**. Only lessons they can open can be marked, and the list goes with their account if they delete it.
 
 ## Notices to members
 
@@ -4142,6 +4164,8 @@ In `content/site.json`, a section is an object with `"type": "datatable"` and th
   "rowHeads": true,
   "striped": false,
   "filterable": false,
+  "pinFirst": false,
+  "totals": false,
   "sortable": false,
   "phone": "scroll",
   "note": ""
@@ -4160,6 +4184,8 @@ In `content/site.json`, a section is an object with `"type": "datatable"` and th
 | `rowHeads` | true or false |  | First column names each row |
 | `striped` | true or false |  | Shade every other row |
 | `filterable` | true or false |  | Let visitors search the table. Adds a box that hides the rows that do not match. |
+| `pinFirst` | true or false |  | Keep the first column in view when scrolling sideways. Helps on phones when the table is wider than the screen. |
+| `totals` | true or false |  | Last row is a total. It stays at the bottom when visitors sort or search. |
 | `sortable` | true or false |  | Let visitors sort by a column. The column names become buttons. Needs a header row. |
 | `align` | text |  | Column alignment (optional). One word per column, separated by \|. Columns of numbers line up on the right by themselves. |
 | `phone` | choice | `scroll` `stack` | On a phone |
@@ -6037,6 +6063,7 @@ In `content/site.json`, a section is an object with `"type": "recipelist"` and t
   "heading": "Your *shopping list*",
   "intro": "",
   "merge": true,
+  "plan": false,
   "empty": ""
 }
 ```
@@ -6048,6 +6075,7 @@ In `content/site.json`, a section is an object with `"type": "recipelist"` and t
 | `heading` | text |  | Heading. Select a few words and press Highlight to make them stand out. |
 | `intro` | text |  | Short introduction |
 | `merge` | true or false |  | Add up the same ingredient from different recipes |
+| `plan` | true or false |  | Show a week planner for the recipes on the list |
 | `empty` | text |  | Words while the list is empty |
 
 Every section also takes the [settings common to all sections](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): background, spacing, entrance, anchor and more.
@@ -6216,6 +6244,94 @@ Source: https://wemiller.com/tools/lightpost/docs/help/glossary/
 # Changelog
 
 Source: https://wemiller.com/tools/lightpost/docs/help/changelog/
+
+## The Store step says why it could not sign in
+
+- The Helper release's Microsoft Store step now strips stray spaces and line breaks from the four Partner Center secrets before signing
+  in, and when Microsoft still refuses it says so in plain words (usually an expired or mis-copied client secret) and that nothing was
+  submitted. The release itself and every build were never affected. Documented in `docs/DEVELOPING.md`.
+
+## The weekly check-up finds dead links to other websites
+
+- The check-up now follows up to 60 links from your pages to other websites and lists the ones the other website says are gone
+  (not found, or gone for good). A site that is busy, blocks robots or cannot be reached is never reported, so it only says what it
+  knows. Pictures and files on your own site were already checked, including pictures over 1.5 MB. Documented.
+
+## The update notice says what changed, in plain words
+
+- When a newer Lightpost is ready, the notice in Publish and Settings now lists the first few lines of the release's description under
+  **What changed**, with the Markdown marks and links taken off, so it reads as plain sentences. It is shown as plain text only. If the
+  release has no description, the notice looks as it did before. Documented and translated into all nine languages.
+
+## Check my server: signing records for Brevo, and what to do next
+
+- **Check my server** now checks the DKIM signing records for **Brevo** too (`brevo1` and `brevo2`, both must be there), as well as Resend.
+  Postmark gives every account its own record name, so the Helper says it cannot check that one and tells you where to confirm it.
+  When a record is missing it now walks you through adding it: open the mail service, go to its domains page, copy each record into your
+  domain's DNS, and press the button again. Documented and translated into all nine languages.
+
+## A thank-you list for the gift registry
+
+- **Download thank-you list** and **Print the thank-you list** under the registry: one line for each guest with every gift they chose, how
+  many, and whether it was only reserved or was a chipped-in amount, with a tick box on the printed page. Edge: `GET /admin/export/thanks`.
+  Documented and translated into all nine languages.
+
+## The member account page, checked on a phone
+
+- A browser test now signs a member in at phone width (375 px) and checks the whole account page: no sideways scrolling, buttons big
+  enough to tap, and no axe accessibility problems, in Chrome and Safari.
+
+## Accessibility check on every interactive section
+
+- An automated check (axe, WCAG 2.0 and 2.1 A and AA) now runs on all nine interactive sections at the start, after a visitor has finished a poll, quiz, survey or picker, and after a few moves in flashcards, memory and the word game. It finds no problems today and will fail the build if one is introduced. Colour contrast and screen-reader wording still need a person with a real browser.
+
+## The server's docs and updates, checked by tests
+
+- A test now fails if the server answers a route that `docs/edge-api.md` does not describe, or if one route could hide another. The page
+  gained the two it was missing (revoking an access and the payment messages' one address list).
+- A test replays every database update from an empty database, in order, and then again on the finished one, the way each deploy does,
+  and checks that only "already exists" and "duplicate column" are ever let through and nothing changes.
+
+## Check a backup before you need it
+
+- **Check a backup file** (Publish tab) reads a backup and shows what it holds, whether any picture files are missing, and how it differs from your site now, without changing anything.
+- The small "(hidden)" and "(not on your site now)" tags in History are now translated.
+
+## Writing to guests: safer
+
+- Messages to guests are for the event only, and the editor says so. Each email has your site's name in the subject, replies go to an
+  address you give, and a plain line at the foot (in the guest's language) says why they are getting it: they replied, hold a ticket or booked.
+- Only the people on that section's own list can be written to; a request cannot name anyone else.
+- Limits: 500 people a send, 10 sends an hour and 1000 people a day for the site (`NOTIFY_DAILY_MAX` changes the day's number).
+  Documented in the edge API page and the booking guide; translated into all nine languages.
+
+## Write to your guests
+
+- **Message your guests:** under each RSVP, ticket and booking list, write one email and send it to the people who said yes, who hold a
+  ticket, or who have an upcoming booking (or to everyone on the list). It goes from your own server, one email each, so guests never see
+  each other; a second press confirms before it is sent, and you see how many it reached.
+- Edge: `POST /admin/notify`. Documented in the edge API page and the booking guide; translated into all nine languages.
+
+## Reset a quiz's top scores board
+
+- **Reset the top scores board** in Results and answers empties the board for a new round and keeps every answer and score. Edge: `DELETE /admin/play/<id>/board`. Wording in all nine languages.
+## Course progress
+
+- Each lesson (locked post) a member opens has a **Mark as done** button, with a state that screen readers hear (`aria-pressed`). Their account
+  page lists **Your progress**. Kept on your own server (migration `0026_member_progress`), checked against what the member may
+  open, erased with the account and included in **Download my data**. Translated into all nine languages, with tests.
+
+## Recipes: a week planner
+
+- The **Shopping list** section can show a **week planner**: each day takes one of the recipes on the visitor's list. Day names come from the site's language, choices are kept on the device and print with the list. The *Recipe blog* starter has it on.
+## Check my server shows the DMARC record to add
+
+- **Fix:** the Helper page's script had a line break written wrongly while reading the progress of "Set up forms and sign-ups", which made the whole page's script invalid. It is fixed, and a test now checks that the page's script is valid in every language.
+- When DMARC is missing for your member-mail domain, **Check my server** now shows the exact record to create. SPF and DKIM still point you to your mail service, which knows the right values. Translated into all eight languages.
+
+## Right-to-left pages are checked in a browser
+
+A page with every section, and three starters, are now opened in Arabic and in Hebrew by an automatic test: the page reads from the right (the site's name on the right, the menu to its left, no text fixed to the left), nothing is pushed past the edge at phone, tablet or desktop width, and the accessibility audit passes. It found nothing to fix.
 
 ## What the extras need, and a mail-records check
 
@@ -6492,6 +6608,10 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   name. The Helper asks you in a window of the system's own before it sends your admin key to a
   server, and only to that one; the Helper's window itself still may only reach Cloudflare, GitHub
   and public DNS (the broad `workers.dev` allowance is gone again).
+- **Cloudflare's errors in plain words.** Where the Helper used to show "Cloudflare said: …", it now says
+  what is wrong in the owner's language (a short break is asked for, Cloudflare is having trouble, the
+  account has reached a limit, nothing was found, it took too long) and keeps Cloudflare's own words in
+  brackets after it. Every call to Cloudflare now has a one-minute time limit.
 - **An update asks first and refuses to guess.** Before changing anything it shows what it will keep,
   change, add and clear, and waits for you to go ahead. If it cannot read the server's current settings
   exactly as expected, it stops with a clear message before touching anything, never deploying with
@@ -6545,6 +6665,8 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   site. A deleted page is added again; Undo undoes it.
 - **Pictures come back with a restored page.** Pictures only found in the earlier published version are
   fetched for you; any that cannot be found are listed so you can add them again.
+- **Before you go live.** The publish review also lists what is worth fixing (empty pages, starter text,
+  a missing description), with **Show me** buttons, so you see it at the moment you publish.
 - **Layout.** The review and History dialogs now have their own styles: change cards with a colour edge,
   tidy version rows, and buttons that fill the width on a phone.
 - **Compare any two.** Tick two versions or drafts in History and see what changed between them.
@@ -6604,6 +6726,12 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
 - **Printing events and registries:** the live booking and ticket boxes and the answer form stay
   off paper (they cannot be used there); event and gift lists print as plain rows that do not split
   across pages.
+- **Pinned first column:** a new switch keeps a wide table's first column in view while visitors
+  scroll sideways on a phone. It is off for the stacked layout and never applies on paper.
+- Sortable tables now sort dates by the day they name (2026-03-05, 5 March 2026 and Mar 5, 2026
+  all sort together), as well as numbers and prices.
+- **Table totals:** switch on "Last row is a total" and the last row becomes a bold footer that
+  stays at the bottom when visitors sort or search, and prints as part of the table.
 - **Searchable tables:** switch on "Let visitors search the table" and a search box hides the
   rows that do not match, with a "No rows match" note and a spoken count. Printing is unaffected.
 - **Sortable columns:** switch on "Let visitors sort by a column" and the column names become
@@ -6944,7 +7072,7 @@ The Windows program is signed by [SignPath](https://signpath.org) (free for open
 
 The Windows program is also packed as a Microsoft Store package (`helper-msix/`, artifact `Helper-msix` of each run). It is unsigned, since the Store signs what it publishes, and it takes its identity from the repository variables `LIGHTPOST_MSIX_NAME`, `LIGHTPOST_MSIX_PUBLISHER`, `LIGHTPOST_MSIX_PUBLISHER_DISPLAY` and `LIGHTPOST_MSIX_DISPLAY_NAME` (Partner Center, Product identity). Reserve the app name there first, set the variables, run the workflow on the release tag, and upload the artifact in a new submission.
 
-The release workflow can also send the Store package to Microsoft. Set the repository variable `STORE_SUBMIT` to `draft` (prepare the submission, then press Submit in Partner Center) or `commit` (send it to certification), and add the Partner Center API secrets `STORE_TENANT_ID`, `STORE_SELLER_ID`, `STORE_CLIENT_ID` and `STORE_CLIENT_SECRET` (the Microsoft Entra app you use with the `msstore` tool; `msstore info` shows the ids on a configured Mac). Leave the variable unset to do nothing. The very first submission of an app needs its Partner Center pages (Properties, Pricing, Age ratings) filled by hand once; later submissions copy them from the last published one. Run it by hand with `node helper-msix/store/ms-submit.mjs <package.msix> [--commit]`.
+The release workflow can also send the Store package to Microsoft. Set the repository variable `STORE_SUBMIT` to `draft` (prepare the submission, then press Submit in Partner Center) or `commit` (send it to certification), and add the Partner Center API secrets `STORE_TENANT_ID`, `STORE_SELLER_ID`, `STORE_CLIENT_ID` and `STORE_CLIENT_SECRET` (the Microsoft Entra app you use with the `msstore` tool; `msstore info` shows the ids on a configured Mac). Leave the variable unset to do nothing. If the job stops with “Really failed to auth”, Microsoft refused the sign-in and nothing was submitted: the client secret has most likely expired (Entra app secrets last at most 24 months) or was copied wrong. Make a new secret for the app, save it as `STORE_CLIENT_SECRET`, and re-run the job; the workflow already strips stray spaces and line breaks from the four values. The very first submission of an app needs its Partner Center pages (Properties, Pricing, Age ratings) filled by hand once; later submissions copy them from the last published one. Run it by hand with `node helper-msix/store/ms-submit.mjs <package.msix> [--commit]`.
 
 ## Working on the Helper app
 
@@ -7024,6 +7152,10 @@ language is incomplete.
   page, styles, scripts, fonts and pictures at phone and desktop width, and checks that every
   picture has a width and height and none is sent far bigger than it is shown. Raise a budget
   only on purpose, in the same change that explains why.
+- `tests/e2e/rtl.spec.js` opens a page with every section, and three starters, in Arabic and in
+  Hebrew: the page reads from the right (the site's name on the right, the menu to its left, no
+  text fixed to the left), no box is pushed past the left edge at phone, tablet or desktop width,
+  and the accessibility audit passes.
 - `tests/e2e/door.a11y.spec.js` audits the door check-in in the editor's guests and orders list.
 - The "dark" feature pages (`feature-<type>-dark`) are checked to really be dark before their
   contrast is audited, so the dark colours of every section type are covered by axe's
@@ -7227,6 +7359,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | `GET /admin/play/<playId>?limit=500` | `{ playId, total, items: [{ id, kind, answers, score, max, result, at }] }`, newest first, `limit` up to 1000 |
 | `GET /admin/export/play?playId=` | a CSV file (up to 10 000 newest answers, one column per answer name, lists joined with `; `), formula-safe |
 | `DELETE /admin/play/<playId>/<entryId>` | removes one answer (a poll's totals go down with it); `404` if unknown |
+| `DELETE /admin/play/<playId>/board` | empties a quiz's top scores board; every answer and score is kept |
 | `DELETE /admin/play/<playId>` | removes every answer and the poll's totals |
 | `DELETE /admin/forms/<id>` | `{ ok: true }` or `404` |
 | `GET /admin/subscribers?limit=200` | `{ items: [{ email, name, consent, at, source, status }] }` |
@@ -7308,6 +7441,8 @@ Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a
 | `GET /admin/calendar?id=` | `{ path: "/cal/<id>/<secret>.ics" }` for a booking section: add it to the Worker's address to get the owner's private calendar address |
 | `POST /admin/calendar/rotate?id=` | makes a new secret (the old address stops working at once) and returns the new `{ path }`. Only a counter is stored, never a secret. The Worker writes no logs, but Cloudflare's own request logs, if you turn them on, would show the address, as for any URL |
 | `GET /cal/<id>/<secret>.ics` | no key (a calendar app cannot send one; the secret is in the address): the section's upcoming, uncancelled bookings as a calendar file, names and contact details in the description. The secret is made from the Worker's `SALT`, so changing `SALT` changes every address |
+| `POST /admin/notify` | body `{ id, kind: "rsvp"|"tickets"|"booking", audience?: "all", replyTo, subject, message }` → `{ ok, sent, total }`. For messages about the event only, not marketing. The people come only from that section's own list (the addresses guests gave for it): nothing in the request can name a recipient. Every email has the site's name in the subject (`[site] …`), the owner's `replyTo` address as its reply address, and a plain line at the foot, in the guest's language, saying why they got it (they replied, hold a ticket, or booked) and that it is only about that event. Limits: 500 people a send, 10 sends an hour for the site (`429 rate_limited`) and 1000 people a day (`429 daily_limit`, raise or lower with `NOTIFY_DAILY_MAX`; a refused send uses none of the day). One email from the owner's own email service to each person on that list, one by one so nobody sees anyone else (500 at most): for `rsvp` those who said yes (`audience: "all"`: everyone who answered); for `tickets` those with a free or paid ticket (`all`: everyone with an order that is not cancelled); for `booking` those with an upcoming booking. The same address gets one email however many bookings it has. `409 mail_not_ready` when the server has no email service, `404` when the section has no setup. `sent` is lower than `total` when the email service refused some |
+| `GET /admin/export/thanks?id=` | a CSV for writing thank-you notes: `name, email, gifts`, one line for each guest with every gift they chose (with how many; a reservation or a chipped-in amount is marked). Gift names come from the setup |
 | `GET /admin/waitlist?id=` | `{ items: [{ id, cfg, kind, item, quantity, name, email, at, notified }] }`; `notified` is when the person was told, or 0 |
 | `DELETE /admin/waitlist/<n>` | `{ ok }` |
 | `GET /admin/claims?id=`, `DELETE /admin/claims/<n>` | who chose which gift (the owner only) |
@@ -7353,6 +7488,7 @@ All of these answer only to the website's origins. A **session** is returned as 
 | `POST /m/email` `{ email, next?, lang? }` | `202` always; a confirmation link goes to the **new** address (nothing changes until it is opened) |
 | `DELETE /m/me` `{ confirm: true }` | erases the member, sessions, orders, subscriptions and log entries. Any subscription still billing is first set to end at the period's close (Stripe with `STRIPE_KEY`); if one cannot be stopped from here the answer is `409 subscription_active` and nothing is deleted, so a deleted account is never left being charged. A gift code the member used stays used, with no id on it |
 | `GET /m/export` | everything held about the member, as a JSON file: account, access, orders, subscriptions (plan, status, dates) and the last 200 activity entries. No hashes, keys, provider ids or anything about others; `no-store` |
+| `GET /m/progress`, `POST /m/progress` `{ id, done }` | the lessons (locked posts) a member has marked done: `{ items: [{ id, title, at }] }`; marking needs a lesson the member may open right now, anything else is `404 not_found` so ids cannot be probed. Migration `0026_member_progress`; erased with the account and included in the data export |
 | `POST /m/redeem` `{ code }` | `{ ok, access }`. Opens the code's level, group or product for its days (added to the end of a membership still open; a permanent one stays permanent). Unknown, mistyped, used, withdrawn and expired codes all answer `404 invalid_code`; 20 tries an hour per visitor and 10 wrong tries an hour per member |
 | `GET /m/orders` | `{ items: [{ id, title, amount, currency, status: "paid" \| "refunded", at, downloads: [{ id, title }] }] }`; `amount` is in the currency's smallest unit |
 | `GET /m/subscriptions` | `{ items: [{ id, provider, plan, status: "active" \| "past_due" \| "cancelled", renews, cancelAtEnd, direct, manage }] }` |
@@ -7374,7 +7510,7 @@ published site or in a URL; the page carries only a stand-in. Files are served w
 
 ### Payment provider messages
 
-`POST /m/hook/stripe` (Stripe's own `Stripe-Signature`), `POST /m/hook/gumroad/<GUMROAD_SECRET>` (Gumroad's ping, a form post) and
+`POST /m/hook/<provider>` is `stripe`, `hook` or (with the secret in the address) `gumroad/<GUMROAD_SECRET>`. `POST /m/hook/stripe` (Stripe's own `Stripe-Signature`), `POST /m/hook/gumroad/<GUMROAD_SECRET>` (Gumroad's ping, a form post) and
 `POST /m/hook/hook` (`X-Lightpost-Signature: t=<seconds>,v1=<hex hmac-sha256 of "t.body" with HOOK_SECRET>`, within 5 minutes) need no
 `Origin`. A good message always answers `200 { ok, received }`, a bad signature `401`, an unset provider `404`. The plain event is
 `{ type: "paid" | "failed" | "update" | "end" | "refund", email?, ref?, sub?, plan?, title?, amount?, currency?, renews?, cancelAtEnd?, status? }`.
@@ -7391,7 +7527,8 @@ products the plan is set to give, until `renews` plus three days (35 days from n
 | `POST /admin/members` `{ email, name?, tier?, group?, product?, invite?, lang? }` | `201 { ok, id }` |
 | `POST /admin/members/<id>` `{ name?, email?, status?: "active" \| "pending" \| "blocked" }` | blocking ends every session; `409 exists` |
 | `DELETE /admin/members/<id>` | erase |
-| `POST /admin/members/<id>/grant` `{ kind, name, until? }`, `.../revoke` `{ kind, name }` | |
+| `POST /admin/members/<id>/grant` `{ kind, name, until? }` | |
+| `POST /admin/members/<id>/revoke` `{ kind, name }` | |
 | `POST /admin/members/<id>/invite`, `POST /admin/members/invite` `{ ids: [up to 25] }` | `{ ok, sent, mail }` |
 | `POST /admin/members/import` `{ csv }` | columns `email name tier group product until` (commas or semicolons, several names separated by `;` or `|`), up to 2 000 rows; `{ added, updated, skipped, errors: [{ row }] }`; nobody is emailed |
 | `GET /admin/export/members`, `GET /admin/export/access-log` | CSV files (cells that start with `=`, `+`, `-` or `@` are prefixed with `'`) |
@@ -7463,6 +7600,10 @@ A test walks the whole route table (`ROUTES`, exported from `edge/worker.js`) an
 - A visitor's call from another website, or with no `Origin`, is refused (`403`). The owner's `/admin/*` calls and `/live` need the admin key (`401`), and are refused from another website. (Payment-provider webhooks, marked `hook`, prove themselves by signature instead.)
 - Every body a visitor can send has a size limit (`MAX`). The body is read as it arrives and cut off with `413` as soon as it is too long, so a long or endless upload is never held in memory. Calls that need a signed-in member answer `401` first.
 - Visitors are rate limited per hash and per hour (`LIMITS`), after the body has been checked: a request that is plainly wrong costs no database work.
+
+## When Cloudflare says no
+
+The Helper puts Cloudflare's answers in plain words, in the owner's language: the token was not accepted or lacks a permission, Cloudflare asks for a short break (429), Cloudflare is having trouble (5xx), the account has reached a limit (plan limits on Workers or databases), the thing was not found (404), a call took longer than 60 seconds, or there is no connection. After the plain sentence the Helper adds what Cloudflare itself said, in its own words, in brackets, so a person (or someone helping them) can search for it. The client's errors carry `code` (`auth`, `permission`, `busy`, `down`, `limit`, `missing`, `timeout`, `offline`), `status` and `detail`.
 
 ## The daily round
 

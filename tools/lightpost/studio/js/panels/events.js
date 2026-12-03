@@ -2,18 +2,24 @@
 // (edge/worker.js). The sections' setup is sent from here, and each list can be downloaded as a
 // spreadsheet or printed for the door.
 
-import { edgeSections, edgeSetup } from '../../../engine/events.js?v=aa967d0160';
-import { publicUrl } from '../../../engine/build.js?v=aa967d0160';
-import { esc, plainText } from '../../../engine/safe.js?v=aa967d0160';
-import { button, check, field, h, input, select } from '../dom.js?v=aa967d0160';
-import { raw, tr } from '../i18n.js?v=aa967d0160';
-import { edgeClient, remember, remembered, save } from './inbox.js?v=aa967d0160';
+import { edgeSections, edgeSetup, giftKeys } from '../../../engine/events.js?v=1682bc4206';
+import { publicUrl } from '../../../engine/build.js?v=1682bc4206';
+import { esc, plainText } from '../../../engine/safe.js?v=1682bc4206';
+import { button, check, field, h, input, select, textarea } from '../dom.js?v=1682bc4206';
+import { raw, tr } from '../i18n.js?v=1682bc4206';
+import { edgeClient, remember, remembered, save } from './inbox.js?v=1682bc4206';
 
 const STATUS = {
   booked: 'Booked', cancelled: 'Cancelled', confirmed: 'Confirmed', unpaid: 'Unpaid', paid: 'Paid', yes: 'Yes', no: 'No', maybe: 'Maybe', reserved: 'Reserved', purchased: 'Bought', pledged: 'Chipping in',
 };
 const word = (status) => (STATUS[status] ? tr(STATUS[status]) : status);
 
+/** Who a message to the guests can go to, for each kind of section. */
+const AUDIENCES = {
+  rsvp: [['some', 'Everyone who said yes'], ['all', 'Everyone who answered']],
+  tickets: [['some', 'Everyone with a free or paid ticket'], ['all', 'Everyone with an order']],
+  booking: [['some', 'Everyone with an upcoming booking']],
+};
 const WAIT_HEAD = ['Name', 'Email', 'For', 'How many', 'Told'];
 
 /** What each kind of section lists: where to read it, its columns, and what the owner can do with a row. */
@@ -51,8 +57,21 @@ const KINDS = {
     row: (c) => [c.item, c.quantity, word(c.kind), c.name, c.email, c.note],
     actions: (c, api) => [['Remove', () => api.remove(`/admin/claims/${c.id}`)]],
     sheet: 'registry',
+    thanks: true,
   },
 };
+
+/** One line for each guest who chose gifts, with what they chose, for writing thank-you notes (the same grouping as the spreadsheet). */
+export function thanksOf(claims, section) {
+  const names = new Map(giftKeys(section).map((key, i) => [key, section.items.filter((g) => g.name)[i]?.name ?? key]));
+  const people = new Map();
+  for (const c of claims) {
+    const who = people.get(c.email) ?? [c.name, c.email, []];
+    who[2].push(`${names.get(c.item) ?? c.item}${c.quantity > 1 ? ` ×${c.quantity}` : ''}${c.kind === 'purchased' ? '' : ` (${tr(c.kind === 'pledged' ? 'Chipping in' : 'Reserved')})`}`);
+    people.set(c.email, who);
+  }
+  return [...people.values()].sort((a, b) => a[0].localeCompare(b[0])).map(([name, mail, gifts]) => [name, mail, gifts.join('; ')]);
+}
 
 /** A page of its own, ready for the printer: big text, a box to tick, no screen styling. */
 export function printHtml(title, head, rows, { boxes = false } = {}) {
@@ -118,6 +137,43 @@ export function eventsPanel(app) {
       : h('p', { class: 'help' }, 'Nothing yet.');
     const waiting = item.kind === 'registry' ? [] : (await api.get(`/admin/waitlist?id=${item.id}&limit=200`)).items.filter((w) => w.kind === item.kind);
     const line = h('table', { class: 'inbox__table' }, h('thead', {}, h('tr', {}, WAIT_HEAD.map((c) => h('th', {}, c)), h('th', {}))), h('tbody', {}, waiting.map((w) => h('tr', {}, [w.name, w.email, w.item, w.quantity, w.notified ? tr('Told') : ''].map((c) => h('td', {}, raw(c))), h('td', {}, act('Remove', () => api.remove(`/admin/waitlist/${w.id}`)))))));
+    // A message to the people on this list, sent from the owner's own server, one email each.
+    const mail = { subject: '', message: '', audience: 'some', replyTo: '' };
+    const mailNote = h('p', { role: 'status', class: 'help' });
+    let armed = false;
+    const sendButton = button('Send the message', () => attempt(async (c) => {
+      if (!mail.subject.trim() || !mail.message.trim()) {
+        mailNote.textContent = tr('Write a subject and a message first.');
+        return;
+      }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.replyTo.trim())) {
+        mailNote.textContent = tr('Add the address where replies should go.');
+        return;
+      }
+      // The first press only asks; the second sends.
+      if (!armed) {
+        armed = true;
+        sendButton.textContent = tr('Press again to send it to everyone chosen');
+        return;
+      }
+      armed = false;
+      sendButton.textContent = tr('Send the message');
+      try {
+        const done = await c.post('/admin/notify', { id: item.id, kind: item.kind, audience: mail.audience, replyTo: mail.replyTo.trim(), subject: mail.subject.trim(), message: mail.message.trim() });
+        mailNote.textContent = tr('Sent to {0} of {1} people.', done.sent, done.total);
+      } catch (error) {
+        if (error.message === 'key') throw error;
+        mailNote.textContent = tr(error.message === 'rate' ? 'Too many messages today or this hour. Try again later.' : 'Your server cannot send email yet. Set it up in the Helper first.');
+      }
+    }));
+    const mailBox = item.kind === 'registry' ? null : h('div', { class: 'inbox__section' },
+      h('h4', {}, 'Message your guests'),
+      h('p', { class: 'help' }, 'For messages about this event only, such as a change of time or place, parking, or a reminder. Not for marketing or newsletters. Guests gave you their address for this event, and every email tells them why they are getting it.'),
+      field('Who gets it?', select(AUDIENCES[item.kind].map(([value, label]) => [value, tr(label)]), mail.audience, (v) => { mail.audience = v; }), 'Sent from your own server, one email each. Guests never see each other.'),
+      field('Replies go to', input('', (v) => { mail.replyTo = v; }, { type: 'email', autocomplete: 'email' }), 'Guests who answer the email reach this address. Your site name is added to the subject and the foot of every email.'),
+      field('Subject', input('', (v) => { mail.subject = v; })),
+      field('Message', textarea('', (v) => { mail.message = v; }, { rows: 4 })),
+      sendButton, mailNote);
     // The owner's own calendar: a private address a calendar app can subscribe to.
     const feed = item.kind === 'booking' ? `${app.site.edge.url.replace(/\/$/, '')}${(await api.get(`/admin/calendar?id=${item.id}`)).path}` : '';
     const rotate = feed ? button('Make a new address', () => attempt(async (c) => { await c.post(`/admin/calendar/rotate?id=${item.id}`, {}); again(); })) : null;
@@ -185,12 +241,23 @@ export function eventsPanel(app) {
         page.document.close();
         page.print();
       })) : null,
+      rows.length && kind.thanks ? h('p', {}, button('Download thank-you list', () => attempt(async (c) => save(app, 'thanks.csv', await c.get(`/admin/export/thanks?id=${item.id}`)))), ' ', button('Print the thank-you list', () => {
+        const page = window.open('', '_blank');
+        if (!page) {
+          problem.textContent = tr('Allow pop-ups to print.');
+          return;
+        }
+        page.document.write(printHtml(title, [tr('Name'), tr('Email'), tr('Gifts')], thanksOf(rows, item.section), { boxes: true }));
+        page.document.close();
+        page.print();
+      })) : null,
       waiting.length ? h('h4', {}, 'Waiting list') : null,
       waiting.length ? line : null,
       waiting.length ? h('p', {}, button('Download waiting list', () => attempt(async (c) => save(app, 'waitlist.csv', await c.get(`/admin/export/waitlist?id=${item.id}`))))) : null,
+      mailBox,
       feed ? field('Calendar address', feedBox, 'Add this address to Apple Calendar, Google Calendar or Outlook to see your bookings there. Anyone who has the address can read the bookings, so keep it private.') : null,
       rotate ? h('p', { class: 'help' }, rotate, ' ', tr('The old address stops working at once. Do this if it was shared by mistake.')) : null,
-      kind.door ? h('div', { class: 'inbox__section' }, field('Code at the door', code, 'Type or scan the code on the ticket.'), button('Check in', checkIn), scanner ? button('Scan with the camera', scan) : h('p', { class: 'help' }, 'This browser cannot read QR codes with the camera. Type or paste the short code printed under the QR code on the ticket instead.'), camera, door) : null,
+      kind.door ? h('div', { class: 'inbox__section inbox__door' }, field('Code at the door', code, 'Type or scan the code on the ticket.'), button('Check in', checkIn), scanner ? button('Scan with the camera', scan) : h('p', { class: 'help' }, 'This browser cannot read QR codes with the camera. Type or paste the short code printed under the QR code on the ticket instead.'), camera, door) : null,
     );
     if (backToDoor) {
       backToDoor = false;

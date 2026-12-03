@@ -3,13 +3,13 @@
 // Themes and brand. Colour inputs can never produce unreadable pages because
 // the palette generator adjusts whatever they pick.
 
-import { STYLES } from '../../../engine/catalog.js?v=aa967d0160';
-import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign, EYEBROWS, HEADLINE_SIZES } from '../../../engine/theme.js?v=aa967d0160';
-import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=aa967d0160';
-import { cheerControls } from './cheer.js?v=aa967d0160';
-import { button, check, field, h, input, select } from '../dom.js?v=aa967d0160';
-import { mediaControl } from '../forms.js?v=aa967d0160';
-import { thumbnail } from '../thumbnail.js?v=aa967d0160';
+import { STYLES } from '../../../engine/catalog.js?v=1682bc4206';
+import { CORNERS, FONT_PAIRS, THEMES, buildPalette, findTheme, paletteReport, resolveDesign, EYEBROWS, HEADLINE_SIZES } from '../../../engine/theme.js?v=1682bc4206';
+import { applyStyle, describe, mixControls, openGallery, styleCard, styleName, surprise } from './gallery.js?v=1682bc4206';
+import { cheerControls } from './cheer.js?v=1682bc4206';
+import { button, check, field, h, input, select } from '../dom.js?v=1682bc4206';
+import { mediaControl } from '../forms.js?v=1682bc4206';
+import { thumbnail } from '../thumbnail.js?v=1682bc4206';
 
 const setDesign = (app, key, value) => app.update((d) => {
   d.design[key] = value;

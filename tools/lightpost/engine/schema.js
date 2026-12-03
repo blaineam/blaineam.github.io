@@ -1,10 +1,10 @@
-import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=aa967d0160';
+import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=1682bc4206';
 // One description per section type. It drives defaults, clean-up of loaded
 // files, and the forms in the editor, so the three cannot drift apart.
 
-import { ICON_NAMES } from './icons.js?v=aa967d0160';
-import { playSections } from './play-schema.js?v=aa967d0160';
-import { recipeSections } from './recipe-schema.js?v=aa967d0160';
+import { ICON_NAMES } from './icons.js?v=1682bc4206';
+import { playSections } from './play-schema.js?v=1682bc4206';
+import { recipeSections } from './recipe-schema.js?v=1682bc4206';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const text = (key, label, extra) => f(key, 'text', label, extra);
@@ -383,6 +383,8 @@ export const SECTIONS = {
       toggle('rowHeads', 'First column names each row', false),
       toggle('striped', 'Shade every other row', false),
       toggle('filterable', 'Let visitors search the table', false, { help: 'Adds a box that hides the rows that do not match.' }),
+      toggle('pinFirst', 'Keep the first column in view when scrolling sideways', false, { help: 'Helps on phones when the table is wider than the screen.' }),
+      toggle('totals', 'Last row is a total', false, { help: 'It stays at the bottom when visitors sort or search.' }),
       toggle('sortable', 'Let visitors sort by a column', false, { help: 'The column names become buttons. Needs a header row.' }),
       text('align', 'Column alignment (optional)', { placeholder: 'left | right | center', help: 'One word per column, separated by |. Columns of numbers line up on the right by themselves.' }),
       select('phone', 'On a phone', [['scroll', 'Scroll sideways'], ['stack', 'Stack each row']]),

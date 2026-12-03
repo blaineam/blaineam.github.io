@@ -1,10 +1,10 @@
 // The feed people follow in a feed reader (RSS 2.0). Only built when the site has an
 // address to put in it, because every item needs a full link.
 
-import { plainMarkdown, trimTo } from './seo.js?v=aa967d0160';
-import { esc } from './safe.js?v=aa967d0160';
-import { postTags } from './model.js?v=aa967d0160';
-import { publicBody } from './paywall.js?v=aa967d0160';
+import { plainMarkdown, trimTo } from './seo.js?v=1682bc4206';
+import { esc } from './safe.js?v=1682bc4206';
+import { postTags } from './model.js?v=1682bc4206';
+import { publicBody } from './paywall.js?v=1682bc4206';
 
 const MOST = 50;
 

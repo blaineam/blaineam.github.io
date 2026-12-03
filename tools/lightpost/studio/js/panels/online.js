@@ -2,10 +2,10 @@
 // walks the owner through their own domain. Every call goes from this browser to
 // GitHub with the owner's own token, so Lightpost never sees or stores the site.
 
-import { button, field, h, input } from '../dom.js?v=aa967d0160';
-import { DNS_PROBLEMS as WORDS, DNS_STEPS, checkDomain, cleanHost, detectProvider, dnsRecords } from '../domain.js?v=aa967d0160';
-import { tr } from '../i18n.js?v=aa967d0160';
-import { helperCard } from './helper.js?v=aa967d0160';
+import { button, field, h, input } from '../dom.js?v=1682bc4206';
+import { DNS_PROBLEMS as WORDS, DNS_STEPS, checkDomain, cleanHost, detectProvider, dnsRecords } from '../domain.js?v=1682bc4206';
+import { tr } from '../i18n.js?v=1682bc4206';
+import { helperCard } from './helper.js?v=1682bc4206';
 
 const external = (href, text) => h('a', { href, target: '_blank', rel: 'noopener' }, text);
 

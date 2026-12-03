@@ -1,8 +1,8 @@
 // The owner's inbox and visitor counts, read from their own Lightpost server (edge/worker.js).
 // The admin key is typed here; it is kept only for this visit unless the owner asks to remember it.
 
-import { h, button, check, field, input, textarea } from '../dom.js?v=aa967d0160';
-import { raw, tr } from '../i18n.js?v=aa967d0160';
+import { h, button, check, field, input, textarea } from '../dom.js?v=1682bc4206';
+import { raw, tr } from '../i18n.js?v=1682bc4206';
 
 /** Calls to the server with the admin key. Answers JSON, or the text of a download. */
 export function edgeClient({ fetch, base, key }) {
@@ -12,7 +12,7 @@ export function edgeClient({ fetch, base, key }) {
       headers: { authorization: `Bearer ${key}`, ...(body && { 'content-type': 'application/json' }) },
       ...(body && { body: JSON.stringify(body) }),
     });
-    if (!response.ok) throw new Error(response.status === 401 ? 'key' : response.status === 409 ? 'conflict' : 'server');
+    if (!response.ok) throw new Error(response.status === 401 ? 'key' : response.status === 409 ? 'conflict' : response.status === 429 ? 'rate' : 'server');
     return response.headers.get('content-type')?.startsWith('text/csv') ? response.text() : response.json();
   };
   return { get: (path) => call('GET', path), post: (path, body = {}) => call('POST', path, body), put: (path, body = {}) => call('PUT', path, body), remove: (path) => call('DELETE', path) };

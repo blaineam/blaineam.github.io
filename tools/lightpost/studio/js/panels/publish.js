@@ -1,20 +1,20 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=aa967d0160';
-import { canPublish, checkSite } from '../../../engine/health.js?v=aa967d0160';
-import { button, check, field, h, input, select } from '../dom.js?v=aa967d0160';
-import { guessRepo, tokenUrl } from '../github.js?v=aa967d0160';
-import { helperCard } from './helper.js?v=aa967d0160';
-import { onlineBox } from './online.js?v=aa967d0160';
-import { updateNote } from '../update-note.js?v=aa967d0160';
+import { raw, tr } from '../i18n.js?v=1682bc4206';
+import { canPublish, checkSite } from '../../../engine/health.js?v=1682bc4206';
+import { button, check, field, h, input, select } from '../dom.js?v=1682bc4206';
+import { guessRepo, tokenUrl } from '../github.js?v=1682bc4206';
+import { helperCard } from './helper.js?v=1682bc4206';
+import { onlineBox } from './online.js?v=1682bc4206';
+import { updateNote } from '../update-note.js?v=1682bc4206';
 
 export const GUIDES = 'https://github.com/blaineam/lightpost/blob/main/docs';
 
 export const external = (href, text, attrs = {}) => h('a', { href, target: '_blank', rel: 'noopener', ...attrs }, text);
 const guide = (file, text) => external(`${GUIDES}/${file}`, text);
 
-function checkup(app, issues) {
+export function checkup(app, issues, close = null) {
   if (!issues.length) return h('p', { class: 'badge good' }, '✓ Everything looks ready');
   const order = { error: 0, warning: 1, tip: 2 };
   const words = { error: 'Must fix', warning: 'Worth fixing', tip: 'Tip' };
@@ -27,7 +27,10 @@ function checkup(app, issues) {
         { class: issue.level },
         h('strong', {}, `${words[issue.level]}: `),
         issue.message,
-        issue.pageId ? button('Show me', () => app.goTo(issue), { class: 'quiet' }) : null,
+        issue.pageId ? button('Show me', () => {
+          close?.();
+          app.goTo(issue);
+        }, { class: 'quiet' }) : null,
       )),
   );
 }
@@ -239,6 +242,7 @@ export function publishPanel(app) {
       { class: 'row' },
       button('Back up my whole site', () => app.downloadBackup()),
       button('Restore from a backup', () => app.restoreBackup()),
+      button('Check a backup file', () => app.checkBackup()),
     ),
     h('p', { class: 'help' }, 'A backup is one file with your pages, pictures, saved drafts and the list of published versions. Restoring checks the file first and changes nothing if it is not right.'),
   ];

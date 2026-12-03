@@ -13,6 +13,8 @@ Press **Publish my website**. Before anything is sent, a window called **What wi
 - pictures and files added, removed or changed
 - the menu, header, footer, design and site settings
 
+Under **Before you go live**, the same checks as the Publish tab list anything worth fixing (an empty page, leftover starter text, a missing description), each with its own **Show me**. They never stop you from publishing; only problems that must be fixed do.
+
 Press **Show me** beside a change to close the window and open that section in the editor. Press **Publish now** to go ahead, or **Not yet** to keep editing. If Lightpost cannot reach the online copy, it says so and you can still publish.
 
 ## Earlier versions and drafts
@@ -39,6 +41,10 @@ On the **Publish** tab, press **See earlier versions and drafts**. The list has:
 - Code in a backup is left out unless you knowingly keep it.
 
 If it passes, you are told what it holds (pages, pictures, drafts) and asked to confirm. The restored site replaces what is on screen and **Undo** brings your previous work back. Saved drafts are added next to your own; a draft that is different but has the same identity is kept as “… (restored)” and never overwrites yours.
+
+## Check a backup without restoring it
+
+**Check a backup file** opens a backup and shows what is inside: the site's name, when it was made, how many pages, picture files, drafts and listed versions it holds, and whether any picture files are missing. If a site is open, it also lists what is different from your site now. Nothing is changed, so it is a safe way to be sure a backup is good before you need it.
 
 ## Be reminded to back up
 

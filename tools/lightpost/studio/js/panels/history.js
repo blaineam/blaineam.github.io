@@ -2,10 +2,12 @@
 // goes online, and a timeline of earlier versions (published ones from GitHub,
 // and drafts kept on this device) that can be read and restored.
 
-import { describe, diffSites, outline, summarize } from '../../../engine/diff.js?v=aa967d0160';
-import { normalizeSite } from '../../../engine/model.js?v=aa967d0160';
-import { button, h } from '../dom.js?v=aa967d0160';
-import { raw, tr } from '../i18n.js?v=aa967d0160';
+import { describe, diffSites, outline, summarize } from '../../../engine/diff.js?v=1682bc4206';
+import { mediaPaths, normalizeSite } from '../../../engine/model.js?v=1682bc4206';
+import { button, h } from '../dom.js?v=1682bc4206';
+import { raw, tr } from '../i18n.js?v=1682bc4206';
+import { checkup } from './publish.js?v=1682bc4206';
+import { checkSite } from '../../../engine/health.js?v=1682bc4206';
 
 const say = (text) => raw(text);
 const when = (date) => new Date(date).toLocaleString();
@@ -20,7 +22,7 @@ function outlineList(site) {
       'li',
       {},
       h('strong', {}, raw(page.title)),
-      h('ul', {}, page.sections.map((s) => h('li', {}, raw(tr(s.word) + s.more), s.hidden ? h('small', {}, ' ', '(hidden)') : null))),
+      h('ul', {}, page.sections.map((s) => h('li', {}, raw(tr(s.word) + s.more), s.hidden ? h('small', {}, ' ', tr('(hidden)')) : null))),
     )),
   );
 }
@@ -58,7 +60,12 @@ export function reviewPublish(app) {
       try {
         const online = await app.project.peek();
         const result = diffSites(online, await app.project.seal(app.site));
-        body.replaceChildren(h('p', {}, h('strong', {}, raw(summarize(result, tr)))), changeList(app, result, close));
+        const worth = checkSite(app.site, { sizes: app.project.sizes() }).filter((issue) => issue.level !== 'tip');
+        body.replaceChildren(
+          h('p', {}, h('strong', {}, raw(summarize(result, tr)))),
+          changeList(app, result, close),
+          worth.length ? h('div', { class: 'golive' }, h('h3', {}, 'Before you go live'), checkup(app, worth, close)) : null,
+        );
       } catch (error) {
         body.replaceChildren(h('p', { class: 'help' }, 'We could not compare with the online version, so we cannot list what will change.'), h('p', { class: 'problem' }, raw(tr(error.message))));
       }
@@ -130,7 +137,7 @@ function revision(app, close, { title, detail, summary, load, restore, label, on
               h('ul', {}, from.pages.map((page) => h(
                 'li',
                 {},
-                h('span', {}, raw(page.title), app.site.pages.some((p) => p.id === page.id) ? null : h('small', {}, ' ', '(not on your site now)')),
+                h('span', {}, raw(page.title), app.site.pages.some((p) => p.id === page.id) ? null : h('small', {}, ' ', tr('(not on your site now)'))),
                 button('Restore this page', async () => {
                   if (!(await app.confirm('Put this page back the way it was in that version? The rest of your site is left alone, and Undo brings back what you had.', 'Restore page'))) return;
                   close();
@@ -268,4 +275,27 @@ export function openHistory(app) {
     return root;
   });
   return app.historyReady;
+}
+
+/** Show what a backup file holds and how it differs from the site on screen. Changes nothing. */
+export function checkBackup(app, plan) {
+  const { site } = plan;
+  const lost = mediaPaths(site).filter((path) => !plan.media.has(path));
+  const result = app.site ? diffSites(app.site, site) : null;
+  app.openDialog('This backup', (close) => h(
+    'div',
+    { class: 'backup-check' },
+    h('p', {}, raw(`“${site.meta.name}”`), plan.created ? ` · ${new Date(plan.created).toLocaleString()}` : null),
+    h('p', { class: lost.length ? 'warn' : 'help' }, lost.length
+      ? `This backup is missing ${lost.length} picture file(s). Restoring it would leave gaps.`
+      : 'The file is complete and safe to restore.'),
+    h('ul', { class: 'contents' },
+      h('li', {}, `${site.pages.length} page(s)`),
+      h('li', {}, `${plan.media.size} picture file(s)`),
+      h('li', {}, `${plan.drafts.length} draft(s)`),
+      h('li', {}, `${plan.revisions.length} published version(s) listed`)),
+    plan.complete ? null : h('p', { class: 'help' }, 'This file has no list of contents, so it may be an older kind of backup.'),
+    result ? [h('h4', {}, 'Compared with your site now'), result.empty ? h('p', { class: 'help' }, 'It matches your site now.') : changeList(app, result, close)] : null,
+    h('p', { class: 'row' }, button('Close', close)),
+  ));
 }

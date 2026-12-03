@@ -3,12 +3,12 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=aa967d0160';
-import { createUnlocker } from './lock.js?v=aa967d0160';
-import { qrLite } from './qr-lite.js?v=aa967d0160';
-import { initEvents } from './runtime-events.js?v=aa967d0160';
-import { evaluateFormula, initPlay } from './play-client.js?v=aa967d0160';
-import { initRecipes } from './recipe-client.js?v=aa967d0160';
+import { cheerMatches, initCheer } from './cheer.js?v=1682bc4206';
+import { createUnlocker } from './lock.js?v=1682bc4206';
+import { qrLite } from './qr-lite.js?v=1682bc4206';
+import { initEvents } from './runtime-events.js?v=1682bc4206';
+import { evaluateFormula, initPlay } from './play-client.js?v=1682bc4206';
+import { initRecipes } from './recipe-client.js?v=1682bc4206';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -324,8 +324,11 @@ export function enhance(window, scope) {
     const heads = [...table.querySelectorAll('thead th')];
     const original = [...body.rows];
     const plain = /^[-+−(]?[$€£¥]?\s?[-+−]?\d[\d,.\s']*%?\)?$/;
+    // 2026-03-05, 5 March 2026, Mar 5, 2026: dates sort by the day they name, not by spelling.
+    const dated = /^(\d{4}-\d{2}-\d{2}([T ][\d:]+)?|\d{1,2} [A-Za-z]{3,9}\.? \d{4}|[A-Za-z]{3,9}\.? \d{1,2},? \d{4})$/;
     const value = (row, at) => {
       const text = (row.cells[at]?.textContent ?? '').trim();
+      if (dated.test(text) && !Number.isNaN(Date.parse(text))) return Date.parse(text);
       return plain.test(text) ? Number(text.replace(/^\((.*)\)$/, '-$1').replace('−', '-').replace(/[^\d.-]/g, '')) : text;
     };
     heads.forEach((head, at) => {
@@ -1172,6 +1175,29 @@ export function initMembers(window, enhanceScope = enhance) {
     return true;
   };
 
+  /** A lesson (a locked post) can be marked done, and un-marked; the account page lists what is done. */
+  const lesson = async (edge, id, after) => {
+    const mine = await call(edge, 'GET', '/m/progress');
+    let done = mine.ok && mine.data.items.some((p) => p.id === id);
+    const row = element('p', undefined, 'progress');
+    const button = Object.assign(element('button', undefined, 'btn btn--ghost btn--small'), { type: 'button' });
+    const said = element('span');
+    said.setAttribute('role', 'status');
+    const paint = () => {
+      button.textContent = done ? say('Done. Mark as not done') : say('Mark as done');
+      button.setAttribute('aria-pressed', String(done));
+    };
+    paint();
+    button.addEventListener('click', async () => {
+      const got = await call(edge, 'POST', '/m/progress', { id, done: !done });
+      said.textContent = got.ok ? '' : failure();
+      if (got.ok) done = !done;
+      paint();
+    });
+    row.append(button, ' ', said);
+    after.after(row);
+  };
+
   // ---- locked pages and sections ----
   const open = async (box) => {
     const edge = box.dataset.lpEdge;
@@ -1224,6 +1250,7 @@ export function initMembers(window, enhanceScope = enhance) {
     section.replaceWith(fragment);
     enhanceScope(window, parent);
     if (box.dataset.lpPage === '1') parent.focus?.();
+    if (/^o-/.test(box.dataset.lpLock) && added.length) await lesson(edge, box.dataset.lpLock, added.at(-1));
     return added;
   };
 
@@ -1297,6 +1324,13 @@ export function initMembers(window, enhanceScope = enhance) {
       const current = form('data-lp-newpassword');
       if (current) for (const el of current.querySelectorAll('[data-lp-current],[name=current]')) el.hidden = !who.hasPassword;
       show(true);
+      const progress = list('data-lp-progress');
+      if (progress) {
+        const got = await call(edge, 'GET', '/m/progress');
+        const done = got.ok ? got.data.items : [];
+        progress.closest('section').hidden = !done.length;
+        progress.replaceChildren(...done.map((p) => element('li', `${p.title} · ${day(p.at)}`)));
+      }
       const orders = list('data-lp-orders');
       if (orders) {
         const got = await call(edge, 'GET', '/m/orders');

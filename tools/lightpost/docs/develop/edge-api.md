@@ -176,6 +176,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | `GET /admin/play/<playId>?limit=500` | `{ playId, total, items: [{ id, kind, answers, score, max, result, at }] }`, newest first, `limit` up to 1000 |
 | `GET /admin/export/play?playId=` | a CSV file (up to 10 000 newest answers, one column per answer name, lists joined with `; `), formula-safe |
 | `DELETE /admin/play/<playId>/<entryId>` | removes one answer (a poll's totals go down with it); `404` if unknown |
+| `DELETE /admin/play/<playId>/board` | empties a quiz's top scores board; every answer and score is kept |
 | `DELETE /admin/play/<playId>` | removes every answer and the poll's totals |
 | `DELETE /admin/forms/<id>` | `{ ok: true }` or `404` |
 | `GET /admin/subscribers?limit=200` | `{ items: [{ email, name, consent, at, source, status }] }` |
@@ -257,6 +258,8 @@ Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a
 | `GET /admin/calendar?id=` | `{ path: "/cal/<id>/<secret>.ics" }` for a booking section: add it to the Worker's address to get the owner's private calendar address |
 | `POST /admin/calendar/rotate?id=` | makes a new secret (the old address stops working at once) and returns the new `{ path }`. Only a counter is stored, never a secret. The Worker writes no logs, but Cloudflare's own request logs, if you turn them on, would show the address, as for any URL |
 | `GET /cal/<id>/<secret>.ics` | no key (a calendar app cannot send one; the secret is in the address): the section's upcoming, uncancelled bookings as a calendar file, names and contact details in the description. The secret is made from the Worker's `SALT`, so changing `SALT` changes every address |
+| `POST /admin/notify` | body `{ id, kind: "rsvp"|"tickets"|"booking", audience?: "all", replyTo, subject, message }` → `{ ok, sent, total }`. For messages about the event only, not marketing. The people come only from that section's own list (the addresses guests gave for it): nothing in the request can name a recipient. Every email has the site's name in the subject (`[site] …`), the owner's `replyTo` address as its reply address, and a plain line at the foot, in the guest's language, saying why they got it (they replied, hold a ticket, or booked) and that it is only about that event. Limits: 500 people a send, 10 sends an hour for the site (`429 rate_limited`) and 1000 people a day (`429 daily_limit`, raise or lower with `NOTIFY_DAILY_MAX`; a refused send uses none of the day). One email from the owner's own email service to each person on that list, one by one so nobody sees anyone else (500 at most): for `rsvp` those who said yes (`audience: "all"`: everyone who answered); for `tickets` those with a free or paid ticket (`all`: everyone with an order that is not cancelled); for `booking` those with an upcoming booking. The same address gets one email however many bookings it has. `409 mail_not_ready` when the server has no email service, `404` when the section has no setup. `sent` is lower than `total` when the email service refused some |
+| `GET /admin/export/thanks?id=` | a CSV for writing thank-you notes: `name, email, gifts`, one line for each guest with every gift they chose (with how many; a reservation or a chipped-in amount is marked). Gift names come from the setup |
 | `GET /admin/waitlist?id=` | `{ items: [{ id, cfg, kind, item, quantity, name, email, at, notified }] }`; `notified` is when the person was told, or 0 |
 | `DELETE /admin/waitlist/<n>` | `{ ok }` |
 | `GET /admin/claims?id=`, `DELETE /admin/claims/<n>` | who chose which gift (the owner only) |
@@ -302,6 +305,7 @@ All of these answer only to the website's origins. A **session** is returned as 
 | `POST /m/email` `{ email, next?, lang? }` | `202` always; a confirmation link goes to the **new** address (nothing changes until it is opened) |
 | `DELETE /m/me` `{ confirm: true }` | erases the member, sessions, orders, subscriptions and log entries. Any subscription still billing is first set to end at the period's close (Stripe with `STRIPE_KEY`); if one cannot be stopped from here the answer is `409 subscription_active` and nothing is deleted, so a deleted account is never left being charged. A gift code the member used stays used, with no id on it |
 | `GET /m/export` | everything held about the member, as a JSON file: account, access, orders, subscriptions (plan, status, dates) and the last 200 activity entries. No hashes, keys, provider ids or anything about others; `no-store` |
+| `GET /m/progress`, `POST /m/progress` `{ id, done }` | the lessons (locked posts) a member has marked done: `{ items: [{ id, title, at }] }`; marking needs a lesson the member may open right now, anything else is `404 not_found` so ids cannot be probed. Migration `0026_member_progress`; erased with the account and included in the data export |
 | `POST /m/redeem` `{ code }` | `{ ok, access }`. Opens the code's level, group or product for its days (added to the end of a membership still open; a permanent one stays permanent). Unknown, mistyped, used, withdrawn and expired codes all answer `404 invalid_code`; 20 tries an hour per visitor and 10 wrong tries an hour per member |
 | `GET /m/orders` | `{ items: [{ id, title, amount, currency, status: "paid" \| "refunded", at, downloads: [{ id, title }] }] }`; `amount` is in the currency's smallest unit |
 | `GET /m/subscriptions` | `{ items: [{ id, provider, plan, status: "active" \| "past_due" \| "cancelled", renews, cancelAtEnd, direct, manage }] }` |
@@ -323,7 +327,7 @@ published site or in a URL; the page carries only a stand-in. Files are served w
 
 ### Payment provider messages
 
-`POST /m/hook/stripe` (Stripe's own `Stripe-Signature`), `POST /m/hook/gumroad/<GUMROAD_SECRET>` (Gumroad's ping, a form post) and
+`POST /m/hook/<provider>` is `stripe`, `hook` or (with the secret in the address) `gumroad/<GUMROAD_SECRET>`. `POST /m/hook/stripe` (Stripe's own `Stripe-Signature`), `POST /m/hook/gumroad/<GUMROAD_SECRET>` (Gumroad's ping, a form post) and
 `POST /m/hook/hook` (`X-Lightpost-Signature: t=<seconds>,v1=<hex hmac-sha256 of "t.body" with HOOK_SECRET>`, within 5 minutes) need no
 `Origin`. A good message always answers `200 { ok, received }`, a bad signature `401`, an unset provider `404`. The plain event is
 `{ type: "paid" | "failed" | "update" | "end" | "refund", email?, ref?, sub?, plan?, title?, amount?, currency?, renews?, cancelAtEnd?, status? }`.
@@ -340,7 +344,8 @@ products the plan is set to give, until `renews` plus three days (35 days from n
 | `POST /admin/members` `{ email, name?, tier?, group?, product?, invite?, lang? }` | `201 { ok, id }` |
 | `POST /admin/members/<id>` `{ name?, email?, status?: "active" \| "pending" \| "blocked" }` | blocking ends every session; `409 exists` |
 | `DELETE /admin/members/<id>` | erase |
-| `POST /admin/members/<id>/grant` `{ kind, name, until? }`, `.../revoke` `{ kind, name }` | |
+| `POST /admin/members/<id>/grant` `{ kind, name, until? }` | |
+| `POST /admin/members/<id>/revoke` `{ kind, name }` | |
 | `POST /admin/members/<id>/invite`, `POST /admin/members/invite` `{ ids: [up to 25] }` | `{ ok, sent, mail }` |
 | `POST /admin/members/import` `{ csv }` | columns `email name tier group product until` (commas or semicolons, several names separated by `;` or `|`), up to 2 000 rows; `{ added, updated, skipped, errors: [{ row }] }`; nobody is emailed |
 | `GET /admin/export/members`, `GET /admin/export/access-log` | CSV files (cells that start with `=`, `+`, `-` or `@` are prefixed with `'`) |
@@ -412,6 +417,10 @@ A test walks the whole route table (`ROUTES`, exported from `edge/worker.js`) an
 - A visitor's call from another website, or with no `Origin`, is refused (`403`). The owner's `/admin/*` calls and `/live` need the admin key (`401`), and are refused from another website. (Payment-provider webhooks, marked `hook`, prove themselves by signature instead.)
 - Every body a visitor can send has a size limit (`MAX`). The body is read as it arrives and cut off with `413` as soon as it is too long, so a long or endless upload is never held in memory. Calls that need a signed-in member answer `401` first.
 - Visitors are rate limited per hash and per hour (`LIMITS`), after the body has been checked: a request that is plainly wrong costs no database work.
+
+## When Cloudflare says no
+
+The Helper puts Cloudflare's answers in plain words, in the owner's language: the token was not accepted or lacks a permission, Cloudflare asks for a short break (429), Cloudflare is having trouble (5xx), the account has reached a limit (plan limits on Workers or databases), the thing was not found (404), a call took longer than 60 seconds, or there is no connection. After the plain sentence the Helper adds what Cloudflare itself said, in its own words, in brackets, so a person (or someone helping them) can search for it. The client's errors carry `code` (`auth`, `permission`, `busy`, `down`, `limit`, `missing`, `timeout`, `offline`), `status` and `detail`.
 
 ## The daily round
 

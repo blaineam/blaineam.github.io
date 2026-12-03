@@ -21,6 +21,8 @@ In `content/site.json`, a section is an object with `"type": "datatable"` and th
   "rowHeads": true,
   "striped": false,
   "filterable": false,
+  "pinFirst": false,
+  "totals": false,
   "sortable": false,
   "phone": "scroll",
   "note": ""
@@ -39,6 +41,8 @@ In `content/site.json`, a section is an object with `"type": "datatable"` and th
 | `rowHeads` | true or false |  | First column names each row |
 | `striped` | true or false |  | Shade every other row |
 | `filterable` | true or false |  | Let visitors search the table. Adds a box that hides the rows that do not match. |
+| `pinFirst` | true or false |  | Keep the first column in view when scrolling sideways. Helps on phones when the table is wider than the screen. |
+| `totals` | true or false |  | Last row is a total. It stays at the bottom when visitors sort or search. |
 | `sortable` | true or false |  | Let visitors sort by a column. The column names become buttons. Needs a header row. |
 | `align` | text |  | Column alignment (optional). One word per column, separated by \|. Columns of numbers line up on the right by themselves. |
 | `phone` | choice | `scroll` `stack` | On a phone |

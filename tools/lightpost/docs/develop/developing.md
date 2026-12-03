@@ -39,7 +39,7 @@ The Windows program is signed by [SignPath](https://signpath.org) (free for open
 
 The Windows program is also packed as a Microsoft Store package (`helper-msix/`, artifact `Helper-msix` of each run). It is unsigned, since the Store signs what it publishes, and it takes its identity from the repository variables `LIGHTPOST_MSIX_NAME`, `LIGHTPOST_MSIX_PUBLISHER`, `LIGHTPOST_MSIX_PUBLISHER_DISPLAY` and `LIGHTPOST_MSIX_DISPLAY_NAME` (Partner Center, Product identity). Reserve the app name there first, set the variables, run the workflow on the release tag, and upload the artifact in a new submission.
 
-The release workflow can also send the Store package to Microsoft. Set the repository variable `STORE_SUBMIT` to `draft` (prepare the submission, then press Submit in Partner Center) or `commit` (send it to certification), and add the Partner Center API secrets `STORE_TENANT_ID`, `STORE_SELLER_ID`, `STORE_CLIENT_ID` and `STORE_CLIENT_SECRET` (the Microsoft Entra app you use with the `msstore` tool; `msstore info` shows the ids on a configured Mac). Leave the variable unset to do nothing. The very first submission of an app needs its Partner Center pages (Properties, Pricing, Age ratings) filled by hand once; later submissions copy them from the last published one. Run it by hand with `node helper-msix/store/ms-submit.mjs <package.msix> [--commit]`.
+The release workflow can also send the Store package to Microsoft. Set the repository variable `STORE_SUBMIT` to `draft` (prepare the submission, then press Submit in Partner Center) or `commit` (send it to certification), and add the Partner Center API secrets `STORE_TENANT_ID`, `STORE_SELLER_ID`, `STORE_CLIENT_ID` and `STORE_CLIENT_SECRET` (the Microsoft Entra app you use with the `msstore` tool; `msstore info` shows the ids on a configured Mac). Leave the variable unset to do nothing. If the job stops with “Really failed to auth”, Microsoft refused the sign-in and nothing was submitted: the client secret has most likely expired (Entra app secrets last at most 24 months) or was copied wrong. Make a new secret for the app, save it as `STORE_CLIENT_SECRET`, and re-run the job; the workflow already strips stray spaces and line breaks from the four values. The very first submission of an app needs its Partner Center pages (Properties, Pricing, Age ratings) filled by hand once; later submissions copy them from the last published one. Run it by hand with `node helper-msix/store/ms-submit.mjs <package.msix> [--commit]`.
 
 ## Working on the Helper app
 
@@ -119,6 +119,10 @@ language is incomplete.
   page, styles, scripts, fonts and pictures at phone and desktop width, and checks that every
   picture has a width and height and none is sent far bigger than it is shown. Raise a budget
   only on purpose, in the same change that explains why.
+- `tests/e2e/rtl.spec.js` opens a page with every section, and three starters, in Arabic and in
+  Hebrew: the page reads from the right (the site's name on the right, the menu to its left, no
+  text fixed to the left), no box is pushed past the left edge at phone, tablet or desktop width,
+  and the accessibility audit passes.
 - `tests/e2e/door.a11y.spec.js` audits the door check-in in the editor's guests and orders list.
 - The "dark" feature pages (`feature-<type>-dark`) are checked to really be dark before their
   contrast is audited, so the dark colours of every section type are covered by axe's

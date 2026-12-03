@@ -9,6 +9,7 @@ Two things happen on GitHub so you do not have to remember them: a weekly check 
 Every Monday, and whenever you choose **Actions, Check my website, Run workflow**, Lightpost visits your published website the way a visitor would and looks at:
 
 - every page, picture and file your site links to, for ones that do not open;
+- up to 60 links to other websites, flagged only when that website says the page is gone (“not found” or “gone”). A site that is busy, blocks robots or cannot be reached that day is left alone, so a link is never reported on a guess;
 - your sitemap, and whether every address in it works;
 - the security certificate (**HTTPS**) and, for your own domain, the date it must be renewed;
 - the hidden facts search engines read about your recipes, events, products, questions and posts: whether they are readable, and whether each has what it needs (a recipe needs ingredients and steps, an event needs a start date, a product needs a price, and so on). A post with no date is mentioned here, because search engines like a date;
@@ -21,7 +22,7 @@ It then opens **one** issue in your repository called "Your website check-up", w
 
 It does nothing until your site is published, and it does not run in copies that are not websites. To turn it off, add a repository variable named `HEALTHCHECK` with the value `off` (Settings, Secrets and variables, Actions, Variables). If it cannot find your address, add a variable named `SITE_URL`.
 
-The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. If your server reports the domain your member mail is sent from, the same check also looks up that domain's public mail records through a public DNS service: SPF and DMARC, and DKIM for Resend (other services name their record differently, so it says nothing about DKIM for them). Missing or doubled records are the usual reason member mail lands in spam. Those lines matter only if you use a members area or paid memberships, and say so.
+The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. If your server reports the domain your member mail is sent from, the same check also looks up that domain's public mail records through a public DNS service: SPF and DMARC, and DKIM for Resend and Brevo (Postmark gives every account its own record name, so for Postmark it explains where to confirm it instead). When a DKIM record is missing it walks you through adding it. When DMARC is missing it also shows the exact record to add (a TXT record named `_dmarc.` plus your domain, with the value `v=DMARC1; p=none`, which asks receivers to report but never to reject). Your mail service shows the SPF and DKIM records, because they differ by service. Missing or doubled records are the usual reason member mail lands in spam. Those lines matter only if you use a members area or paid memberships, and say so.
 
 ## A few questions to start
 
@@ -30,6 +31,8 @@ The first-run questions include one optional step, "Should visitors be able to d
 ## Updating Lightpost
 
 When a newer Lightpost exists, the editor shows a note in **Publish** and **Settings**. It only looks; it never gets in the way, and shows nothing if you are offline.
+
+When a newer version is ready, the notice also lists what changed in a few plain lines taken from the release description (as plain text, never as links or formatting). The full notes are one click away under **What is new**.
 
 To update: in the editor, open **Settings** and press **Open the update page** (or go to **Actions, Update Lightpost** on GitHub), then press **Run workflow**. **Open the check-up page** does the same for the weekly check.
 

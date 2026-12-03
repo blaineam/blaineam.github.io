@@ -1,6 +1,94 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## The Store step says why it could not sign in
+
+- The Helper release's Microsoft Store step now strips stray spaces and line breaks from the four Partner Center secrets before signing
+  in, and when Microsoft still refuses it says so in plain words (usually an expired or mis-copied client secret) and that nothing was
+  submitted. The release itself and every build were never affected. Documented in `docs/DEVELOPING.md`.
+
+## The weekly check-up finds dead links to other websites
+
+- The check-up now follows up to 60 links from your pages to other websites and lists the ones the other website says are gone
+  (not found, or gone for good). A site that is busy, blocks robots or cannot be reached is never reported, so it only says what it
+  knows. Pictures and files on your own site were already checked, including pictures over 1.5 MB. Documented.
+
+## The update notice says what changed, in plain words
+
+- When a newer Lightpost is ready, the notice in Publish and Settings now lists the first few lines of the release's description under
+  **What changed**, with the Markdown marks and links taken off, so it reads as plain sentences. It is shown as plain text only. If the
+  release has no description, the notice looks as it did before. Documented and translated into all nine languages.
+
+## Check my server: signing records for Brevo, and what to do next
+
+- **Check my server** now checks the DKIM signing records for **Brevo** too (`brevo1` and `brevo2`, both must be there), as well as Resend.
+  Postmark gives every account its own record name, so the Helper says it cannot check that one and tells you where to confirm it.
+  When a record is missing it now walks you through adding it: open the mail service, go to its domains page, copy each record into your
+  domain's DNS, and press the button again. Documented and translated into all nine languages.
+
+## A thank-you list for the gift registry
+
+- **Download thank-you list** and **Print the thank-you list** under the registry: one line for each guest with every gift they chose, how
+  many, and whether it was only reserved or was a chipped-in amount, with a tick box on the printed page. Edge: `GET /admin/export/thanks`.
+  Documented and translated into all nine languages.
+
+## The member account page, checked on a phone
+
+- A browser test now signs a member in at phone width (375 px) and checks the whole account page: no sideways scrolling, buttons big
+  enough to tap, and no axe accessibility problems, in Chrome and Safari.
+
+## Accessibility check on every interactive section
+
+- An automated check (axe, WCAG 2.0 and 2.1 A and AA) now runs on all nine interactive sections at the start, after a visitor has finished a poll, quiz, survey or picker, and after a few moves in flashcards, memory and the word game. It finds no problems today and will fail the build if one is introduced. Colour contrast and screen-reader wording still need a person with a real browser.
+
+## The server's docs and updates, checked by tests
+
+- A test now fails if the server answers a route that `docs/edge-api.md` does not describe, or if one route could hide another. The page
+  gained the two it was missing (revoking an access and the payment messages' one address list).
+- A test replays every database update from an empty database, in order, and then again on the finished one, the way each deploy does,
+  and checks that only "already exists" and "duplicate column" are ever let through and nothing changes.
+
+## Check a backup before you need it
+
+- **Check a backup file** (Publish tab) reads a backup and shows what it holds, whether any picture files are missing, and how it differs from your site now, without changing anything.
+- The small "(hidden)" and "(not on your site now)" tags in History are now translated.
+
+## Writing to guests: safer
+
+- Messages to guests are for the event only, and the editor says so. Each email has your site's name in the subject, replies go to an
+  address you give, and a plain line at the foot (in the guest's language) says why they are getting it: they replied, hold a ticket or booked.
+- Only the people on that section's own list can be written to; a request cannot name anyone else.
+- Limits: 500 people a send, 10 sends an hour and 1000 people a day for the site (`NOTIFY_DAILY_MAX` changes the day's number).
+  Documented in the edge API page and the booking guide; translated into all nine languages.
+
+## Write to your guests
+
+- **Message your guests:** under each RSVP, ticket and booking list, write one email and send it to the people who said yes, who hold a
+  ticket, or who have an upcoming booking (or to everyone on the list). It goes from your own server, one email each, so guests never see
+  each other; a second press confirms before it is sent, and you see how many it reached.
+- Edge: `POST /admin/notify`. Documented in the edge API page and the booking guide; translated into all nine languages.
+
+## Reset a quiz's top scores board
+
+- **Reset the top scores board** in Results and answers empties the board for a new round and keeps every answer and score. Edge: `DELETE /admin/play/<id>/board`. Wording in all nine languages.
+## Course progress
+
+- Each lesson (locked post) a member opens has a **Mark as done** button, with a state that screen readers hear (`aria-pressed`). Their account
+  page lists **Your progress**. Kept on your own server (migration `0026_member_progress`), checked against what the member may
+  open, erased with the account and included in **Download my data**. Translated into all nine languages, with tests.
+
+## Recipes: a week planner
+
+- The **Shopping list** section can show a **week planner**: each day takes one of the recipes on the visitor's list. Day names come from the site's language, choices are kept on the device and print with the list. The *Recipe blog* starter has it on.
+## Check my server shows the DMARC record to add
+
+- **Fix:** the Helper page's script had a line break written wrongly while reading the progress of "Set up forms and sign-ups", which made the whole page's script invalid. It is fixed, and a test now checks that the page's script is valid in every language.
+- When DMARC is missing for your member-mail domain, **Check my server** now shows the exact record to create. SPF and DKIM still point you to your mail service, which knows the right values. Translated into all eight languages.
+
+## Right-to-left pages are checked in a browser
+
+A page with every section, and three starters, are now opened in Arabic and in Hebrew by an automatic test: the page reads from the right (the site's name on the right, the menu to its left, no text fixed to the left), nothing is pushed past the edge at phone, tablet or desktop width, and the accessibility audit passes. It found nothing to fix.
+
 ## What the extras need, and a mail-records check
 
 - The last screen of the first-run questions now says what each extra you ticked needs (your small server, and a mail service for members) before you build.
@@ -276,6 +364,10 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   name. The Helper asks you in a window of the system's own before it sends your admin key to a
   server, and only to that one; the Helper's window itself still may only reach Cloudflare, GitHub
   and public DNS (the broad `workers.dev` allowance is gone again).
+- **Cloudflare's errors in plain words.** Where the Helper used to show "Cloudflare said: …", it now says
+  what is wrong in the owner's language (a short break is asked for, Cloudflare is having trouble, the
+  account has reached a limit, nothing was found, it took too long) and keeps Cloudflare's own words in
+  brackets after it. Every call to Cloudflare now has a one-minute time limit.
 - **An update asks first and refuses to guess.** Before changing anything it shows what it will keep,
   change, add and clear, and waits for you to go ahead. If it cannot read the server's current settings
   exactly as expected, it stops with a clear message before touching anything, never deploying with
@@ -329,6 +421,8 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   site. A deleted page is added again; Undo undoes it.
 - **Pictures come back with a restored page.** Pictures only found in the earlier published version are
   fetched for you; any that cannot be found are listed so you can add them again.
+- **Before you go live.** The publish review also lists what is worth fixing (empty pages, starter text,
+  a missing description), with **Show me** buttons, so you see it at the moment you publish.
 - **Layout.** The review and History dialogs now have their own styles: change cards with a colour edge,
   tidy version rows, and buttons that fill the width on a phone.
 - **Compare any two.** Tick two versions or drafts in History and see what changed between them.
@@ -388,6 +482,12 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
 - **Printing events and registries:** the live booking and ticket boxes and the answer form stay
   off paper (they cannot be used there); event and gift lists print as plain rows that do not split
   across pages.
+- **Pinned first column:** a new switch keeps a wide table's first column in view while visitors
+  scroll sideways on a phone. It is off for the stacked layout and never applies on paper.
+- Sortable tables now sort dates by the day they name (2026-03-05, 5 March 2026 and Mar 5, 2026
+  all sort together), as well as numbers and prices.
+- **Table totals:** switch on "Last row is a total" and the last row becomes a bold footer that
+  stays at the bottom when visitors sort or search, and prints as part of the table.
 - **Searchable tables:** switch on "Let visitors search the table" and a search box hides the
   rows that do not match, with a "No rows match" note and a spoken count. Printing is unaffected.
 - **Sortable columns:** switch on "Let visitors sort by a column" and the column names become

@@ -36,7 +36,7 @@ Under **Results by score** add tiers ("From 80 percent: Well done"). The highest
 
 **Time limit.** Choose a limit from 30 seconds to 10 minutes. The clock starts when the visitor answers the first question, is shown in words (never colour alone), is announced at 30 and 10 seconds left, and ends the quiz with whatever has been answered. Anyone who ticks **I need more time** turns the clock off for good, so the limit never shuts out someone who needs longer.
 
-**Top scores board.** Tick **Show a top scores board** (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in **Results and answers**. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.
+**Top scores board.** Tick **Show a top scores board** (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in **Results and answers**, or press **Reset the top scores board** to start a new round: the names go, every answer and score stays. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.
 
 The right answers are part of the page, so someone who views the page source can find them. A quiz is for fun and learning, not for exams.
 
@@ -78,6 +78,7 @@ Use **Try it** at the top of the editor to use the section like a visitor. Answe
 ## For everyone
 
 - Keyboard: everything works with Tab, arrow keys, Space and Enter. Questions are real groups of buttons and fields with their question as the label, progress and results are announced to screen readers, and wrong or missing answers are said in words, not only shown in colour.
+- The test suite runs an automated accessibility check (axe) on every one of these sections in the states a visitor reaches. Colour contrast and a real screen reader are still worth a look on your own site.
 - Visitors who prefer less motion get no animation.
 - Printing a page prints the questions, cards, checklist and results as plain paper, without buttons.
 - Nothing here sets a cookie. A poll remembers its vote in the browser's own storage, and everything else only keeps what the visitor ticked or their best score, on their device.
