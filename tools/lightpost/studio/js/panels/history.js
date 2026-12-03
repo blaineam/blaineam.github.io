@@ -2,10 +2,10 @@
 // goes online, and a timeline of earlier versions (published ones from GitHub,
 // and drafts kept on this device) that can be read and restored.
 
-import { describe, diffSites, outline, summarize } from '../../../engine/diff.js?v=48ae003f0c';
-import { normalizeSite } from '../../../engine/model.js?v=48ae003f0c';
-import { button, h } from '../dom.js?v=48ae003f0c';
-import { raw, tr } from '../i18n.js?v=48ae003f0c';
+import { describe, diffSites, outline, summarize } from '../../../engine/diff.js?v=aa967d0160';
+import { normalizeSite } from '../../../engine/model.js?v=aa967d0160';
+import { button, h } from '../dom.js?v=aa967d0160';
+import { raw, tr } from '../i18n.js?v=aa967d0160';
 
 const say = (text) => raw(text);
 const when = (date) => new Date(date).toLocaleString();
@@ -69,7 +69,7 @@ export function reviewPublish(app) {
 }
 
 /** One line in the timeline. */
-function revision(app, close, { title, detail, summary, load, restore, label, onPick }) {
+function revision(app, close, { title, detail, summary, load, restore, label, onPick, ref }) {
   const preview = h('div', { class: 'preview', hidden: true });
   const compare = h('div', { class: 'compare', hidden: true });
   const pagesBox = h('div', { class: 'pages', hidden: true });
@@ -134,7 +134,7 @@ function revision(app, close, { title, detail, summary, load, restore, label, on
                 button('Restore this page', async () => {
                   if (!(await app.confirm('Put this page back the way it was in that version? The rest of your site is left alone, and Undo brings back what you had.', 'Restore page'))) return;
                   close();
-                  await app.restorePage(from, page.id);
+                  await app.restorePage(from, page.id, ref);
                 }, { 'aria-label': `Restore the page ${page.title}` }),
               ))),
             );
@@ -247,6 +247,7 @@ export function openHistory(app) {
           title: when(v.date), detail: v.message, label: when(v.date),
           load: () => siteAt(v.sha),
           restore: () => app.restoreVersion(v.sha),
+          ref: v.sha,
           onPick: pick({ label: when(v.date), load: () => siteAt(v.sha) }),
         });
         published.append(entry);

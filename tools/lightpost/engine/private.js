@@ -1,9 +1,9 @@
 // Password-protected pages. The editor seals a page before it is ever saved or
 // published: its content exists on disk and on the web only as ciphertext.
 
-import { unlocker } from './lock.js?v=48ae003f0c';
-import { cleanMedia, normalizeSite, usedMediaIds } from './model.js?v=48ae003f0c';
-import { renderMain } from './render.js?v=48ae003f0c';
+import { unlocker } from './lock.js?v=aa967d0160';
+import { cleanMedia, normalizeSite, usedMediaIds } from './model.js?v=aa967d0160';
+import { renderMain } from './render.js?v=aa967d0160';
 
 export const MIN_PASSWORD = 10;
 

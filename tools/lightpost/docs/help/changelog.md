@@ -1,9 +1,41 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## What the extras need, and a mail-records check
+
+- The last screen of the first-run questions now says what each extra you ticked needs (your small server, and a mail service for members) before you build.
+- **Check my server** in the Helper also looks up the public mail records for the domain your member mail is sent from, through the Helper's existing public DNS access: SPF and DMARC, and DKIM for Resend. It says which are missing, and that a doubled SPF record can get mail rejected. `/admin/check` reports only the domain (`mailDomain`), never the address. Translated into all eight languages.
+
+## Starter links, page weight and the door check-in
+
+- **The Launch starter's "Choose" buttons went nowhere.** They pointed to a `#contact` section that the starter does not have. The sign-up form now has that anchor, so the buttons take a visitor to it.
+- **At the door, after checking a ticket in, the code field was replaced and lost focus**, so the next ticket meant tapping the field again. Focus now returns to the field.
+- New automatic checks: every link, picture, script, style and `#section` link on every page of every starter must lead somewhere; each starter must stay within a weight budget (page, styles, scripts, fonts and pictures, on a phone and a big screen) and every picture needs a width and height; and the dark version of every section type is audited for text and control contrast.
+
+## Answers by day
+
+- **Results and answers** in the editor now shows how many answers came in on each of the latest 14 days, in words and bars, once there are answers from more than one day. Wording in all nine languages.
+## Check-up reads your structured data
+
+- The weekly check-up now looks at each page's structured data (the hidden facts for recipes, events, products, questions and posts) and says in plain words when it is damaged or missing something search engines need, such as a recipe with no steps or an event with no start date.
+## Members can download their own data
+
+- The account page has **Download my data**: a file with their details, access, orders, subscriptions and recent activity,
+  with nothing secret and nothing about anyone else (`GET /m/export`). Translated into all nine languages, with tests.
+
+## Phone layout of booking, RSVP, tickets and gifts, made sturdier
+
+- Every field and menu in these sections is now as wide as its box and no wider (a long menu choice no longer pushes a form sideways in
+  Safari), long words wrap, and the buttons on the booking and ticket pages have no stray margins. The browser test now runs at 375 and
+  360 px, and again with very wide letters, in Chromium and WebKit.
+
+## Recipes: oven temperatures follow the unit switch
+
+- "350°F" in a step becomes "180°C" when a visitor chooses metric, and back for US, rounded to the nearest 5. A temperature written both ways ("220°C (425°F)") is left as written.
+
 ## Keyboard and screen-reader fixes after a visitor acts
 
-Pages are now audited after a visitor presses something (an open menu, a quiz result, poll results, an empty form, a booking or RSVP confirmation, tickets and their QR code, a gift registry with a group gift, signing in and the account page, subscriber posts behind a paywall, a timed quiz running out of time, cook mode, a shopping list, a table with no matches, the sign-in code step), with axe and the keyboard. It found five real problems, now fixed:
+Pages are now audited after a visitor presses something (an open menu, a quiz result, poll results, an empty form, a booking or RSVP confirmation, tickets and their QR code, a gift registry with a group gift, signing in and the account page, subscriber posts behind a paywall (and the whole post for a member with the right plan, or the reason for one without it), a timed quiz running out of time, cook mode, a shopping list, a table with no matches, the sign-in code step), with axe and the keyboard. It found five real problems, now fixed:
 
 - **Opening a gift's "Reserve" or "Chip in" form left keyboard focus nowhere**, because the button was replaced by the form. Focus now starts in the form, and goes to the gift's new status once it is saved or given back.
 - **Signing in with an emailed code left focus nowhere**, because the sign-in form was hidden. Focus now goes to "Signed in as …".
@@ -244,6 +276,21 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   name. The Helper asks you in a window of the system's own before it sends your admin key to a
   server, and only to that one; the Helper's window itself still may only reach Cloudflare, GitHub
   and public DNS (the broad `workers.dev` allowance is gone again).
+- **An update asks first and refuses to guess.** Before changing anything it shows what it will keep,
+  change, add and clear, and waits for you to go ahead. If it cannot read the server's current settings
+  exactly as expected, it stops with a clear message before touching anything, never deploying with
+  empty settings.
+- **Booking reminders now actually run.** The daily round was only switched on when a retention time was
+  chosen; it is now always on and does only what is set up. It also removes expired member sign-ins.
+- **Retention covers the newer features:** quiz and survey answers and the members' activity log are
+  tidied by the same "keep for N days" choice. Poll votes, bookings, orders and accounts are never
+  deleted this way.
+- **Updating a running server no longer loses its settings.** Before, running the setup again dropped
+  every plain setting the form left empty (webhook, how long to keep things, sign-up and mail services,
+  members links) and **Make a new admin key** also replaced the salt and dropped the other secrets,
+  which would have broken calendar links, sign-ins, polls' one vote each and gift codes. Now an update
+  keeps what is there unless you tick **Forget the settings I leave empty**, and a new key replaces only
+  the key.
 - The Helper uploads the Worker with Cloudflare's own request logging switched off.
 - **Everything about one person:** in the editor's inbox you can type an email address and see, or erase
   after confirming, everything the server holds under it across forms, sign-ups, help requests,
@@ -280,6 +327,8 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   lists what restoring it would change, so you know before you load it.
 - **Restore one page.** Bring back a single page from any version or draft without replacing the whole
   site. A deleted page is added again; Undo undoes it.
+- **Pictures come back with a restored page.** Pictures only found in the earlier published version are
+  fetched for you; any that cannot be found are listed so you can add them again.
 - **Layout.** The review and History dialogs now have their own styles: change cards with a colour edge,
   tidy version rows, and buttons that fill the width on a phone.
 - **Compare any two.** Tick two versions or drafts in History and see what changed between them.
@@ -334,6 +383,8 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   It is found by the site search, can be translated, and the check-up flags an empty or ragged table.
 - **Import a CSV file** and **Export table (CSV)** buttons in the editor, so a table can round-trip
   through any spreadsheet app.
+- A browser test now prints the page holding every section type and fails if anything runs off
+  the paper, floats, or is invisible, so a new section cannot ship with a broken print.
 - **Printing events and registries:** the live booking and ticket boxes and the answer form stay
   off paper (they cannot be used there); event and gift lists print as plain rows that do not split
   across pages.

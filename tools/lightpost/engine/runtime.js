@@ -3,12 +3,12 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=48ae003f0c';
-import { createUnlocker } from './lock.js?v=48ae003f0c';
-import { qrLite } from './qr-lite.js?v=48ae003f0c';
-import { initEvents } from './runtime-events.js?v=48ae003f0c';
-import { evaluateFormula, initPlay } from './play-client.js?v=48ae003f0c';
-import { initRecipes } from './recipe-client.js?v=48ae003f0c';
+import { cheerMatches, initCheer } from './cheer.js?v=aa967d0160';
+import { createUnlocker } from './lock.js?v=aa967d0160';
+import { qrLite } from './qr-lite.js?v=aa967d0160';
+import { initEvents } from './runtime-events.js?v=aa967d0160';
+import { evaluateFormula, initPlay } from './play-client.js?v=aa967d0160';
+import { initRecipes } from './recipe-client.js?v=aa967d0160';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -1413,6 +1413,14 @@ export function initMembers(window, enhanceScope = enhance) {
       feedLink.hidden = true;
       feedLink.value = '';
       note(feedLink.parentElement, got.ok ? say('Your private feed is switched off.') : failure(), !got.ok);
+    });
+    form('data-lp-export')?.addEventListener('click', async (event) => {
+      const got = await call(edge, 'GET', '/m/export');
+      if (!got.ok) return note(event.target.closest('section'), failure(), true);
+      const url = window.URL.createObjectURL(new window.Blob([JSON.stringify(got.data, null, 2)], { type: 'application/json' }));
+      Object.assign(document.createElement('a'), { href: url, download: 'my-data.json' }).click();
+      window.setTimeout(() => window.URL.revokeObjectURL(url), 1000);
+      note(event.target.closest('section'), say('Your data was downloaded.'));
     });
     form('data-lp-logout').addEventListener('click', () => leave('/m/logout'));
     form('data-lp-logout-all').addEventListener('click', () => leave('/m/logout-all'));

@@ -2,7 +2,7 @@
 // arrive as soon as you are online; the saved copy answers when you are not.
 
 // Filled in when the editor is exported to a host that keeps scripts for long.
-const VERSION = '48ae003f0c';
+const VERSION = 'aa967d0160';
 const CACHE = `lightpost-editor-v1${VERSION && `-${VERSION}`}`;
 const current = (name) => (VERSION && /\.(m?js|css)$/.test(name) ? `${name}?v=${VERSION}` : name);
 

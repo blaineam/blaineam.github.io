@@ -2,10 +2,10 @@
 // each person's answers one at a time, and spreadsheets. Read from the owner's own Lightpost
 // server (edge/worker.js) with the admin key, which is only kept when the owner asks.
 
-import { answerWords, playKey, questionLabels, responsesCsv, summarize } from '../../../engine/play.js?v=48ae003f0c';
-import { button, check, field, h, input } from '../dom.js?v=48ae003f0c';
-import { raw, tr } from '../i18n.js?v=48ae003f0c';
-import { edgeClient } from './inbox.js?v=48ae003f0c';
+import { answerWords, playKey, questionLabels, responsesCsv, summarize } from '../../../engine/play.js?v=aa967d0160';
+import { button, check, field, h, input } from '../dom.js?v=aa967d0160';
+import { raw, tr } from '../i18n.js?v=aa967d0160';
+import { edgeClient } from './inbox.js?v=aa967d0160';
 
 const KEY = 'lightpost-edge-key';
 const remembered = (window) => {
@@ -114,6 +114,7 @@ export function resultsPanel(app, section) {
       h('p', {}, raw(tr('{0} responses', data.total))),
       data.total > items.length ? h('p', { class: 'help' }, raw(tr('The charts and the spreadsheet use the latest {0}.', items.length))) : null,
       found.averageScore === null ? null : h('p', {}, raw(tr('Average score: {0}', percent(found.averageScore)))),
+      found.days.length > 1 ? h('section', { class: 'results__block' }, h('h5', {}, 'Answers by day'), bars(found.days, items.length)) : null,
       found.outcomes.length ? h('section', { class: 'results__block' }, h('h5', {}, 'Results people got'), bars(found.outcomes, items.length)) : null,
       ...found.blocks.map((block) => h(
         'section',

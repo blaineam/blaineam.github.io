@@ -2,17 +2,17 @@
 // rules. Layout rules only ever reference tokens, never literal colours (the
 // photo scrim and lightbox, which sit on photographs, are the exceptions).
 
-import { CHEER_CSS } from './cheer.js?v=48ae003f0c';
-import { contrast } from './color.js?v=48ae003f0c';
-import { backgroundCss } from './backdrops.js?v=48ae003f0c';
-import { FONTS, fontFiles, fontStack } from './fonts.js?v=48ae003f0c';
-import { layoutCss } from './layouts.js?v=48ae003f0c';
-import { PLAY_CSS } from './play-css.js?v=48ae003f0c';
-import { PLAY_TYPES } from './play-schema.js?v=48ae003f0c';
-import { RECIPE_CSS } from './recipe-css.js?v=48ae003f0c';
-import { RECIPE_TYPES } from './recipe-schema.js?v=48ae003f0c';
-import { BASE, DIRECTION, MOTION, PRINT, RESUME_PRINT } from './styles.js?v=48ae003f0c';
-import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, customTone, resolveDesign } from './theme.js?v=48ae003f0c';
+import { CHEER_CSS } from './cheer.js?v=aa967d0160';
+import { contrast } from './color.js?v=aa967d0160';
+import { backgroundCss } from './backdrops.js?v=aa967d0160';
+import { FONTS, fontFiles, fontStack } from './fonts.js?v=aa967d0160';
+import { layoutCss } from './layouts.js?v=aa967d0160';
+import { PLAY_CSS } from './play-css.js?v=aa967d0160';
+import { PLAY_TYPES } from './play-schema.js?v=aa967d0160';
+import { RECIPE_CSS } from './recipe-css.js?v=aa967d0160';
+import { RECIPE_TYPES } from './recipe-schema.js?v=aa967d0160';
+import { BASE, DIRECTION, MOTION, PRINT, RESUME_PRINT } from './styles.js?v=aa967d0160';
+import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, customTone, resolveDesign } from './theme.js?v=aa967d0160';
 
 // Chosen sizes and colour win over whatever the style does.
 const size = (name, hero, title, closing) => [

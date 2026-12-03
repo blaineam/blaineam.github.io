@@ -1,8 +1,8 @@
 // Starting points. Each is a complete, good-looking site that only needs the
 // owner's own words and photos.
 
-import { createPage, createSection, normalizeSite } from './model.js?v=48ae003f0c';
-import { addSamplePhotos } from './samples.js?v=48ae003f0c';
+import { createPage, createSection, normalizeSite } from './model.js?v=aa967d0160';
+import { addSamplePhotos } from './samples.js?v=aa967d0160';
 
 const s = (type, data = {}, extra = {}) => ({ ...createSection(type, data), ...extra });
 
@@ -150,7 +150,7 @@ export const STARTERS = {
       s('quotes', { heading: 'Early *fans*' }),
       s('plans', {}, { anchor: 'pricing', tone: 'soft' }),
       s('faq', { heading: 'Before you *buy*' }),
-      s('signup', { heading: 'Not ready? *Stay in the loop*' }),
+      s('signup', { heading: 'Not ready? *Stay in the loop*' }, { anchor: 'contact' }),
     ]]], { header: { ctaLabel: 'Get it', ctaHref: '#pricing' }, actionBar: { text: 'Launch pricing is open', label: 'See pricing', href: '#pricing' } }),
   },
   resume: {

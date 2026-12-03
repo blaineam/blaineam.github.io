@@ -1,8 +1,8 @@
 // The owner's inbox and visitor counts, read from their own Lightpost server (edge/worker.js).
 // The admin key is typed here; it is kept only for this visit unless the owner asks to remember it.
 
-import { h, button, check, field, input, textarea } from '../dom.js?v=48ae003f0c';
-import { raw, tr } from '../i18n.js?v=48ae003f0c';
+import { h, button, check, field, input, textarea } from '../dom.js?v=aa967d0160';
+import { raw, tr } from '../i18n.js?v=aa967d0160';
 
 /** Calls to the server with the admin key. Answers JSON, or the text of a download. */
 export function edgeClient({ fetch, base, key }) {

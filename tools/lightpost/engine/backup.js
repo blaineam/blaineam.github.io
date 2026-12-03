@@ -5,8 +5,8 @@
 // Reading is strict and happens in full before anything is replaced: a file
 // with the wrong format, a damaged document or a secret key in it is refused.
 
-import { findSecrets } from './secrets.js?v=48ae003f0c';
-import { MEDIA_PATH, normalizeSite } from './model.js?v=48ae003f0c';
+import { findSecrets } from './secrets.js?v=aa967d0160';
+import { MEDIA_PATH, normalizeSite } from './model.js?v=aa967d0160';
 
 export const BACKUP_FORMAT = 'lightpost-backup';
 export const BACKUP_VERSION = 1;

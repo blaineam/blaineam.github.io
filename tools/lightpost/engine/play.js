@@ -3,11 +3,11 @@
 // shows. The behaviour in the visitor's browser is engine/play-client.js. Every piece renders as
 // real, readable HTML first (and prints that way); the script only makes it work.
 
-import { inline } from './markdown.js?v=48ae003f0c';
-import { evaluateFormula } from './play-client.js?v=48ae003f0c';
-import { PLAY_TYPES, RECORDING_TYPES } from './play-schema.js?v=48ae003f0c';
-import { rowsToCsv } from './csv.js?v=48ae003f0c';
-import { esc, plainText } from './safe.js?v=48ae003f0c';
+import { inline } from './markdown.js?v=aa967d0160';
+import { evaluateFormula } from './play-client.js?v=aa967d0160';
+import { PLAY_TYPES, RECORDING_TYPES } from './play-schema.js?v=aa967d0160';
+import { rowsToCsv } from './csv.js?v=aa967d0160';
+import { esc, plainText } from './safe.js?v=aa967d0160';
 
 export { PLAY_TYPES, RECORDING_TYPES };
 
@@ -371,7 +371,16 @@ export function summarize(s, items) {
   const average = scores.length ? scores.reduce((sum, i) => sum + i.score / i.max, 0) / scores.length : null;
   const outcomes = new Map();
   for (const item of items) if (item.result) outcomes.set(item.result, (outcomes.get(item.result) ?? 0) + 1);
-  return { total: items.length, averageScore: average, outcomes: [...outcomes].sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count, share: items.length ? count / items.length : 0 })), blocks };
+  // How many answers came in on each of the latest 14 days that had any.
+  const perDay = new Map();
+  for (const item of items) {
+    const day = new Date(item.at).toISOString().slice(0, 10);
+    perDay.set(day, (perDay.get(day) ?? 0) + 1);
+  }
+  const latest = [...perDay].sort((a, b) => (a[0] < b[0] ? -1 : 1)).slice(-14);
+  const busiest = Math.max(1, ...latest.map(([, n]) => n));
+  const days = latest.map(([label, count]) => ({ label, count, share: count / busiest }));
+  return { total: items.length, days, averageScore: average, outcomes: [...outcomes].sort((a, b) => b[1] - a[1]).map(([label, count]) => ({ label, count, share: items.length ? count / items.length : 0 })), blocks };
 }
 
 /** A spreadsheet of the stored responses, one column per question, in words. */

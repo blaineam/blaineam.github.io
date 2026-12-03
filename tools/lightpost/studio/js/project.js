@@ -1,15 +1,15 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite, publicUrl } from '../../engine/build.js?v=48ae003f0c';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=48ae003f0c';
-import { unlocker } from '../../engine/lock.js?v=48ae003f0c';
-import { sealSite } from '../../engine/private.js?v=48ae003f0c';
-import { mergeVault, openMembers, pruneVault, sealMembers } from '../../engine/members.js?v=48ae003f0c';
-import { backupFiles, readBackup } from '../../engine/backup.js?v=48ae003f0c';
-import { createZip, readZip } from '../../engine/zip.js?v=48ae003f0c';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=48ae003f0c';
-import { EDIT_PAGE } from '../../engine/editpage.js?v=48ae003f0c';
+import { buildSite, publicUrl } from '../../engine/build.js?v=aa967d0160';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=aa967d0160';
+import { unlocker } from '../../engine/lock.js?v=aa967d0160';
+import { sealSite } from '../../engine/private.js?v=aa967d0160';
+import { mergeVault, openMembers, pruneVault, sealMembers } from '../../engine/members.js?v=aa967d0160';
+import { backupFiles, readBackup } from '../../engine/backup.js?v=aa967d0160';
+import { createZip, readZip } from '../../engine/zip.js?v=aa967d0160';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=aa967d0160';
+import { EDIT_PAGE } from '../../engine/editpage.js?v=aa967d0160';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf', zip: 'application/zip', epub: 'application/epub+zip', txt: 'text/plain', csv: 'text/csv' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';
@@ -293,6 +293,27 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
       }
       const drafts = await project.drafts();
       return { zip: createZip(backupFiles({ site: clean, media, drafts, revisions })), missing, drafts: drafts.length };
+    },
+
+    /**
+     * Make sure these pictures are on this device, fetching any that are only in an
+     * earlier published version. Returns the paths that could not be found.
+     */
+    async bringPictures(paths, ref) {
+      const lost = [];
+      let loaded = null;
+      for (const path of paths) {
+        if (await read(path)) continue;
+        try {
+          loaded ??= await github.load(ref);
+          const bytes = await loaded.media(path);
+          if (bytes) await put(path, bytes);
+          else lost.push(path);
+        } catch {
+          lost.push(path);
+        }
+      }
+      return lost;
     },
 
     /** Check a backup file completely. Changes nothing. */

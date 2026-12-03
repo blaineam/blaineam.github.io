@@ -1,11 +1,11 @@
 // More than one language: add a language, then write each text in it.
 
-import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=48ae003f0c';
-import { SITE_LANGUAGES, isRtl, languageName, machineCode } from '../../../engine/languages.js?v=48ae003f0c';
-import { slugify } from '../../../engine/safe.js?v=48ae003f0c';
-import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=48ae003f0c';
-import { button, field, h, select, textarea } from '../dom.js?v=48ae003f0c';
-import { raw, tr } from '../i18n.js?v=48ae003f0c';
+import { translationsFromCsv, translationsToCsv } from '../../../engine/csv.js?v=aa967d0160';
+import { SITE_LANGUAGES, isRtl, languageName, machineCode } from '../../../engine/languages.js?v=aa967d0160';
+import { slugify } from '../../../engine/safe.js?v=aa967d0160';
+import { addDrafts, draftLines, joinDraft, translatableStrings, translationStatus } from '../../../engine/translate.js?v=aa967d0160';
+import { button, field, h, select, textarea } from '../dom.js?v=aa967d0160';
+import { raw, tr } from '../i18n.js?v=aa967d0160';
 
 /** Spreadsheet buttons: a sheet for a translator, and their finished sheet back. */
 function sheetButtons(app, code) {

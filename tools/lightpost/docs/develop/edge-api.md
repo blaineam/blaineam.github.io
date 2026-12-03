@@ -23,7 +23,7 @@ are milliseconds since 1970 (UTC). Days are UTC `YYYY-MM-DD`.
 | `ADMIN_KEY_HASH` | secret | SHA-256 (hex) of the admin key; the key itself is shown once and never stored |
 | `SALT` | secret | random salt for visitor hashes |
 | `WEBHOOK_URL` | text, optional | `https://` address told about new form posts and tickets |
-| `RETENTION_DAYS` | text, optional | form messages and *closed* help requests (with their messages) older than this many days are deleted once a day (cron `17 3 * * *`, set by the Helper). Sign-ups and open requests are never deleted this way. Unset keeps everything |
+| `RETENTION_DAYS` | text, optional | older than this many days, deleted once a day: form messages, *closed* help requests (with their messages), quiz and survey answers, and the members' activity log. Sign-ups, open requests, poll votes (they stop a second vote), bookings, orders and member accounts are never deleted this way. Unset keeps everything |
 | `NEWSLETTER_PROVIDER`, `NEWSLETTER_TARGET`, `NEWSLETTER_KEY` | text, text, secret | where sign-ups go on to (below) |
 | `MAIL_*`, `STRIPE_*`, `GUMROAD_SECRET`, `HOOK_SECRET`, `MANAGE_URL_*` | text, secret | members (see *Members and customer accounts*) |
 
@@ -165,7 +165,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | Call | Answer |
 |---|---|
 | `GET /live` | `{ now, live, today: { views, visitors }, topPages: [{ path, views, visitors }], topReferrers: [{ referrer, views, visitors }], topCountries: [{ country, views, visitors }] }`; `live` is distinct visitors in the last 5 minutes; tops are today's, 10 each (`referrer: ""` is direct, `country: "XX"` unknown) |
-| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, stripe, gumroad }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
+| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, mailDomain, stripe, gumroad }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `mailDomain` is only the domain of `MAIL_FROM`, never the full address; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
 | `POST /admin/person/export` | body `{ "email": "…" }`. Everything held under one address, for someone who asks what you know about them: `{ email, forms, subscribers, tickets (with their messages), bookings, rsvps, orders, claims, members }`. Form messages are found by their text (case does not matter, `_` and `%` are plain letters). Nothing secret (tokens, codes, password data) is included |
 | `POST /admin/person/erase` | body `{ "email": "…", "members": false }`. Erases the same: form messages, the sign-up, help requests and their messages, bookings, replies to invitations, orders and gift claims. With `"members": true` the member account goes too, with its access, purchases and sign-ins, through the same removal a member's own "delete my account" uses: what this Worker can stop it stops (a Stripe subscription is set to end), and if anything else still bills it answers `409 subscription_active` **before erasing anything**. Answers `{ ok, deleted: { members, forms, subscribers, messages, tickets, bookings, rsvps, orders, claims }, membersKept }`. It does not reach the services a sign-up was passed on to (Mailchimp and the rest), nor backups |
 | `GET /admin/stats?days=30` | `{ days: [{ day, views, visitors }], topPages, topReferrers, topCountries }`, 1 to 90 days, oldest first, zero-filled; tops sum the days (visitors are summed per day, so not unique across days) |
@@ -301,6 +301,7 @@ All of these answer only to the website's origins. A **session** is returned as 
 | `POST /m/password` `{ password, current? }` | 10 to 200 characters; `current` is required when there already is a password; other sessions end |
 | `POST /m/email` `{ email, next?, lang? }` | `202` always; a confirmation link goes to the **new** address (nothing changes until it is opened) |
 | `DELETE /m/me` `{ confirm: true }` | erases the member, sessions, orders, subscriptions and log entries. Any subscription still billing is first set to end at the period's close (Stripe with `STRIPE_KEY`); if one cannot be stopped from here the answer is `409 subscription_active` and nothing is deleted, so a deleted account is never left being charged. A gift code the member used stays used, with no id on it |
+| `GET /m/export` | everything held about the member, as a JSON file: account, access, orders, subscriptions (plan, status, dates) and the last 200 activity entries. No hashes, keys, provider ids or anything about others; `no-store` |
 | `POST /m/redeem` `{ code }` | `{ ok, access }`. Opens the code's level, group or product for its days (added to the end of a membership still open; a permanent one stays permanent). Unknown, mistyped, used, withdrawn and expired codes all answer `404 invalid_code`; 20 tries an hour per visitor and 10 wrong tries an hour per member |
 | `GET /m/orders` | `{ items: [{ id, title, amount, currency, status: "paid" \| "refunded", at, downloads: [{ id, title }] }] }`; `amount` is in the currency's smallest unit |
 | `GET /m/subscriptions` | `{ items: [{ id, provider, plan, status: "active" \| "past_due" \| "cancelled", renews, cancelAtEnd, direct, manage }] }` |
@@ -411,6 +412,18 @@ A test walks the whole route table (`ROUTES`, exported from `edge/worker.js`) an
 - A visitor's call from another website, or with no `Origin`, is refused (`403`). The owner's `/admin/*` calls and `/live` need the admin key (`401`), and are refused from another website. (Payment-provider webhooks, marked `hook`, prove themselves by signature instead.)
 - Every body a visitor can send has a size limit (`MAX`). The body is read as it arrives and cut off with `413` as soon as it is too long, so a long or endless upload is never held in memory. Calls that need a signed-in member answer `401` first.
 - Visitors are rate limited per hash and per hour (`LIMITS`), after the body has been checked: a request that is plainly wrong costs no database work.
+
+## The daily round
+
+The Helper always sets a daily schedule (cron `17 3 * * *`); the Worker does only what is set up: tidying by `RETENTION_DAYS`, booking reminders, and removing expired member sign-ins and links (always, whatever `RETENTION_DAYS` says). Before this, the schedule existed only when a retention time was chosen, so booking reminders never ran for anyone who had not.
+
+## Updating a server that is already running
+
+An update is a two-step: the Helper first reads the Worker's current settings and shows **what it will keep, change, add and clear** (by plain names, never the values, which may be private), changes nothing, and waits for **Go ahead and update**. If the current settings cannot be read exactly as expected (no answer within 20 seconds, an error, no list, an entry without a name or type, a plain setting without its value, or a Worker with no database), the update **stops before changing anything, not even the database**, with "…could not be read, so nothing was changed". It never falls back to deploying with empty settings. Forgetting still reads first, so what would be cleared is known and shown.
+
+Run the Helper's setup again to put new code on a deployed server. An update keeps everything that is there: every plain setting the form leaves empty (read back from the Worker's current settings: website addresses, webhook, how long to keep things, the sign-up and mail services, members links), every secret (kept by Cloudflare), the admin key and the salt. What the form does fill in replaces the old value. The website address may be left empty on an update. Tick **Forget the settings I leave empty** to clear them instead (the secrets still stay, so the key and the salt never change by accident).
+
+**Make a new admin key** replaces only the admin key. The salt is never replaced on an update, because calendar links, member sign-ins, one-vote-each in polls and gift codes all depend on it, and the other secrets (newsletter key, mail key, members secrets) stay too. The daily tidy-up schedule follows the final setting, so an update that keeps "keep things 60 days" keeps the schedule.
 
 ## Changing the database
 

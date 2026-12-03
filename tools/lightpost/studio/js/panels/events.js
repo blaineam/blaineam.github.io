@@ -2,12 +2,12 @@
 // (edge/worker.js). The sections' setup is sent from here, and each list can be downloaded as a
 // spreadsheet or printed for the door.
 
-import { edgeSections, edgeSetup } from '../../../engine/events.js?v=48ae003f0c';
-import { publicUrl } from '../../../engine/build.js?v=48ae003f0c';
-import { esc, plainText } from '../../../engine/safe.js?v=48ae003f0c';
-import { button, check, field, h, input, select } from '../dom.js?v=48ae003f0c';
-import { raw, tr } from '../i18n.js?v=48ae003f0c';
-import { edgeClient, remember, remembered, save } from './inbox.js?v=48ae003f0c';
+import { edgeSections, edgeSetup } from '../../../engine/events.js?v=aa967d0160';
+import { publicUrl } from '../../../engine/build.js?v=aa967d0160';
+import { esc, plainText } from '../../../engine/safe.js?v=aa967d0160';
+import { button, check, field, h, input, select } from '../dom.js?v=aa967d0160';
+import { raw, tr } from '../i18n.js?v=aa967d0160';
+import { edgeClient, remember, remembered, save } from './inbox.js?v=aa967d0160';
 
 const STATUS = {
   booked: 'Booked', cancelled: 'Cancelled', confirmed: 'Confirmed', unpaid: 'Unpaid', paid: 'Paid', yes: 'Yes', no: 'No', maybe: 'Maybe', reserved: 'Reserved', purchased: 'Bought', pledged: 'Chipping in',
@@ -68,6 +68,9 @@ export function eventsPanel(app) {
   let chosen = '';
   // What the door check-in last said, kept when the list is refreshed beneath it.
   let doorNote = '';
+  // The list is drawn again after a check-in, and the field the staff member was typing in is replaced.
+  // At a door the next ticket comes at once, so focus goes back to the new field.
+  let backToDoor = false;
   const status = h('p', { class: 'help', role: 'status' });
   const problem = h('p', { class: 'problem', role: 'alert' });
   const body = h('div', {});
@@ -126,6 +129,7 @@ export function eventsPanel(app) {
       try {
         const done = await c.post('/admin/checkin', { code: code.value.replace(/[^A-Za-z0-9]/g, '').toUpperCase(), id: item.id });
         doorNote = `${done.name}: ${done.checkedIn} / ${done.quantity}${done.already ? ` (${tr('already checked in')}: ${done.already})` : ''}`;
+        backToDoor = true;
         again();
       } catch (error) {
         if (error.message === 'key') throw error;
@@ -188,6 +192,10 @@ export function eventsPanel(app) {
       rotate ? h('p', { class: 'help' }, rotate, ' ', tr('The old address stops working at once. Do this if it was shared by mistake.')) : null,
       kind.door ? h('div', { class: 'inbox__section' }, field('Code at the door', code, 'Type or scan the code on the ticket.'), button('Check in', checkIn), scanner ? button('Scan with the camera', scan) : h('p', { class: 'help' }, 'This browser cannot read QR codes with the camera. Type or paste the short code printed under the QR code on the ticket instead.'), camera, door) : null,
     );
+    if (backToDoor) {
+      backToDoor = false;
+      code.focus();
+    }
   });
 
   const chooser = () => {

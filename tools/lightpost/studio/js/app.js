@@ -1,37 +1,37 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=48ae003f0c';
-import { restorePage } from '../../engine/diff.js?v=48ae003f0c';
-import { createFromDesign } from '../../engine/goals.js?v=48ae003f0c';
-import { samplePath } from '../../engine/samples.js?v=48ae003f0c';
-import { createStarter } from '../../engine/starters.js?v=48ae003f0c';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=48ae003f0c';
-import { findSecrets } from '../../engine/secrets.js?v=48ae003f0c';
-import { checkSite, canPublish } from '../../engine/health.js?v=48ae003f0c';
-import { slugify } from '../../engine/safe.js?v=48ae003f0c';
-import { LANGUAGES } from '../../engine/i18n.js?v=48ae003f0c';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=48ae003f0c';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=48ae003f0c';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=48ae003f0c';
-import { createProject } from './project.js?v=48ae003f0c';
-import { createPreview } from './preview.js?v=48ae003f0c';
-import { createStock } from './stock.js?v=48ae003f0c';
-import { stockSearch } from './panels/stock.js?v=48ae003f0c';
-import { createFormatBar } from './formatbar.js?v=48ae003f0c';
-import { createStore, setPath } from './store.js?v=48ae003f0c';
-import { brandPanel, designPanel } from './panels/look.js?v=48ae003f0c';
-import { reviewCode } from './panels/extras.js?v=48ae003f0c';
-import { libraryPanel } from './panels/library.js?v=48ae003f0c';
-import { pagePanel } from './panels/page.js?v=48ae003f0c';
-import { openHistory, reviewPublish } from './panels/history.js?v=48ae003f0c';
-import { publishPanel } from './panels/publish.js?v=48ae003f0c';
-import { qrPanel } from './panels/qr.js?v=48ae003f0c';
-import { settingsPanel } from './panels/settings.js?v=48ae003f0c';
-import { buildFromInterview } from '../../engine/interview.js?v=48ae003f0c';
-import { welcomeScreen } from './panels/welcome.js?v=48ae003f0c';
-import { growPanel, scoresPanel } from './panels/insights.js?v=48ae003f0c';
-import { cardsPanel } from './panels/cards.js?v=48ae003f0c';
+import { publicUrl } from '../../engine/build.js?v=aa967d0160';
+import { restorePage } from '../../engine/diff.js?v=aa967d0160';
+import { createFromDesign } from '../../engine/goals.js?v=aa967d0160';
+import { samplePath } from '../../engine/samples.js?v=aa967d0160';
+import { createStarter } from '../../engine/starters.js?v=aa967d0160';
+import { createPage, createSection, mediaPaths, newId, uniqueSlug } from '../../engine/model.js?v=aa967d0160';
+import { findSecrets } from '../../engine/secrets.js?v=aa967d0160';
+import { checkSite, canPublish } from '../../engine/health.js?v=aa967d0160';
+import { slugify } from '../../engine/safe.js?v=aa967d0160';
+import { LANGUAGES } from '../../engine/i18n.js?v=aa967d0160';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=aa967d0160';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=aa967d0160';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=aa967d0160';
+import { createProject } from './project.js?v=aa967d0160';
+import { createPreview } from './preview.js?v=aa967d0160';
+import { createStock } from './stock.js?v=aa967d0160';
+import { stockSearch } from './panels/stock.js?v=aa967d0160';
+import { createFormatBar } from './formatbar.js?v=aa967d0160';
+import { createStore, setPath } from './store.js?v=aa967d0160';
+import { brandPanel, designPanel } from './panels/look.js?v=aa967d0160';
+import { reviewCode } from './panels/extras.js?v=aa967d0160';
+import { libraryPanel } from './panels/library.js?v=aa967d0160';
+import { pagePanel } from './panels/page.js?v=aa967d0160';
+import { openHistory, reviewPublish } from './panels/history.js?v=aa967d0160';
+import { publishPanel } from './panels/publish.js?v=aa967d0160';
+import { qrPanel } from './panels/qr.js?v=aa967d0160';
+import { settingsPanel } from './panels/settings.js?v=aa967d0160';
+import { buildFromInterview } from '../../engine/interview.js?v=aa967d0160';
+import { welcomeScreen } from './panels/welcome.js?v=aa967d0160';
+import { growPanel, scoresPanel } from './panels/insights.js?v=aa967d0160';
+import { cardsPanel } from './panels/cards.js?v=aa967d0160';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -650,11 +650,14 @@ export function createApp({ root, env }) {
       }
     },
     /** Bring one page back from an earlier version or draft; the rest of the site stays as it is. */
-    async restorePage(from, pageId) {
+    async restorePage(from, pageId, ref) {
       const result = restorePage(store.site, from, pageId);
       if (!result) return;
       store.replace(result.site);
       app.toast(result.replaced ? 'That page was put back the way it was. Everything else is unchanged.' : 'That page was added back to your site.', { action: 'Undo', onAction: () => app.undo() });
+      // Its pictures may only exist in the earlier published version.
+      const lost = ref && project.github ? await project.bringPictures(mediaPaths(result.site, result.pictures), ref) : [];
+      if (lost.length) app.toast(`${lost.length} picture(s) from that page could not be found. Add them again before you publish.`, { tone: 'bad' });
     },
     async disconnect() {
       if (!(await app.confirm('Disconnect from GitHub on this device? Your website stays online.', 'Disconnect'))) return;

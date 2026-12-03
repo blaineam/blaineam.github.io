@@ -1,26 +1,26 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=48ae003f0c';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=48ae003f0c';
-import { bulletsOf } from './resume-coach.js?v=48ae003f0c';
-import { parseAudio, parseVideo } from './embeds.js?v=48ae003f0c';
-import { describeLink, icon } from './icons.js?v=48ae003f0c';
-import { backgroundLayer } from './backdrops.js?v=48ae003f0c';
-import { layoutClasses } from './layouts.js?v=48ae003f0c';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=48ae003f0c';
-import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=48ae003f0c';
-import { inline, markdown } from './markdown.js?v=48ae003f0c';
-import { alignments, parseTable } from './table.js?v=48ae003f0c';
-import { eventSections } from './render-events.js?v=48ae003f0c';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=48ae003f0c';
-import { isRtl } from './languages.js?v=48ae003f0c';
-import { rtlCss } from './rtl.js?v=48ae003f0c';
-import { PLAY_TYPES, renderPlay } from './play.js?v=48ae003f0c';
-import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=48ae003f0c';
-import { publicBody, splitPaywall } from './paywall.js?v=48ae003f0c';
-import { siteText } from './site-text.js?v=48ae003f0c';
-import { buildPalette, resolveDesign } from './theme.js?v=48ae003f0c';
+import { artwork } from './art.js?v=aa967d0160';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=aa967d0160';
+import { bulletsOf } from './resume-coach.js?v=aa967d0160';
+import { parseAudio, parseVideo } from './embeds.js?v=aa967d0160';
+import { describeLink, icon } from './icons.js?v=aa967d0160';
+import { backgroundLayer } from './backdrops.js?v=aa967d0160';
+import { layoutClasses } from './layouts.js?v=aa967d0160';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=aa967d0160';
+import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=aa967d0160';
+import { inline, markdown } from './markdown.js?v=aa967d0160';
+import { alignments, parseTable } from './table.js?v=aa967d0160';
+import { eventSections } from './render-events.js?v=aa967d0160';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=aa967d0160';
+import { isRtl } from './languages.js?v=aa967d0160';
+import { rtlCss } from './rtl.js?v=aa967d0160';
+import { PLAY_TYPES, renderPlay } from './play.js?v=aa967d0160';
+import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=aa967d0160';
+import { publicBody, splitPaywall } from './paywall.js?v=aa967d0160';
+import { siteText } from './site-text.js?v=aa967d0160';
+import { buildPalette, resolveDesign } from './theme.js?v=aa967d0160';
 
 /**
  * @typedef {object} Context
@@ -818,7 +818,7 @@ const RENDER = {
     const subs = s.subscriptions ? `<section class="account__block"><h3>${esc(h.t('Your subscriptions'))}</h3><ul class="account__list" data-lp-subs></ul></section>` : '';
     const gifts = s.gifts ? `<section class="account__block"><h3>${esc(h.t('Redeem a gift code'))}</h3><form class="form" data-lp-redeem><label for="${id('gc')}">${esc(h.t('Gift code'))}</label><input id="${id('gc')}" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required><button class="btn" type="submit">${esc(h.t('Redeem'))}</button>${status}</form></section>` : '';
     const feed = s.feed ? `<section class="account__block"><h3>${esc(h.t('Your private feed'))}</h3><p>${esc(h.t('Copy this link into your feed reader. It is yours alone: making a new one stops the old one.'))}</p><p><button type="button" class="btn btn--ghost btn--small" data-lp-feed-make>${esc(h.t('Make my private feed link'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-feed-stop>${esc(h.t('Stop my private feed'))}</button></p><input class="help__link" data-lp-feed-link readonly hidden aria-label="${esc(h.t('Your private feed'))}"><p class="form__status" role="status" aria-live="polite" data-lp-note></p></section>` : '';
-    const security = `<section class="account__block"><h3>${esc(s.password ? h.t('Password and email') : h.t('Email address'))}</h3>${s.password ? `<form class="form" data-lp-newpassword><label for="${id('np')}">${esc(h.t('New password (10 characters or more)'))}</label><input id="${id('np')}" name="password" type="password" autocomplete="new-password" minlength="10" required><label for="${id('cp')}" data-lp-current hidden>${esc(h.t('Current password'))}</label><input id="${id('cp')}" name="current" type="password" autocomplete="current-password" hidden><button class="btn" type="submit">${esc(h.t('Save password'))}</button>${status}</form>` : ''}<form class="form" data-lp-newemail><label for="${id('ne')}">${esc(h.t('New email address'))}</label><input id="${id('ne')}" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">${esc(h.t('Send confirmation link'))}</button>${status}</form><p><button type="button" class="btn btn--ghost btn--small" data-lp-logout-all>${esc(h.t('Sign out everywhere'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-delete data-confirm="${esc(h.t('This deletes your account and everything we hold about you. Delete it?'))}">${esc(h.t('Delete my account'))}</button></p>${status}</section>`;
+    const security = `<section class="account__block"><h3>${esc(s.password ? h.t('Password and email') : h.t('Email address'))}</h3>${s.password ? `<form class="form" data-lp-newpassword><label for="${id('np')}">${esc(h.t('New password (10 characters or more)'))}</label><input id="${id('np')}" name="password" type="password" autocomplete="new-password" minlength="10" required><label for="${id('cp')}" data-lp-current hidden>${esc(h.t('Current password'))}</label><input id="${id('cp')}" name="current" type="password" autocomplete="current-password" hidden><button class="btn" type="submit">${esc(h.t('Save password'))}</button>${status}</form>` : ''}<form class="form" data-lp-newemail><label for="${id('ne')}">${esc(h.t('New email address'))}</label><input id="${id('ne')}" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">${esc(h.t('Send confirmation link'))}</button>${status}</form><p><button type="button" class="btn btn--ghost btn--small" data-lp-logout-all>${esc(h.t('Sign out everywhere'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-export>${esc(h.t('Download my data'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-delete data-confirm="${esc(h.t('This deletes your account and everything we hold about you. Delete it?'))}">${esc(h.t('Delete my account'))}</button></p>${status}</section>`;
     const signedIn = `<div data-lp-pane="out" hidden><p class="account__who"><span data-lp-who></span> <button type="button" class="btn btn--ghost btn--small" data-lp-logout>${esc(h.t('Sign out'))}</button></p><section class="account__block"><h3>${esc(h.t('Your access'))}</h3><ul class="account__list" data-lp-access></ul></section>${detail}${gifts}${orders}${subs}${feed}${security}</div>`;
     const words = { done: h.t('Done.'), saved: h.t('Saved.'), bad: h.t('Something went wrong. Please try again in a moment.') };
     return { cls: 'account', html: `<div class="wrap wrap--narrow" data-lp-app data-lp-edge="${esc(h.edge.url)}" data-lp-home="${esc(h.ctx.page(h.page))}" data-lp-signup="${h.site.members.signup ? 1 : 0}" data-lp-done="${esc(words.done)}" data-lp-saved="${esc(words.saved)}">${sectionHead(h, s)}${signedOut}${signedIn}<noscript><p>${esc(h.t('This page needs JavaScript to sign in.'))}</p></noscript></div>` };

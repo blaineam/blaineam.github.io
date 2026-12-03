@@ -290,7 +290,7 @@ On the **Publish** tab, press **See earlier versions and drafts**. The list has:
 - **Drafts on this device**, the named copies you saved, each with a summary of what opening it would change.
 - **From your last backup**, the list of published versions that was saved in your most recent backup file.
 
-**Compare with my site** lists, in the same plain words as the publish review, what restoring that version would change in what you have now (with **Show me** buttons). Tick the box beside any two versions or drafts and press **Compare the two I picked** to see what changed from the first you picked to the second. **Restore one page** lists the pages of that version and brings back just the one you choose, where it stood (or at the end, if you had deleted it), with its pictures. Everything else on your site stays as it is. **Preview** opens a read-only outline of the version's pages and sections. **Restore** loads that version into the editor after asking you first. It never changes what is online, and **Undo** brings back what you had. Press **Publish my website** if you want the restored version to go live.
+**Compare with my site** lists, in the same plain words as the publish review, what restoring that version would change in what you have now (with **Show me** buttons). Tick the box beside any two versions or drafts and press **Compare the two I picked** to see what changed from the first you picked to the second. **Restore one page** lists the pages of that version and brings back just the one you choose, where it stood (or at the end, if you had deleted it), with its pictures (fetched from that published version if this device no longer has them, and you are told if one cannot be found). Everything else on your site stays as it is. **Preview** opens a read-only outline of the version's pages and sections. **Restore** loads that version into the editor after asking you first. It never changes what is online, and **Undo** brings back what you had. Press **Publish my website** if you want the restored version to go live.
 
 ## Back up my whole site
 
@@ -597,6 +597,7 @@ Every Monday, and whenever you choose **Actions, Check my website, Run workflow*
 - every page, picture and file your site links to, for ones that do not open;
 - your sitemap, and whether every address in it works;
 - the security certificate (**HTTPS**) and, for your own domain, the date it must be renewed;
+- the hidden facts search engines read about your recipes, events, products, questions and posts: whether they are readable, and whether each has what it needs (a recipe needs ingredients and steps, an event needs a start date, a product needs a price, and so on). A post with no date is mentioned here, because search engines like a date;
 - small accessibility and speed basics: pages with no title or language, pictures with no description, links with no words, very large pictures;
 - if your site uses the edge server (forms, sign-ups, bookings, the help desk), whether it answers. When it does not, the issue says visitors' forms will not work until it is back;
 - whether your copy still has the older kind of update button, with how to get the newer one;
@@ -606,11 +607,11 @@ It then opens **one** issue in your repository called "Your website check-up", w
 
 It does nothing until your site is published, and it does not run in copies that are not websites. To turn it off, add a repository variable named `HEALTHCHECK` with the value `off` (Settings, Secrets and variables, Actions, Variables). If it cannot find your address, add a variable named `SITE_URL`.
 
-The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. Those two lines matter only if you use a members area or paid memberships, and say so.
+The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. If your server reports the domain your member mail is sent from, the same check also looks up that domain's public mail records through a public DNS service: SPF and DMARC, and DKIM for Resend (other services name their record differently, so it says nothing about DKIM for them). Missing or doubled records are the usual reason member mail lands in spam. Those lines matter only if you use a members area or paid memberships, and say so.
 
 ## A few questions to start
 
-The first-run questions include one optional step, "Should visitors be able to do anything more than read?". Tick any of booking a time, answering a poll or signing in to a members area (or none). Each one you tick adds one real section to your home page. They need your own small server, and the editor's check-up and the checklist say so until you set it up.
+The first-run questions include one optional step, "Should visitors be able to do anything more than read?". Tick any of booking a time, answering a poll or signing in to a members area (or none). Each one you tick adds one real section to your home page. They need your own small server, and the last screen before building lists what each one you ticked needs (the server, and a mail service for members). The editor's check-up and the checklist say so until you set it up.
 
 ## Updating Lightpost
 
@@ -1355,7 +1356,7 @@ A poll, quiz, survey or "which one are you" can sit on more than one page. Give 
 
 ## Seeing and exporting results
 
-Select a poll, quiz, survey, picker or game and open **Results and answers** at the bottom of its panel. Type your admin key (the one the Helper showed you; tick the box to remember it on that computer). You get totals, a bar for every choice, averages, the latest typed answers, one response at a time (with a button to delete it), the right answer marked in each quiz question's bars, the name given for the top scores board, and spreadsheets: **Download spreadsheet** has a column for each question in words, and **Download every response** reads the whole database with questions by number. Text that would run as a formula in a spreadsheet is made plain.
+Select a poll, quiz, survey, picker or game and open **Results and answers** at the bottom of its panel. Type your admin key (the one the Helper showed you; tick the box to remember it on that computer). You get totals, a bar for every choice, averages, the latest typed answers, an **Answers by day** chart, one response at a time (with a button to delete it), the right answer marked in each quiz question's bars, the name given for the top scores board, and spreadsheets: **Download spreadsheet** has a column for each question in words, and **Download every response** reads the whole database with questions by number. Text that would run as a formula in a spreadsheet is made plain.
 
 Use **Try it** at the top of the editor to use the section like a visitor. Answers you send while trying it are kept like any others, so delete them before you publish.
 
@@ -1432,7 +1433,7 @@ Every word the page shows (labels, buttons, messages) is translated into your si
 
 ## What it does not do
 
-- It does not convert between metric and US for "a can of tomatoes" or other things with no weight or volume in the line, and it does not convert oven temperatures; write both, as the starter does ("220°C (425°F)").
+- It does not convert "a can of tomatoes" or other things with no weight or volume in the line. Oven temperatures such as "350°F" follow the US and metric buttons, rounded to the nearest 5; where you wrote both ("220°C (425°F)"), your own words stay.
 - Scaling changes the number in front of each line. A step that says "add half the butter" is not rewritten.
 - The shopping list adds up lines that have the same words and the same unit. "1 cup milk" and "250 ml milk" stay as two lines.
 - Favourites and the shopping list live in one browser on one device, so they are not shared between a phone and a laptop.
@@ -1515,7 +1516,7 @@ People type the code under **Redeem a gift code** on their account page (turn it
 
 ## Managing people
 
-**Members and customer accounts** lists everyone, with a search. For each person you can give or take away access (a level, a group or a product, optionally until a date), send an invitation, block them (which ends their sessions at once), or delete them. A person can also delete their own account from their account page. If they still have a subscription running, your server stops it at the end of the period when it can (Stripe with your key), and otherwise asks them to cancel it first, so nobody is charged after they leave. **Add someone** invites them by email. **Import** takes a spreadsheet (columns `email`, `name`, `tier`, `group`, `product`, `until`); **Download people** exports one. **Who opened what** lists the latest sign-ins and page views, and downloads as a spreadsheet. It holds no addresses or browser details, and entries older than six months are removed.
+**Members and customer accounts** lists everyone, with a search. For each person you can give or take away access (a level, a group or a product, optionally until a date), send an invitation, block them (which ends their sessions at once), or delete them. A person can also **download their own data** (a file with their details, access, orders, subscriptions and activity) and delete their own account from their account page. If they still have a subscription running, your server stops it at the end of the period when it can (Stripe with your key), and otherwise asks them to cancel it first, so nobody is charged after they leave. **Add someone** invites them by email. **Import** takes a spreadsheet (columns `email`, `name`, `tier`, `group`, `product`, `until`); **Download people** exports one. **Who opened what** lists the latest sign-ins and page views, and downloads as a spreadsheet. It holds no addresses or browser details, and entries older than six months are removed.
 
 ## Privacy and safety
 
@@ -6216,9 +6217,41 @@ Source: https://wemiller.com/tools/lightpost/docs/help/glossary/
 
 Source: https://wemiller.com/tools/lightpost/docs/help/changelog/
 
+## What the extras need, and a mail-records check
+
+- The last screen of the first-run questions now says what each extra you ticked needs (your small server, and a mail service for members) before you build.
+- **Check my server** in the Helper also looks up the public mail records for the domain your member mail is sent from, through the Helper's existing public DNS access: SPF and DMARC, and DKIM for Resend. It says which are missing, and that a doubled SPF record can get mail rejected. `/admin/check` reports only the domain (`mailDomain`), never the address. Translated into all eight languages.
+
+## Starter links, page weight and the door check-in
+
+- **The Launch starter's "Choose" buttons went nowhere.** They pointed to a `#contact` section that the starter does not have. The sign-up form now has that anchor, so the buttons take a visitor to it.
+- **At the door, after checking a ticket in, the code field was replaced and lost focus**, so the next ticket meant tapping the field again. Focus now returns to the field.
+- New automatic checks: every link, picture, script, style and `#section` link on every page of every starter must lead somewhere; each starter must stay within a weight budget (page, styles, scripts, fonts and pictures, on a phone and a big screen) and every picture needs a width and height; and the dark version of every section type is audited for text and control contrast.
+
+## Answers by day
+
+- **Results and answers** in the editor now shows how many answers came in on each of the latest 14 days, in words and bars, once there are answers from more than one day. Wording in all nine languages.
+## Check-up reads your structured data
+
+- The weekly check-up now looks at each page's structured data (the hidden facts for recipes, events, products, questions and posts) and says in plain words when it is damaged or missing something search engines need, such as a recipe with no steps or an event with no start date.
+## Members can download their own data
+
+- The account page has **Download my data**: a file with their details, access, orders, subscriptions and recent activity,
+  with nothing secret and nothing about anyone else (`GET /m/export`). Translated into all nine languages, with tests.
+
+## Phone layout of booking, RSVP, tickets and gifts, made sturdier
+
+- Every field and menu in these sections is now as wide as its box and no wider (a long menu choice no longer pushes a form sideways in
+  Safari), long words wrap, and the buttons on the booking and ticket pages have no stray margins. The browser test now runs at 375 and
+  360 px, and again with very wide letters, in Chromium and WebKit.
+
+## Recipes: oven temperatures follow the unit switch
+
+- "350°F" in a step becomes "180°C" when a visitor chooses metric, and back for US, rounded to the nearest 5. A temperature written both ways ("220°C (425°F)") is left as written.
+
 ## Keyboard and screen-reader fixes after a visitor acts
 
-Pages are now audited after a visitor presses something (an open menu, a quiz result, poll results, an empty form, a booking or RSVP confirmation, tickets and their QR code, a gift registry with a group gift, signing in and the account page, subscriber posts behind a paywall, a timed quiz running out of time, cook mode, a shopping list, a table with no matches, the sign-in code step), with axe and the keyboard. It found five real problems, now fixed:
+Pages are now audited after a visitor presses something (an open menu, a quiz result, poll results, an empty form, a booking or RSVP confirmation, tickets and their QR code, a gift registry with a group gift, signing in and the account page, subscriber posts behind a paywall (and the whole post for a member with the right plan, or the reason for one without it), a timed quiz running out of time, cook mode, a shopping list, a table with no matches, the sign-in code step), with axe and the keyboard. It found five real problems, now fixed:
 
 - **Opening a gift's "Reserve" or "Chip in" form left keyboard focus nowhere**, because the button was replaced by the form. Focus now starts in the form, and goes to the gift's new status once it is saved or given back.
 - **Signing in with an emailed code left focus nowhere**, because the sign-in form was hidden. Focus now goes to "Signed in as …".
@@ -6459,6 +6492,21 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   name. The Helper asks you in a window of the system's own before it sends your admin key to a
   server, and only to that one; the Helper's window itself still may only reach Cloudflare, GitHub
   and public DNS (the broad `workers.dev` allowance is gone again).
+- **An update asks first and refuses to guess.** Before changing anything it shows what it will keep,
+  change, add and clear, and waits for you to go ahead. If it cannot read the server's current settings
+  exactly as expected, it stops with a clear message before touching anything, never deploying with
+  empty settings.
+- **Booking reminders now actually run.** The daily round was only switched on when a retention time was
+  chosen; it is now always on and does only what is set up. It also removes expired member sign-ins.
+- **Retention covers the newer features:** quiz and survey answers and the members' activity log are
+  tidied by the same "keep for N days" choice. Poll votes, bookings, orders and accounts are never
+  deleted this way.
+- **Updating a running server no longer loses its settings.** Before, running the setup again dropped
+  every plain setting the form left empty (webhook, how long to keep things, sign-up and mail services,
+  members links) and **Make a new admin key** also replaced the salt and dropped the other secrets,
+  which would have broken calendar links, sign-ins, polls' one vote each and gift codes. Now an update
+  keeps what is there unless you tick **Forget the settings I leave empty**, and a new key replaces only
+  the key.
 - The Helper uploads the Worker with Cloudflare's own request logging switched off.
 - **Everything about one person:** in the editor's inbox you can type an email address and see, or erase
   after confirming, everything the server holds under it across forms, sign-ups, help requests,
@@ -6495,6 +6543,8 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   lists what restoring it would change, so you know before you load it.
 - **Restore one page.** Bring back a single page from any version or draft without replacing the whole
   site. A deleted page is added again; Undo undoes it.
+- **Pictures come back with a restored page.** Pictures only found in the earlier published version are
+  fetched for you; any that cannot be found are listed so you can add them again.
 - **Layout.** The review and History dialogs now have their own styles: change cards with a colour edge,
   tidy version rows, and buttons that fill the width on a phone.
 - **Compare any two.** Tick two versions or drafts in History and see what changed between them.
@@ -6549,6 +6599,8 @@ Also: the browser tests now pick their port from the checkout's folder (4200 to 
   It is found by the site search, can be translated, and the check-up flags an empty or ragged table.
 - **Import a CSV file** and **Export table (CSV)** buttons in the editor, so a table can round-trip
   through any spreadsheet app.
+- A browser test now prints the page holding every section type and fails if anything runs off
+  the paper, floats, or is invisible, so a new section cannot ship with a broken print.
 - **Printing events and registries:** the live booking and ticket boxes and the answer form stay
   off paper (they cannot be used there); event and gift lists print as plain rows that do not split
   across pages.
@@ -6961,10 +7013,21 @@ language is incomplete.
 - `tests/e2e/states.a11y.spec.js` audits what a visitor sees after acting (an open menu, a quiz
   result, poll results, a form error, a booking or RSVP confirmation, cook mode, a shopping list,
   a table with no matches, tickets and their QR code, the gift registry, signing in, subscriber
-  posts behind a paywall, a timed quiz that runs out of time) with axe and the keyboard: focus
+  posts behind a paywall and the whole post for a signed-in member, a timed quiz that runs out
+  of time) with axe and the keyboard: focus
   must land on what replaced the control that was pressed, never on the page. The timed quiz uses
   Playwright's fake clock (`page.clock.runFor`, which fires every tick; `fastForward` fires an
   interval only once).
+- `tests/e2e/links.spec.js` builds every starter and follows every link on every page of it: a
+  page, picture, script, style or `#section` that leads nowhere fails (outside addresses are not
+  fetched, but must be https). `tests/e2e/weight.spec.js` holds each starter to a budget for the
+  page, styles, scripts, fonts and pictures at phone and desktop width, and checks that every
+  picture has a width and height and none is sent far bigger than it is shown. Raise a budget
+  only on purpose, in the same change that explains why.
+- `tests/e2e/door.a11y.spec.js` audits the door check-in in the editor's guests and orders list.
+- The "dark" feature pages (`feature-<type>-dark`) are checked to really be dark before their
+  contrast is audited, so the dark colours of every section type are covered by axe's
+  `color-contrast` rule.
 - The test server's port comes from the checkout's folder (4200 to 4899; 4188 on CI), so two
   checkouts can run the browser tests at once. `E2E_PORT` overrides it.
 - Playwright's WebKit build can stall loading many ES modules (a bare page of 40
@@ -7011,7 +7074,7 @@ are milliseconds since 1970 (UTC). Days are UTC `YYYY-MM-DD`.
 | `ADMIN_KEY_HASH` | secret | SHA-256 (hex) of the admin key; the key itself is shown once and never stored |
 | `SALT` | secret | random salt for visitor hashes |
 | `WEBHOOK_URL` | text, optional | `https://` address told about new form posts and tickets |
-| `RETENTION_DAYS` | text, optional | form messages and *closed* help requests (with their messages) older than this many days are deleted once a day (cron `17 3 * * *`, set by the Helper). Sign-ups and open requests are never deleted this way. Unset keeps everything |
+| `RETENTION_DAYS` | text, optional | older than this many days, deleted once a day: form messages, *closed* help requests (with their messages), quiz and survey answers, and the members' activity log. Sign-ups, open requests, poll votes (they stop a second vote), bookings, orders and member accounts are never deleted this way. Unset keeps everything |
 | `NEWSLETTER_PROVIDER`, `NEWSLETTER_TARGET`, `NEWSLETTER_KEY` | text, text, secret | where sign-ups go on to (below) |
 | `MAIL_*`, `STRIPE_*`, `GUMROAD_SECRET`, `HOOK_SECRET`, `MANAGE_URL_*` | text, secret | members (see *Members and customer accounts*) |
 
@@ -7153,7 +7216,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | Call | Answer |
 |---|---|
 | `GET /live` | `{ now, live, today: { views, visitors }, topPages: [{ path, views, visitors }], topReferrers: [{ referrer, views, visitors }], topCountries: [{ country, views, visitors }] }`; `live` is distinct visitors in the last 5 minutes; tops are today's, 10 each (`referrer: ""` is direct, `country: "XX"` unknown) |
-| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, stripe, gumroad }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
+| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, mailDomain, stripe, gumroad }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `mailDomain` is only the domain of `MAIL_FROM`, never the full address; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
 | `POST /admin/person/export` | body `{ "email": "…" }`. Everything held under one address, for someone who asks what you know about them: `{ email, forms, subscribers, tickets (with their messages), bookings, rsvps, orders, claims, members }`. Form messages are found by their text (case does not matter, `_` and `%` are plain letters). Nothing secret (tokens, codes, password data) is included |
 | `POST /admin/person/erase` | body `{ "email": "…", "members": false }`. Erases the same: form messages, the sign-up, help requests and their messages, bookings, replies to invitations, orders and gift claims. With `"members": true` the member account goes too, with its access, purchases and sign-ins, through the same removal a member's own "delete my account" uses: what this Worker can stop it stops (a Stripe subscription is set to end), and if anything else still bills it answers `409 subscription_active` **before erasing anything**. Answers `{ ok, deleted: { members, forms, subscribers, messages, tickets, bookings, rsvps, orders, claims }, membersKept }`. It does not reach the services a sign-up was passed on to (Mailchimp and the rest), nor backups |
 | `GET /admin/stats?days=30` | `{ days: [{ day, views, visitors }], topPages, topReferrers, topCountries }`, 1 to 90 days, oldest first, zero-filled; tops sum the days (visitors are summed per day, so not unique across days) |
@@ -7289,6 +7352,7 @@ All of these answer only to the website's origins. A **session** is returned as 
 | `POST /m/password` `{ password, current? }` | 10 to 200 characters; `current` is required when there already is a password; other sessions end |
 | `POST /m/email` `{ email, next?, lang? }` | `202` always; a confirmation link goes to the **new** address (nothing changes until it is opened) |
 | `DELETE /m/me` `{ confirm: true }` | erases the member, sessions, orders, subscriptions and log entries. Any subscription still billing is first set to end at the period's close (Stripe with `STRIPE_KEY`); if one cannot be stopped from here the answer is `409 subscription_active` and nothing is deleted, so a deleted account is never left being charged. A gift code the member used stays used, with no id on it |
+| `GET /m/export` | everything held about the member, as a JSON file: account, access, orders, subscriptions (plan, status, dates) and the last 200 activity entries. No hashes, keys, provider ids or anything about others; `no-store` |
 | `POST /m/redeem` `{ code }` | `{ ok, access }`. Opens the code's level, group or product for its days (added to the end of a membership still open; a permanent one stays permanent). Unknown, mistyped, used, withdrawn and expired codes all answer `404 invalid_code`; 20 tries an hour per visitor and 10 wrong tries an hour per member |
 | `GET /m/orders` | `{ items: [{ id, title, amount, currency, status: "paid" \| "refunded", at, downloads: [{ id, title }] }] }`; `amount` is in the currency's smallest unit |
 | `GET /m/subscriptions` | `{ items: [{ id, provider, plan, status: "active" \| "past_due" \| "cancelled", renews, cancelAtEnd, direct, manage }] }` |
@@ -7399,6 +7463,18 @@ A test walks the whole route table (`ROUTES`, exported from `edge/worker.js`) an
 - A visitor's call from another website, or with no `Origin`, is refused (`403`). The owner's `/admin/*` calls and `/live` need the admin key (`401`), and are refused from another website. (Payment-provider webhooks, marked `hook`, prove themselves by signature instead.)
 - Every body a visitor can send has a size limit (`MAX`). The body is read as it arrives and cut off with `413` as soon as it is too long, so a long or endless upload is never held in memory. Calls that need a signed-in member answer `401` first.
 - Visitors are rate limited per hash and per hour (`LIMITS`), after the body has been checked: a request that is plainly wrong costs no database work.
+
+## The daily round
+
+The Helper always sets a daily schedule (cron `17 3 * * *`); the Worker does only what is set up: tidying by `RETENTION_DAYS`, booking reminders, and removing expired member sign-ins and links (always, whatever `RETENTION_DAYS` says). Before this, the schedule existed only when a retention time was chosen, so booking reminders never ran for anyone who had not.
+
+## Updating a server that is already running
+
+An update is a two-step: the Helper first reads the Worker's current settings and shows **what it will keep, change, add and clear** (by plain names, never the values, which may be private), changes nothing, and waits for **Go ahead and update**. If the current settings cannot be read exactly as expected (no answer within 20 seconds, an error, no list, an entry without a name or type, a plain setting without its value, or a Worker with no database), the update **stops before changing anything, not even the database**, with "…could not be read, so nothing was changed". It never falls back to deploying with empty settings. Forgetting still reads first, so what would be cleared is known and shown.
+
+Run the Helper's setup again to put new code on a deployed server. An update keeps everything that is there: every plain setting the form leaves empty (read back from the Worker's current settings: website addresses, webhook, how long to keep things, the sign-up and mail services, members links), every secret (kept by Cloudflare), the admin key and the salt. What the form does fill in replaces the old value. The website address may be left empty on an update. Tick **Forget the settings I leave empty** to clear them instead (the secrets still stay, so the key and the salt never change by accident).
+
+**Make a new admin key** replaces only the admin key. The salt is never replaced on an update, because calendar links, member sign-ins, one-vote-each in polls and gift codes all depend on it, and the other secrets (newsletter key, mail key, members secrets) stay too. The daily tidy-up schedule follows the final setting, so an update that keeps "keep things 60 days" keeps the schedule.
 
 ## Changing the database
 

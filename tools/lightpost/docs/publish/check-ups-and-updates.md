@@ -11,6 +11,7 @@ Every Monday, and whenever you choose **Actions, Check my website, Run workflow*
 - every page, picture and file your site links to, for ones that do not open;
 - your sitemap, and whether every address in it works;
 - the security certificate (**HTTPS**) and, for your own domain, the date it must be renewed;
+- the hidden facts search engines read about your recipes, events, products, questions and posts: whether they are readable, and whether each has what it needs (a recipe needs ingredients and steps, an event needs a start date, a product needs a price, and so on). A post with no date is mentioned here, because search engines like a date;
 - small accessibility and speed basics: pages with no title or language, pictures with no description, links with no words, very large pictures;
 - if your site uses the edge server (forms, sign-ups, bookings, the help desk), whether it answers. When it does not, the issue says visitors' forms will not work until it is back;
 - whether your copy still has the older kind of update button, with how to get the newer one;
@@ -20,11 +21,11 @@ It then opens **one** issue in your repository called "Your website check-up", w
 
 It does nothing until your site is published, and it does not run in copies that are not websites. To turn it off, add a repository variable named `HEALTHCHECK` with the value `off` (Settings, Secrets and variables, Actions, Variables). If it cannot find your address, add a variable named `SITE_URL`.
 
-The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. Those two lines matter only if you use a members area or paid memberships, and say so.
+The weekly check-up cannot see inside your server, because that needs your admin key and the key must never be stored on GitHub. For that, open the Helper and press **Check my server** with your admin key. Besides the database and settings, it now says whether member sign-in emails are set up (and through which service) and whether Stripe or Gumroad payments are connected. Below it, **Send myself a test member email** sends one test message, to the address you type (use your own, never a member's), through your mail service, and tells you whether it was accepted. It sends no sign-in link or code. If your server reports the domain your member mail is sent from, the same check also looks up that domain's public mail records through a public DNS service: SPF and DMARC, and DKIM for Resend (other services name their record differently, so it says nothing about DKIM for them). Missing or doubled records are the usual reason member mail lands in spam. Those lines matter only if you use a members area or paid memberships, and say so.
 
 ## A few questions to start
 
-The first-run questions include one optional step, "Should visitors be able to do anything more than read?". Tick any of booking a time, answering a poll or signing in to a members area (or none). Each one you tick adds one real section to your home page. They need your own small server, and the editor's check-up and the checklist say so until you set it up.
+The first-run questions include one optional step, "Should visitors be able to do anything more than read?". Tick any of booking a time, answering a poll or signing in to a members area (or none). Each one you tick adds one real section to your home page. They need your own small server, and the last screen before building lists what each one you ticked needs (the server, and a mail service for members). The editor's check-up and the checklist say so until you set it up.
 
 ## Updating Lightpost
 
