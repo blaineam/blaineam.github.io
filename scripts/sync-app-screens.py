@@ -64,7 +64,7 @@ SITE = pathlib.Path(__file__).resolve().parents[1]
 APPS = pathlib.Path.home() / "Documents/mine/Personal/Apps"
 CONFIG = SITE / "scripts/app-screens.json"
 MONKR = pathlib.Path.home() / "Documents/scripts/monkr/bin/monkr.mjs"
-MIRRORED = {"haven", "blip", "glint", "lathe"}
+MIRRORED = {"haven", "blip", "glint", "parlor", "lathe"}
 
 # App Store Connect locale directory → the site's language code (i18n/i18n.js LANGS).
 ASC_TO_SITE = {

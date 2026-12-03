@@ -78,7 +78,7 @@ PAGES += [
     for slug in sorted(p.name for p in pathlib.Path(REPO, "apps").iterdir() if p.is_dir())
     for sub in DEPTH_PAGES
     if pathlib.Path(REPO, "apps", slug, sub, "index.html").is_file()
-    and slug not in ("haven", "blip", "glint", "lathe")  # mirrored: tagged in their own repos
+    and slug not in ("haven", "blip", "glint", "parlor", "lathe")  # mirrored: tagged in their own repos
 ]
 
 LANGS = ["zh-Hans", "ja", "de", "fr", "es", "ko", "pt-BR", "it"]
@@ -97,7 +97,7 @@ SKIP_EXACT = {s.lower() for s in [
     # glossary / product names that must never be translated; skipping them
     # entirely when they stand alone keeps dictionaries lean.
     "Enter Space", "Haven", "Ari", "Ari Helper", "Sami", "Pano Owl", "Blip",
-    "Glint", "Lathe", "Tilebreak", "Tri-Add", "Zap", "Zap!", "Kern", "Embr", "Mi Speaks", "Revela",
+    "Glint", "Parlor", "Lathe", "Tilebreak", "Tri-Add", "Zap", "Zap!", "Kern", "Embr", "Mi Speaks", "Revela",
     "Ridgeshot", "SightQuick", "Pinline", "Luma Editor", "Wise Flyer",
     "DeepSi", "Scripture Alone", "Tom", "Doppel", "Time Portal", "Space Inspector", "Git Mirror",
     "Theater", "rclone", "WebDAV", "SFTP", "SMB", "Samba", "FTP", "S3",
