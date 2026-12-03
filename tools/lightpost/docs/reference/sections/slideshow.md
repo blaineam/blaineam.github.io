@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "slideshow"` and th
 ```json
 {
   "type": "slideshow",
+  "access": "",
+  "accessName": "",
   "heading": "",
   "intro": "",
   "style": "full",

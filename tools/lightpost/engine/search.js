@@ -1,10 +1,11 @@
 // What visitors can search: the words of every public page, collected when the
 // site is built. Nothing leaves the visitor's device.
 
-import { productPages } from './model.js?v=a97374b098';
-import { plainMarkdown } from './seo.js?v=a97374b098';
-import { SECTIONS } from './schema.js?v=a97374b098';
-import { plainText } from './safe.js?v=a97374b098';
+import { postPages, postTags, productPages } from './model.js?v=48ae003f0c';
+import { publicBody } from './paywall.js?v=48ae003f0c';
+import { plainMarkdown } from './seo.js?v=48ae003f0c';
+import { SECTIONS } from './schema.js?v=48ae003f0c';
+import { plainText } from './safe.js?v=48ae003f0c';
 
 const TEXT = new Set(['text', 'textarea', 'markdown']);
 
@@ -27,7 +28,7 @@ export function searchIndex(site) {
   const out = [];
   for (const page of site.pages) {
     // Hidden, private and locked pages stay out of anyone's search.
-    if (page.unlisted || page.private || page.protected) continue;
+    if (page.unlisted || page.private || page.protected || page.access) continue;
     for (const section of page.sections) {
       if (section.hidden || section.type === 'html') continue;
       const words = wordsOf(SECTIONS[section.type].fields, section).filter(Boolean);
@@ -45,6 +46,11 @@ export function searchIndex(site) {
   for (const { slug, item, page } of productPages(site)) {
     if (page.unlisted || page.private) continue;
     out.push({ p: page.title, h: plainText(item.name), u: `product/${slug}/`, x: [item.category, item.description, plainMarkdown(item.details)].filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 900) });
+  }
+  // So can a post, by title, tags and words.
+  for (const { slug, item, page } of postPages(site)) {
+    if (page.unlisted || page.private) continue;
+    out.push({ p: page.title, h: plainText(item.title), u: `post/${slug}/`, x: [postTags(item).join(' '), item.summary, plainMarkdown(publicBody(item.body))].filter(Boolean).join(' ').replace(/\s+/g, ' ').slice(0, 900) });
   }
   return out;
 }

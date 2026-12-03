@@ -1,11 +1,11 @@
 // A true miniature of a page: the real renderer, laid out at desktop size and
 // scaled down, with the owner's own words, photos, logo and colours.
 
-import { buildCss } from '../../engine/css.js?v=a97374b098';
-import { pageView } from '../../engine/model.js?v=a97374b098';
-import { renderPage } from '../../engine/render.js?v=a97374b098';
-import { samplePath } from '../../engine/samples.js?v=a97374b098';
-import { h } from './dom.js?v=a97374b098';
+import { buildCss } from '../../engine/css.js?v=48ae003f0c';
+import { pageView } from '../../engine/model.js?v=48ae003f0c';
+import { renderPage } from '../../engine/render.js?v=48ae003f0c';
+import { samplePath } from '../../engine/samples.js?v=48ae003f0c';
+import { h } from './dom.js?v=48ae003f0c';
 
 export const SCREEN = { width: 1280, height: 860 };
 // Enough to fill the first screen and show what comes next.
@@ -23,7 +23,7 @@ export function thumbnailHtml(site, { asset = sampleAsset, page: chosen = null }
   const css = `${buildCss(pageView(site, home), asset, (file) => new URL(`../engine/fonts/${file}`, base).href)}\n*,*::before,*::after{animation:none!important;transition:none!important}\n::-webkit-scrollbar{display:none}\n${chosen ? '' : '\nhtml{overflow:hidden;scrollbar-width:none}'}`;
   const visible = home.sections.filter((s) => !s.hidden);
   const page = { ...home, sections: chosen ? visible : visible.slice(0, SECTIONS) };
-  return renderPage(site, page, { asset, page: () => '#', product: () => '#', inlineCss: css });
+  return renderPage(site, page, { asset, page: () => '#', product: () => '#', post: () => '#', inlineCss: css });
 }
 
 /** Keep the 1280px-wide page exactly as wide as the card it sits in. */

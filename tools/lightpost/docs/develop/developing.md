@@ -58,6 +58,7 @@ A debug build can be driven by a script: `LIGHTPOST_HELPER_SCRIPT=file.js` runs 
 |---|---|
 | `engine/` | Content model and schema, themes and contrast, renderer, styles, visitor script, build, SEO, audit, QR, PDF, ZIP, encryption |
 | `studio/js/` | Editor: store and history, project/persistence, GitHub client, preview, forms, panels |
+| `edge/` | The edge Worker (forms, sign-ups, visits, help desk) and its D1 migrations; contract in `edge-api.md` |
 | `helper-app/` | The Helper desktop app: Rust shell (`src-tauri/`), page glue (`web-src/`), `prepare.mjs` |
 | `translations/` | Source translations keyed by English text |
 | `tests/unit`, `tests/dom` | `node:test` (jsdom for the editor) |
@@ -97,8 +98,34 @@ language is incomplete.
   checks the saved editor's contents instead). The editor's full accessibility audit runs on
   Chromium only; the page-level audits run on all three.
 
+- `tests/e2e/features.a11y.spec.js` audits every section type (WCAG 2.1 AA, light and dark,
+  desktop and phone width) on a page of its own, and the editor's form for each type. A new
+  section type is covered automatically: `server.mjs` builds a `feature-<type>-<mode>` site for
+  every entry in `SECTIONS`, using its `sample`. Firefox does not launch on every machine, so
+  that spec skips it. Sections that draw nothing without an edge Worker (booking, polls, sign-in,
+  the help desk) are built with a stand-in address, and `tests/e2e/edge-stand-in.mjs` answers for
+  it with the real Worker over an in-memory SQLite database.
+- `tests/e2e/states.a11y.spec.js` audits what a visitor sees after acting (an open menu, a quiz
+  result, poll results, a form error, a booking or RSVP confirmation, cook mode, a shopping list,
+  a table with no matches, tickets and their QR code, the gift registry, signing in, subscriber
+  posts behind a paywall, a timed quiz that runs out of time) with axe and the keyboard: focus
+  must land on what replaced the control that was pressed, never on the page. The timed quiz uses
+  Playwright's fake clock (`page.clock.runFor`, which fires every tick; `fastForward` fires an
+  interval only once).
+- The test server's port comes from the checkout's folder (4200 to 4899; 4188 on CI), so two
+  checkouts can run the browser tests at once. `E2E_PORT` overrides it.
 - Playwright's WebKit build can stall loading many ES modules (a bare page of 40
   empty modules does too). The WebKit project therefore fetches through
   Playwright.
 - The QR test pins version 23-L, which the jsQR decoder cannot read; the output
   was verified with Apple's Vision framework.
+
+## Changing the site format
+
+`content/site.json` carries `version`, and `engine/model.js` exports `SCHEMA_VERSION`. Adding an optional field needs no migration, because `normalizeSite` fills in defaults and ignores what it does not know. For a change that moves or renames things:
+
+1. Raise `SCHEMA_VERSION`.
+2. Add a step `{ from, to, run }` to `MIGRATIONS` in `engine/migrations.js`. It receives a copy, never the original, and returns the upgraded site.
+3. Add an example of the old format to `tests/fixtures/old-sites/` and a test that opens it.
+
+Sites from a newer version than the code are refused, never downgraded. `VERSION` in `engine/version.js` must equal `package.json`'s version (a test checks); the editor compares it to the newest GitHub release to show the update note. `scripts/healthcheck.mjs` (the weekly check) and `scripts/update.mjs` (the update pull request) take an injectable `fetch`, so their tests never touch the network.

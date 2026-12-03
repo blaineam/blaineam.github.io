@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "social"` and the s
 ```json
 {
   "type": "social",
+  "access": "",
+  "accessName": "",
   "heading": "Find me *online*",
   "intro": "",
   "style": "row",

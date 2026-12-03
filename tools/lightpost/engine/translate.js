@@ -4,13 +4,13 @@
 //   "page.<page id>.title", "site.footer.text"
 // Anything without a translation falls back to the original.
 
-import { productPages, usedMediaIds } from './model.js?v=a97374b098';
-import { SECTIONS, STYLE_FIELDS } from './schema.js?v=a97374b098';
+import { postPages, productPages, usedMediaIds } from './model.js?v=48ae003f0c';
+import { SECTIONS, STYLE_FIELDS } from './schema.js?v=48ae003f0c';
 
 const TEXT = new Set(['text', 'textarea', 'markdown']);
 // Contact details, prices, codes and answers a section reads by their English
 // word are not translated.
-const NEVER = new Set(['email', 'phone', 'price', 'url', 'code', 'mapPosition', 'anchor', 'values']);
+const NEVER = new Set(['email', 'phone', 'price', 'url', 'code', 'mapPosition', 'anchor', 'values', 'servings', 'prepTime', 'cookTime', 'totalTime']);
 const UNSAFE = new Set(['__proto__', 'constructor', 'prototype']);
 
 /** The texts a section holds, in the order a person reads them. */
@@ -101,6 +101,8 @@ export function localizeSite(site, code) {
   copy.meta.language = code;
   // Each product keeps the address its original name gave it.
   for (const { slug, section, index } of productPages(site)) copy.pages.flatMap((p) => p.sections).find((x) => x.id === section.id).items[index].slug = slug;
+  // Each post too, whether or not it is published yet.
+  for (const { slug, section, index } of postPages(site, { drafts: true })) copy.pages.flatMap((p) => p.sections).find((x) => x.id === section.id).items[index].slug = slug;
   const sections = new Map(copy.pages.flatMap((page) => page.sections.map((s) => [s.id, s])));
   const pages = new Map(copy.pages.map((p) => [p.id, p]));
   // Only texts that can be translated are replaced, whatever a file says.

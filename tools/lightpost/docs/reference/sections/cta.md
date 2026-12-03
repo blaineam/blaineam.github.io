@@ -12,6 +12,8 @@ In `content/site.json`, a section is an object with `"type": "cta"` and the sett
 {
   "type": "cta",
   "tone": "brand",
+  "access": "",
+  "accessName": "",
   "icon": "",
   "heading": "Ready when you are",
   "text": "One sentence of encouragement.",

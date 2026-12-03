@@ -12,6 +12,8 @@ In `content/site.json`, a section is an object with `"type": "contact"` and the 
 {
   "type": "contact",
   "anchor": "contact",
+  "access": "",
+  "accessName": "",
   "heading": "Get in touch",
   "text": "We would love to hear from you.",
   "layout": "split",
@@ -23,6 +25,7 @@ In `content/site.json`, a section is an object with `"type": "contact"` and the 
   "mapPosition": "",
   "mailForm": true,
   "formAction": "",
+  "useEdge": false,
   "formButton": ""
 }
 ```
@@ -42,6 +45,7 @@ In `content/site.json`, a section is an object with `"type": "contact"` and the 
 | `mapPosition` | text |  | Map position (optional). Shows a map on the page. Right-click your place in any map and copy the two numbers. |
 | `mailForm` | true or false |  | Add a form that opens the visitor’s email app |
 | `formAction` | link |  | Form service address (optional). Static sites cannot receive form messages on their own. See the guide “Contact forms”. |
+| `useEdge` | true or false |  | Receive messages on my own Lightpost server. Set up in the Grow tab under “Forms, sign-ups and visit counts”. Messages are kept in your own Cloudflare account. |
 | `formButton` | text |  | Send button text |
 
 **Inside `hours`,** each item has:

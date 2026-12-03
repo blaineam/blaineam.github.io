@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "video"` and the se
 ```json
 {
   "type": "video",
+  "access": "",
+  "accessName": "",
   "heading": "Watch",
   "url": "",
   "file": "",

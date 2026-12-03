@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "countdown"` and th
 ```json
 {
   "type": "countdown",
+  "access": "",
+  "accessName": "",
   "heading": "Doors open *soon*",
   "text": "",
   "date": "2027-06-14 17:00",

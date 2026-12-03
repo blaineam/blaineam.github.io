@@ -1,7 +1,7 @@
 // Free photos from Pexels, searched with the person's own free key. Chosen
 // photos are copied into the website, so visitors never contact Pexels.
 
-import { cleanUrl } from '../../engine/safe.js?v=a97374b098';
+import { cleanUrl } from '../../engine/safe.js?v=48ae003f0c';
 
 export const PEXELS_HOME = 'https://www.pexels.com';
 export const PEXELS_KEY_PAGE = 'https://www.pexels.com/api/';

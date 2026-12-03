@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "products"` and the
 ```json
 {
   "type": "products",
+  "access": "",
+  "accessName": "",
   "heading": "Shop",
   "intro": "",
   "columns": "3",

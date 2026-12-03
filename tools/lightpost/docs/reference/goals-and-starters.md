@@ -89,4 +89,4 @@ Weddings, reunions, fundraisers and parties.
 
 ## Starters
 
-`start --starter ID` begins from a plainer starting point: `links` `onepage` `portfolio` `business` `restaurant` `shop` `funnel` `launch` `resume` `event` `creator` `brand` `professional` `album` `blank`.
+`start --starter ID` begins from a plainer starting point: `links` `onepage` `portfolio` `business` `restaurant` `shop` `funnel` `launch` `resume` `event` `creator` `brand` `professional` `album` `publication` `course` `recipes` `blank`.

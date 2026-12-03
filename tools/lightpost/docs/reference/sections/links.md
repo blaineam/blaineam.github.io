@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "links"` and the se
 ```json
 {
   "type": "links",
+  "access": "",
+  "accessName": "",
   "avatar": "",
   "heading": "@yourname",
   "text": "All my links in one place.",

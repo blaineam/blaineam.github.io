@@ -2,13 +2,17 @@
 // rules. Layout rules only ever reference tokens, never literal colours (the
 // photo scrim and lightbox, which sit on photographs, are the exceptions).
 
-import { CHEER_CSS } from './cheer.js?v=a97374b098';
-import { contrast } from './color.js?v=a97374b098';
-import { backgroundCss } from './backdrops.js?v=a97374b098';
-import { FONTS, fontFiles, fontStack } from './fonts.js?v=a97374b098';
-import { layoutCss } from './layouts.js?v=a97374b098';
-import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=a97374b098';
-import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, customTone, resolveDesign } from './theme.js?v=a97374b098';
+import { CHEER_CSS } from './cheer.js?v=48ae003f0c';
+import { contrast } from './color.js?v=48ae003f0c';
+import { backgroundCss } from './backdrops.js?v=48ae003f0c';
+import { FONTS, fontFiles, fontStack } from './fonts.js?v=48ae003f0c';
+import { layoutCss } from './layouts.js?v=48ae003f0c';
+import { PLAY_CSS } from './play-css.js?v=48ae003f0c';
+import { PLAY_TYPES } from './play-schema.js?v=48ae003f0c';
+import { RECIPE_CSS } from './recipe-css.js?v=48ae003f0c';
+import { RECIPE_TYPES } from './recipe-schema.js?v=48ae003f0c';
+import { BASE, DIRECTION, MOTION, PRINT, RESUME_PRINT } from './styles.js?v=48ae003f0c';
+import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, customTone, resolveDesign } from './theme.js?v=48ae003f0c';
 
 // Chosen sizes and colour win over whatever the style does.
 const size = (name, hero, title, closing) => [
@@ -153,7 +157,7 @@ export function buildCss(site, asset = (p) => `../${p}`, fontUrl = (file) => `fo
   const brandButtons = (design.mode === 'dark' ? buttonsOnPhoto('', base) : '') + (switchable ? buttonsOnPhoto('html[data-theme="dark"] ', palette.dark) : '');
   const resume = site.pages?.flatMap((p) => p.sections).find((x) => x.type === 'resume' && !x.hidden);
   const print = resume ? RESUME_PRINT(resume.paper === 'a4' ? 'A4' : 'letter') : '';
-  return [bundled, own.rules, tokens, colors, BASE, DIRECTION, MOTION, layoutCss(design.layout), TYPE_CSS, hello, cardFace, backgroundCss(site.pages?.flatMap((p) => p.sections) ?? []), onPhoto + brandButtons, site.cheer && site.cheer.mode !== 'off' ? CHEER_CSS : '', print].filter(Boolean).join('\n');
+  return [bundled, own.rules, tokens, colors, BASE, DIRECTION, MOTION, layoutCss(design.layout), TYPE_CSS, hello, cardFace, backgroundCss(site.pages?.flatMap((p) => p.sections) ?? []), onPhoto + brandButtons, site.cheer && site.cheer.mode !== 'off' ? CHEER_CSS : '', (site.pages ?? []).some((p) => p.sections.some((x) => PLAY_TYPES.includes(x.type))) ? PLAY_CSS : '', (site.pages ?? []).some((p) => p.sections.some((x) => RECIPE_TYPES.includes(x.type))) ? RECIPE_CSS : '', PRINT, print].filter(Boolean).join('\n');
 }
 
 export { FONTS };

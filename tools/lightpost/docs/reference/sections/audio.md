@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "audio"` and the se
 ```json
 {
   "type": "audio",
+  "access": "",
+  "accessName": "",
   "heading": "Listen",
   "url": "",
   "file": "",

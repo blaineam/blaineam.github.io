@@ -1,15 +1,17 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite } from '../../engine/build.js?v=a97374b098';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=a97374b098';
-import { unlocker } from '../../engine/lock.js?v=a97374b098';
-import { sealSite } from '../../engine/private.js?v=a97374b098';
-import { createZip, readZip } from '../../engine/zip.js?v=a97374b098';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=a97374b098';
-import { EDIT_PAGE } from '../../engine/editpage.js?v=a97374b098';
+import { buildSite, publicUrl } from '../../engine/build.js?v=48ae003f0c';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=48ae003f0c';
+import { unlocker } from '../../engine/lock.js?v=48ae003f0c';
+import { sealSite } from '../../engine/private.js?v=48ae003f0c';
+import { mergeVault, openMembers, pruneVault, sealMembers } from '../../engine/members.js?v=48ae003f0c';
+import { backupFiles, readBackup } from '../../engine/backup.js?v=48ae003f0c';
+import { createZip, readZip } from '../../engine/zip.js?v=48ae003f0c';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=48ae003f0c';
+import { EDIT_PAGE } from '../../engine/editpage.js?v=48ae003f0c';
 
-const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf' };
+const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf', zip: 'application/zip', epub: 'application/epub+zip', txt: 'text/plain', csv: 'text/csv' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';
 
 export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBase }) {
@@ -56,7 +58,24 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
   }
 
   /** The only form of the document that may leave memory. */
-  const seal = (site) => sealSite(normalizeSite(site), passwords, sealCache, { read, write: put });
+  // What members-only pages and sections hold stays on this device (and on the owner's server), never in what is written down.
+  const heldMembers = async () => (await db.get('members-vault')) ?? {};
+  const reopen = async (site) => openMembers(normalizeSite(site), await heldMembers());
+  const here = (site) => {
+    try {
+      return new URL(publicUrl(site, studioBase)).pathname;
+    } catch {
+      return '/';
+    }
+  };
+  async function seal(site) {
+    const sealed = await sealSite(normalizeSite(site), passwords, sealCache, { read, write: put });
+    const { site: out, vault } = sealMembers(sealed, here(sealed), new Date().toISOString().slice(0, 10));
+    const before = await heldMembers();
+    const after = pruneVault(out, mergeVault(before, vault));
+    if (JSON.stringify(after) !== JSON.stringify(before)) await db.set('members-vault', after);
+    return out;
+  }
 
   const dictionary = (code) => fetchOptional(`locales/${code}.json`);
 
@@ -99,7 +118,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
       const record = await db.get('project');
       if (!record) return null;
       Object.assign(status, { baseSha: record.baseSha ?? '', dirty: Boolean(record.dirty) });
-      return normalizeSite(record.site);
+      return reopen(record.site);
     },
     async save(site, history) {
       const sealed = await seal(site);
@@ -127,12 +146,20 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
     async openDraft(id) {
       const draft = await db.get(`draft:${id}`);
       if (!draft) throw new Error('That draft is no longer here.');
-      return normalizeSite(draft.site);
+      return reopen(draft.site);
     },
     deleteDraft: (id) => db.delete(`draft:${id}`),
 
     /** Reading and writing media, for opening a locked page's own files. */
     files: { read, write: put },
+
+    /** What members-only pieces hold on this device, and a way to add what the owner's server sends back. */
+    members: {
+      vault: heldMembers,
+      async remember(items) {
+        await db.set('members-vault', mergeVault(await heldMembers(), items));
+      },
+    },
 
     /* ---------- the seller key for locked downloads ---------- */
     sellerKey: () => db.get('sellerKey'),
@@ -174,7 +201,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
      */
     async published() {
       const config = await fetchOptional('config.json');
-      return { site: localSite ? normalizeSite(localSite) : null, config: config ?? {} };
+      return { site: localSite ? await reopen(localSite) : null, config: config ?? {} };
     },
 
     async restoreConnection() {
@@ -211,7 +238,7 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
     async pull(ref) {
       const loaded = await github.load(ref);
       remote = loaded;
-      const site = normalizeSite(loaded.site);
+      const site = await reopen(loaded.site);
       if (!ref) Object.assign(status, { baseSha: loaded.siteSha, dirty: false });
       return site;
     },
@@ -245,34 +272,56 @@ export function createProject({ db, fetch, URL: urls = globalThis.URL, studioBas
       return result;
     },
 
-    /** The editable project: a ZIP of the repository's content/ folder. */
-    async backup(site) {
+    /** A version of the site on GitHub (now, or at a commit), without making it the one being edited. */
+    async peek(ref) {
+      return reopen((await github.load(ref)).site);
+    },
+
+    /**
+     * Everything needed to start over on another device: the site, its
+     * pictures, the saved drafts and the list of published versions. It is also
+     * a valid copy of the repository's content/ folder.
+     */
+    async backup(site, { revisions = [] } = {}) {
       const clean = await seal(site);
-      const files = new Map([['content/site.json', `${JSON.stringify(clean, null, 2)}\n`]]);
+      const media = new Map();
       const missing = [];
       for (const path of mediaPaths(clean)) {
         const bytes = await read(path);
-        if (bytes) files.set(`content/${path}`, bytes);
+        if (bytes) media.set(path, bytes);
         else missing.push(path);
       }
-      return { zip: createZip(files), missing };
+      const drafts = await project.drafts();
+      return { zip: createZip(backupFiles({ site: clean, media, drafts, revisions })), missing, drafts: drafts.length };
     },
 
+    /** Check a backup file completely. Changes nothing. */
+    async inspectBackup(bytes) {
+      return readBackup(await readZip(bytes));
+    },
+
+    /** Put a checked backup in place: pictures, drafts (never replacing a different one) and the version list. */
+    async applyBackup(plan) {
+      for (const [path, data] of plan.media) await put(path, data);
+      for (const draft of plan.drafts) {
+        const existing = await db.get(`draft:${draft.id}`);
+        if (!existing) await db.set(`draft:${draft.id}`, draft);
+        else if (JSON.stringify(existing.site) !== JSON.stringify(draft.site)) {
+          const id = newId('d');
+          await db.set(`draft:${id}`, { ...draft, id, name: `${draft.name} (restored)` });
+        }
+      }
+      if (plan.revisions.length) await db.set('backupRevisions', plan.revisions);
+      return plan.site;
+    },
+    backupRevisions: async () => (await db.get('backupRevisions')) ?? [],
+    /** When a backup was last made on this device, and how often to be reminded (days; 0 is never). */
+    backupSchedule: async () => ({ last: Number(await db.get('lastBackup')) || 0, every: Number(await db.get('backupEvery')) || 0 }),
+    markBackup: () => db.set('lastBackup', Date.now()),
+    setBackupEvery: (days) => db.set('backupEvery', Number(days) || 0),
+
     async restoreBackup(bytes) {
-      const files = await readZip(bytes);
-      const document = files.get('content/site.json') ?? files.get('site.json');
-      if (!document) throw new Error('That ZIP is not a Lightpost backup (it has no site.json).');
-      let site;
-      try {
-        site = normalizeSite(JSON.parse(new TextDecoder().decode(document)));
-      } catch (error) {
-        throw new Error(`The backup could not be read: ${error.message}`);
-      }
-      for (const [name, data] of files) {
-        const path = name.replace(/^content\//, '');
-        if (MEDIA_PATH.test(path)) await put(path, data);
-      }
-      return site;
+      return project.applyBackup(await project.inspectBackup(bytes));
     },
 
     /** The finished website, ready to upload to any static host. */

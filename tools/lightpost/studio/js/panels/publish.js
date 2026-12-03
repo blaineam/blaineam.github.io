@@ -1,12 +1,13 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=a97374b098';
-import { canPublish, checkSite } from '../../../engine/health.js?v=a97374b098';
-import { button, check, field, h, input } from '../dom.js?v=a97374b098';
-import { guessRepo, tokenUrl } from '../github.js?v=a97374b098';
-import { helperCard } from './helper.js?v=a97374b098';
-import { onlineBox } from './online.js?v=a97374b098';
+import { raw, tr } from '../i18n.js?v=48ae003f0c';
+import { canPublish, checkSite } from '../../../engine/health.js?v=48ae003f0c';
+import { button, check, field, h, input, select } from '../dom.js?v=48ae003f0c';
+import { guessRepo, tokenUrl } from '../github.js?v=48ae003f0c';
+import { helperCard } from './helper.js?v=48ae003f0c';
+import { onlineBox } from './online.js?v=48ae003f0c';
+import { updateNote } from '../update-note.js?v=48ae003f0c';
 
 export const GUIDES = 'https://github.com/blaineam/lightpost/blob/main/docs';
 
@@ -165,6 +166,22 @@ export function draftsBox(app) {
   );
 }
 
+/** When the last backup was made, and how often to be reminded. Filled in once the device answers. */
+function backupSchedule(app) {
+  const last = h('p', { class: 'help', role: 'status' }, '');
+  const box = h('div', {}, last);
+  app.project.backupSchedule().then(({ last: when, every }) => {
+    last.textContent = when ? `Last backup: ${new Date(when).toLocaleDateString()}.` : 'No backup made on this device yet.';
+    box.append(
+      field(
+        'Remind me to back up',
+        select([['0', 'Never'], ['7', 'Every week'], ['30', 'Every month']], String(every), (value) => app.project.setBackupEvery(value)),
+      ),
+    );
+  });
+  return box;
+}
+
 export function publishPanel(app) {
   const issues = checkSite(app.site, { sizes: app.project.sizes() });
   const ready = canPublish(issues);
@@ -173,7 +190,7 @@ export function publishPanel(app) {
   const online = connection
     ? [
       h('p', {}, 'Connected to ', h('strong', {}, raw(connection.repo))),
-      button(app.busy ? 'Publishing…' : 'Publish my website', () => app.publish(), { class: 'primary wide', disabled: !ready || app.busy }),
+      button(app.busy ? 'Publishing…' : 'Publish my website', () => app.reviewPublish(), { class: 'primary wide', disabled: !ready || app.busy }),
       ready ? null : h('p', { class: 'problem' }, 'Fix the items marked “Must fix” first.'),
       statusBox(app),
       onlineBox(app),
@@ -193,6 +210,7 @@ export function publishPanel(app) {
 
   return [
     h('h2', {}, 'Publish'),
+    updateNote(app),
     h('h3', {}, 'Check-up'),
     checkup(app, issues),
     h('p', {}, button('See accessibility, search and speed scores', () => app.showTab('scores'))),
@@ -212,13 +230,16 @@ export function publishPanel(app) {
     ready ? button('Download for offline viewing (no web server needed)', () => app.downloadWebsite({ offline: true }), { class: 'wide' }) : null,
     h('p', { class: 'help' }, 'The offline copy opens straight from a folder or USB stick, so a site never has to be public. Password pages and locked downloads need a web address.'),
     h('ul', {}, h('li', {}, guide('03-publish-with-cloudflare.md', 'Cloudflare guide')), h('li', {}, guide('04-publish-with-s3.md', 'Amazon S3 guide')), h('li', {}, guide('05-your-own-domain.md', 'Use your own domain'))),
-    h('h3', {}, 'Backup'),
+    h('h3', {}, 'History and backup'),
     h('p', { class: 'help' }, app.project.persistent ? 'Your work saves automatically in this browser. A backup keeps it safe if the browser is cleared.' : 'This browser is not letting us save. Download a backup before you close this page.'),
+    h('p', {}, button('See earlier versions and drafts', () => app.openHistory())),
+    backupSchedule(app),
     h(
       'div',
       { class: 'row' },
-      button('Download backup', () => app.downloadBackup()),
-      button('Restore a backup', () => app.restoreBackup()),
+      button('Back up my whole site', () => app.downloadBackup()),
+      button('Restore from a backup', () => app.restoreBackup()),
     ),
+    h('p', { class: 'help' }, 'A backup is one file with your pages, pictures, saved drafts and the list of published versions. Restoring checks the file first and changes nothing if it is not right.'),
   ];
 }

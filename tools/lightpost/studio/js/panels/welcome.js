@@ -1,13 +1,14 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js?v=a97374b098';
-import { icon } from '../../../engine/icons.js?v=a97374b098';
-import { STARTERS, createStarter } from '../../../engine/starters.js?v=a97374b098';
-import { findTheme } from '../../../engine/theme.js?v=a97374b098';
-import { button, field, h, input, svg } from '../dom.js?v=a97374b098';
-import { raw } from '../i18n.js?v=a97374b098';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=a97374b098';
-import { connectSteps } from './publish.js?v=a97374b098';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=48ae003f0c';
+import { icon } from '../../../engine/icons.js?v=48ae003f0c';
+import { STARTERS, createStarter } from '../../../engine/starters.js?v=48ae003f0c';
+import { findTheme } from '../../../engine/theme.js?v=48ae003f0c';
+import { button, field, h, input, svg } from '../dom.js?v=48ae003f0c';
+import { raw } from '../i18n.js?v=48ae003f0c';
+import { interviewBlock } from './interview.js?v=48ae003f0c';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=48ae003f0c';
+import { connectSteps } from './publish.js?v=48ae003f0c';
 
 function starterCard(app, id, starter, name) {
   const site = createStarter(id);
@@ -112,6 +113,7 @@ export function welcomeScreen(app, { published }) {
     h('h1', {}, 'Let’s get your website online'),
     h('p', { class: 'lead' }, 'No code. No monthly fee. Choose your goal, pick a design, make it yours. You can change every choice later.'),
     existing,
+    interviewBlock(app),
     goalPicker(app, name),
     everything,
     h(

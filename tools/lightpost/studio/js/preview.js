@@ -1,13 +1,15 @@
 // The live preview: the real renderer's output inside a same-origin frame,
 // with click-to-select and type-on-the-page editing layered on from outside.
 
-import { buildCss } from '../../engine/css.js?v=a97374b098';
-import { mediaPaths, pageView, usedMediaIds } from '../../engine/model.js?v=a97374b098';
-import { renderPage } from '../../engine/render.js?v=a97374b098';
-import { initSite } from '../../engine/runtime.js?v=a97374b098';
-import { cheerConfig, cheerMatches, initCheer } from '../../engine/cheer.js?v=a97374b098';
-import { siteText } from '../../engine/site-text.js?v=a97374b098';
-import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=a97374b098';
+import { buildCss } from '../../engine/css.js?v=48ae003f0c';
+import { mediaPaths, pageView, usedMediaIds } from '../../engine/model.js?v=48ae003f0c';
+import { renderPage } from '../../engine/render.js?v=48ae003f0c';
+import { initPlay } from '../../engine/play-client.js?v=48ae003f0c';
+import { initRecipes } from '../../engine/recipe-client.js?v=48ae003f0c';
+import { initSite } from '../../engine/runtime.js?v=48ae003f0c';
+import { cheerConfig, cheerMatches, initCheer } from '../../engine/cheer.js?v=48ae003f0c';
+import { siteText } from '../../engine/site-text.js?v=48ae003f0c';
+import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=48ae003f0c';
 
 const EDIT_CSS = `
 *,*::before,*::after{animation:none!important;transition:none!important}
@@ -184,6 +186,8 @@ export function createPreview({ frame, project, frameReady, onSelect, onEdit, on
       if (wired !== doc) wire(doc);
       if (visitor) {
         initSite(doc.defaultView);
+        initPlay(doc.defaultView);
+        initRecipes(doc.defaultView);
       } else {
         for (const el of doc.querySelectorAll(EDITABLE)) {
           // Formatted text needs elements; plain lines take words only.

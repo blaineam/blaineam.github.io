@@ -1,13 +1,16 @@
 // "Scores" and "Grow": how good the site is, quick fixes, and how to get it
 // noticed.
 
-import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=a97374b098';
-import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=a97374b098';
-import { analysePage } from '../../../engine/seo.js?v=a97374b098';
-import { button, check, field, h, input, select } from '../dom.js?v=a97374b098';
-import { renderFields } from '../forms.js?v=a97374b098';
-import { setPath } from '../store.js?v=a97374b098';
-import { box, copyRow } from './extras.js?v=a97374b098';
+import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=48ae003f0c';
+import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=48ae003f0c';
+import { analysePage } from '../../../engine/seo.js?v=48ae003f0c';
+import { button, check, field, h, input, select } from '../dom.js?v=48ae003f0c';
+import { renderFields } from '../forms.js?v=48ae003f0c';
+import { setPath } from '../store.js?v=48ae003f0c';
+import { box, copyRow } from './extras.js?v=48ae003f0c';
+import { eventsPanel } from './events.js?v=48ae003f0c';
+import { inboxPanel } from './inbox.js?v=48ae003f0c';
+import { membersPanel } from './members.js?v=48ae003f0c';
 
 const external = (href, text, attrs = {}) => h('a', { href, target: '_blank', rel: 'noopener', ...attrs }, text);
 const grade = (score) => (score >= 90 ? 'good' : score >= 50 ? 'fair' : 'poor');
@@ -83,6 +86,11 @@ const GROW_GROUPS = [
     f('href', 'link', 'Goes to'),
     f('text', 'text', 'Words beside it (optional)'),
   ]],
+  ['Forms, sign-ups and visit counts on your own server', 'edge', [
+    f('url', 'text', 'Your Lightpost server address', { placeholder: 'https://lightpost-edge.you.workers.dev', help: 'Set it up in the Lightpost Helper (“Forms, sign-ups, visitor counts and a help desk”) and paste the address it shows. Then Contact and Email sign-up sections can use it, and you can add a Help desk section.' }),
+    f('adminUrl', 'text', 'Address for reading your inbox in the editor (optional)', { placeholder: 'https://lightpost-edge.you.workers.dev', help: 'The editor can only read a server at a workers.dev address. If your server has a name of your own, paste the workers.dev address the Helper showed you here. Visitors still use the address above.' }),
+    f('count', 'toggle', 'Count visits on my own server (no cookies, no personal data)', { default: false, help: 'Counts pages and where visitors came from, without cookies or addresses. Mention it in your privacy notice.' }),
+  ]],
   ['Visitor counts (optional, cookie-free)', 'analytics', [
     f('provider', 'select', 'Service', { options: [['', 'None'], ['goatcounter', 'GoatCounter (also counts button clicks)'], ['cloudflare', 'Cloudflare Web Analytics']], default: '' }),
     f('code', 'text', 'Your site code or token', { help: 'GoatCounter: the name before .goatcounter.com. Cloudflare: the token in the snippet. Mention it in your privacy notice.' }),
@@ -123,6 +131,9 @@ export function growPanel(app) {
     ))))),
     indexNow,
     ...groups,
+    box(app, 'grow:inbox', 'Your inbox and visitors', inboxPanel(app)),
+    box(app, 'grow:events', 'Bookings, RSVPs, tickets and gift lists', eventsPanel(app)),
+    box(app, 'grow:members', 'Members and customer accounts', membersPanel(app)),
     box(app, 'grow:campaign', 'Campaign links', h('p', { class: 'help' }, 'Tag the links you share so your visitor counts show what worked. Sign-up forms pass the tags along.'), tagField('source', 'Where will you post it?', 'instagram'), tagField('medium', 'What kind of post?', 'bio'), tagField('campaign', 'Campaign name', 'spring-launch'), output),
     h('p', {}, button('Make a QR code', () => app.showTab('qr')), ' ', select([['', 'Add a funnel page…'], ['funnel', 'Free-download landing page + thank-you'], ['signup', 'Email sign-up section']], '', (v) => v && app.addFunnel(v), { 'aria-label': 'Add a funnel page' })),
   ];

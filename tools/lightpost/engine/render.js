@@ -1,21 +1,26 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=a97374b098';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=a97374b098';
-import { bulletsOf } from './resume-coach.js?v=a97374b098';
-import { parseAudio, parseVideo } from './embeds.js?v=a97374b098';
-import { describeLink, icon } from './icons.js?v=a97374b098';
-import { backgroundLayer } from './backdrops.js?v=a97374b098';
-import { layoutClasses } from './layouts.js?v=a97374b098';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, productPages, usedMediaIds } from './model.js?v=a97374b098';
-import { pageDescription, pageTitle, plainMarkdown } from './seo.js?v=a97374b098';
-import { inline, markdown } from './markdown.js?v=a97374b098';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=a97374b098';
-import { isRtl } from './languages.js?v=a97374b098';
-import { rtlCss } from './rtl.js?v=a97374b098';
-import { siteText } from './site-text.js?v=a97374b098';
-import { buildPalette, resolveDesign } from './theme.js?v=a97374b098';
+import { artwork } from './art.js?v=48ae003f0c';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=48ae003f0c';
+import { bulletsOf } from './resume-coach.js?v=48ae003f0c';
+import { parseAudio, parseVideo } from './embeds.js?v=48ae003f0c';
+import { describeLink, icon } from './icons.js?v=48ae003f0c';
+import { backgroundLayer } from './backdrops.js?v=48ae003f0c';
+import { layoutClasses } from './layouts.js?v=48ae003f0c';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=48ae003f0c';
+import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=48ae003f0c';
+import { inline, markdown } from './markdown.js?v=48ae003f0c';
+import { alignments, parseTable } from './table.js?v=48ae003f0c';
+import { eventSections } from './render-events.js?v=48ae003f0c';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=48ae003f0c';
+import { isRtl } from './languages.js?v=48ae003f0c';
+import { rtlCss } from './rtl.js?v=48ae003f0c';
+import { PLAY_TYPES, renderPlay } from './play.js?v=48ae003f0c';
+import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=48ae003f0c';
+import { publicBody, splitPaywall } from './paywall.js?v=48ae003f0c';
+import { siteText } from './site-text.js?v=48ae003f0c';
+import { buildPalette, resolveDesign } from './theme.js?v=48ae003f0c';
 
 /**
  * @typedef {object} Context
@@ -39,6 +44,14 @@ function helpers(site, page, ctx) {
   const t = siteText(site.meta.language);
   const frames = new Set();
   const formHosts = new Set();
+  // Where an edge form or help desk talks to, so the page may connect there.
+  const edge = { url: site.edge?.url ?? '', used: false };
+  // Members-only content arrives as photos kept in memory, so those pages may show them.
+  const members = { blobs: false };
+  const accountHref = () => {
+    const home = site.pages.find((p) => p.sections.some((x) => x.type === 'account'));
+    return home ? ctx.page(home) : '';
+  };
   // Sections that decrypt a download; their pages get no third-party scripts.
   const locks = new Set();
 
@@ -141,7 +154,7 @@ function helpers(site, page, ctx) {
     return `<div class="${style}" data-embed="${esc(embed.src)}" data-title="${esc(title || t('{0} player', embed.provider))}">${poster ? image(poster, { cls: 'embed__poster', sizes: '(min-width: 900px) 880px, 100vw', alt: '' }) : ''}<a class="embed__play" href="${esc(embed.page)}" rel="noopener">${icon('play', 'embed__icon')}<span>${esc(title || label)}</span><small>${esc(label)}</small></a></div>`;
   };
 
-  return { site, page, ctx, design, palette, t, frames, formHosts, locks, href, anchorTag, counted, art, title, field, rich, image, mediaUrl, facade };
+  return { site, page, ctx, design, palette, t, frames, formHosts, edge, members, accountHref, locks, href, anchorTag, counted, art, title, field, rich, image, mediaUrl, facade };
 }
 
 function buttonRow(h, base, buttons) {
@@ -173,6 +186,39 @@ function device(kind, picture) {
 
 function iconMark(h, id, shape = 'app') {
   return h.image(id, { cls: `appicon appicon--${shape}`, sizes: '120px', eager: true });
+}
+
+/** A year-month-day date written out in the site's language. */
+function formatDay(day, language) {
+  try {
+    return new Intl.DateTimeFormat(language, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(`${day}T00:00:00Z`));
+  } catch {
+    return day;
+  }
+}
+
+const postSummary = (item) => item.summary.trim() || trimTo(plainMarkdown(publicBody(item.body)), 160);
+
+/** The date and author line of a post. */
+function postMeta(h, entry) {
+  const { item, day, section } = entry;
+  if (!section.dates) return '';
+  const parts = [day ? `<time datetime="${esc(day)}">${esc(formatDay(day, h.site.meta.language))}</time>` : '', item.author.trim() ? `<span>${esc(h.t('By {0}', item.author.trim()))}</span>` : ''].filter(Boolean);
+  return parts.length ? `<p class="post__meta">${parts.join('<span aria-hidden="true"> · </span>')}</p>` : '';
+}
+
+/** One post in a list. */
+function postCard(h, entry) {
+  const { item, slug, section, index } = entry;
+  const base = `${section.id}.items.${index}`;
+  const editing = Boolean(h.ctx.editing);
+  const page = editing ? '' : h.ctx.post(slug);
+  const picture = h.image(item.image, { cls: 'post__img', sizes: '(min-width: 960px) 33vw, 100vw' });
+  const media = picture ? `<div class="post__media">${picture}</div>` : '';
+  const name = h.field('h3', 'post__title', `${base}.title`, item.title, 'Post title');
+  const tags = postTags(item);
+  const draft = editing && (item.draft || entry.day > new Date().toISOString().slice(0, 10)) ? '<p class="badge">Draft: not published yet</p>' : '';
+  return `<li class="post" data-reveal>${page && media ? `<a class="post__cover" href="${esc(page)}" tabindex="-1" aria-hidden="true">${media}</a>` : media}<div class="post__body">${draft}${postMeta(h, entry)}${page ? `<a class="post__link" href="${esc(page)}">${name}</a>` : name}<p class="post__summary">${esc(postSummary(item))}</p>${tags.length ? `<ul class="post__tags" aria-label="${esc(h.t('Tags'))}">${tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}</div></li>`;
 }
 
 /** Search and category buttons for a list; shown only once scripts can run them. */
@@ -216,6 +262,12 @@ function copyBox(h, s) {
 }
 
 const RENDER = {
+  // Recipes, the recipe index and the shopping list (engine/recipe.js).
+  recipe: (h, s, o) => renderRecipe(h, s, o),
+  recipeindex: (h, s) => renderRecipeIndex(h, s, sectionHead(h, s)),
+  recipelist: (h, s) => renderRecipeList(h, s, sectionHead(h, s)),
+  // Polls, quizzes, surveys, calculators and games (engine/play.js).
+  ...Object.fromEntries(PLAY_TYPES.map((type) => [type, (h, s) => renderPlay(h, s, sectionHead(h, s))])),
   hero(h, s, { first }) {
     const has = Boolean(h.site.media[s.image]);
     // Words with links or bold become formatted text; plain ones stay a line.
@@ -368,6 +420,16 @@ const RENDER = {
     return { cls: 'shop', html: `<div class="wrap">${sectionHead(h, s)}${filters}<ul class="grid cols-${s.columns}">${items}</ul>${h.field('p', 'smallprint', `${s.id}.note`, s.note, 'Small print (optional)')}${paid ? `<p class="smallprint">${esc(h.t('Payments are completed on the payment provider’s secure page.'))}</p>` : ''}</div>` };
   },
 
+  posts(h, s) {
+    const editing = Boolean(h.ctx.editing);
+    const all = postPages(h.site, { drafts: editing }).filter((p) => p.section.id === s.id);
+    const shown = s.show === 'all' || editing ? all : all.slice(0, Number(s.show));
+    const items = shown.map((entry) => postCard(h, entry)).join('');
+    const more = all.length > shown.length && !editing ? `<p class="posts__more"><a class="btn btn--ghost" href="${esc(h.ctx.blog())}">${esc(h.t('All posts'))}</a></p>` : '';
+    const empty = !items && editing ? '<p class="empty">Add your first post in the panel.</p>' : '';
+    return { cls: 'posts', html: `<div class="wrap">${sectionHead(h, s)}<ul class="grid ${s.layout === 'list' ? 'cols-1 posts--list' : 'cols-3'}">${items}</ul>${empty}${more}</div>` };
+  },
+
   video(h, s) {
     const embed = parseVideo(s.url);
     const m = h.site.media[s.file];
@@ -470,14 +532,19 @@ const RENDER = {
     }
     const action = cleanUrl(s.formAction);
     let form = '';
-    if (s.layout !== 'buttons' && action.startsWith('https://')) {
+    if (s.layout !== 'buttons' && s.useEdge && (h.edge.url || h.ctx.editing)) {
+      h.edge.used = Boolean(h.edge.url);
+      const fieldId = (name) => `${s.id}-${name}`;
+      const notice = h.edge.url ? '' : '<p class="empty">Set up your Lightpost server in the Grow tab. Until then, visitors will not see this form.</p>';
+      form = h.edge.url || h.ctx.editing ? `<form class="form" data-edge-form="${esc(`${h.edge.url}/f/${edgeId(s.id)}`)}" data-edge-sent="${esc(h.t('Thank you. Your message was sent.'))}"><label for="${fieldId('name')}">${esc(h.t('Your name'))}</label><input id="${fieldId('name')}" name="Name" autocomplete="name" required><label for="${fieldId('email')}">${esc(h.t('Your email'))}</label><input id="${fieldId('email')}" name="Email" type="email" autocomplete="email" required><label for="${fieldId('message')}">${esc(h.t('Message'))}</label><textarea id="${fieldId('message')}" name="Message" rows="5" required></textarea><div class="hp" aria-hidden="true"><label for="${fieldId('company')}">${esc(h.t('Leave empty'))}</label><input id="${fieldId('company')}" name="_hp" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">${esc(s.formButton || h.t('Send message'))}</button><p class="form__status" role="status" aria-live="polite"></p>${notice}</form>` : '';
+    } else if (s.layout !== 'buttons' && action.startsWith('https://')) {
       h.formHosts.add(new URL(action).origin);
       const fieldId = (name) => `${s.id}-${name}`;
       form = `<form class="form" action="${esc(action)}" method="post"><label for="${fieldId('name')}">${esc(h.t('Your name'))}</label><input id="${fieldId('name')}" name="name" autocomplete="name" required><label for="${fieldId('email')}">${esc(h.t('Your email'))}</label><input id="${fieldId('email')}" name="email" type="email" autocomplete="email" required><label for="${fieldId('message')}">${esc(h.t('Message'))}</label><textarea id="${fieldId('message')}" name="message" rows="5" required></textarea><div class="hp" aria-hidden="true"><label for="${fieldId('company')}">${esc(h.t('Leave empty'))}</label><input id="${fieldId('company')}" name="_gotcha" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">${esc(s.formButton || h.t('Send message'))}</button></form>`;
     }
     // No form service: let the visitor's own email app write the message.
     const address = email.startsWith('mailto:') ? email.slice(7).split('?')[0] : '';
-    if (!form && s.mailForm && s.layout !== 'buttons' && address) {
+    if (!form && !(s.useEdge && h.edge.url) && s.mailForm && s.layout !== 'buttons' && address) {
       const fieldId = (name) => `${s.id}-${name}`;
       form = `<form class="form" action="mailto:${esc(address)}" method="get" enctype="text/plain" data-mailto="${esc(address)}"><input type="hidden" name="subject" value="${esc(h.t('Message from your website'))}"><label for="${fieldId('name')}">${esc(h.t('Your name'))}</label><input id="${fieldId('name')}" name="name" autocomplete="name" required><label for="${fieldId('email')}">${esc(h.t('Your email'))}</label><input id="${fieldId('email')}" name="email" type="email" autocomplete="email" required><label for="${fieldId('message')}">${esc(h.t('Message'))}</label><textarea id="${fieldId('message')}" name="body" rows="5" required></textarea><button class="btn" type="submit">${esc(s.formButton || h.t('Send message'))}</button><p class="form__note">${esc(h.t('This opens your email app, ready to send.'))}</p></form>`;
       h.formHosts.add('mailto:');
@@ -585,6 +652,33 @@ const RENDER = {
     return { cls: 'comparison', html: `<div class="wrap">${sectionHead(h, s)}${table}${h.field('p', 'smallprint', `${s.id}.note`, s.note, 'Small print (optional)')}</div>` };
   },
 
+  datatable(h, s) {
+    const rows = parseTable(s.data);
+    const head = s.header ? rows[0] : null;
+    const body = s.header ? rows.slice(1) : rows;
+    const width = rows[0]?.length ?? 0;
+    const align = alignments(s.align, body, width).map((a) => ({ left: 'start', right: 'end', center: 'center' })[a]);
+    const cls = (i) => ` class="t-${align[i]}"`;
+    const cell = (value, i, attr = '') => `<td${cls(i)}${attr}>${inline(value)}</td>`;
+    const labelled = (i) => (head?.[i] ? ` data-label="${esc(plainText(head[i]))}"` : '');
+    const rowHead = (value, i) => `<th scope="row"${cls(i)}>${inline(value)}</th>`;
+    const caption = s.caption ? `<caption>${esc(plainText(s.caption))}</caption>` : '';
+    const thead = head ? `<thead><tr>${head.map((x, i) => `<th scope="col"${cls(i)}>${inline(x)}</th>`).join('')}</tr></thead>` : '';
+    const tbody = body
+      .map((row) => `<tr>${row.map((x, i) => (s.rowHeads && i === 0 ? rowHead(x, i) : cell(x, i, labelled(i)))).join('')}</tr>`)
+      .join('');
+    const label = s.caption || plainText(s.heading) || h.t('Table');
+    const table = width
+      ? `<div class="table-scroll data-scroll" tabindex="0" role="region" aria-label="${esc(plainText(label))}"><table class="data-table${s.sortable && head ? ' is-sortable' : ''}${s.striped ? ' is-striped' : ''}${s.phone === 'stack' ? ' is-stacked' : ''}"${s.sortable && head ? ' data-sort' : ''}>${caption}${thead}<tbody>${tbody}</tbody></table></div>`
+      : '';
+    const finder = width && s.filterable && body.length > 1
+      ? `<div class="table-filter" data-filter hidden><label>${esc(h.t('Search this table'))}<input type="search" autocomplete="off"></label><p class="table-filter__none" hidden>${esc(h.t('No rows match.'))}</p><p class="sr-only" role="status" data-count="${esc(h.t('{n} rows shown'))}"></p></div>`
+      : '';
+    return { cls: 'datatable', html: `<div class="wrap">${sectionHead(h, s)}${finder}${table}${h.field('p', 'smallprint', `${s.id}.note`, s.note, 'Small print (optional)')}</div>` };
+  },
+
+  ...eventSections({ sectionHead }),
+
   slideshow(h, s) {
     const slides = s.items.filter((x) => h.ctx.editing || x.image || x.title || x.text);
     const total = slides.length;
@@ -665,20 +759,36 @@ const RENDER = {
   signup(h, s) {
     const benefits = s.benefits.split('\n').map((b) => b.trim()).filter(Boolean);
     const action = cleanUrl(s.formAction);
-    const live = action.startsWith('https://');
-    if (live) h.formHosts.add(new URL(action).origin);
+    const edgeLive = Boolean(s.useEdge && h.edge.url);
+    const live = edgeLive || action.startsWith('https://');
+    if (edgeLive) h.edge.used = true;
+    else if (live) h.formHosts.add(new URL(action).origin);
     const safeName = (value, fallback) => (/^[\w[\]-]{1,64}$/.test(value) ? value : fallback);
     const id = (name) => `${s.id}-${name}`;
     let form = '';
     if (live || h.ctx.editing) {
-      const name = s.askName ? `<label for="${id('name')}">${esc(h.t('First name'))}</label><input id="${id('name')}" name="${esc(safeName(s.nameField, 'first_name'))}" autocomplete="given-name">` : '';
-      const consent = s.consent ? `<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>${esc(s.consent)}</span></label>` : '';
-      const notice = live ? '' : '<p class="empty">Paste your mailing service’s form address in the panel. Until then, visitors will not see this form.</p>';
-      form = `<form class="form signup__form" action="${esc(live ? action : '')}" method="post" data-utm>${name}<label for="${id('email')}">${esc(h.t('Email address'))}</label><input id="${id('email')}" name="${esc(safeName(s.emailField, 'email'))}" type="email" autocomplete="email" required>${consent}<div class="hp" aria-hidden="true"><label for="${id('company')}">${esc(h.t('Leave empty'))}</label><input id="${id('company')}" name="_gotcha" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit"${h.counted(s.buttonLabel || 'Sign up')}>${esc(s.buttonLabel || h.t('Sign me up'))}</button>${h.field('p', 'fineprint', `${s.id}.fineprint`, s.fineprint, 'Reassurance (optional)')}${notice}</form>`;
+      const name = s.askName ? `<label for="${id('name')}">${esc(h.t('First name'))}</label><input id="${id('name')}" name="${esc(edgeLive ? 'name' : safeName(s.nameField, 'first_name'))}" autocomplete="given-name">` : '';
+      // The edge keeps what the visitor agreed to, so it always asks.
+      const sentence = s.consent || (edgeLive ? h.t('Yes, email me news. I can unsubscribe at any time.') : '');
+      const consent = sentence ? `<label class="consent"><input type="checkbox" name="consent" value="yes" required><span>${esc(sentence)}</span></label>` : '';
+      const notice = live ? '' : s.useEdge ? '<p class="empty">Set up your Lightpost server in the Grow tab. Until then, visitors will not see this form.</p>' : '<p class="empty">Paste your mailing service’s form address in the panel. Until then, visitors will not see this form.</p>';
+      const wires = edgeLive ? ` data-edge-signup="${esc(`${h.edge.url}/n`)}" data-edge-sent="${esc(h.t('Thank you. You are on the list.'))}"` : ` action="${esc(live ? action : '')}" method="post" data-utm`;
+      form = `<form class="form signup__form"${wires}>${name}<label for="${id('email')}">${esc(h.t('Email address'))}</label><input id="${id('email')}" name="${esc(edgeLive ? 'email' : safeName(s.emailField, 'email'))}" type="email" autocomplete="email" required>${consent}<div class="hp" aria-hidden="true"><label for="${id('company')}">${esc(h.t('Leave empty'))}</label><input id="${id('company')}" name="${edgeLive ? '_hp' : '_gotcha'}" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit"${h.counted(s.buttonLabel || 'Sign up')}>${esc(s.buttonLabel || h.t('Sign me up'))}</button>${edgeLive ? '<p class="form__status" role="status" aria-live="polite"></p>' : ''}${h.field('p', 'fineprint', `${s.id}.fineprint`, s.fineprint, 'Reassurance (optional)')}${notice}</form>`;
     }
     const picture = h.image(s.image, { cls: 'signup__img', sizes: '(min-width: 860px) 40vw, 100vw' });
     const list = benefits.length ? `<ul class="ticks">${benefits.map((b) => `<li>${esc(b)}</li>`).join('')}</ul>` : '';
     return { cls: 'signup', html: `<div class="wrap"><div class="signup__panel" data-reveal><div class="signup__copy">${picture}${h.field('p', 'eyebrow', `${s.id}.eyebrow`, s.eyebrow, 'Small line (optional)')}${h.title('h2', 'section__title', `${s.id}.heading`, s.heading, 'Heading')}${h.field('p', 'section__intro', `${s.id}.text`, s.text, 'Why sign up?')}${list}</div>${form}</div></div>` };
+  },
+
+  helpdesk(h, s) {
+    const id = (name) => `${s.id}-${name}`;
+    let body;
+    if (h.edge.url) {
+      h.edge.used = true;
+      body = `<div data-edge-help="${esc(h.edge.url)}" data-edge-sent="${esc(h.t('Thank you. Your message was sent.'))}"><form class="form" data-help-open><label for="${id('name')}">${esc(h.t('Your name'))}</label><input id="${id('name')}" name="name" autocomplete="name" required><label for="${id('email')}">${esc(h.t('Your email'))}</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required><label for="${id('subject')}">${esc(h.t('Subject'))}</label><input id="${id('subject')}" name="subject" required><label for="${id('message')}">${esc(h.t('Message'))}</label><textarea id="${id('message')}" name="message" rows="5" required></textarea><div class="hp" aria-hidden="true"><label for="${id('company')}">${esc(h.t('Leave empty'))}</label><input id="${id('company')}" name="_hp" tabindex="-1" autocomplete="off"></div><button class="btn" type="submit">${esc(s.buttonLabel || h.t('Send request'))}</button><p class="form__status" role="status" aria-live="polite"></p></form><div class="help__thread" data-help-thread hidden></div></div>`;
+    } else if (h.ctx.editing) body = '<p class="empty">Set up your Lightpost server in the Grow tab. Until then, visitors will not see this section.</p>';
+    else return { cls: 'helpdesk', html: '' };
+    return { cls: 'helpdesk', html: `<div class="wrap wrap--narrow">${sectionHead(h, s)}${body}</div>` };
   },
 
   countdown(h, s) {
@@ -690,6 +800,46 @@ const RENDER = {
       clock = `<div class="count" data-countdown="${target}"><p class="count__date"><time datetime="${target}">${esc(readable)}</time></p><div class="count__units" role="timer" aria-label="${esc(h.t('Time remaining'))}"><ul>${unit('d', 'days')}${unit('h', 'hours')}${unit('m', 'minutes')}${unit('s', 'seconds')}</ul></div><p class="count__done" hidden>${esc(s.done || h.t('It’s here!'))}</p></div>`;
     } else if (h.ctx.editing) clock = '<p class="empty">Type the date like 2027-06-14 17:00.</p>';
     return { cls: 'countdown', html: `<div class="wrap wrap--narrow" data-reveal>${h.title('h2', 'section__title', `${s.id}.heading`, s.heading, 'Heading')}${h.field('p', 'section__intro', `${s.id}.text`, s.text, 'What happens then?')}${clock}${buttonRow(h, s.id, s.buttons)}</div>` };
+  },
+
+  account(h, s) {
+    if (!h.edge.url) return { cls: 'account', html: h.ctx.editing ? `<div class="wrap wrap--narrow">${sectionHead(h, s)}<p class="empty">Set up your Lightpost server in the Grow tab. Until then, visitors will not see this section.</p></div>` : '' };
+    h.edge.used = true;
+    h.members.blobs = true;
+    const id = (name) => `${s.id}-${name}`;
+    const status = '<p class="form__status" role="status" aria-live="polite" data-lp-note></p>';
+    const hp = `<div class="hp" aria-hidden="true"><label for="${id('hp')}">${esc(h.t('Leave empty'))}</label><input id="${id('hp')}" name="_hp" tabindex="-1" autocomplete="off"></div>`;
+    const extras = s.profile.split('\n').map((x) => x.trim()).filter((x) => /^[A-Za-z0-9_ -]{1,40}$/.test(x)).slice(0, 8);
+    const welcome = h.site.members.signup ? `<label for="${id('name')}">${esc(h.t('Your name'))}</label><input id="${id('name')}" name="name" autocomplete="name">` : '';
+    const password = s.password ? `<details class="account__more"><summary>${esc(h.t('Sign in with a password instead'))}</summary><form class="form" data-lp-password-login><label for="${id('pe')}">${esc(h.t('Email address'))}</label><input id="${id('pe')}" name="email" type="email" autocomplete="email" required><label for="${id('pp')}">${esc(h.t('Password'))}</label><input id="${id('pp')}" name="password" type="password" autocomplete="current-password" required><button class="btn" type="submit">${esc(h.t('Sign in'))}</button>${status}</form></details>` : '';
+    const signedOut = `<div data-lp-pane="in" hidden><form class="form" data-lp-login><label for="${id('email')}">${esc(h.t('Email address'))}</label><input id="${id('email')}" name="email" type="email" autocomplete="email" required>${welcome}${hp}<button class="btn" type="submit">${esc(h.t('Email me a sign-in link'))}</button>${status}</form><form class="form" data-lp-code hidden><label for="${id('code')}">${esc(h.t('Sign-in code'))}</label><input id="${id('code')}" name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12" required><button class="btn" type="submit">${esc(h.t('Sign in'))}</button>${status}</form>${password}</div>`;
+    const detail = `<section class="account__block"><h3>${esc(h.t('Your details'))}</h3><form class="form" data-lp-profile><label for="${id('pname')}">${esc(h.t('Your name'))}</label><input id="${id('pname')}" name="name" autocomplete="name">${extras.map((label, i) => `<label for="${id(`x${i}`)}">${esc(label)}</label><input id="${id(`x${i}`)}" name="p:${esc(label)}" maxlength="200">`).join('')}<button class="btn" type="submit">${esc(h.t('Save details'))}</button>${status}</form></section>`;
+    const orders = s.orders ? `<section class="account__block"><h3>${esc(h.t('Your orders'))}</h3><ul class="account__list" data-lp-orders></ul></section>` : '';
+    const subs = s.subscriptions ? `<section class="account__block"><h3>${esc(h.t('Your subscriptions'))}</h3><ul class="account__list" data-lp-subs></ul></section>` : '';
+    const gifts = s.gifts ? `<section class="account__block"><h3>${esc(h.t('Redeem a gift code'))}</h3><form class="form" data-lp-redeem><label for="${id('gc')}">${esc(h.t('Gift code'))}</label><input id="${id('gc')}" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required><button class="btn" type="submit">${esc(h.t('Redeem'))}</button>${status}</form></section>` : '';
+    const feed = s.feed ? `<section class="account__block"><h3>${esc(h.t('Your private feed'))}</h3><p>${esc(h.t('Copy this link into your feed reader. It is yours alone: making a new one stops the old one.'))}</p><p><button type="button" class="btn btn--ghost btn--small" data-lp-feed-make>${esc(h.t('Make my private feed link'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-feed-stop>${esc(h.t('Stop my private feed'))}</button></p><input class="help__link" data-lp-feed-link readonly hidden aria-label="${esc(h.t('Your private feed'))}"><p class="form__status" role="status" aria-live="polite" data-lp-note></p></section>` : '';
+    const security = `<section class="account__block"><h3>${esc(s.password ? h.t('Password and email') : h.t('Email address'))}</h3>${s.password ? `<form class="form" data-lp-newpassword><label for="${id('np')}">${esc(h.t('New password (10 characters or more)'))}</label><input id="${id('np')}" name="password" type="password" autocomplete="new-password" minlength="10" required><label for="${id('cp')}" data-lp-current hidden>${esc(h.t('Current password'))}</label><input id="${id('cp')}" name="current" type="password" autocomplete="current-password" hidden><button class="btn" type="submit">${esc(h.t('Save password'))}</button>${status}</form>` : ''}<form class="form" data-lp-newemail><label for="${id('ne')}">${esc(h.t('New email address'))}</label><input id="${id('ne')}" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">${esc(h.t('Send confirmation link'))}</button>${status}</form><p><button type="button" class="btn btn--ghost btn--small" data-lp-logout-all>${esc(h.t('Sign out everywhere'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-delete data-confirm="${esc(h.t('This deletes your account and everything we hold about you. Delete it?'))}">${esc(h.t('Delete my account'))}</button></p>${status}</section>`;
+    const signedIn = `<div data-lp-pane="out" hidden><p class="account__who"><span data-lp-who></span> <button type="button" class="btn btn--ghost btn--small" data-lp-logout>${esc(h.t('Sign out'))}</button></p><section class="account__block"><h3>${esc(h.t('Your access'))}</h3><ul class="account__list" data-lp-access></ul></section>${detail}${gifts}${orders}${subs}${feed}${security}</div>`;
+    const words = { done: h.t('Done.'), saved: h.t('Saved.'), bad: h.t('Something went wrong. Please try again in a moment.') };
+    return { cls: 'account', html: `<div class="wrap wrap--narrow" data-lp-app data-lp-edge="${esc(h.edge.url)}" data-lp-home="${esc(h.ctx.page(h.page))}" data-lp-signup="${h.site.members.signup ? 1 : 0}" data-lp-done="${esc(words.done)}" data-lp-saved="${esc(words.saved)}">${sectionHead(h, s)}${signedOut}${signedIn}<noscript><p>${esc(h.t('This page needs JavaScript to sign in.'))}</p></noscript></div>` };
+  },
+
+  memberfiles(h, s) {
+    const items = s.items.filter((item) => h.site.media[item.file]);
+    const list = items.length
+      ? `<ul class="downloads">${items.map((item) => `<li><a class="btn btn--ghost" href="${esc(h.mediaUrl(item.file))}" download="${esc(h.site.media[item.file].name)}">${esc(item.label || h.site.media[item.file].name)}</a></li>`).join('')}</ul>`
+      : (h.ctx.editing ? '<p class="empty">Add the files people can download.</p>' : '');
+    return { cls: 'memberfiles', html: `<div class="wrap wrap--narrow">${sectionHead(h, s)}${list}</div>` };
+  },
+
+  memberlock(h, s) {
+    for (const x of s.frames.split('\n').filter((y) => y.startsWith('https://'))) h.frames.add(x);
+    for (const x of s.forms.split('\n').filter((y) => y.startsWith('https://'))) h.formHosts.add(x);
+    if (h.ctx.editing || !h.edge.url) {
+      // Nothing to fetch it from: the page says so, in the editor and, until the server is set up, to visitors.
+      return { cls: 'member-gate', html: `<div class="wrap wrap--narrow"><p class="empty">${h.ctx.editing ? 'The words for this are kept on your Lightpost server. Open the Members panel in the Grow tab to bring them back to this device.' : esc(h.t('Members only'))}</p></div>` };
+    }
+    return { cls: 'member-gate', html: gateMarkup(h, { lock: s.scope === 'page' ? `p-${h.page.id}` : `s-${s.id}`, page: s.scope === 'page', mode: s.access, names: accessList(s.accessName) }) };
   },
 
   cta(h, s) {
@@ -985,10 +1135,24 @@ function productData(site, item, image) {
   };
 }
 
-function structuredData(site, page, ctx, description, socialUrl, product) {
+function postData(ctx, { item, day, slug }, description, image) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: item.title,
+    ...(description && { description }),
+    ...(image && { image }),
+    ...(day && { datePublished: day }),
+    ...(item.author.trim() && { author: { '@type': 'Person', name: item.author.trim() } }),
+    mainEntityOfPage: `${ctx.siteUrl}${ctx.langPrefix ?? ''}post/${slug}/`,
+  };
+}
+
+function structuredData(site, page, ctx, description, socialUrl, product, post) {
   if (!ctx.siteUrl) return '';
   const data = [];
   if (product) data.push(productData(site, product, socialUrl));
+  if (post) data.push(postData(ctx, post, description, socialUrl));
   if (!page.slug) {
     const contact = site.pages.flatMap((p) => p.sections).find((s) => s.type === 'contact' && !s.hidden);
     data.push({
@@ -1006,6 +1170,10 @@ function structuredData(site, page, ctx, description, socialUrl, product) {
   for (const s of page.sections) {
     if (s.hidden) continue;
     if (s.type === 'products') for (const item of s.items) data.push(productData(site, item));
+    if (s.type === 'recipe') {
+      const absolute = (id) => (site.media[id] ? new URL(site.media[id].files.at(-1).path, ctx.siteUrl).href : '');
+      data.push(recipeData(site, s, { url: `${ctx.siteUrl}${ctx.langPrefix ?? ''}${page.slug ? `${page.slug}/` : ''}`, image: absolute(s.image), asset: absolute }));
+    }
   }
   const questions = page.sections.filter((s) => s.type === 'faq' && !s.hidden).flatMap((s) => s.items).filter((q) => q.question && q.answer);
   if (questions.length) {
@@ -1018,18 +1186,36 @@ function structuredData(site, page, ctx, description, socialUrl, product) {
   return data.filter(Boolean).map((d) => `<script type="application/ld+json">${safeJson(d)}</script>`).join('');
 }
 
-export function contentSecurityPolicy({ frames = [], forms = [], analytics = null, unlocks = false, opened = false, domains = [], search = false } = {}) {
+/** What stands where members-only words were taken out: a prompt to sign in, or to subscribe when the owner has a payment link. */
+function gateMarkup(h, { lock, page = false, post = false, mode, names }) {
+  h.edge.used = true;
+  h.members.blobs = true;
+  const tier = mode === 'tier' ? h.site.members.tiers.find((t) => names.includes(t.id)) : null;
+  const account = h.accountHref();
+  const head = post
+    ? `<p class="paywall__note">${esc(h.t('The rest of this is for subscribers.'))}</p>`
+    : `<${page ? 'h1' : 'h2'} class="section__title">${esc(h.t('Members only'))}</${page ? 'h1' : 'h2'}><p>${esc(h.t('Sign in to see this.'))}</p>`;
+  const buy = post && tier?.url ? `<a class="btn" href="${esc(tier.url)}">${esc(h.t('Subscribe'))}</a> ` : '';
+  return `<div class="wrap wrap--narrow${post ? ' paywall' : ''}" data-lp-lock="${esc(lock)}" data-lp-edge="${esc(h.edge.url)}" data-lp-account="${esc(account)}" data-lp-buy="${esc(tier?.url ?? '')}" data-lp-page="${page ? 1 : 0}">${head}<p class="gate__actions">${buy}${account ? `<a class="btn${buy ? ' btn--ghost' : ''}" href="${esc(account)}" data-lp-signin>${esc(h.t('Sign in'))}</a>` : ''}</p><p class="form__status" role="status" aria-live="polite" data-lp-note></p><noscript><p>${esc(h.t('This page needs JavaScript to sign in.'))}</p></noscript></div>`;
+}
+
+const accessList = (value) => String(value ?? '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean);
+
+/** The edge accepts form names of letters, digits, - and _. */
+const edgeId = (id) => String(id).replace(/[^A-Za-z0-9_-]/g, '-').slice(0, 40) || 'form';
+
+export function contentSecurityPolicy({ frames = [], forms = [], analytics = null, unlocks = false, opened = false, domains = [], search = false, edge = '', blobs = false } = {}) {
   const own = domains.map((d) => `https://${d}`);
   // Search reads one small file from the site itself.
-  const connect = [(unlocks || search) && "'self'", analytics?.connect, ...own].filter(Boolean).join(' ');
+  const connect = [(unlocks || search) && "'self'", analytics?.connect, edge, ...own].filter(Boolean).join(' ');
   const extra = (...values) => values.flat().filter(Boolean).map((v) => ` ${v}`).join('');
   return [
     "default-src 'none'",
     `script-src 'self'${extra(analytics?.script, own)}`,
     `style-src 'self'${extra(own)}`,
     // A password page shows its photos from memory once they are decrypted.
-    `img-src 'self' data:${extra(opened && 'blob:', analytics?.img, own)}`,
-    `media-src 'self'${extra(opened && 'blob:', own)}`,
+    `img-src 'self' data:${extra((opened || blobs) && 'blob:', analytics?.img, own)}`,
+    `media-src 'self'${extra((opened || blobs) && 'blob:', own)}`,
     `font-src 'self'${extra(own)}`,
     connect && `connect-src ${connect}`,
     `frame-src ${[...frames, ...own].join(' ') || "'none'"}`,
@@ -1038,7 +1224,7 @@ export function contentSecurityPolicy({ frames = [], forms = [], analytics = nul
   ].filter(Boolean).join('; ');
 }
 
-function shell(h, { title, description, main, robots, social: shared = '', path, product }) {
+function shell(h, { title, description, main, robots, social: shared = '', path, product, post }) {
   const { site, page, ctx } = h;
   const { design, palette } = h;
   const top = header(h);
@@ -1049,7 +1235,14 @@ function shell(h, { title, description, main, robots, social: shared = '', path,
   // An unlock link carries a secret in the address, so no other company's script
   // may run on a page that can receive one.
   const stats = ctx.editing || ctx.inlineCss || h.locks.size ? null : analyticsTag(site.analytics);
-  const social = shared || (site.media[site.meta.socialImage] ? site.meta.socialImage : page.sections.find((s) => s.type === 'hero' && site.media[s.image])?.image);
+  // The owner's own server: forms and the help desk talk to it, and it may count visits (never on private pages).
+  const live = !ctx.editing && !ctx.inlineCss && h.edge.url;
+  const counting = Boolean(live && site.edge.count && !page.protected && !h.locks.size);
+  const edgeConnect = live && (h.edge.used || counting) ? h.edge.url : '';
+  // A recipe's own photo is what people share and what search engines show.
+  const recipe = page.sections.some((s) => s.type === 'recipe' && !s.hidden);
+  const dish = page.sections.find((s) => s.type === 'recipe' && !s.hidden && site.media[s.image])?.image;
+  const social = shared || dish || (site.media[site.meta.socialImage] ? site.meta.socialImage : page.sections.find((s) => s.type === 'hero' && site.media[s.image])?.image);
   const socialUrl = social && ctx.siteUrl ? new URL(site.media[social].files.at(-1).path, ctx.siteUrl).href : '';
   const canonical = ctx.siteUrl ? ctx.siteUrl + (ctx.langPrefix ?? '') + (path ?? (page.slug ? `${page.slug}/` : '')) : '';
   const logo = site.media[site.brand.logo];
@@ -1060,21 +1253,22 @@ function shell(h, { title, description, main, robots, social: shared = '', path,
   // The editor's preview carries its styles inline and must never run scripts.
   const csp = ctx.editing || ctx.inlineCss
     ? "script-src 'none'"
-    : contentSecurityPolicy({ frames: [...h.frames], forms: [...h.formHosts], analytics: stats, unlocks: h.locks.size > 0, search: Boolean(site.header.search && ctx.searchHref), opened: Boolean(page.protected), domains: ownCode ? customDomains(site.custom.domains) : [] });
+    : contentSecurityPolicy({ frames: [...h.frames], forms: [...h.formHosts], analytics: stats, unlocks: h.locks.size > 0, search: Boolean(site.header.search && ctx.searchHref), edge: edgeConnect, blobs: h.members.blobs, opened: Boolean(page.protected), domains: ownCode ? customDomains(site.custom.domains) : [] });
   const head = [
     '<meta charset="utf-8">',
     `<meta http-equiv="Content-Security-Policy" content="${esc(csp)}">`,
     '<meta name="viewport" content="width=device-width, initial-scale=1">',
     '<meta name="referrer" content="strict-origin-when-cross-origin">',
+    counting && `<meta name="lightpost-edge" content="${esc(h.edge.url)}">`,
     `<title>${esc(title)}</title>`,
     description && `<meta name="description" content="${esc(description)}">`,
-    (robots || page.unlisted || page.protected || !site.publish.searchEngines) && '<meta name="robots" content="noindex">',
-    canonical && !robots && !page.unlisted && !page.protected && site.publish.searchEngines && `<link rel="canonical" href="${esc(canonical)}">`,
+    (robots || page.unlisted || page.protected || page.access || !site.publish.searchEngines) && '<meta name="robots" content="noindex">',
+    canonical && !robots && !page.unlisted && !page.protected && !page.access && site.publish.searchEngines && `<link rel="canonical" href="${esc(canonical)}">`,
     // The same page in other languages, so search engines send each visitor to theirs.
     ...(site.publish.searchEngines && !page.unlisted && !robots ? (ctx.alternates ?? []).filter((x) => x.url).map((x) => `<link rel="alternate" hreflang="${esc(x.code)}" href="${esc(x.url)}">`) : []),
     site.publish.searchEngines && !page.unlisted && !robots && ctx.alternates?.[0]?.url && `<link rel="alternate" hreflang="x-default" href="${esc(ctx.alternates[0].url)}">`,
     `<meta property="og:title" content="${esc(title)}">`,
-    '<meta property="og:type" content="website">',
+    `<meta property="og:type" content="${recipe ? 'article' : 'website'}">`,
     description && `<meta property="og:description" content="${esc(description)}">`,
     canonical && `<meta property="og:url" content="${esc(canonical)}">`,
     socialUrl && `<meta property="og:image" content="${esc(socialUrl)}"><meta name="twitter:card" content="summary_large_image">`,
@@ -1084,12 +1278,13 @@ function shell(h, { title, description, main, robots, social: shared = '', path,
     `<link rel="icon" href="${esc(favicon)}">`,
     ctx.inlineCss ? `<style>${ctx.inlineCss}${isRtl(site.meta.language) ? rtlCss(ctx.inlineCss) : ''}</style>` : `<link rel="stylesheet" href="${esc(ctx.cssHref)}">`,
     !ctx.inlineCss && ctx.rtlHref && isRtl(site.meta.language) && `<link rel="stylesheet" href="${esc(ctx.rtlHref)}">`,
+    ctx.feedHref && `<link rel="alternate" type="application/rss+xml" title="${esc(site.meta.name)}" href="${esc(ctx.feedHref)}">`,
     ctx.customCssHref && `<link rel="stylesheet" href="${esc(ctx.customCssHref)}">`,
     // Runs before the page is drawn, so a chosen theme never flashes the other.
     site.header.themeSwitch && ctx.themeHref && `<script src="${esc(ctx.themeHref)}"></script>`,
     ctx.jsHref && `<script src="${esc(ctx.jsHref)}" defer></script>`,
     ownCode && ctx.customJsHref && `<script src="${esc(ctx.customJsHref)}" defer></script>`,
-    !ctx.editing && structuredData(site, page, ctx, description, socialUrl, product),
+    !ctx.editing && structuredData(site, page, ctx, description, socialUrl, product, post),
     stats && stats.tag,
   ].filter(Boolean).join('\n');
   const banner = site.banner.text
@@ -1152,6 +1347,25 @@ export function renderPage(whole, page, ctx) {
   return shell(h, { title: pageTitle(site, page), description: sealed ? '' : pageDescription(site, page), main });
 }
 
+/** A post's words: all of them, or the free teaser and a prompt to subscribe where the rest was taken out. */
+function postBody(h, item, slug) {
+  const link = (u) => h.href(u) || '#';
+  const split = splitPaywall(item.body);
+  if (split.sealed && !h.ctx.editing) {
+    const gate = h.edge.url ? `<section class="section member-gate">${gateMarkup(h, { lock: `o-${slug.slice(0, 70)}`, post: true, mode: split.sealed.mode, names: accessList(split.sealed.name) })}</section>` : '';
+    return `<div class="rich">${markdown(split.teaser, link)}</div>${gate}`;
+  }
+  if (!split.marked) return `<div class="rich">${markdown(item.body, link)}</div>`;
+  const note = h.ctx.editing ? '<p class="empty">Subscribers read on from here.</p>' : '';
+  return `<div class="rich">${markdown(split.teaser, link)}</div>${note}<div class="rich">${markdown(split.rest, link)}</div>`;
+}
+
+/** The words after the break, as the owner's server keeps and hands them out. */
+export function renderPostRest(site, home, rest, ctx) {
+  const h = helpers(site, { id: 'post', title: '', slug: '', sections: [], protected: null, menu: home.menu }, ctx);
+  return { h, html: `<div class="rich">${markdown(rest, (u) => h.href(u) || '#')}</div>` };
+}
+
 /** A product's own page: big photos, details, buy buttons and a way back. */
 export function renderProduct(whole, entry, ctx) {
   const { item, page: home, slug } = entry;
@@ -1177,6 +1391,40 @@ export function renderProduct(whole, entry, ctx) {
     path: `product/${slug}/`,
     product: item,
   });
+}
+
+/** A post's own page: the whole post, and a way to the newer and older ones. */
+export function renderPost(whole, entry, ctx) {
+  const { item, page: home, slug, section } = entry;
+  const site = pageView(whole, home);
+  const page = { id: `post-${slug}`, title: item.title, slug: `post/${slug}`, sections: [], focus: false, unlisted: home.unlisted, protected: null, menu: home.menu };
+  const h = helpers(site, page, ctx);
+  const picture = h.image(item.image, { cls: 'post-page__img', eager: true, sizes: '(min-width: 860px) 760px, 100vw' });
+  const tags = postTags(item);
+  const list = postPages(site).filter((p) => p.section.id === section.id);
+  const at = list.findIndex((p) => p.slug === slug);
+  const link = (other, label, cls) => (other ? `<a class="${cls}" href="${esc(ctx.post(other.slug))}"><small>${esc(h.t(label))}</small><span>${esc(other.item.title)}</span></a>` : '');
+  const nav = at >= 0 && list.length > 1 ? `<nav class="post-page__nav" aria-label="${esc(h.t('Posts'))}">${link(list[at + 1], 'Older post', 'post-page__prev')}${link(list[at - 1], 'Newer post', 'post-page__next')}</nav>` : '';
+  const back = `<p class="detail__back"><a href="${esc(ctx.page(home))}"><span class="arrow" aria-hidden="true">&larr;</span> ${esc(h.t('Back to {0}', plainText(section.heading) || home.title))}</a></p>`;
+  const main = `<article class="section tone-plain post-page"><div class="wrap wrap--narrow">${back}<header class="post-page__head">${postMeta(h, entry)}<h1 class="detail__title">${esc(item.title)}</h1>${picture}</header>${postBody(h, item, slug)}${tags.length ? `<ul class="post__tags" aria-label="${esc(h.t('Tags'))}">${tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${nav}</div></article>`;
+  return shell(h, {
+    title: `${item.title} · ${site.meta.name}`,
+    description: postSummary(item),
+    main,
+    social: site.media[item.image] ? item.image : '',
+    path: `post/${slug}/`,
+    post: entry,
+  });
+}
+
+/** Every post, newest first, for the people who want more than the few a page shows. */
+export function renderBlogIndex(whole, entries, ctx) {
+  const home = whole.pages[0];
+  const site = pageView(whole, home);
+  const page = { id: 'p_blog', title: 'All posts', slug: 'blog', sections: [], focus: false, unlisted: false, protected: null, menu: home.menu };
+  const h = helpers(site, page, ctx);
+  const main = `<section class="section tone-plain posts"><div class="wrap"><header class="section__head"><h1 class="section__title">${esc(h.t('All posts'))}</h1></header><ul class="grid cols-3">${entries.map((entry) => postCard(h, entry)).join('')}</ul></div></section>`;
+  return shell(h, { title: `${h.t('All posts')} · ${site.meta.name}`, description: site.meta.description, main, path: 'blog/' });
 }
 
 export function renderNotFound(site, ctx) {

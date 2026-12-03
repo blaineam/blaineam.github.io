@@ -1,34 +1,37 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=a97374b098';
-import { createFromDesign } from '../../engine/goals.js?v=a97374b098';
-import { samplePath } from '../../engine/samples.js?v=a97374b098';
-import { createStarter } from '../../engine/starters.js?v=a97374b098';
-import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=a97374b098';
-import { findSecrets } from '../../engine/secrets.js?v=a97374b098';
-import { checkSite, canPublish } from '../../engine/health.js?v=a97374b098';
-import { slugify } from '../../engine/safe.js?v=a97374b098';
-import { LANGUAGES } from '../../engine/i18n.js?v=a97374b098';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=a97374b098';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=a97374b098';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=a97374b098';
-import { createProject } from './project.js?v=a97374b098';
-import { createPreview } from './preview.js?v=a97374b098';
-import { createStock } from './stock.js?v=a97374b098';
-import { stockSearch } from './panels/stock.js?v=a97374b098';
-import { createFormatBar } from './formatbar.js?v=a97374b098';
-import { createStore, setPath } from './store.js?v=a97374b098';
-import { brandPanel, designPanel } from './panels/look.js?v=a97374b098';
-import { reviewCode } from './panels/extras.js?v=a97374b098';
-import { libraryPanel } from './panels/library.js?v=a97374b098';
-import { pagePanel } from './panels/page.js?v=a97374b098';
-import { publishPanel } from './panels/publish.js?v=a97374b098';
-import { qrPanel } from './panels/qr.js?v=a97374b098';
-import { settingsPanel } from './panels/settings.js?v=a97374b098';
-import { welcomeScreen } from './panels/welcome.js?v=a97374b098';
-import { growPanel, scoresPanel } from './panels/insights.js?v=a97374b098';
-import { cardsPanel } from './panels/cards.js?v=a97374b098';
+import { publicUrl } from '../../engine/build.js?v=48ae003f0c';
+import { restorePage } from '../../engine/diff.js?v=48ae003f0c';
+import { createFromDesign } from '../../engine/goals.js?v=48ae003f0c';
+import { samplePath } from '../../engine/samples.js?v=48ae003f0c';
+import { createStarter } from '../../engine/starters.js?v=48ae003f0c';
+import { createPage, createSection, newId, uniqueSlug } from '../../engine/model.js?v=48ae003f0c';
+import { findSecrets } from '../../engine/secrets.js?v=48ae003f0c';
+import { checkSite, canPublish } from '../../engine/health.js?v=48ae003f0c';
+import { slugify } from '../../engine/safe.js?v=48ae003f0c';
+import { LANGUAGES } from '../../engine/i18n.js?v=48ae003f0c';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=48ae003f0c';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=48ae003f0c';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=48ae003f0c';
+import { createProject } from './project.js?v=48ae003f0c';
+import { createPreview } from './preview.js?v=48ae003f0c';
+import { createStock } from './stock.js?v=48ae003f0c';
+import { stockSearch } from './panels/stock.js?v=48ae003f0c';
+import { createFormatBar } from './formatbar.js?v=48ae003f0c';
+import { createStore, setPath } from './store.js?v=48ae003f0c';
+import { brandPanel, designPanel } from './panels/look.js?v=48ae003f0c';
+import { reviewCode } from './panels/extras.js?v=48ae003f0c';
+import { libraryPanel } from './panels/library.js?v=48ae003f0c';
+import { pagePanel } from './panels/page.js?v=48ae003f0c';
+import { openHistory, reviewPublish } from './panels/history.js?v=48ae003f0c';
+import { publishPanel } from './panels/publish.js?v=48ae003f0c';
+import { qrPanel } from './panels/qr.js?v=48ae003f0c';
+import { settingsPanel } from './panels/settings.js?v=48ae003f0c';
+import { buildFromInterview } from '../../engine/interview.js?v=48ae003f0c';
+import { welcomeScreen } from './panels/welcome.js?v=48ae003f0c';
+import { growPanel, scoresPanel } from './panels/insights.js?v=48ae003f0c';
+import { cardsPanel } from './panels/cards.js?v=48ae003f0c';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -181,11 +184,28 @@ export function createApp({ root, env }) {
 
     /* ---------- media ---------- */
 
-    async addFiles(files, kind) {
+    /** How new photos are sized and watermarked on this device. */
+    async photoSettings() {
+      return { preset: 'standard', mark: null, ...(await env.db.get('photoDefaults')) };
+    },
+    savePhotoSettings: (settings) => env.db.set('photoDefaults', settings),
+    /** A library picture decoded for drawing, or null when it cannot be read. */
+    async loadPicture(id) {
+      const file = store.site.media[id]?.files.at(-1);
+      const bytes = file && (await project.read(file.path));
+      if (!bytes) return null;
+      return env.codecs.decode(new Blob([bytes], { type: file.type })).catch(() => null);
+    },
+    /** @param {{watermark?: boolean}} options  false for logos and free photos, which are never watermarked */
+    async addFiles(files, kind, { watermark = true } = {}) {
       const ids = [];
+      const saved = kind === 'image' ? await app.photoSettings() : {};
+      const settings = watermark ? saved : { ...saved, mark: null };
+      const logo = settings.mark?.mode === 'image' ? await app.loadPicture(settings.mark.logo) : null;
+      const mark = settings.mark?.mode === 'image' && !logo ? null : settings.mark;
       for (const file of files) {
         try {
-          const result = await processFile(file, env.codecs);
+          const result = await processFile(file, env.codecs, { preset: settings.preset, mark, logo });
           if (result.entry.kind !== kind) throw new Error(`“${file.name}” is the wrong kind of file for this spot.`);
           for (const [path, bytes] of result.files) await project.put(path, bytes);
           await project.prepare([...result.files.keys()]);
@@ -198,6 +218,7 @@ export function createApp({ root, env }) {
           app.toast(error.message, { tone: 'bad' });
         }
       }
+      logo?.close?.();
       return ids;
     },
     async uploadMany(kind, done) {
@@ -227,7 +248,7 @@ export function createApp({ root, env }) {
           button('Upload from this device', async () => {
             const [file] = await env.pickFiles({ accept: ACCEPT[kind], multiple: false });
             if (!file) return;
-            const [id] = await app.addFiles([file], kind);
+            const [id] = await app.addFiles([file], kind, { watermark: !isLogo });
             if (!id) return;
             close();
             if (isLogo) app.suggestions = app.lastColors ?? [];
@@ -556,6 +577,15 @@ export function createApp({ root, env }) {
       await app.openSite(site, { dirty: true });
       app.toast('Your sample site is ready. The checklist will help you make it yours.');
     },
+    /** The interview's answers become a starter site. */
+    async createFromInterview(answers) {
+      const site = buildFromInterview(answers);
+      app.guideHidden = false;
+      await env.db.set('interview', null).catch(() => {});
+      await app.keepSamples(site);
+      await app.openSite(site, { dirty: true });
+      app.toast('Your starter site is ready, written from your answers. The checklist will help you finish it.');
+    },
     hideGuide(hidden) {
       app.guideHidden = hidden;
       env.db.set('guideHidden', hidden).catch(() => {});
@@ -619,6 +649,13 @@ export function createApp({ root, env }) {
         app.toast(error.message, { tone: 'bad' });
       }
     },
+    /** Bring one page back from an earlier version or draft; the rest of the site stays as it is. */
+    async restorePage(from, pageId) {
+      const result = restorePage(store.site, from, pageId);
+      if (!result) return;
+      store.replace(result.site);
+      app.toast(result.replaced ? 'That page was put back the way it was. Everything else is unchanged.' : 'That page was added back to your site.', { action: 'Undo', onAction: () => app.undo() });
+    },
     async disconnect() {
       if (!(await app.confirm('Disconnect from GitHub on this device? Your website stays online.', 'Disconnect'))) return;
       await project.disconnect();
@@ -626,6 +663,17 @@ export function createApp({ root, env }) {
       await app.flush();
       app.refresh();
     },
+
+    /** The Publish button: show what will change online, then publish if the owner agrees. */
+    async reviewPublish() {
+      if (app.busy) return;
+      if (!canPublish(checkSite(store.site, { sizes: project.sizes() }))) {
+        app.showTab('publish');
+        return;
+      }
+      await reviewPublish(app);
+    },
+    openHistory: () => openHistory(app),
 
     async publish({ force = false } = {}) {
       if (app.busy) return;
@@ -709,27 +757,38 @@ export function createApp({ root, env }) {
       app.toast(missing.length ? `Downloaded, but ${missing.length} file(s) could not be found.` : 'Downloaded. Upload this ZIP to your web host.', { tone: missing.length ? 'bad' : '' });
     },
     async downloadBackup() {
-      if (findSecrets(store.site).length) app.toast('Your site contains something that looks like a secret key. Remove it.', { tone: 'bad' });
-      const { zip, missing } = await project.backup(store.site);
+      if (findSecrets(store.site).length) {
+        app.toast('Your site contains something that looks like a secret key. Remove it before making a backup.', { tone: 'bad' });
+        return;
+      }
+      // The list of published versions, when we can get it, travels with the backup.
+      const revisions = await Promise.resolve(project.github?.history(50)).catch(() => []) ?? [];
+      const { zip, missing, drafts } = await project.backup(store.site, { revisions });
       app.download(`${slugify(store.site.meta.name, 'website')}-backup.zip`, zip, 'application/zip');
-      if (missing.length) app.toast(`${missing.length} file(s) could not be included.`, { tone: 'bad' });
+      await project.markBackup();
+      await app.draw();
+      app.toast(missing.length ? `${missing.length} file(s) could not be included.` : `Backup saved, with ${drafts} draft(s). Keep it somewhere safe.`, { tone: missing.length ? 'bad' : '' });
     },
     async restoreBackup() {
       const [file] = await env.pickFiles({ accept: '.zip,application/zip', multiple: false });
       if (!file) return;
       try {
-        const site = await project.restoreBackup(new Uint8Array(await file.arrayBuffer()));
+        // Check everything first: nothing is replaced until the backup is known to be good.
+        const plan = await project.inspectBackup(new Uint8Array(await file.arrayBuffer()));
+        const { site } = plan;
+        if (store && !(await app.confirm(`Restore “${site.meta.name}” from this backup? It has ${site.pages.length} page(s), ${plan.media.size} picture(s) and ${plan.drafts.length} draft(s). It replaces what is on screen; Undo brings that back.`, 'Restore'))) return;
         const mine = store?.site.custom ?? { js: '', domains: '' };
         const brought = ['js', 'domains'].some((key) => site.custom[key].trim() && site.custom[key] !== mine[key]);
         if (brought && !(await reviewCode(app, site.custom))) {
           Object.assign(site.custom, { js: mine.js, domains: mine.domains });
           app.toast('The code in that backup was left out.');
         }
+        await project.applyBackup(plan);
         if (store) {
           store.replace(site);
           await app.flush();
         } else await app.openSite(site, { dirty: true });
-        app.toast('Backup restored.');
+        app.toast('Backup restored.', store ? { action: 'Undo', onAction: () => app.undo() } : {});
       } catch (error) {
         if (store) app.toast(error.message, { tone: 'bad' });
         else app.openDialog('Could not restore', () => h('p', {}, error.message));
@@ -755,11 +814,18 @@ export function createApp({ root, env }) {
       if (saved) {
         await app.mount(saved, await project.history());
         await app.syncOnStart();
+        await app.remindBackup();
         return;
       }
       // A brand-new copy of the template still has its placeholder site.
       const real = published.site && published.site.meta.name !== 'My website' ? published.site : null;
       root.replaceChildren(welcomeScreen(app, { published: real }), toasts);
+    },
+    /** A gentle nudge when the backup the person asked to be reminded about is overdue. */
+    async remindBackup() {
+      const { last, every } = await project.backupSchedule();
+      if (!every || Date.now() - last < every * 86400000) return;
+      app.toast(last ? `It has been more than ${every} days since your last backup.` : 'You have not made a backup yet.', { action: 'Back up now', onAction: () => app.downloadBackup() });
     },
     async syncOnStart() {
       if (!project.github) return;

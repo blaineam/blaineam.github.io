@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "compare"` and the 
 ```json
 {
   "type": "compare",
+  "access": "",
+  "accessName": "",
   "heading": "See the *difference*",
   "intro": "",
   "before": "",

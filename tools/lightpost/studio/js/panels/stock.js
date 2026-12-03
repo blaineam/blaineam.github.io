@@ -1,8 +1,8 @@
 // "Find a free photo": the search window inside the picture chooser.
 
-import { raw, tr } from '../i18n.js?v=a97374b098';
-import { button, check, field, h, input } from '../dom.js?v=a97374b098';
-import { PEXELS_HOME, PEXELS_KEY_PAGE } from '../stock.js?v=a97374b098';
+import { raw, tr } from '../i18n.js?v=48ae003f0c';
+import { button, check, field, h, input } from '../dom.js?v=48ae003f0c';
+import { PEXELS_HOME, PEXELS_KEY_PAGE } from '../stock.js?v=48ae003f0c';
 
 const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 
@@ -65,7 +65,7 @@ export function stockSearch(app, chosen) {
       tile.disabled = true;
       status.textContent = tr('Adding the photo…');
       try {
-        const [id] = await app.addFiles([await app.stock.download(photo)], 'image');
+        const [id] = await app.addFiles([await app.stock.download(photo)], 'image', { watermark: false });
         if (!id) return;
         app.update((d) => {
           d.media[id].alt = photo.alt;

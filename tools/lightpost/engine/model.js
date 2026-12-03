@@ -1,12 +1,14 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=a97374b098';
-import { MENU_FIELDS, SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=a97374b098';
-import { cleanUrl, slugify } from './safe.js?v=a97374b098';
-import { cleanLayout } from './layouts.js?v=a97374b098';
-import { cleanCheer } from './cheer.js?v=a97374b098';
-import { isSiteLanguage } from './languages.js?v=a97374b098';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=a97374b098';
+import { isHex, normalizeHex } from './color.js?v=48ae003f0c';
+import { ACCESS_MODES, MENU_FIELDS, SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=48ae003f0c';
+import { cleanUrl, slugify } from './safe.js?v=48ae003f0c';
+import { cleanLayout } from './layouts.js?v=48ae003f0c';
+import { cleanMark } from './watermark.js?v=48ae003f0c';
+import { cleanCheer } from './cheer.js?v=48ae003f0c';
+import { isSiteLanguage } from './languages.js?v=48ae003f0c';
+import { migrateSite } from './migrations.js?v=48ae003f0c';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=48ae003f0c';
 
 export const SCHEMA_VERSION = 1;
 
@@ -63,7 +65,7 @@ export function uniqueSlug(wanted, taken) {
 }
 
 export function createPage(title, sections = []) {
-  return { id: newId('p'), title, slug: slugify(title), seoTitle: '', description: '', inNav: true, focus: false, unlisted: false, private: false, protected: null, look: null, menu: blankPageMenu(), noCheer: false, sections };
+  return { id: newId('p'), title, slug: slugify(title), seoTitle: '', description: '', inNav: true, focus: false, unlisted: false, private: false, protected: null, look: null, menu: blankPageMenu(), noCheer: false, access: '', accessName: '', sections };
 }
 
 const B64 = /^[\w-]+$/;
@@ -182,7 +184,7 @@ export function customDomains(text) {
 }
 
 /** Media entries only ever point at files we created under media/. */
-export const MEDIA_PATH = /^media\/[a-z0-9][a-z0-9._-]{0,120}\.(avif|webp|jpg|jpeg|png|gif|ico|mp4|webm|mp3|m4a|ogg|wav|woff2|woff|ttf|otf|pdf|lock)$/;
+export const MEDIA_PATH = /^media\/[a-z0-9][a-z0-9._-]{0,120}\.(avif|webp|jpg|jpeg|png|gif|ico|mp4|webm|mp3|m4a|ogg|wav|woff2|woff|ttf|otf|pdf|zip|epub|txt|csv|lock)$/;
 
 /** Who took a stock photo, so the website can say so. */
 function cleanCredit(raw) {
@@ -219,6 +221,11 @@ export function cleanMedia(raw) {
       // Main colours of see-through artwork, used to keep logos visible.
       inks: arr(e.inks).map(hexOrEmpty).filter(Boolean).slice(0, 6),
       ...(cleanCredit(e.credit) && { credit: cleanCredit(e.credit) }),
+      // Kept only on this device: the untouched picture a watermark can be taken off again from.
+      ...(e.kind === 'image' && MEDIA_PATH.test(str(e.source)) && { source: e.source }),
+      ...(e.kind === 'image' && cleanMark(e.mark) && { mark: cleanMark(e.mark) }),
+      // The locked download that sells this photo's full version.
+      ...(e.kind === 'image' && safeId(str(e.original)) && { original: e.original }),
       files,
     };
   }
@@ -226,7 +233,7 @@ export function cleanMedia(raw) {
 }
 
 export function normalizeSite(input) {
-  const s = obj(input);
+  const s = obj(migrateSite(input, { target: SCHEMA_VERSION }));
   if (Number(s.version) > SCHEMA_VERSION) {
     throw new Error('This site was saved by a newer version of Lightpost. Update Lightpost, then try again.');
   }
@@ -263,6 +270,9 @@ export function normalizeSite(input) {
       protected: cleanProtected(p.protected),
       look: cleanLook(p.look),
       noCheer: p.noCheer === true,
+      // Who may see the page: everyone, or members (see engine/members.js).
+      access: oneOf(p.access, ACCESS_MODES.map(([v]) => v), ''),
+      accessName: accessNames(p.accessName),
       // A locked page keeps its words sealed, so it cannot carry a menu of its own.
       menu: p.private === true || cleanProtected(p.protected) !== null ? blankPageMenu() : cleanPageMenu(p.menu),
       sections: arr(p.sections).map(cleanSection).filter(Boolean),
@@ -326,6 +336,9 @@ export function normalizeSite(input) {
       // Only the characters these services use, so nothing else can reach the page.
       code: /^[A-Za-z0-9-]{1,64}$/.test(str(obj(s.analytics).code).trim()) ? s.analytics.code.trim() : '',
     },
+    // The owner's own edge Worker (forms, sign-ups, visit counts, help desk): only a secure origin is kept.
+    edge: { url: edgeOrigin(obj(s.edge).url), adminUrl: edgeOrigin(obj(s.edge).adminUrl), count: obj(s.edge).count === true },
+    members: cleanMembers(s.members),
     footer: {
       text: str(footer.text),
       showCredit: footer.showCredit === true,
@@ -401,4 +414,62 @@ export function productPages(site) {
     }
   }
   return out;
+}
+
+/** A date typed as year-month-day, or '' when it is not one. */
+export const postDay = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? '').trim()) ? String(value).trim() : '');
+
+/** The comma-separated tags of a post, trimmed, without repeats. */
+export const postTags = (item) => [...new Set(String(item.tags ?? '').split(',').map((x) => x.trim()).filter(Boolean))];
+
+/**
+ * Every post with its unique address, newest first. Posts without a date come after the dated ones, in
+ * the order they were written. Drafts and posts dated after `today` are left out unless `drafts` is set
+ * (the editor shows them all). A post keeps its address whether or not it is published yet.
+ */
+export function postPages(site, { today = new Date().toISOString().slice(0, 10), drafts = false } = {}) {
+  const taken = new Set();
+  const out = [];
+  for (const page of site.pages) {
+    for (const section of page.sections) {
+      if (section.type !== 'posts' || section.hidden || page.protected) continue;
+      section.items.forEach((item, index) => {
+        if (!item.title.trim()) return;
+        // A translated copy carries the address its original had, so a post keeps one address in every language.
+        const base = item.slug || slugify(item.title, 'post');
+        let slug = base;
+        for (let n = 2; taken.has(slug); n++) slug = `${base}-${n}`;
+        taken.add(slug);
+        const day = postDay(item.date);
+        if (!drafts && (item.draft || (day && day > today))) return;
+        out.push({ slug, item, index, section, page, day });
+      });
+    }
+  }
+  const dated = out.filter((p) => p.day).sort((a, b) => (a.day < b.day ? 1 : a.day > b.day ? -1 : 0));
+  return [...dated, ...out.filter((p) => !p.day)];
+}
+
+/** Level, group or product names: lower-case letters, digits and dashes, separated by commas. */
+export function accessNames(value) {
+  return str(value).toLowerCase().split(',').map((x) => x.trim()).filter((x) => /^[a-z0-9][a-z0-9-]{0,29}$/.test(x)).slice(0, 10).join(',');
+}
+
+/** The members area's levels (in order, lowest first), each with the owner's own payment link for it. */
+function cleanMembers(raw) {
+  const m = obj(raw);
+  const seen = new Set();
+  const tiers = arr(m.tiers).map((t) => ({ id: accessNames(obj(t).id).split(',')[0] ?? '', label: str(obj(t).label).trim().slice(0, 60), url: /^https:\/\/[^\s"<>]{1,500}$/.test(str(obj(t).url).trim()) ? t.url.trim() : '' }))
+    .filter((t) => t.id && !seen.has(t.id) && seen.add(t.id)).map((t) => ({ ...t, label: t.label || t.id })).slice(0, 20);
+  return { tiers, signup: m.signup !== false };
+}
+
+/** The origin of an edge Worker address (https only), or ''. */
+export function edgeOrigin(value) {
+  try {
+    const url = new URL(String(value ?? '').trim());
+    return url.protocol === 'https:' && !url.username ? url.origin : '';
+  } catch {
+    return '';
+  }
 }

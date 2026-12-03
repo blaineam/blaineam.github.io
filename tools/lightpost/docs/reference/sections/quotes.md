@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "quotes"` and the s
 ```json
 {
   "type": "quotes",
+  "access": "",
+  "accessName": "",
   "heading": "Kind words",
   "items": [
     {

@@ -1,6 +1,363 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## Keyboard and screen-reader fixes after a visitor acts
+
+Pages are now audited after a visitor presses something (an open menu, a quiz result, poll results, an empty form, a booking or RSVP confirmation, tickets and their QR code, a gift registry with a group gift, signing in and the account page, subscriber posts behind a paywall, a timed quiz running out of time, cook mode, a shopping list, a table with no matches, the sign-in code step), with axe and the keyboard. It found five real problems, now fixed:
+
+- **Opening a gift's "Reserve" or "Chip in" form left keyboard focus nowhere**, because the button was replaced by the form. Focus now starts in the form, and goes to the gift's new status once it is saved or given back.
+- **Signing in with an emailed code left focus nowhere**, because the sign-in form was hidden. Focus now goes to "Signed in as …".
+
+- **After voting in a poll, keyboard focus was lost.** The Vote button disappears, so focus fell to the top of the page. It now moves to the results (or the thank-you line when results are hidden), and a page that opens already voted does not take focus.
+- **After sending an RSVP, or any form that switches its button off while sending, focus was lost.** It is given back to the button.
+- **The "keep this link" box on a booking confirmation, an RSVP answer and a help desk ticket had no name for a screen reader.** The sentence above it now names it.
+
+Also: the browser tests now pick their port from the checkout's folder (4200 to 4899, or 4188 on CI), so two checkouts can run them at once. Earlier section audits skipped booking, polls, sign-in and the help desk, which draw nothing without an edge Worker; they are now audited against the real Worker.
+
+## Door check-in without a camera, and a phone check of the new sections
+
+- **Check-in works on any phone.** Browsers that cannot read QR codes (Safari on iPhone) are told so in the check-in box and typing or pasting
+  the short code under the QR code is the way; spaces, dashes and small letters are fine, and Enter checks in.
+- A browser test at 375 px, in Chromium and WebKit, covers booking, the RSVP link, the ticket with its QR code, the registry with group gifts
+  and the editor lists. It found and fixed a meal choice that widened the RSVP form and an 8 px overflow on gift buttons.
+
+## Booking and events: personal RSVP links, repeating events, group gifts, QR tickets
+
+- **RSVP guests get a personal link** with their first answer: it opens the form with their answer filled in, to change it.
+- **Repeating events:** weekly, every two weeks or monthly, with an end day; the page lists the next dates, each with its own calendar file.
+- **Group gifts** in the registry: people chip in together with no limit, say what they will give, the page shows only how many; you see each.
+- **QR codes on tickets** (a small code maker of our own, no library) and a **camera scan at the door** where the browser can read QR codes;
+  typing the code still works everywhere.
+- **Replace the calendar address:** **Make a new address** stops the old one at once. The server keeps no log of it.
+- Edge: migration `0025_rsvp_links`, `GET /rsvp/<id>/<token>`, `POST /rsvp/<id>/change`, `POST /admin/calendar/rotate`, a `pledged` kind of
+  gift claim. Documented in the edge API page and the booking guide; translated into all nine languages.
+
+## The Helper can send a test member email
+
+- **Check my server** in the Helper now has **Send myself a test member email**: it uses the server's test-mail call to send one message to an address you type (your own), and says whether the mail service accepted it. No link or code is sent, and no member is emailed. Translated into all eight languages.
+
+## Your bookings in your own calendar
+
+- A Booking section now has a **Calendar address** in the editor: subscribe to it from Apple Calendar, Google Calendar or Outlook and
+  upcoming bookings (names, rooms, contact details) appear there, cancelled ones drop out. It is a private address made on your own
+  server, readable by anyone who has it.
+- Edge: `GET /admin/calendar`, `GET /cal/<id>/<secret>.ics`. Documented in the edge API page and the booking guide; translated into all nine languages.
+
+## Quiz question banks
+
+- A quiz can **mix up the order** of its questions and choices on every try, and **ask only some** (5, 10, 15 or 20) of a longer list, so each visitor gets a different set. Answers and the editor's results stay tied to the question as written. The check-up warns when the list is not longer than the number asked. Wording in all nine languages.
+## Notices to members, and a test email
+
+- **Members are emailed when it matters:** a welcome when a plan first opens something for them, a note when a payment fails, and a
+  note when their membership ends or is refunded. Once each (a repeated message from Stripe or Gumroad stays silent), in your
+  site's language, with a link to the account page only. Turn them off in the members panel; blocked people are never mailed.
+- **Send a test email** from the members panel to check that your mail service accepts a message
+  (`POST /admin/members/test-mail`, so the Helper can check too).
+- All new wording translated into the nine languages, with edge and panel tests.
+
+## Recipes: import from a pasted web page, browser tests, a cleaner list print
+
+- **Paste a recipe** now also reads the source of a web page: the schema.org recipe data most recipe sites publish becomes the fields (nothing is fetched, pictures are never copied).
+- The servings box is labelled once (it was announced twice by screen readers). A printed shopping list leaves out the "from these recipes" buttons.
+- Browser tests for scaling, units, cook mode, the shopping list across pages, the index and the print view, run on Chromium and WebKit, with an accessibility check and a phone-width check.
+## Interview: pick more than one extra
+
+- The first-run question about booking, polls and members areas now uses tick boxes, so you can start with any combination. Skipping it adds nothing.
+
+## Accessibility audit of every section, and a large-photo warning
+
+- Every section type is now audited (WCAG 2.1 AA, light and dark, phone and desktop), and so is the editor's form for each one. The audit found and fixed four real problems:
+  - A checklist's "Print this list" button broke the script that makes the other buttons on the page work (a console error that could stop later features starting). It no longer clashes.
+  - A flashcard was announced as "Show the answer" instead of its own words, and voice control could not say the words on it. The card is now named by its words, with the instruction as a hint.
+  - The date badge in the events list was hard to read in dark mode.
+  - A recipe's "Ingredients" and "Steps" headings skipped a level when the recipe opens the page.
+- **Large-photo warning:** in Photos & files, a photo whose web copy is over 1 MB says so, and says how to make it smaller. Translated into the eight editor languages.
+
+## A recipe blog: recipes, an index, cook mode and a shopping list
+
+- **Recipe section** with photo, description, times, servings, ingredients in groups ("# For the sauce"), numbered steps with optional photos, notes, tips and nutrition. Everything reads and prints without JavaScript.
+- **Visitor tools** (JavaScript, each can be turned off): change the servings and the amounts follow, switch between US and metric, **cook mode** (large text, tick things off, screen kept awake), **shopping list** built from one or several recipes (added up, ticked, copied, printed, kept on the device), favourites, and a **Print recipe** button.
+- **Print card**: no menu, header, footer, story or comments, with ingredients and steps side by side so a recipe fits one page.
+- **Recipe index** with search, course, cuisine, diet and tag filters, a favourites filter, optional grouping and sorting, and a **Shopping list** section for a page of its own.
+- **Search engines and sharing**: schema.org `Recipe` data written from the same fields (times, yield, ingredients, steps with photos, diets, nutrition), the recipe photo for Open Graph, `article` type, and check-up advice for a missing photo, ingredients or steps. No ratings are ever invented.
+- **Editor**: **Paste a recipe** reads plain text (headings, "Serves 4", "Prep time: 1 hr 10 min", numbered steps, "For the sauce:" groups) into the fields, with one step to undo and a view of how each ingredient was read. **+ New recipe** adds a page with an empty recipe.
+- **Starting point**: *Recipe blog* (home, index, three sample recipes, shopping list page).
+- Optional ratings and comments use the existing edge forms (`/f/recipe-<id>`) and arrive in the Inbox. Guide: `docs/23-recipe-blog.md`. Wording is translated into all nine languages.
+
+## Booking, events and tickets: waiting lists, changes and email
+
+- **Guests can change a booking.** The private link now opens a page with the booking, an **Add to calendar** file, **Change the time**
+  (the old time is freed) and **Cancel**. Old cancel links keep working.
+- **Waiting lists** for a full time, a full event and a sold-out ticket. When a place frees up (cancelled, moved, a yes turned into
+  a no, an order cancelled, or you deleting a row) the first person in line is told once, only if there really is room for them.
+  You see the list under each section, can remove people and download it.
+- **Emails in the guest's language** (needs the email service members already use): booking confirmation with the link, **one reminder
+  the day before** (bookings by your time zone; RSVP and tickets by a new **Day of the event** field), and "a place opened up".
+- Clearer pages: errors read out as alerts, focus moves to what just changed, a **Try again** button when a list does not load,
+  a kind message when someone tries too often, labelled gift buttons, 44px touch targets and a day strip that scrolls on phones.
+- Edge: migration `0024_booking_followups`, `GET /b/<id>/<token>`, `POST /b/<id>/move`, `POST /wait/<kind>/<id>`,
+  `/admin/waitlist`, `/admin/export/waitlist`, the scheduled run now also sends reminders. Documented in the edge API page and the
+  booking guide; translated into all nine languages.
+
+## Interview extras, and members and payments in "Check my server"
+
+- The first-run questions can now add one booking, poll or members sign-in section when you want visitors to do more than read. The editor's check-up already explains that these need your server.
+- `GET /admin/check` also reports `mail`, `stripe` and `gumroad` (names or yes/no, never secrets), and the Helper's **Check my server** says in plain words whether member emails and payments are connected, and when you can ignore that. Translated into all eight languages.
+
+## Check-up looks at the edge server
+
+- If your site uses the edge server, the weekly check-up now asks it whether it is up (`GET /`, the same health check the Helper uses). A server that does not answer is a "please fix" item, because forms, sign-ups, bookings and the help desk stop working for visitors without it. An address that answers but is not a Lightpost edge server is a "worth doing soon" item.
+
+## Timed quizzes, top scores and shared polls
+
+- **Time limit** for a quiz (30 seconds to 10 minutes). The clock starts on the first answer, is in words, is announced at 30 and 10 seconds, ends the quiz when it runs out, and has an **I need more time** box that turns it off.
+- **Top scores board** for a quiz: visitors may give a name, and the ten best scores show under their result. New `GET /p/<id>/top` on the edge; names are cleaned on the server and a score above its maximum is refused.
+- **Same name on several pages**: copies of a poll, quiz, survey or picker with the same name share answers, totals and the one vote.
+- Editor results mark the right answer in a quiz's bars, show the name given for the board and add a name column to the spreadsheet. The check-up warns when a top scores board has no server. Wording in all nine languages.
+## Gift codes, and a security pass over members
+
+- **Gift codes.** Make up to 100 single-use codes that open a level, group or product for a number of days (or for good), set how long
+  a code can be used, and email one to a person with a line of your own in their language. People enter it under **Redeem a gift
+  code** on their account page. The days run on from a membership they already have. Only a scrambled form of each code is kept, so a
+  code is shown once; used codes show who used them, and an unused one can be withdrawn. Wrong guesses are limited per person and per
+  visitor, and every refusal looks the same.
+- **Deleting an account no longer leaves a subscription charging.** A running Stripe subscription is set to end with the paid
+  period first; if one cannot be stopped from the server, the account stays and the person is asked to cancel it first.
+- **Sign-in code check takes the same time for every address**, known or not.
+- **Account page layout**: the account, gate and paywall blocks now have their own spacing, wrapping and touch-sized buttons for
+  small screens.
+- All new wording is translated into the nine languages, with new unit and page tests. Migration `0023_member_gifts`.
+
+## Subscriber publications and courses
+
+- Two new starting points, **Newsletter or publication** and **Course or lessons**, built on the members area: a free and a paid
+  level, posts and lessons listed for everyone with their summary, and the full words for subscribers only.
+- **A break in each post.** Write `[paywall]` on a line: before it is the free teaser, after it is kept on your own server for
+  subscribers, and the page shows a **Subscribe** button (your own payment link for that level) and a sign-in link. The words after
+  the break are taken out before anything is saved, published or committed, and are left out of the search, the sitemap and
+  the public feed.
+- **Free or locked, post by post.** The News section sets the default for its posts; each post can be free, members, a level, a group or a
+  product. **Posts older than this many days are for subscribers** makes an archive when you publish.
+- **Scheduled release and drip.** A post can open on a day, or a number of days after each person joins (lesson 2 a week after sign-up).
+  The server enforces it and tells a visitor who is too early when it opens.
+- **A private feed for each subscriber** (RSS with the full text of the posts they may read), made from the account page behind a
+  secret address that is stored only as a hash, replaceable and stoppable.
+- Edge: migration `0022_member_feed`, `POST/DELETE /m/feed`, `GET /m/feed/<secret>`, locked content of kind `post`, rules with
+  `from` and `drip`. Documented in the edge API page and the members guide; translated into all nine languages.
+
+## Members areas and customer accounts
+
+- Visitors can **sign up and sign in** to your site. No password to remember: they type their email and get a link and
+  a short code (links work once and last 15 minutes). A password is optional, and the same link recovers a forgotten one.
+  Sign out, sign out everywhere, change email (confirmed first) and delete the account are all there.
+- **Locked pages, sections and files.** Set **Who can see this** on a page or any section to signed-in members, a level
+  or higher, a group, or people who bought a product. The locked words, photos and files are **not published**:
+  the website carries a stand-in, the real content stays on your computer and on your own Lightpost server, and the
+  server hands it out only to a member who may open it. Publishing a locked piece that has not been moved is refused.
+  Locked pages are kept out of search, the sitemap and search engines. A **Downloads** section lists files for members.
+- A **Member account** section: profile and extra details, access, **orders and downloads**, and **subscriptions**
+  with the renewal date and cancel, resume and update-payment-details buttons.
+- **Payments are never taken here.** Your own provider tells your server (signed Stripe events, Gumroad pings or a signed plain
+  message) who paid, renewed, cancelled or was refunded, and access follows, ending by itself with the paid period.
+- A **Members and customer accounts** panel in the Grow tab: levels with your own payment links, plans, people with search,
+  give and take away access (optionally until a date), invite, block, delete, import and export as a spreadsheet, send the
+  locked content to your server and bring it back, and **who opened what** with a spreadsheet download.
+- On the server: new migration `0020_members`, endpoints under `/m` and `/admin/members`, emailed links through your own
+  mail service (Resend, Postmark, Brevo or a webhook), hashed secrets, constant-time checks, rate limits per visitor and per
+  address, CSRF tokens for the cookie form, no addresses in URLs or logs. See the security note in the edge API page and the
+  new guide *Members and customer accounts*. The Helper has fields for the mail service and payment secrets.
+  Translated into all nine languages.
+
+## Bookings, events, RSVPs, tickets and a gift registry
+
+- Five new sections. **Events** lists dates, times and places, each with an Add to calendar (`.ics`) file.
+  **Booking** shows free appointment times or rooms from your opening hours, days off, notice and how far
+  ahead people may book. **RSVP** takes yes, no or maybe with the number coming, plus-ones and meal choices.
+  **Event tickets** has ticket types with limits, a code for each order, an optional link to your own payment
+  page (Lightpost takes no payment) and a check-in list. **Gift registry** lets guests reserve or mark a gift
+  as bought so nothing is bought twice, without showing who chose what.
+- The edge Worker counts them, so a full slot, the last ticket or a reserved gift cannot be taken twice,
+  even by two visitors at once. New migration `0002_booking_events`, new endpoints (`/b`, `/rsvp`, `/tix`,
+  `/gift`, `POST /admin/cfg/<kind>/<id>` and admin lists, check-in and CSV downloads), honeypots, size limits
+  and per-visitor rate limits as for the forms. Documented in the edge API page.
+- A new editor panel in the Grow tab sends each section's setup to your server and lists bookings, answers,
+  orders and gift choices with spreadsheet downloads and print-friendly guest and check-in lists.
+- The check-up flags unreadable hours, days off, time zones, dates and payment links. Translated into all
+  nine languages.
+
+## Buttons for updates and check-ups
+
+- Settings now has **Open the update page** and **Open the check-up page**, which open your own website's workflow pages on GitHub so you can press Run workflow without hunting for them. They appear when the editor is connected to GitHub.
+
+## Polls, quizzes, surveys, calculators and small games
+
+- Nine new sections, all built from plain words with no code: **Poll** (single or multiple choice, live
+  results, one vote for each browser, optional closing day), **Quiz** (choice, multiple-choice and typed
+  answers, answer shown straight away or at the end, result tiers, a review, a share button),
+  **Survey** (text, longer text, choice, list, multiple choice, yes or no, 1 to 5 rating, 0 to 10 scale,
+  number and date questions, required answers, jumps on an answer, a thank-you step, and an email
+  fallback without a server), **Which one are you?**, **Calculator** (owner-written formulas read by a
+  small safe calculator, no code is run), **Checklist** (remembered on the device), **Flashcards**,
+  **Memory match** and **Word guess**.
+- Everything is real, readable and printable HTML first; the script only makes it work. Quizzes,
+  pickers, calculators, checklists, flashcards and games need no server. Keyboard, screen readers
+  (progress, right and wrong and clues are said in words, never colour alone) and reduced motion are
+  covered, and the page prints as plain paper.
+- The edge Worker keeps the answers: `POST /p/<id>` with a honeypot, size limits and a rate limit,
+  `GET /p/<id>/results` for live poll totals, and admin calls to list, export (CSV), delete one answer
+  and clear. A poll's one-vote rule is a unique index on a hashed note. New migration `0002_play`.
+- **Results and answers** in the editor for each section that keeps answers: totals, a bar for every
+  choice, averages and scores, the latest typed answers, one response at a time, a spreadsheet with a
+  column for each question in words and one for the whole database.
+- The check-up warns about polls and surveys with no server, missing right answers, formulas that
+  cannot be worked out and empty lists. Wording in all nine languages.
+
+## Check-up notices an old update button
+
+- The weekly check-up now says so, in plain words, when your copy still has the older "Update Lightpost" workflow that changes your site without showing you first, and how to get the newer one.
+
+## The edge: forms, sign-ups, visit counts and a help desk
+
+- A small Cloudflare Worker (`edge/`, one plain file, no dependencies) with a D1 database that gives a
+  static site what it cannot do alone: contact form posts, newsletter sign-ups with recorded consent
+  (sent on to Mailchimp, Buttondown, Kit, MailerLite, a webhook or Shoutfetti), cookie-free visit counts
+  with a live view, and help-desk tickets with a secret link per ticket. It runs in the owner's own
+  Cloudflare account; no server of Lightpost's is involved. Spam traps, size limits and per-visitor rate
+  limits, CORS limited to the owner's sites, an admin key stored only as a hash, and nothing logged.
+- The Helper has a new section that creates the database, uploads the Worker, sets its secrets and
+  returns its address and a one-time admin key. The Cloudflare token button for it asks for the extra
+  Workers and D1 permissions; the domain button is unchanged.
+- **Site sections that use it:** Contact and Email sign-up can send to your own server (sign-ups keep
+  the agreement sentence and time), a new **Help desk** section lets visitors open a request and return
+  with a private link to read replies, and an optional cookie-free visit count (off for Do Not Track,
+  never on private pages). Set the address once in **Grow**; the check-up warns when it is missing.
+- **Your inbox and visitors** in the editor's Grow tab: live visitors, 30-day counts, top pages and
+  sources, help requests you can answer, form messages and sign-ups, with spreadsheet downloads.
+- The Helper can also read your server: show form messages and sign-ups (to copy into a spreadsheet),
+  and read, answer, close and reopen help requests. It can let the editor at another address (for
+  example one running on your own computer) read the inbox.
+- The Helper form has a field for your own web address for the server (a website you keep at
+  Cloudflare), and a **Check my server** button: it says whether the server answers, the admin key
+  works, the database is ready and what is switched on (allowed websites, sign-up service, webhook,
+  how long things are kept). The check shows no secrets.
+- The Helper's inbox buttons and **Check my server** now also work for a server on your own domain
+  name. The Helper asks you in a window of the system's own before it sends your admin key to a
+  server, and only to that one; the Helper's window itself still may only reach Cloudflare, GitHub
+  and public DNS (the broad `workers.dev` allowance is gone again).
+- The Helper uploads the Worker with Cloudflare's own request logging switched off.
+- **Everything about one person:** in the editor's inbox you can type an email address and see, or erase
+  after confirming, everything the server holds under it across forms, sign-ups, help requests,
+  bookings, replies to invitations, orders and gifts, for people who ask what you know about them or ask
+  you to forget them. The address travels in the request body, never in a web address. A member account is kept unless you
+  tick the box to remove it too; a subscription that still bills stops the whole erase.
+- Review of the whole edge Worker: a test now walks every route (allowed websites, the owner's key, size
+  limits), uploads are cut off as soon as they are too long instead of being read to the end, a database
+  update that stopped half way can be repeated safely, and **Check my server** names any database update
+  the server is missing (also for the booking, play and members features).
+- A server with a name of your own can be read in the editor too: the Helper now always switches on the
+  server's `workers.dev` address as well, shows it, and the Grow tab has a field for it. The Helper's
+  Rust code now has its own unit tests (`cargo test`).
+- The editor's connection rule now allows `*.workers.dev`, so the inbox can reach your server.
+- Optional tidy-up: the Helper can set how many days form messages and closed help requests are kept;
+  older ones are deleted once a day. Sign-ups and open requests are never deleted this way.
+- Forms and subscribers can be downloaded as spreadsheets (CSV); a visitor's text that would run as a
+  formula is made plain.
+- The contract is in `docs/edge-api.md` for the site sections and the dashboard that use it.
+
+## Publish with confidence: what will change, history and backups
+
+- **What will change.** Pressing **Publish my website** first compares your draft with the site that is
+  online and lists it in plain words: pages, sections, text, pictures, menu, design and settings, with
+  names and counts and a **Show me** button that opens the section. Publishing still waits for **Publish now**.
+- **History.** **See earlier versions and drafts** lists published versions (from GitHub's history of your
+  site) and saved drafts, each with a date, a one-line summary of what changed, a read-only outline and a
+  **Restore** button. Restoring loads the version as your draft after asking, never changes what is online,
+  and can be undone.
+- **Back up my whole site / Restore from a backup.** One ZIP with the site, pictures, drafts and the list
+  of published versions. Restoring checks the whole file first and refuses unknown formats, damaged files
+  and files containing secret keys; nothing is replaced until it passes.
+- **Compare before restoring.** Every version and draft in History has **Compare with my site**, which
+  lists what restoring it would change, so you know before you load it.
+- **Restore one page.** Bring back a single page from any version or draft without replacing the whole
+  site. A deleted page is added again; Undo undoes it.
+- **Layout.** The review and History dialogs now have their own styles: change cards with a colour edge,
+  tidy version rows, and buttons that fill the width on a phone.
+- **Compare any two.** Tick two versions or drafts in History and see what changed between them.
+- **Backup reminders.** The Publish tab shows when you last backed up and can remind you weekly or monthly,
+  with a **Back up now** button in the reminder.
+- The comparison lives in `engine/diff.js` and the backup format in `engine/backup.js`, both pure, so the
+  Helper and CI can reuse them.
+
+## Photo helper: watermarks and selling the original
+
+- A **Photo helper** on the Photos tab: choose how large web photos are, and put a
+  watermark (your words or your logo) on the copy visitors see. Pick font, size,
+  place, strength and colour, with a live preview. **Automatic** colour stays
+  readable on any photo.
+- A mark repeated across the photo can be tilted or straight.
+- Apply it to one photo, a gallery or the whole site, or to every photo you add
+  from now on, and take it off again without re-adding photos. The untouched
+  original stays on your device and is never published.
+- **Sell the full version:** make the unwatermarked original a paid, encrypted
+  download with the existing locked-download system (same seller key, unlock links
+  and codes). The editor says plainly that this protects the original file, not
+  screenshots of the watermarked copy.
+- The photo helper's preview now fits a phone screen. Browser tests check the photo helper, the publish review and the history dialog at phone width, in every editor language.
+- Your site logo and free Pexels photos are never watermarked automatically.
+- Everything runs in your browser; no photo is uploaded. The command line does
+  not draw watermarks.
+## Weekly check-up, gentler updates, and a first-run interview
+
+- **Weekly check-up.** A new workflow checks your live website every Monday (and on demand): broken
+  links and pictures, the sitemap, the security certificate, the domain's renewal date, small
+  accessibility and size problems, and the editor's own check-up. It keeps one issue in plain words
+  and closes it when all is well. Turn it off with a `HEALTHCHECK` variable set to `off`.
+- **Updates open a pull request.** "Update Lightpost" no longer pushes straight to your site. It opens
+  a pull request that lists what is new from this changelog, says whether your website still builds,
+  never touches `content/`, and explains how to revert. Existing copies keep their old workflow file.
+- **Update note in the editor.** Publish and Settings quietly say when a newer Lightpost exists.
+- **Old sites keep working.** `content/site.json` is upgraded in memory by a tested migration layer;
+  sites from a newer version are refused rather than guessed at.
+- **A few questions to start.** An optional, skippable, resumable interview before the goal picker
+  builds a starter site from your own words, inventing nothing.
+- README corrected: sites can be published in several languages, and site search exists.
+- Translated into the eight editor languages.
+
+## Tables and printing
+
+- A new **Table** section for rows and columns of words or numbers. Paste straight from Excel,
+  Numbers, Google Sheets or a CSV file (or type one row per line with `|` between the cells). The
+  first row is the header; you can make the first column name each row, shade every other row and
+  choose each column's alignment. Columns of numbers line up on the right by themselves.
+- Accessible by construction: a real caption, column and row headings, and a focusable scroll
+  region. On a phone it scrolls sideways inside its own box or, if you choose, stacks each row.
+  It is found by the site search, can be translated, and the check-up flags an empty or ragged table.
+- **Import a CSV file** and **Export table (CSV)** buttons in the editor, so a table can round-trip
+  through any spreadsheet app.
+- **Printing events and registries:** the live booking and ticket boxes and the answer form stay
+  off paper (they cannot be used there); event and gift lists print as plain rows that do not split
+  across pages.
+- **Searchable tables:** switch on "Let visitors search the table" and a search box hides the
+  rows that do not match, with a "No rows match" note and a spoken count. Printing is unaffected.
+- **Sortable columns:** switch on "Let visitors sort by a column" and the column names become
+  buttons that sort ascending, descending and back to your order. Numbers sort as numbers, and
+  screen readers are told the sort order.
+- Every published page now prints cleanly: menus, banners, floating buttons, search, forms,
+  videos and decorations are left out; colour is flattened to dark ink on white; the address of
+  each outside link is printed after it; cards, rows and table rows are kept whole, and a table's
+  header repeats on every page. A résumé keeps its own stricter sheet.
+
+## News and blog
+
+- A new **News and blog** section: posts with a page of their own each, newest first, with a date,
+  author, tags, picture and summary. A page can show every post or only the newest few and link to
+  **All posts** (`/blog/`).
+- A feed (RSS) at `/feed.xml` that readers find on every page, posts in the sitemap and the site
+  search, structured data for search engines, and older/newer links between posts.
+- Drafts, and posts dated for later that appear the first time you publish on or after their day.
+  Posts exist in every language at the same address; the check-up warns about a date it cannot read.
+- Translated into the eight editor languages (and Arabic and Hebrew for the small visitor words).
+
 ## The Helper is now a real desktop app
 
 - The Lightpost Helper no longer runs in a terminal and opens a web page. It is a desktop app

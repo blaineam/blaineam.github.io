@@ -3,7 +3,7 @@
 
 export const PRODUCT_COLUMNS = ['name', 'price', 'category', 'description', 'details', 'url', 'badge', 'soldOut'];
 
-export function parseCsv(text) {
+export function parseCsv(text, delimiter = ',') {
   const rows = [];
   let row = [];
   let value = '';
@@ -18,7 +18,7 @@ export function parseCsv(text) {
       } else if (c === '"') quoted = false;
       else value += c;
     } else if (c === '"' && value === '') quoted = true;
-    else if (c === ',') {
+    else if (c === delimiter) {
       row.push(value);
       value = '';
     } else if (c === '\n' || c === '\r') {
@@ -38,6 +38,9 @@ function cell(value) {
   if (/^[=+\-@\t]/.test(text)) text = `'${text}`;
   return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
 }
+
+/** Rows of cells as a CSV file's text. */
+export const rowsToCsv = (rows) => `${rows.map((row) => row.map(cell).join(',')).join('\r\n')}\r\n`;
 
 export function productsToCsv(items) {
   const rows = items.map((item) => PRODUCT_COLUMNS.map((c) => cell(c === 'soldOut' ? (item.soldOut ? 'yes' : '') : item[c])).join(','));

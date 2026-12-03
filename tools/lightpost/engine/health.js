@@ -1,16 +1,20 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=a97374b098';
-import { checkoutInfo } from './commerce.js?v=a97374b098';
-import { parseAudio, parseVideo } from './embeds.js?v=a97374b098';
-import { MEDIA_PATH, usedMediaIds } from './model.js?v=a97374b098';
-import { cleanUrl } from './safe.js?v=a97374b098';
-import { SECTIONS } from './schema.js?v=a97374b098';
-import { languageName } from './languages.js?v=a97374b098';
-import { translationStatus } from './translate.js?v=a97374b098';
-import { findSecrets } from './secrets.js?v=a97374b098';
-import { buildPalette, resolveDesign } from './theme.js?v=a97374b098';
+import { contrast } from './color.js?v=48ae003f0c';
+import { checkoutInfo } from './commerce.js?v=48ae003f0c';
+import { parseAudio, parseVideo } from './embeds.js?v=48ae003f0c';
+import { MEDIA_PATH, postDay, usedMediaIds } from './model.js?v=48ae003f0c';
+import { playProblems } from './play.js?v=48ae003f0c';
+import { recipeProblems } from './recipe.js?v=48ae003f0c';
+import { cleanUrl } from './safe.js?v=48ae003f0c';
+import { isDay, knownZone, parseDays, parseHours } from './events.js?v=48ae003f0c';
+import { MAX_COLUMNS, MAX_ROWS, tableProblem } from './table.js?v=48ae003f0c';
+import { SECTIONS } from './schema.js?v=48ae003f0c';
+import { languageName } from './languages.js?v=48ae003f0c';
+import { translationStatus } from './translate.js?v=48ae003f0c';
+import { findSecrets } from './secrets.js?v=48ae003f0c';
+import { buildPalette, resolveDesign } from './theme.js?v=48ae003f0c';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */
@@ -55,6 +59,17 @@ export function checkSite(site, { sizes = new Map() } = {}) {
   for (const page of site.pages) {
     if (page.protected && !page.protected.vault && page.protected.media.length) add('warning', `The photos on “${page.title}” are not encrypted yet. Unlock the page to edit it, then publish again.`, { page: page.id });
   }
+  const today = new Date().toISOString().slice(0, 10);
+  for (const page of site.pages) {
+    for (const section of page.sections) {
+      if (section.type !== 'posts' || section.hidden) continue;
+      for (const item of section.items) {
+        if (!item.title.trim()) continue;
+        if (item.date.trim() && !postDay(item.date)) add('warning', `The post “${item.title}” has a date that is not year-month-day, so it is shown without a date.`, { page: page.id });
+        else if (!item.draft && postDay(item.date) > today) add('tip', `The post “${item.title}” is dated in the future, so it stays hidden until you publish on or after that day.`, { page: page.id });
+      }
+    }
+  }
   for (const code of site.languages) {
     const { done, total } = translationStatus(site, code);
     if (site.pages.some((p) => p.slug === code)) add('error', `A page is named “${code}”, which is also the address of the ${languageName(code)} version of your site. Rename the page.`);
@@ -92,6 +107,7 @@ export function checkSite(site, { sizes = new Map() } = {}) {
     for (const href of [menu?.ctaHref, menu?.floatHref, ...[...(menu?.links ?? []), ...(menu?.footerLinks ?? [])].map((x) => x.href)]) {
       checkLink(href, { pageId: page.id }, `${page.title} → this page’s menu`);
     }
+    if (page.access && page.access !== 'members' && !page.accessName.trim()) add('error', `The page “${page.title}” is limited to a level, group or product but none is named.`, { pageId: page.id });
     if (!visible.length && !page.protected) add('warning', `The page “${page.title}” is empty.`, { pageId: page.id });
     if (page.private && !page.protected && visible.some((s) => s.type === 'html' && s.code.trim())) {
       add('warning', `“${page.title}” is private, so its custom HTML embed is left out.`, { pageId: page.id });
@@ -123,10 +139,41 @@ export function checkSite(site, { sizes = new Map() } = {}) {
       if (section.type === 'audio' && section.url && !parseAudio(section.url)) add('error', `${label}: that is not a Spotify or SoundCloud link.`, where);
       if (section.type === 'unlock' && !site.media[section.good]) add('warning', `${label}: no file has been chosen yet.`, where);
       if (section.type === 'compare' && (!site.media[section.before] || !site.media[section.after])) add('warning', `${label}: add both photos.`, where);
-      if (section.type === 'signup' && !section.formAction) add('warning', `${label}: add your mailing service’s form address, or visitors will not see the form.`, where);
+      for (const [level, words] of playProblems(site, section)) add(level, `${label}: ${words}`, where);
+      for (const [level, words] of recipeProblems(site, section)) add(level, `${label}: ${words}`, where);
+      if (section.type === 'datatable') {
+        const problem = tableProblem(section.data);
+        if (problem === 'empty') add('warning', `${label}: the table is empty. Paste or type some rows.`, where);
+        if (problem === 'big') add('warning', `${label}: the table is too big. Only the first ${MAX_ROWS} rows and ${MAX_COLUMNS} columns are shown.`, where);
+        if (problem === 'ragged') add('warning', `${label}: some rows have a different number of cells from the first row. Check the separators.`, where);
+      }
+      if (section.useEdge && !site.edge.url) add('warning', `${label}: set up your Lightpost server in the Grow tab, or visitors will not see this form.`, where);
+      if (section.type === 'helpdesk' && !site.edge.url) add('warning', `${label}: set up your Lightpost server in the Grow tab, or visitors will not see this section.`, where);
+      if (['booking', 'rsvp', 'eventtickets', 'registry'].includes(section.type) && !site.edge.url) add('warning', `${label}: set up your Lightpost server in the Grow tab, or visitors will not see this section.`, where);
+      if (section.type === 'events') {
+        for (const item of section.items.filter((e) => e.title || e.date)) {
+          if (!isDay(item.date)) add('warning', `${label}: “${item.title || 'an event'}” needs a date like 2027-06-14, or it is left out.`, where);
+        }
+      }
+      if (section.type === 'booking') {
+        if (parseHours(section.hours).problems.length || !section.hours.trim()) add('warning', `${label}: check the opening hours. Type each line like Mon-Fri 9:00-17:00.`, where);
+        if (parseDays(section.closed).problems.length) add('warning', `${label}: a day off is not a date like 2027-12-25.`, where);
+        if (!knownZone(section.zone)) add('warning', `${label}: type your time zone as a place name, such as Europe/Paris.`, where);
+      }
+      if (['rsvp', 'eventtickets'].includes(section.type) && section.eventDate && !isDay(section.eventDate.trim())) add('warning', `${label}: the day of the event should look like 2027-06-14.`, where);
+      if (section.type === 'rsvp' && section.deadline && !isDay(section.deadline.trim())) add('warning', `${label}: the answer-by date should look like 2027-05-01.`, where);
+      if (section.type === 'eventtickets' && section.types.some((t) => t.payUrl && !cleanUrl(t.payUrl).startsWith('https://'))) add('error', `${label}: a payment link must start with https://`, where);
+      if (section.type === 'account' && !site.edge.url) add('warning', `${label}: set up your Lightpost server in the Grow tab, or visitors will not see this section.`, where);
+      if (section.type === 'memberfiles' && section.items.some((i) => !site.media[i.file])) add('warning', `${label}: a download has no file yet.`, where);
+      if (section.access && section.access !== 'members' && !section.accessName.trim()) add('error', `${label}: “Who can see this” needs a name, such as a level or a group. Until then it stays unlocked on your server.`, where);
+      if (section.type === 'signup' && !section.formAction && !section.useEdge) add('warning', `${label}: add your mailing service’s form address, or visitors will not see the form.`, where);
       if (section.type === 'contact' && section.formAction && !cleanUrl(section.formAction).startsWith('https://')) add('error', `${label}: the form service address must start with https://`, where);
     }
   }
+
+  const hasLock = site.pages.some((p) => p.access || p.sections.some((x) => x.access || x.type === 'memberlock'));
+  if (hasLock && !site.edge.url) add('warning', 'Some pages or sections are for members only, but your Lightpost server is not set up (Grow tab). Visitors cannot sign in until it is.');
+  if (hasLock && !site.pages.some((p) => p.sections.some((x) => x.type === 'account'))) add('warning', 'Some pages or sections are for members only, but no page has a “Member account” section, so visitors have nowhere to sign in.');
 
   const used = usedMediaIds(site);
   let total = 0;

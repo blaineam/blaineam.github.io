@@ -1,15 +1,16 @@
 // Controls for the richer features: locked downloads, private pages, product
 // spreadsheets, the résumé coach and the advanced code boxes.
 
-import { raw, tr } from '../i18n.js?v=a97374b098';
-import { productsFromCsv, productsToCsv } from '../../../engine/csv.js?v=a97374b098';
-import { unlocker } from '../../../engine/lock.js?v=a97374b098';
-import { customDomains } from '../../../engine/model.js?v=a97374b098';
-import { MIN_PASSWORD, openMedia, openPage } from '../../../engine/private.js?v=a97374b098';
-import { coachResume } from '../../../engine/resume-coach.js?v=a97374b098';
-import { slugify } from '../../../engine/safe.js?v=a97374b098';
-import { SECTIONS, cleanFields } from '../../../engine/schema.js?v=a97374b098';
-import { button, check, field, h, input, textarea } from '../dom.js?v=a97374b098';
+import { raw, tr } from '../i18n.js?v=48ae003f0c';
+import { parseTable } from '../../../engine/table.js?v=48ae003f0c';
+import { productsFromCsv, productsToCsv, rowsToCsv } from '../../../engine/csv.js?v=48ae003f0c';
+import { unlocker } from '../../../engine/lock.js?v=48ae003f0c';
+import { customDomains } from '../../../engine/model.js?v=48ae003f0c';
+import { MIN_PASSWORD, openMedia, openPage } from '../../../engine/private.js?v=48ae003f0c';
+import { coachResume } from '../../../engine/resume-coach.js?v=48ae003f0c';
+import { slugify } from '../../../engine/safe.js?v=48ae003f0c';
+import { ACCESS_MODES, SECTIONS, cleanFields } from '../../../engine/schema.js?v=48ae003f0c';
+import { button, check, field, h, input, select, textarea } from '../dom.js?v=48ae003f0c';
 
 const toggleOpen = (app, key) => (event) => {
   if (event.target === event.currentTarget) app.open[event.target.open ? 'add' : 'delete'](key);
@@ -24,7 +25,7 @@ export function copyRow(app, label, value) {
 
 /* ---------- locked downloads ---------- */
 
-function sellerKeySetup(app, done) {
+export function sellerKeySetup(app, done) {
   app.openDialog('Your seller key', (close) => {
     const fresh = unlocker.createSellerKey();
     const problem = h('p', { class: 'problem', role: 'alert' });
@@ -171,6 +172,12 @@ export function privacyControls(app, page) {
     check('Unlisted: only people with the address will find it', page.unlisted, (on) => edit((p) => {
       p.unlisted = on;
     })),
+    field('Who can see this page', select(ACCESS_MODES.map(([v, label]) => [v, label]), page.access, (v) => edit((p) => {
+      p.access = v;
+    }))),
+    page.access && page.access !== 'members' ? field('Level, group or product name', input(page.accessName, (v) => edit((p) => {
+      p.accessName = v.toLowerCase().replace(/[^a-z0-9,-]/g, '');
+    }), { placeholder: 'plus' })) : null,
     check('Landing page: hide the menu so there is one clear action', page.focus, (on) => edit((p) => {
       p.focus = on;
     })),
@@ -230,6 +237,28 @@ export function catalogTools(app, section, change) {
           app.toast(error.message, { tone: 'bad' });
         }
       }),
+    ),
+  );
+}
+
+/** Fill a table from a spreadsheet file, or save it as one. */
+export function tableTools(app, section, change) {
+  return h(
+    'div',
+    { class: 'field' },
+    h('p', { class: 'help' }, 'Have it in a spreadsheet? Import the CSV file, or paste the cells into the box below.'),
+    h(
+      'div',
+      { class: 'row' },
+      button('Import a CSV file', async () => {
+        const [file] = await app.env.pickFiles({ accept: '.csv,.tsv,.txt,text/csv', multiple: false });
+        if (!file) return;
+        const words = await file.text();
+        if (!parseTable(words).length) return app.toast('That file is empty.', { tone: 'bad' });
+        change('data', words, true);
+        app.toast('Table imported.', { action: 'Undo', onAction: () => app.undo() });
+      }),
+      button('Export table (CSV)', () => app.download(`${slugify(section.caption || section.heading, 'table')}.csv`, rowsToCsv(parseTable(section.data)), 'text/csv')),
     ),
   );
 }

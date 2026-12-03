@@ -74,7 +74,7 @@ Afterwards, if you like: [use your own domain](https://wemiller.com/tools/lightp
 
 ## Keep it safe
 
-On the **Publish** tab, press **Download backup** now and then, especially before
+On the **Publish** tab, press **Back up my whole site** now and then, especially before
 clearing your browser. If you publish with GitHub, every published version is
 kept and can be restored.
 

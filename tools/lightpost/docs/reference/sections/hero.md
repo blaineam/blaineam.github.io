@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "hero"` and the set
 ```json
 {
   "type": "hero",
+  "access": "",
+  "accessName": "",
   "layout": "center",
   "icon": "",
   "iconShape": "app",

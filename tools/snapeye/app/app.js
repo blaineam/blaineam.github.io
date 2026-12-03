@@ -89,7 +89,8 @@ function review(s, has) {
   const p = s.preview;
   const label = h("b", {});
   const box = h("div", { class: "crop", hidden: true }, label);
-  const img = h("img", { id: "shot-img", src: p.url, alt: "The screenshot you just took. Drag on it to crop." });
+  const img = h("img", { id: "shot-img", src: p.url, alt: "The screenshot you just took. Drag on it to crop.", draggable: "false" });
+  img.ondragstart = (e) => e.preventDefault();
   const shot = h("div", { class: "shot" }, img, box);
   wireCrop(shot, img, box, label, p);
   return [h("div", { class: "review" },
@@ -105,7 +106,7 @@ function review(s, has) {
 function wireCrop(shot, img, box, label, p) {
   let start = null;
   const pos = (e) => { const r = img.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, w: r.width, h: r.height }; };
-  shot.onpointerdown = (e) => { start = pos(e); shot.setPointerCapture(e.pointerId); box.hidden = true; };
+  shot.onpointerdown = (e) => { e.preventDefault(); start = pos(e); shot.setPointerCapture(e.pointerId); box.hidden = true; };
   shot.onpointermove = (e) => {
     if (!start) return;
     const q = pos(e);
@@ -115,6 +116,7 @@ function wireCrop(shot, img, box, label, p) {
     label.textContent = `${Math.round(((x1 - x0) / q.w) * p.width)} × ${Math.round(((y1 - y0) / q.h) * p.height)}`;
     box.hidden = false;
   };
+  shot.onpointercancel = () => { start = null; box.hidden = true; };
   shot.onpointerup = (e) => {
     if (!start) return;
     const q = pos(e), a = start; start = null; box.hidden = true;
@@ -228,6 +230,7 @@ function inspector(s) {
   const sound = group("Sound", "sound",
     toggle(s, "system_audio", "Sound from the screen", "Where the browser offers it, for a tab or the whole screen"),
     toggle(s, "microphone", "Microphone"),
+    o("microphone") && toggle(s, "mic_cleanup", "Clean up the microphone", "Noise, echo and level, by the browser"),
     o("microphone") && phoneOn && h("div", { class: "nested" }, toggle(s, "phone_mic", "Use the phone's microphone")));
 
   const source = s.phone && find(s, "webcam") && o("webcam")

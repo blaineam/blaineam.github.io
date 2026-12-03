@@ -130,8 +130,45 @@ words and punctuation slips.
 - SVG drawings are converted to PNG, because SVG files can contain scripts.
 - If your browser cannot open a photo (some iPhone HEIC files), save it as JPG.
 - **Describe your photos.** It helps blind visitors and search engines.
+- A photo whose largest web copy is over 1 MB is marked as large in
+  **Photos & files**, with a hint to choose a smaller size in the Photo helper
+  and add it again.
 - A see-through logo that would be hard to see on a background gets a backing
   plate automatically.
+
+### Photo helper: sizes and watermarks
+
+Open **Photos → Photo helper: sizes and watermark**, or **Watermark and sell…**
+under one photo. Everything happens in your browser. No photo is uploaded.
+
+- **Size of web photos.** Standard (up to 2400 pixels wide), Smaller files
+  (1600), Tiny (960) or Largest (4000). Hidden camera details such as location
+  are still removed.
+- **Watermark.** Put your name, a © line or your logo on the copy visitors see.
+  Choose the letters, size, place (a corner, the middle, or repeated across the
+  whole photo, tilted or straight), how strong it is and, for words, the colour. **Automatic** looks
+  at the spot behind the words and picks light or dark, with a soft outline, so
+  it stays readable on any photo. A live preview shows the result before you
+  apply it.
+- **Apply to.** One photo, every photo in a gallery, or every photo on the site.
+  Tick **Use these settings for photos I add from now on** to mark new photos
+  as they are added.
+- **Taking it off.** Choose **No watermark (take it off)** and apply. Lightpost
+  keeps your untouched original on this device and draws the web copies again,
+  so you never need to add the photo a second time. On another computer the
+  original is not there, so add that photo again to change its watermark. The
+  kept original is never published.
+
+A watermark is a deterrent, not a lock. Anyone can take a screenshot of the
+photo visitors see, and a small mark in a corner can be cropped out. A mark
+repeated across the photo is harder to remove. To protect the original file
+itself, see [Selling a photo's full version](https://wemiller.com/tools/lightpost/docs/build/selling.md#sell-a-photos-full-version).
+Animated GIFs, SVG drawings, your site logo and free Pexels photos are never
+watermarked automatically.
+
+Command line: `node scripts/ai.mjs photo` resizes and strips location data but does not
+draw watermarks, because Node has no way to draw on a picture without extra
+software. Use the editor for watermarks.
 
 ### Free photos
 
@@ -187,3 +224,37 @@ Open any section, then **Design this section**:
   colours.
 - **Scrolling movement:** parallax, zoom, drift, a gentle turn and more.
 - **Pictures and cards:** let them float at their own pace as visitors scroll.
+
+## Tables
+
+Add a **Table** section for opening hours, a price list, a schedule or any grid of facts.
+
+- **Paste from a spreadsheet.** Select the cells in Excel, Numbers or Google Sheets, copy, and
+  paste into **The table**. A CSV file opened in any text editor works too, and so does typing one
+  row per line with `|` between the cells. The first row is the header.
+- **Import a CSV file** fills the table from a file, and **Export table (CSV)** saves it for a
+  spreadsheet app.
+- **First column names each row** and **Shade every other row** change how it reads. **Column
+  alignment** takes one word per column (`left | right | center`); leave it blank and columns of
+  numbers line up on the right on their own.
+- **Let visitors search the table** adds a search box above it. Rows without the typed words
+  hide as they type. Without JavaScript the box stays out of the way and every row shows.
+- **Let visitors sort by a column** turns the column names into buttons. One tap sorts a
+  column from small to large, a second tap reverses it, a third restores your order. Numbers and
+  prices sort as numbers. It needs a header row, and the table prints in your order.
+- **Table title** is read aloud by screen readers before the table.
+- **On a phone** the table either scrolls sideways inside its own box or stacks each row, with the
+  column names beside the values. The page itself never scrolls sideways.
+- Cells accept **bold**, *italic* and links, are found by the site search, and can be translated
+  with the rest of the page. **Check my site** warns about an empty table or rows with different
+  numbers of cells. (The **Comparison table** section is the one with ticks for yes and no.)
+
+## Printing
+
+Every page of a published site prints cleanly with no settings to change. Menus, the announcement
+banner, floating buttons, search, forms, videos and decorations are left out. Colours become dark
+ink on white (kept readable, and ink-friendly), the address of each link to another website is
+printed after it, and cards, table rows and pictures are not split across pages. A table's header
+row repeats on every page. The live booking and ticket boxes stay off paper, because they cannot be
+used there, while event lists and gift registries print as plain rows. A résumé prints as its own
+one-column sheet.

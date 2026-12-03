@@ -326,6 +326,7 @@ textarea.code { font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, mono
 .design__words small { color: var(--muted); }
 .design__words .row { margin-top: auto; padding-top: 0.5rem; }
 .dialog--wide { width: min(76rem, calc(100vw - 1.5rem)); max-height: 94vh; }
+.photo-preview canvas { display: block; max-width: 100%; height: auto; border-radius: var(--r-m, 0.5rem); }
 .lookframe { display: block; width: 100%; height: min(66vh, 46rem); border: 1px solid var(--line); border-radius: 10px; background: #fff; }
 
 /* Make it yours */
@@ -419,3 +420,59 @@ textarea.code { font: 0.82rem/1.5 ui-monospace, "SF Mono", Menlo, Consolas, mono
 a.linkbutton { display: inline-flex; align-items: center; min-height: 2.5rem; padding: 0.4rem 0.95rem; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--card); box-shadow: var(--lift); font-weight: 560; color: inherit; text-decoration: none; }
 a.linkbutton.primary { background: linear-gradient(180deg, var(--lamp-hi), var(--lamp)); border-color: #2fa9a5; color: var(--lamp-ink); font-weight: 700; box-shadow: 0 1px 0 rgb(255 255 255 / 0.55) inset, 0 6px 16px -8px rgb(20 140 140 / 0.85); }
 a.linkbutton:focus-visible { outline: 3px solid var(--focus, currentColor); outline-offset: 2px; }
+
+/* First-run interview and the update note */
+.interview { max-width: 40rem; }
+.interview__choices { display: grid; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+.interview__choice { display: flex; align-items: center; gap: 0.7rem; min-height: 2.75rem; padding: 0.55rem 0.9rem; border: 1px solid var(--line); border-radius: var(--r-m, 12px); background: var(--card); cursor: pointer; }
+.interview__choice:has(input:checked) { border-color: var(--accent, currentColor); box-shadow: 0 0 0 2px var(--accent, currentColor); }
+.interview__choice input { width: 1.2rem; height: 1.2rem; flex: none; }
+.interview input[type="text"], .interview textarea { width: 100%; margin: 0.75rem 0 1rem; }
+.interview__review { display: grid; gap: 0.2rem 1rem; margin: 0 0 1rem; }
+.interview__review dt { font-weight: 650; }
+.interview__review dd { margin: 0 0 0.6rem; overflow-wrap: anywhere; }
+.interview__buttons button { min-height: 2.75rem; }
+@media (max-width: 560px) { .interview__buttons { flex-direction: column; align-items: stretch; } }
+.box[data-update] { margin: 0 0 1rem; }
+.inbox__list{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.5rem}
+.inbox__list li{padding:.5rem .75rem;border:1px solid var(--line,#ccc);border-radius:.5rem;overflow-wrap:anywhere}
+.inbox__list p{margin:.25rem 0;white-space:pre-wrap}
+.inbox__section{margin-top:1rem}
+.inbox__thread{margin-top:.75rem}
+.inbox__table{width:100%;border-collapse:collapse;margin:.5rem 0;font-size:.9em}
+.inbox__table th,.inbox__table td{border-bottom:1px solid var(--line,#ccc);padding:.35rem .5rem;text-align:start;vertical-align:top;overflow-wrap:anywhere}
+.inbox__table td button{margin:0 .25rem .25rem 0}
+
+.results__bars{list-style:none;padding:0;margin:.5rem 0;display:grid;gap:.6rem}
+.results__bars li{display:grid;gap:.2rem}
+.results__label{font-weight:600;overflow-wrap:anywhere}
+.results__track{display:block;height:.7rem;border:1px solid var(--line,#999);border-radius:99px;overflow:hidden}
+.results__fill{display:block;height:100%;background:currentColor}
+.results__count{font-size:.85em;opacity:.75}
+.results__block{margin-top:1rem}
+.results__words{padding-left:1.2rem}
+.results__one dl{display:grid;gap:.2rem}.results__one dd{margin:0 0 .5rem}
+
+/* What will change, and the History dialog */
+.changes, .versions, .outline, .outline ul { list-style: none; margin: 0.4rem 0; padding: 0; }
+.changes li { display: flex; flex-wrap: wrap; gap: 0.4rem 0.8rem; align-items: center; justify-content: space-between; padding: 0.5rem 0.7rem; margin: 0.3rem 0; background: var(--card); border: 1px solid var(--line); border-left: 4px solid var(--control); border-radius: var(--r-s); font-size: 0.92rem; }
+.changes li.added { border-left-color: var(--good); }
+.changes li.removed { border-left-color: var(--bad); }
+.changes li.changed, .changes li.moved { border-left-color: var(--accent); }
+.versions > li { margin: 0.4rem 0; padding: 0.55rem 0.7rem; background: var(--card); border: 1px solid var(--line); border-radius: var(--r-s); }
+.revision { display: flex; flex-wrap: wrap; gap: 0.5rem 1rem; justify-content: space-between; align-items: flex-start; }
+.revision > span:first-child { flex: 1 1 14rem; min-width: 0; overflow-wrap: anywhere; }
+.revision small { display: block; color: var(--muted); font-size: 0.8rem; }
+.pick { display: flex; gap: 0.5rem; align-items: center; font-weight: 600; }
+.pick input { width: 1.1rem; height: 1.1rem; flex: none; }
+.preview, .compare, .compare-two { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--line); }
+.compare-two { border: 1px solid var(--line); border-radius: var(--r-s); padding: 0.5rem 0.7rem; background: var(--soft); }
+.outline li { margin: 0.2rem 0; font-size: 0.9rem; }
+.outline ul { margin: 0.15rem 0 0.4rem 1rem; color: var(--muted); }
+.preview[hidden], .compare[hidden], .compare-two[hidden] { display: none; }
+@media (max-width: 520px) { .revision .row { width: 100%; } .revision .row button { flex: 1; } }
+.members__codes{width:100%;box-sizing:border-box;font-family:ui-monospace,monospace;margin:.5rem 0}
+.pages { margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px dashed var(--line); }
+.pages[hidden] { display: none; }
+.pages ul { list-style: none; margin: 0; padding: 0; }
+.pages li { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; justify-content: space-between; align-items: center; padding: 0.3rem 0; }

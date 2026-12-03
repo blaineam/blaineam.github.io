@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "faq"` and the sett
 ```json
 {
   "type": "faq",
+  "access": "",
+  "accessName": "",
   "style": "list",
   "heading": "Good to know",
   "items": [

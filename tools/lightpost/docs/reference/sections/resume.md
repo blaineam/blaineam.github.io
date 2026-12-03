@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "resume"` and the s
 ```json
 {
   "type": "resume",
+  "access": "",
+  "accessName": "",
   "name": "Your Name",
   "headline": "The role you want",
   "photo": "",

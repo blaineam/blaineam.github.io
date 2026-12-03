@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "unlock"` and the s
 ```json
 {
   "type": "unlock",
+  "access": "",
+  "accessName": "",
   "heading": "Your *download*",
   "text": "Describe what is inside.",
   "good": "",

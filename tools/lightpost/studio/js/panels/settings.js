@@ -1,13 +1,14 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=a97374b098';
-import { MENU_FIELDS } from '../../../engine/schema.js?v=a97374b098';
-import { cleanUrl } from '../../../engine/safe.js?v=a97374b098';
-import { button, h } from '../dom.js?v=a97374b098';
-import { renderFields } from '../forms.js?v=a97374b098';
-import { advancedControls } from './extras.js?v=a97374b098';
-import { languageControls } from './languages.js?v=a97374b098';
-import { setPath } from '../store.js?v=a97374b098';
+import { describeLink } from '../../../engine/icons.js?v=48ae003f0c';
+import { MENU_FIELDS } from '../../../engine/schema.js?v=48ae003f0c';
+import { cleanUrl } from '../../../engine/safe.js?v=48ae003f0c';
+import { button, h } from '../dom.js?v=48ae003f0c';
+import { renderFields } from '../forms.js?v=48ae003f0c';
+import { advancedControls } from './extras.js?v=48ae003f0c';
+import { languageControls } from './languages.js?v=48ae003f0c';
+import { setPath } from '../store.js?v=48ae003f0c';
+import { updateNote, workflowLinks } from '../update-note.js?v=48ae003f0c';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];
@@ -77,6 +78,8 @@ export function settingsPanel(app) {
   const found = app.site.social.map((s) => cleanUrl(s.url)).filter(Boolean).map((url) => describeLink(url).label);
   return [
     h('h2', {}, 'Settings'),
+    updateNote(app),
+    workflowLinks(app),
     ...groups,
     h('details', { class: 'box', open: app.open.has('settings:languages') || Boolean(app.translating), ontoggle: (e) => app.open[e.target.open ? 'add' : 'delete']('settings:languages') }, h('summary', {}, 'Languages'), languageControls(app)),
     ...social,

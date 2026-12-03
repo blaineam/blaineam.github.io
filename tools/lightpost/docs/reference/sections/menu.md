@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "menu"` and the set
 ```json
 {
   "type": "menu",
+  "access": "",
+  "accessName": "",
   "heading": "Menu",
   "intro": "",
   "groups": [

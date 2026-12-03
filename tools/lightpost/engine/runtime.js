@@ -3,8 +3,12 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=a97374b098';
-import { createUnlocker } from './lock.js?v=a97374b098';
+import { cheerMatches, initCheer } from './cheer.js?v=48ae003f0c';
+import { createUnlocker } from './lock.js?v=48ae003f0c';
+import { qrLite } from './qr-lite.js?v=48ae003f0c';
+import { initEvents } from './runtime-events.js?v=48ae003f0c';
+import { evaluateFormula, initPlay } from './play-client.js?v=48ae003f0c';
+import { initRecipes } from './recipe-client.js?v=48ae003f0c';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -290,6 +294,60 @@ export function enhance(window, scope) {
     box.classList.add('is-ready');
     box.prepend(bar);
     pick(0);
+  }
+
+  // Tables whose owner lets visitors search: typing hides the rows without the words.
+  for (const box of all('[data-filter]')) {
+    const table = box.nextElementSibling?.querySelector('tbody');
+    if (!table) continue;
+    const input = box.querySelector('input');
+    const none = box.querySelector('.table-filter__none');
+    const status = box.querySelector('[data-count]');
+    input.addEventListener('input', () => {
+      const words = input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      let shown = 0;
+      for (const row of table.rows) {
+        const text = row.textContent.toLowerCase();
+        row.hidden = !words.every((word) => text.includes(word));
+        if (!row.hidden) shown += 1;
+      }
+      none.hidden = shown > 0;
+      status.textContent = words.length ? status.dataset.count.replace('{n}', shown) : '';
+    });
+    box.hidden = false;
+  }
+
+  // Tables whose owner lets visitors sort: each column name becomes a button
+  // that cycles ascending, descending, and back to the written order.
+  for (const table of all('table[data-sort]')) {
+    const body = table.tBodies[0];
+    const heads = [...table.querySelectorAll('thead th')];
+    const original = [...body.rows];
+    const plain = /^[-+−(]?[$€£¥]?\s?[-+−]?\d[\d,.\s']*%?\)?$/;
+    const value = (row, at) => {
+      const text = (row.cells[at]?.textContent ?? '').trim();
+      return plain.test(text) ? Number(text.replace(/^\((.*)\)$/, '-$1').replace('−', '-').replace(/[^\d.-]/g, '')) : text;
+    };
+    heads.forEach((head, at) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'sort';
+      button.append(...head.childNodes);
+      head.append(button);
+      head.setAttribute('aria-sort', 'none');
+      button.addEventListener('click', () => {
+        const next = { none: 'ascending', ascending: 'descending', descending: 'none' }[head.getAttribute('aria-sort')];
+        for (const other of heads) other.setAttribute('aria-sort', 'none');
+        head.setAttribute('aria-sort', next);
+        const rows = next === 'none' ? original : [...original].sort((a, b) => {
+          const [x, y] = [value(a, at), value(b, at)];
+          const [nx, ny] = [typeof x === 'number', typeof y === 'number'];
+          const order = nx && ny ? x - y : nx !== ny ? (nx ? -1 : 1) : String(x).localeCompare(String(y), undefined, { numeric: true, sensitivity: 'base' });
+          return next === 'ascending' ? order : -order;
+        });
+        body.append(...rows);
+      });
+    });
   }
 
   for (const button of all('[data-copy]')) {
@@ -587,6 +645,145 @@ export function initSite(window, enhanceScope = enhance) {
     hand.click();
     hand.remove();
   });
+
+  // Forms, sign-ups and the help desk talk to the owner's own Lightpost server; a visit is counted without cookies.
+  const asked = (url, body) => window.fetch(url, { method: body ? 'POST' : 'GET', ...(body && { headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) }) })
+    .then(async (response) => {
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(data.error ?? 'server');
+      return data;
+    });
+  const fieldsOf = (form) => Object.fromEntries([...form.elements].filter((x) => x.name && x.type !== 'submit' && x.type !== 'checkbox' && x.name !== '_hp').map((x) => [x.name, x.value.trim()]));
+  const say2 = (form, text, bad) => {
+    const note = form.querySelector('.form__status');
+    if (note) {
+      note.textContent = text;
+      note.classList.toggle('is-bad', Boolean(bad));
+    }
+  };
+  const failed = () => say('Something went wrong. Please try again in a moment.');
+  const hp = (form) => (form.elements._hp ? form.elements._hp.value : '');
+
+  const thread = async (holder, base, token) => {
+    const box = holder.querySelector('[data-help-thread]');
+    const open = holder.querySelector('[data-help-open]');
+    box.replaceChildren();
+    try {
+      const ticket = await asked(`${base}/t/${token}`);
+      open.hidden = true;
+      box.hidden = false;
+      const add = (tag, text, className) => {
+        const el = document.createElement(tag);
+        el.textContent = text;
+        if (className) el.className = className;
+        box.append(el);
+        return el;
+      };
+      add('h3', ticket.subject);
+      const keep = add('p', say('Keep this link. It is how you will see our answer:'), 'fineprint');
+      const link = add('input', '', 'help__link');
+      // The sentence above the link is the link's name for a screen reader.
+      keep.id = `lp-help-keep-${token.slice(0, 8)}`;
+      link.setAttribute('aria-labelledby', keep.id);
+      link.readOnly = true;
+      link.value = `${window.location.origin}${window.location.pathname}#ticket=${token}`;
+      link.addEventListener('focus', () => link.select());
+      const list = document.createElement('ul');
+      list.className = 'help__messages';
+      for (const m of ticket.messages) {
+        const item = document.createElement('li');
+        item.className = `help__message help__message--${m.from}`;
+        const who = document.createElement('strong');
+        who.textContent = m.from === 'owner' ? say('From us') : say('You');
+        const when = document.createElement('time');
+        when.textContent = new Date(m.at).toLocaleString(document.documentElement.lang || undefined);
+        const body = document.createElement('p');
+        body.textContent = m.body;
+        item.append(who, ' ', when, body);
+        list.append(item);
+      }
+      box.append(list);
+      if (ticket.status === 'closed') add('p', say('This request is closed. Send a reply to open it again.'), 'fineprint');
+      const form = document.createElement('form');
+      form.className = 'form';
+      const label = document.createElement('label');
+      label.textContent = say('Your reply');
+      const area = document.createElement('textarea');
+      area.rows = 4;
+      area.required = true;
+      area.id = `${holder.id || 'help'}-reply`;
+      label.htmlFor = area.id;
+      const send = document.createElement('button');
+      send.className = 'btn';
+      send.type = 'submit';
+      send.textContent = say('Send reply');
+      const status = document.createElement('p');
+      status.className = 'form__status';
+      status.setAttribute('role', 'status');
+      form.append(label, area, send, status);
+      form.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        send.disabled = true;
+        status.textContent = say('Sending…');
+        try {
+          await asked(`${base}/t/${token}/reply`, { message: area.value.trim() });
+          await thread(holder, base, token);
+        } catch {
+          send.disabled = false;
+          status.textContent = failed();
+        }
+      });
+      box.append(form);
+    } catch {
+      box.hidden = false;
+      const note = document.createElement('p');
+      note.textContent = say('We could not find that request.');
+      box.append(note);
+    }
+  };
+
+  for (const holder of document.querySelectorAll('[data-edge-help]')) {
+    const token = /(?:^|[#&])ticket=([\w-]{20,64})/.exec(window.location.hash)?.[1];
+    if (token) thread(holder, holder.dataset.edgeHelp, token);
+  }
+
+  document.addEventListener('submit', async (event) => {
+    const form = event.target.closest && event.target.closest('form[data-edge-form], form[data-edge-signup], form[data-help-open]');
+    if (!form) return;
+    event.preventDefault();
+    const button = form.querySelector('button[type=submit]');
+    button.disabled = true;
+    say2(form, say('Sending…'));
+    try {
+      if (form.dataset.helpOpen !== undefined) {
+        const holder = form.closest('[data-edge-help]');
+        const made = await asked(`${holder.dataset.edgeHelp}/t`, { ...fieldsOf(form), _hp: hp(form) });
+        window.history.replaceState(null, '', `#ticket=${made.token}`);
+        await thread(holder, holder.dataset.edgeHelp, made.token);
+      } else if (form.dataset.edgeSignup) {
+        const { email = '', name = '' } = fieldsOf(form);
+        const agreed = form.querySelector('.consent span');
+        await asked(form.dataset.edgeSignup, { email, name, consent: form.elements.consent ? form.elements.consent.checked : false, consentText: agreed ? agreed.textContent : '', source: window.location.pathname, _hp: hp(form) });
+        form.reset();
+        say2(form, form.dataset.edgeSent);
+      } else {
+        await asked(form.dataset.edgeForm, { fields: fieldsOf(form), _hp: hp(form) });
+        form.reset();
+        say2(form, form.dataset.edgeSent);
+      }
+    } catch {
+      say2(form, failed(), true);
+    }
+    button.disabled = false;
+  });
+
+  // One small note per page view: the page and where the visitor came from, nothing else, unless they asked not to be counted.
+  const counter = document.querySelector('meta[name="lightpost-edge"]');
+  const nav = window.navigator;
+  if (counter && nav.doNotTrack !== '1' && !nav.globalPrivacyControl) {
+    const note = JSON.stringify({ path: window.location.pathname, referrer: document.referrer });
+    if (!(nav.sendBeacon && nav.sendBeacon(`${counter.content}/v`, note))) window.fetch(`${counter.content}/v`, { method: 'POST', body: note, keepalive: true }).catch(() => {});
+  }
 
   // Click-to-load players: no third party hears from a visitor until they ask.
   document.addEventListener('click', (event) => {
@@ -886,7 +1083,362 @@ export function initLanguage(window) {
   document.body.append(bar);
 }
 
-export function runtimeScript({ locks = false, strings = null, cheer = null, languages = false } = {}) {
+/**
+ * Members: sign-in, the account page, and members-only pages and sections. Everything talks to the owner's
+ * own Lightpost server. A locked piece is only ever fetched with the member's session, so a visitor who
+ * may not open it never receives it. The sign-in link carries its secret after "#", which a browser never
+ * sends anywhere, and it is taken out of the address bar at once.
+ */
+export function initMembers(window, enhanceScope = enhance) {
+  const { document } = window;
+  const say = (text, ...values) => (window.lightpostText?.[text] ?? text).replace(/\{(\d)\}/g, (m, i) => values[i] ?? m);
+  const KEY = 'lightpost-member';
+  const BACK = 'lightpost-return';
+  const keep = (key, value, area = 'localStorage') => {
+    try {
+      if (value) window[area].setItem(key, value);
+      else window[area].removeItem(key);
+    } catch { /* it is simply not remembered */ }
+  };
+  const recall = (key, area = 'localStorage') => {
+    try {
+      return window[area].getItem(key);
+    } catch {
+      return null;
+    }
+  };
+  const saved = () => {
+    try {
+      return JSON.parse(recall(KEY) ?? 'null');
+    } catch {
+      return null;
+    }
+  };
+  const lang = document.documentElement.lang || undefined;
+  const day = (ms) => new Date(ms).toLocaleDateString(lang);
+  // A cookie works only where the server and the website are one site; anywhere else the session is kept here.
+  const near = (edge) => {
+    const here = window.location.hostname.replace(/^www\./, '');
+    const there = new URL(edge).hostname;
+    return there === here || there.endsWith(`.${here}`);
+  };
+
+  const call = async (edge, method, path, body, session = saved(), as = 'json') => {
+    const headers = {};
+    if (body !== undefined) headers['content-type'] = 'application/json';
+    if (session?.token) headers.authorization = `Bearer ${session.token}`;
+    else if (session?.csrf && method !== 'GET') headers['x-lp-csrf'] = session.csrf;
+    try {
+      const response = await window.fetch(edge + path, { method, headers, ...(session?.cookie && { credentials: 'include' }), ...(body !== undefined && { body: JSON.stringify(body) }) });
+      const data = response.ok && as === 'blob' ? await response.blob() : await response.json().catch(() => ({}));
+      return { ok: response.ok, status: response.status, data };
+    } catch {
+      return { ok: false, status: 0, data: {} };
+    }
+  };
+  const remember = (edge, data) => keep(KEY, JSON.stringify({ edge, csrf: data.csrf, ...(data.session ? { token: data.session } : { cookie: true }) }));
+  const forget = () => keep(KEY, '');
+  const note = (where, text, bad) => {
+    const el = where.querySelector('[data-lp-note]');
+    if (el) {
+      el.textContent = text;
+      el.classList.toggle('is-bad', Boolean(bad));
+    }
+  };
+  const failure = () => say('Something went wrong. Please try again in a moment.');
+  const money = (cents, currency) => {
+    try {
+      const format = new Intl.NumberFormat(lang, { style: 'currency', currency: String(currency).toUpperCase() });
+      return format.format(cents / 10 ** format.resolvedOptions().maximumFractionDigits);
+    } catch {
+      return `${cents / 100} ${currency}`;
+    }
+  };
+  const element = (tag, text, className) => {
+    const el = document.createElement(tag);
+    if (text !== undefined) el.textContent = text;
+    if (className) el.className = className;
+    return el;
+  };
+
+  /** A locked file saved the browser way, fetched with the member's session. */
+  const download = async (edge, id, name) => {
+    const got = await call(edge, 'GET', `/m/c/${id}`, undefined, saved(), 'blob');
+    if (!got.ok) return false;
+    const link = Object.assign(document.createElement('a'), { href: window.URL.createObjectURL(got.data), download: name || '' });
+    document.body.append(link);
+    link.click();
+    link.remove();
+    return true;
+  };
+
+  // ---- locked pages and sections ----
+  const open = async (box) => {
+    const edge = box.dataset.lpEdge;
+    const status = (text) => note(box, text, true);
+    const got = await call(edge, 'GET', `/m/c/${box.dataset.lpLock}`);
+    if (got.status === 401 || got.status === 403) {
+      if (got.status === 401) forget();
+      const need = got.data.need ?? {};
+      if (got.data.error === 'not_yet') {
+        // Allowed in, but not yet: a scheduled post or the next lesson of a course.
+        note(box, say('This opens on {0}.', day(got.data.available)));
+      } else if (got.status === 403) {
+        note(box, say('This is for {0} members.', need.label || need.name || ''));
+        if (box.dataset.lpBuy && ![...box.querySelectorAll('.gate__actions a')].some((a) => a.getAttribute('href') === box.dataset.lpBuy)) {
+          const buy = Object.assign(element('a', say('Get access'), 'btn'), { href: box.dataset.lpBuy });
+          box.querySelector('.gate__actions')?.append(buy);
+        }
+      }
+      return;
+    }
+    if (!got.ok) return status(failure());
+    // This markup was made by the owner's own editor and is held on the owner's own server.
+    const template = document.createElement('template');
+    template.innerHTML = got.data.html;
+    const fragment = template.content;
+    const wanted = new Set();
+    const ATTRS = ['src', 'srcset', 'poster', 'href'];
+    for (const el of fragment.querySelectorAll('*')) {
+      for (const attr of ATTRS) for (const m of (el.getAttribute(attr) ?? '').matchAll(/lpk-(a[0-9a-f]{12})-end/g)) if (el.localName !== 'a') wanted.add(m[1]);
+    }
+    const urls = new Map();
+    await Promise.all([...wanted].map(async (id) => {
+      const file = await call(edge, 'GET', `/m/c/${id}`, undefined, saved(), 'blob');
+      if (file.ok) urls.set(id, window.URL.createObjectURL(file.data));
+    }));
+    for (const el of fragment.querySelectorAll('*')) {
+      for (const attr of ATTRS) {
+        const value = el.getAttribute(attr);
+        if (value && el.localName !== 'a') el.setAttribute(attr, value.replace(/lpk-(a[0-9a-f]{12})-end/g, (all, id) => urls.get(id) ?? ''));
+      }
+    }
+    for (const link of fragment.querySelectorAll('a[href^="lpk-"]')) {
+      link.dataset.lpFile = /lpk-(a[0-9a-f]{12})-end/.exec(link.getAttribute('href'))?.[1] ?? '';
+      link.dataset.lpEdge = edge;
+      link.setAttribute('href', '#');
+    }
+    const section = box.closest('section') ?? box;
+    const parent = section.parentElement;
+    const added = [...fragment.children];
+    section.replaceWith(fragment);
+    enhanceScope(window, parent);
+    if (box.dataset.lpPage === '1') parent.focus?.();
+    return added;
+  };
+
+  document.addEventListener('click', async (event) => {
+    const target = event.target.closest?.('[data-lp-file]');
+    if (target) {
+      event.preventDefault();
+      const edge = target.dataset.lpEdge || document.querySelector('[data-lp-app],[data-lp-lock]')?.dataset.lpEdge;
+      target.disabled = true;
+      await download(edge, target.dataset.lpFile, target.getAttribute('download') || target.dataset.lpName);
+      target.disabled = false;
+    }
+    const signin = event.target.closest?.('[data-lp-signin]');
+    if (signin) keep(BACK, window.location.pathname + window.location.search, 'sessionStorage');
+  });
+
+  for (const box of document.querySelectorAll('[data-lp-lock]')) if (saved()) open(box);
+
+  // ---- the account page ----
+  for (const app of document.querySelectorAll('[data-lp-app]')) {
+    const edge = app.dataset.lpEdge;
+    const home = app.dataset.lpHome;
+    const pane = (name) => app.querySelector(`[data-lp-pane="${name}"]`);
+    const form = (name) => app.querySelector(`[${name}]`);
+    const list = (name) => app.querySelector(`[${name}]`);
+    const values = (el) => Object.fromEntries([...el.elements].filter((x) => x.name && x.name !== '_hp' && x.type !== 'submit').map((x) => [x.name, x.value.trim()]));
+    let who = null;
+
+    // True from the moment a visitor signs in until their account is on screen: the sign-in form they
+    // were using is hidden then, so focus is given to the account's first line rather than lost.
+    let justArrived = false;
+    const show = (signedIn) => {
+      pane('in').hidden = signedIn;
+      pane('out').hidden = !signedIn;
+      const line = signedIn && justArrived ? app.querySelector('[data-lp-who]') : null;
+      if (line) {
+        justArrived = false;
+        line.setAttribute('tabindex', '-1');
+        line.focus();
+      }
+    };
+    const arrive = (data) => {
+      justArrived = true;
+      remember(edge, data);
+      const back = recall(BACK, 'sessionStorage');
+      keep(BACK, '', 'sessionStorage');
+      if (back && back !== window.location.pathname) window.location.assign(back);
+      else refresh();
+    };
+    const sendLink = async (url, body) => call(edge, 'POST', url, body, null);
+    const close = (response, where) => {
+      if (response.ok) return true;
+      note(where, response.status === 0 || response.status >= 500 ? failure() : say('That code or link did not work. It may have expired. Ask for a new one.'), true);
+      return false;
+    };
+
+    const fill = async () => {
+      const mine = await call(edge, 'GET', '/m/me');
+      if (!mine.ok) {
+        forget();
+        show(false);
+        return;
+      }
+      who = mine.data.member;
+      app.querySelector('[data-lp-who]').textContent = say('Signed in as {0}', who.email);
+      const profile = form('data-lp-profile');
+      profile.elements.name.value = who.name;
+      for (const input of profile.elements) if (input.name.startsWith('p:')) input.value = who.profile[input.name.slice(2)] ?? '';
+      const access = list('data-lp-access');
+      access.replaceChildren(...(mine.data.access.length ? mine.data.access.map((a) => element('li', a.label + (a.until ? ` · ${say('Ends on {0}', day(a.until))}` : ''))) : [element('li', say('No memberships yet.'))]));
+      const current = form('data-lp-newpassword');
+      if (current) for (const el of current.querySelectorAll('[data-lp-current],[name=current]')) el.hidden = !who.hasPassword;
+      show(true);
+      const orders = list('data-lp-orders');
+      if (orders) {
+        const got = await call(edge, 'GET', '/m/orders');
+        orders.replaceChildren(...(got.ok && got.data.items.length ? got.data.items.map((o) => {
+          const li = element('li');
+          li.append(element('strong', o.title), ` · ${money(o.amount, o.currency)} · ${day(o.at)} · ${say(o.status === 'paid' ? 'Paid' : 'Refunded')}`);
+          for (const file of o.downloads) {
+            const button = Object.assign(element('button', say('Download {0}', file.title), 'btn btn--ghost btn--small'), { type: 'button' });
+            Object.assign(button.dataset, { lpFile: file.id, lpEdge: edge, lpName: file.title });
+            li.append(' ', button);
+          }
+          return li;
+        }) : [element('li', say('No orders yet.'))]));
+      }
+      const subs = list('data-lp-subs');
+      if (subs) {
+        const got = await call(edge, 'GET', '/m/subscriptions');
+        subs.replaceChildren(...(got.ok && got.data.items.length ? got.data.items.map((s) => {
+          const li = element('li');
+          const state = s.status === 'cancelled' ? say('Cancelled') : s.status === 'past_due' ? say('Payment overdue') : s.cancelAtEnd ? say('Ends on {0}', day(s.renews)) : say('Renews on {0}', day(s.renews));
+          li.append(element('strong', s.plan), ` · ${state}`);
+          const act = (label, path, after) => {
+            const button = Object.assign(element('button', label, 'btn btn--ghost btn--small'), { type: 'button' });
+            button.addEventListener('click', async () => {
+              button.disabled = true;
+              const done = await call(edge, 'POST', `/m/subscriptions/${s.id}/${path}`, {});
+              if (!done.ok) note(app, failure(), true);
+              else if (done.data.url) window.open(done.data.url, '_blank', 'noopener');
+              else await after();
+              button.disabled = false;
+            });
+            li.append(' ', button);
+          };
+          if (s.status !== 'cancelled') act(s.cancelAtEnd ? say('Resume subscription') : say('Cancel subscription'), s.cancelAtEnd ? 'resume' : 'cancel', fill);
+          if (s.manage) act(say('Update payment details'), 'portal', fill);
+          return li;
+        }) : [element('li', say('No subscriptions.'))]));
+      }
+    };
+    const refresh = async () => {
+      if (saved()) await fill();
+      else show(false);
+    };
+
+    form('data-lp-login').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const el = event.target;
+      note(el, say('Sending…'));
+      const answer = await sendLink('/m/login', { email: el.elements.email.value.trim(), name: el.elements.name?.value.trim() ?? '', next: home, lang: document.documentElement.lang, _hp: el.elements._hp.value });
+      if (!answer.ok) return note(el, answer.status === 429 ? say('Too many tries. Please wait a while.') : failure(), true);
+      who = { email: el.elements.email.value.trim() };
+      note(el, say('Check your email. We sent a link and a code. Open the link on this device, or type the code below.'));
+      form('data-lp-code').hidden = false;
+      form('data-lp-code').elements.code.focus();
+    });
+    form('data-lp-code').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const el = event.target;
+      const got = await sendLink('/m/verify', { email: who?.email ?? '', code: el.elements.code.value, cookie: near(edge) });
+      if (close(got, el)) arrive(got.data);
+    });
+    const withPassword = form('data-lp-password-login');
+    withPassword?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const el = event.target;
+      const got = await sendLink('/m/login', { email: el.elements.email.value.trim(), password: el.elements.password.value, cookie: near(edge) });
+      if (got.ok) arrive(got.data);
+      else note(el, got.status === 401 ? say('That email or password is not right.') : failure(), true);
+    });
+    form('data-lp-profile').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const all = values(event.target);
+      const profile = Object.fromEntries(Object.entries(all).filter(([k]) => k.startsWith('p:')).map(([k, v]) => [k.slice(2), v]));
+      const got = await call(edge, 'POST', '/m/me', { name: all.name, profile });
+      note(event.target, got.ok ? app.dataset.lpSaved : failure(), !got.ok);
+    });
+    form('data-lp-newpassword')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const got = await call(edge, 'POST', '/m/password', values(event.target));
+      note(event.target, got.ok ? app.dataset.lpSaved : got.status === 401 ? say('That email or password is not right.') : failure(), !got.ok);
+      if (got.ok) event.target.reset();
+    });
+    form('data-lp-newemail').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const got = await call(edge, 'POST', '/m/email', { email: event.target.elements.email.value.trim(), next: home, lang: document.documentElement.lang });
+      note(event.target, got.ok ? say('Check the new address for a confirmation link.') : failure(), !got.ok);
+    });
+    form('data-lp-redeem')?.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const got = await call(edge, 'POST', '/m/redeem', { code: event.target.elements.code.value });
+      note(event.target, got.ok ? say('Your gift was added.') : got.status === 404 ? say('That gift code did not work. It may be mistyped, used or expired.') : got.status === 429 ? say('Too many tries. Please wait a while.') : failure(), !got.ok);
+      if (got.ok) {
+        event.target.reset();
+        fill();
+      }
+    });
+    const leave = async (path, method = 'POST', body) => {
+      const got = await call(edge, method, path, body);
+      forget();
+      show(false);
+      return got;
+    };
+    const feedLink = list('data-lp-feed-link');
+    form('data-lp-feed-make')?.addEventListener('click', async () => {
+      const got = await call(edge, 'POST', '/m/feed', {});
+      if (!got.ok) return note(feedLink.parentElement, failure(), true);
+      feedLink.value = got.data.url;
+      feedLink.hidden = false;
+      feedLink.select();
+      note(feedLink.parentElement, '');
+    });
+    form('data-lp-feed-stop')?.addEventListener('click', async () => {
+      const got = await call(edge, 'DELETE', '/m/feed');
+      feedLink.hidden = true;
+      feedLink.value = '';
+      note(feedLink.parentElement, got.ok ? say('Your private feed is switched off.') : failure(), !got.ok);
+    });
+    form('data-lp-logout').addEventListener('click', () => leave('/m/logout'));
+    form('data-lp-logout-all').addEventListener('click', () => leave('/m/logout-all'));
+    form('data-lp-delete').addEventListener('click', async (event) => {
+      if (!window.confirm(event.target.dataset.confirm)) return;
+      const got = await call(edge, 'DELETE', '/m/me', { confirm: true });
+      if (got.ok) {
+        forget();
+        show(false);
+        note(pane('in'), say('Your account was deleted.'));
+      } else note(app, got.status === 409 ? say('Your subscription is still running. Cancel it first, then delete your account.') : failure(), true);
+    });
+
+    // A sign-in link: the secret is in the part of the address the server never sees, and goes at once.
+    const link = /(?:^|[#&])lp=([\w-]{43})/.exec(window.location.hash)?.[1];
+    if (link) {
+      window.history.replaceState(null, '', window.location.pathname + window.location.search);
+      show(false);
+      sendLink('/m/verify', { token: link, cookie: near(edge) }).then((got) => {
+        if (close(got, pane('in'))) arrive(got.data);
+      });
+    } else refresh();
+  }
+}
+
+export function runtimeScript({ locks = false, strings = null, cheer = null, languages = false, events = false, play = false, members = false, recipes = false } = {}) {
   const words = strings ? `window.lightpostText = ${JSON.stringify(strings).replace(/</g, '\\u003c')};` : '';
   const parts = [words, enhance.toString(), initSite.toString()].filter(Boolean);
   let run = 'initSite(window, enhance);';
@@ -894,9 +1446,25 @@ export function runtimeScript({ locks = false, strings = null, cheer = null, lan
     parts.push(createUnlocker.toString(), initLocks.toString());
     run += '\ninitLocks(window, createUnlocker(window.crypto), enhance);';
   }
+  if (events) {
+    parts.push(qrLite.toString(), initEvents.toString());
+    run += '\ninitEvents(window, qrLite);';
+  }
+  if (members) {
+    parts.push(initMembers.toString());
+    run += '\ninitMembers(window, enhance);';
+  }
   if (languages) {
     parts.push(initLanguage.toString());
     run += '\ninitLanguage(window);';
+  }
+  if (play) {
+    parts.push(evaluateFormula.toString(), initPlay.toString());
+    run += '\ninitPlay(window);';
+  }
+  if (recipes) {
+    parts.push(initRecipes.toString());
+    run += '\ninitRecipes(window);';
   }
   if (cheer) {
     parts.push(cheerMatches.toString(), initCheer.toString());

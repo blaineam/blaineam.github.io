@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "media"` and the se
 ```json
 {
   "type": "media",
+  "access": "",
+  "accessName": "",
   "heading": "Meet us",
   "body": "A few friendly paragraphs about the people behind this.",
   "image": "",

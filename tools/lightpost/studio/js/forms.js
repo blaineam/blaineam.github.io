@@ -1,13 +1,13 @@
 // Builds the editing form for any schema in engine/schema.js.
 
-import { raw, tr } from './i18n.js?v=a97374b098';
-import { checkoutInfo } from '../../engine/commerce.js?v=a97374b098';
-import { cleanFields, fieldDefault } from '../../engine/schema.js?v=a97374b098';
-import { cleanUrl } from '../../engine/safe.js?v=a97374b098';
-import { findSecrets } from '../../engine/secrets.js?v=a97374b098';
-import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=a97374b098';
-import { goodControl } from './panels/extras.js?v=a97374b098';
-import { headlineEditor, richEditor } from './richtext.js?v=a97374b098';
+import { raw, tr } from './i18n.js?v=48ae003f0c';
+import { checkoutInfo } from '../../engine/commerce.js?v=48ae003f0c';
+import { cleanFields, fieldDefault } from '../../engine/schema.js?v=48ae003f0c';
+import { cleanUrl } from '../../engine/safe.js?v=48ae003f0c';
+import { findSecrets } from '../../engine/secrets.js?v=48ae003f0c';
+import { button, check, field, h, input, select, textarea, uid } from './dom.js?v=48ae003f0c';
+import { goodControl } from './panels/extras.js?v=48ae003f0c';
+import { headlineEditor, richEditor } from './richtext.js?v=48ae003f0c';
 
 /** Pages and page anchors, offered wherever a link can be typed. */
 export function linkChoices(site) {
@@ -51,7 +51,7 @@ function linkControl(spec, value, onChange, app) {
 /** A picture slot with its description right underneath, so it gets written. */
 export function mediaControl(spec, value, onChange, app, kind = 'image') {
   const media = app.site.media[value];
-  const noun = { image: 'picture', video: 'video', audio: 'audio', font: 'font' }[kind];
+  const noun = { image: 'picture', video: 'video', audio: 'audio', font: 'font', file: 'file' }[kind];
   const actions = h(
     'div',
     { class: 'row' },
@@ -178,8 +178,8 @@ export function renderFields(fields, data, { path = '', change, app }) {
     else if (spec.type === 'color') node = colorControl(spec, value, (v) => set(v, true));
     else if (spec.type === 'select') node = field(spec.label, select(spec.options, value, (v) => set(v, true)), spec.help);
     else if (spec.type === 'link') node = linkControl(spec, value, set, app);
-    else if (['image', 'video', 'audio'].includes(spec.type)) node = mediaControl(spec, value, (v) => set(v, true), app, spec.type);
-    else if (spec.type === 'textarea') node = field(spec.label, textarea(value, set, { placeholder: spec.placeholder }), spec.help);
+    else if (['image', 'video', 'audio', 'file'].includes(spec.type)) node = mediaControl(spec, value, (v) => set(v, true), app, spec.type);
+    else if (spec.type === 'textarea') node = field(spec.label, textarea(value, set, { placeholder: spec.placeholder, rows: spec.rows ?? 3 }), spec.help);
     else if (spec.type === 'markdown') {
       node = h('div', { class: 'field' }, h('span', { class: 'label' }, spec.label), richEditor({ value, label: spec.label, onChange: set, ask: (message) => app.ask(message) }));
     } else if (spec.type === 'good') node = goodControl(spec, value, (v) => set(v, true), app);

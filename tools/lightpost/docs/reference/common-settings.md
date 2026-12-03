@@ -21,6 +21,8 @@ A section is `{ "type": "…", …settings }`. These work on all of them.
 | `height` | choice | `""` `tall` `screen` | Height |
 | `edge` | choice | `""` `line` `slant` `curve` `wave` `arch` | Top edge |
 | `align` | choice | `""` `left` `center` | Heading position |
+| `access` | choice | `""` `members` `tier` `group` `product` | Who can see this. Locked words, photos and files are not published with your site. They stay on your own Lightpost server and are handed only to people who may open them. Needs the members area (Grow tab). |
+| `accessName` | text |  | Level, group or product name. Letters, numbers and dashes. Several names with commas mean any of them. Levels are set up in the Grow tab. |
 
 ## Links
 

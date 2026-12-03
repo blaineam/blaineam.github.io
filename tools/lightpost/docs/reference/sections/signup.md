@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "signup"` and the s
 ```json
 {
   "type": "signup",
+  "access": "",
+  "accessName": "",
   "heading": "Get the *good stuff* first",
   "text": "Occasional news and offers, straight to your inbox.",
   "benefits": "",
@@ -19,6 +21,7 @@ In `content/site.json`, a section is an object with `"type": "signup"` and the s
   "emailField": "",
   "askName": false,
   "nameField": "",
+  "useEdge": false,
   "buttonLabel": "",
   "consent": "Yes, email me news. I can unsubscribe at any time.",
   "fineprint": ""
@@ -38,6 +41,7 @@ In `content/site.json`, a section is an object with `"type": "signup"` and the s
 | `emailField` | text |  | Email field name. Your service’s guide says what it is. Mailchimp uses EMAIL. |
 | `askName` | true or false |  | Also ask for a first name |
 | `nameField` | text |  | Name field name |
+| `useEdge` | true or false |  | Collect sign-ups on my own Lightpost server. Set up in the Grow tab under “Forms, sign-ups and visit counts”. Then you do not need a mailing service address above; sign-ups are kept in your own Cloudflare account and can be passed on to your mailing service. |
 | `buttonLabel` | text |  | Button text |
 | `consent` | text |  | Permission sentence people must tick |
 | `fineprint` | text |  | Reassurance under the button |

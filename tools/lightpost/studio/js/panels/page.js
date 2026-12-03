@@ -1,17 +1,20 @@
 // Pages, the sections on the current page, and the selected section's form.
 
-import { raw } from '../i18n.js?v=a97374b098';
-import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=a97374b098';
-import { PAGE_MENU_FIELDS, SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=a97374b098';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, findTheme } from '../../../engine/theme.js?v=a97374b098';
-import { openGallery, styleName } from './gallery.js?v=a97374b098';
-import { icon } from '../../../engine/icons.js?v=a97374b098';
-import { plainText, slugify } from '../../../engine/safe.js?v=a97374b098';
-import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=a97374b098';
-import { renderFields } from '../forms.js?v=a97374b098';
-import { setPath } from '../store.js?v=a97374b098';
-import { box, catalogTools, coachBox, lockedPage, privacyControls } from './extras.js?v=a97374b098';
-import { guideBox } from './guide.js?v=a97374b098';
+import { raw } from '../i18n.js?v=48ae003f0c';
+import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=48ae003f0c';
+import { PAGE_MENU_FIELDS, SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=48ae003f0c';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, findTheme } from '../../../engine/theme.js?v=48ae003f0c';
+import { openGallery, styleName } from './gallery.js?v=48ae003f0c';
+import { icon } from '../../../engine/icons.js?v=48ae003f0c';
+import { plainText, slugify } from '../../../engine/safe.js?v=48ae003f0c';
+import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=48ae003f0c';
+import { renderFields } from '../forms.js?v=48ae003f0c';
+import { setPath } from '../store.js?v=48ae003f0c';
+import { box, catalogTools, coachBox, tableTools, lockedPage, privacyControls } from './extras.js?v=48ae003f0c';
+import { guideBox } from './guide.js?v=48ae003f0c';
+import { RECORDING_TYPES } from '../../../engine/play-schema.js?v=48ae003f0c';
+import { resultsPanel } from './results.js?v=48ae003f0c';
+import { recipeTools } from './recipes.js?v=48ae003f0c';
 
 const TONE_CHOICES = [['plain', 'Page colour'], ['soft', 'Soft tint'], ['brand', 'Brand colour'], ['contrast', 'Bold contrast'], ['deep', 'Deep night sky']];
 
@@ -65,6 +68,15 @@ function pageBar(app) {
     if (index > 0) target.slug = uniqueSlug(title || 'page', d.pages.filter((p) => p.id !== page.id).map((p) => p.slug));
   }, { key: `title:${page.id}` });
 
+  const addRecipe = () => {
+    const fresh = createPage('New recipe', [createSection('recipe', { heading: 'New recipe', intro: '', prepTime: '', cookTime: '', course: '', cuisine: '', diet: '', tags: '', ingredients: '', steps: [] })]);
+    app.update((d) => {
+      fresh.slug = uniqueSlug(fresh.title, d.pages.map((p) => p.slug));
+      d.pages.push(fresh);
+    });
+    app.showPage(fresh.id);
+    app.refresh();
+  };
   const movePage = (to) => app.update((d) => {
     d.pages.splice(to, 0, ...d.pages.splice(index, 1));
   }, { rerender: true });
@@ -109,7 +121,7 @@ function pageBar(app) {
       )
       : null,
   );
-  return [h('div', { class: 'pagebar' }, choose, add), settings, ...(page.protected ? [] : ownFront(app, page))];
+  return [h('div', { class: 'pagebar' }, choose, add, button('+ New recipe', addRecipe)), settings, ...(page.protected ? [] : ownFront(app, page))];
 }
 
 /** A style and a menu that belong to this page alone. */
@@ -210,6 +222,9 @@ function sectionEditor(app, section) {
   const change = (path, value, structural) => app.update((d) => {
     setPath(find(d), path, value);
   }, { key: structural ? undefined : `${section.id}.${path}`, rerender: structural });
+  const patch = (values) => app.update((d) => {
+    Object.assign(find(d), values);
+  }, { rerender: true });
   const duplicate = () => {
     const copy = { ...structuredClone(section), id: newId('s'), anchor: '' };
     app.update((d) => {
@@ -247,7 +262,10 @@ function sectionEditor(app, section) {
       renderFields(STYLE_FIELDS, section, { change, app }),
     ),
     section.type === 'products' ? catalogTools(app, section, change) : null,
+    section.type === 'datatable' ? tableTools(app, section, change) : null,
+    section.type === 'recipe' ? recipeTools(app, section, patch) : null,
     ...renderFields(def.fields, section, { change, app }),
+    RECORDING_TYPES.includes(section.type) ? box(app, 'results', 'Results and answers', resultsPanel(app, section)) : null,
     box(
       app,
       'anchor',

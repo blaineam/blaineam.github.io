@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "steps"` and the se
 ```json
 {
   "type": "steps",
+  "access": "",
+  "accessName": "",
   "heading": "How it *works*",
   "intro": "",
   "style": "numbered",

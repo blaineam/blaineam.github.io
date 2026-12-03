@@ -31,9 +31,11 @@ Fetch [llms.txt](https://wemiller.com/tools/lightpost/docs/llms.txt) for a map o
 ### Publish
 
 - [Publish with GitHub (recommended)](https://wemiller.com/tools/lightpost/docs/publish/github-pages.md): The recommended way: free hosting, edit from any device, one button to publish.
+- [History and backup](https://wemiller.com/tools/lightpost/docs/publish/history-and-backup.md): See what will change before publishing, restore earlier versions and back up your whole site.
 - [Publish with Cloudflare](https://wemiller.com/tools/lightpost/docs/publish/cloudflare.md): The quickest start: drag one file onto Cloudflare Pages.
 - [Publish with Amazon S3 and CloudFront](https://wemiller.com/tools/lightpost/docs/publish/amazon-s3.md): Host on Amazon Web Services with CloudFront.
 - [Use your own domain](https://wemiller.com/tools/lightpost/docs/publish/your-own-domain.md): Use an address like www.yourname.com.
+- [Check-ups and updates](https://wemiller.com/tools/lightpost/docs/publish/check-ups-and-updates.md): The weekly check of your live site, and updating Lightpost with a pull request you can read first.
 
 ### Build your site
 
@@ -42,6 +44,11 @@ Fetch [llms.txt](https://wemiller.com/tools/lightpost/docs/llms.txt) for a map o
 - [Holiday cheer](https://wemiller.com/tools/lightpost/docs/build/holiday-cheer.md): Seasonal lights, falling snow, greetings and more, on a schedule or on demand.
 - [Contact forms, maps and social profiles](https://wemiller.com/tools/lightpost/docs/build/contact-maps-social.md): A form that opens the email app, form services, map links and embeds, and social profile icons.
 - [More than one language](https://wemiller.com/tools/lightpost/docs/build/more-than-one-language.md): Publish the site in several languages, with a switcher and search-engine links.
+- [News and blog](https://wemiller.com/tools/lightpost/docs/build/news-and-blog.md): Posts with their own pages, a feed people can follow and the site search.
+- [Bookings, events, RSVPs, tickets and a gift list](https://wemiller.com/tools/lightpost/docs/build/bookings-and-events.md): Events with calendar files, appointments, RSVPs, tickets with check-in and a gift list.
+- [Polls, quizzes, surveys and small games](https://wemiller.com/tools/lightpost/docs/build/polls-quizzes-and-games.md): Polls, quizzes, surveys, calculators, checklists, flashcards and small games, with results you can read and export.
+- [A recipe blog](https://wemiller.com/tools/lightpost/docs/build/recipe-blog.md): Recipes with scaling, US and metric amounts, cook mode, print cards, an index with search, a shopping list and search-engine data.
+- [Members and customer accounts](https://wemiller.com/tools/lightpost/docs/build/members-and-accounts.md): Sign-in for visitors, pages and files for members, customer orders and subscriptions.
 - [Selling](https://wemiller.com/tools/lightpost/docs/build/selling.md): Products, payment links and locked downloads.
 - [Funnels, email lists, forms and getting found](https://wemiller.com/tools/lightpost/docs/build/funnels-and-growth.md): Email sign-ups, countdowns, search engines and getting found.
 - [Private pages, offline use and advanced options](https://wemiller.com/tools/lightpost/docs/build/private-and-offline.md): Password pages, offline sites and advanced options.
@@ -54,7 +61,7 @@ Fetch [llms.txt](https://wemiller.com/tools/lightpost/docs/llms.txt) for a map o
 ### Reference
 
 - [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md): Everything in content/site.json: meta, brand, design, header, footer, pages and media.
-- [Sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md): The 29 kinds of section you can put on a page.
+- [Sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md): The 52 kinds of section you can put on a page.
 - [Settings every section shares](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): Background, spacing, entrance, anchors, links and highlighted words, which work on every section.
 - [A page’s own style and menu](https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu.md): Give one page its own look, menu and footer.
 - [Styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md): 960 ready-made styles: 120 families, each in the palettes that suit it.
@@ -75,3 +82,4 @@ Fetch [llms.txt](https://wemiller.com/tools/lightpost/docs/llms.txt) for a map o
 ### Contribute
 
 - [Developing Lightpost](https://wemiller.com/tools/lightpost/docs/develop/developing.md): Run, test and change Lightpost itself.
+- [The edge API](https://wemiller.com/tools/lightpost/docs/develop/edge-api.md): The edge Worker for forms, sign-ups, visit counts and a help desk: endpoints, JSON, keys and limits.

@@ -11,6 +11,8 @@ In `content/site.json`, a section is an object with `"type": "gallery"` and the 
 ```json
 {
   "type": "gallery",
+  "access": "",
+  "accessName": "",
   "heading": "Gallery",
   "intro": "",
   "layout": "masonry",
