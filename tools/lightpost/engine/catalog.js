@@ -1,5 +1,5 @@
-import { LAYOUTS } from './layouts.js?v=d98de3a079';
-import { COLUMNS, RECIPES } from './recipes.js?v=d98de3a079';
+import { LAYOUTS } from './layouts.js?v=a97374b098';
+import { COLUMNS, RECIPES } from './recipes.js?v=a97374b098';
 
 // The style library. A family is a layout recipe (how a site is built); each
 // family is offered in several hand-picked palettes and letterings. Colours here

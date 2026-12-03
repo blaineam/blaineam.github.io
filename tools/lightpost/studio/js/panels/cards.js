@@ -1,14 +1,14 @@
 // "Business cards": designed from the website, saved as print-ready files.
 
-import { CARD_LAYOUTS, CARD_PRESETS, CARD_TONES, SHEETS, cardDetails, cardLink, cardSvg, sheetPlaces } from '../../../engine/cards.js?v=d98de3a079';
-import { FONT_PAIRS, fontFiles } from '../../../engine/fonts.js?v=d98de3a079';
-import { createPdf } from '../../../engine/pdf.js?v=d98de3a079';
-import { slugify } from '../../../engine/safe.js?v=d98de3a079';
-import { resolveDesign } from '../../../engine/theme.js?v=d98de3a079';
-import { button, check, field, h, input, select } from '../dom.js?v=d98de3a079';
-import { toBase64 } from '../github.js?v=d98de3a079';
-import { tr } from '../i18n.js?v=d98de3a079';
-import { mimeOf } from '../project.js?v=d98de3a079';
+import { CARD_LAYOUTS, CARD_PRESETS, CARD_TONES, SHEETS, cardDetails, cardLink, cardSvg, sheetPlaces } from '../../../engine/cards.js?v=a97374b098';
+import { FONT_PAIRS, fontFiles } from '../../../engine/fonts.js?v=a97374b098';
+import { createPdf } from '../../../engine/pdf.js?v=a97374b098';
+import { slugify } from '../../../engine/safe.js?v=a97374b098';
+import { resolveDesign } from '../../../engine/theme.js?v=a97374b098';
+import { button, check, field, h, input, select } from '../dom.js?v=a97374b098';
+import { toBase64 } from '../github.js?v=a97374b098';
+import { tr } from '../i18n.js?v=a97374b098';
+import { mimeOf } from '../project.js?v=a97374b098';
 
 const PRINT_DPI = 600;
 const DETAILS = [['name', 'Name on the card'], ['title', 'Job title or role'], ['phone', 'Phone number'], ['email', 'Email address'], ['web', 'Website'], ['address', 'Street address'], ['tagline', 'Line for the back']];

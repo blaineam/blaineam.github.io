@@ -1,12 +1,12 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=d98de3a079';
-import { canPublish, checkSite } from '../../../engine/health.js?v=d98de3a079';
-import { button, check, field, h, input } from '../dom.js?v=d98de3a079';
-import { guessRepo, tokenUrl } from '../github.js?v=d98de3a079';
-import { helperCard } from './helper.js?v=d98de3a079';
-import { onlineBox } from './online.js?v=d98de3a079';
+import { raw, tr } from '../i18n.js?v=a97374b098';
+import { canPublish, checkSite } from '../../../engine/health.js?v=a97374b098';
+import { button, check, field, h, input } from '../dom.js?v=a97374b098';
+import { guessRepo, tokenUrl } from '../github.js?v=a97374b098';
+import { helperCard } from './helper.js?v=a97374b098';
+import { onlineBox } from './online.js?v=a97374b098';
 
 export const GUIDES = 'https://github.com/blaineam/lightpost/blob/main/docs';
 

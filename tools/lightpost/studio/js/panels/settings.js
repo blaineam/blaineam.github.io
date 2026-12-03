@@ -1,13 +1,13 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=d98de3a079';
-import { MENU_FIELDS } from '../../../engine/schema.js?v=d98de3a079';
-import { cleanUrl } from '../../../engine/safe.js?v=d98de3a079';
-import { button, h } from '../dom.js?v=d98de3a079';
-import { renderFields } from '../forms.js?v=d98de3a079';
-import { advancedControls } from './extras.js?v=d98de3a079';
-import { languageControls } from './languages.js?v=d98de3a079';
-import { setPath } from '../store.js?v=d98de3a079';
+import { describeLink } from '../../../engine/icons.js?v=a97374b098';
+import { MENU_FIELDS } from '../../../engine/schema.js?v=a97374b098';
+import { cleanUrl } from '../../../engine/safe.js?v=a97374b098';
+import { button, h } from '../dom.js?v=a97374b098';
+import { renderFields } from '../forms.js?v=a97374b098';
+import { advancedControls } from './extras.js?v=a97374b098';
+import { languageControls } from './languages.js?v=a97374b098';
+import { setPath } from '../store.js?v=a97374b098';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];

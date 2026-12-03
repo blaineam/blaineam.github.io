@@ -1,8 +1,8 @@
 // "Photos & files": every upload, with descriptions and clean-up.
 
-import { raw } from '../i18n.js?v=d98de3a079';
-import { usedMediaIds } from '../../../engine/model.js?v=d98de3a079';
-import { button, check, field, h, input } from '../dom.js?v=d98de3a079';
+import { raw } from '../i18n.js?v=a97374b098';
+import { usedMediaIds } from '../../../engine/model.js?v=a97374b098';
+import { button, check, field, h, input } from '../dom.js?v=a97374b098';
 
 const megabytes = (n) => (n >= 1024 * 1024 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
 

@@ -1,7 +1,7 @@
 // A card that points non-technical owners to the Lightpost Helper: a small program that
 // buys the domain and sets up hosting and DNS for them, so they never meet those words.
 
-import { h } from '../dom.js?v=d98de3a079';
+import { h } from '../dom.js?v=a97374b098';
 
 const DOWNLOADS = 'https://github.com/blaineam/lightpost/releases/latest/download';
 const GUIDE = 'https://github.com/blaineam/lightpost/blob/main/docs/05-your-own-domain.md';
@@ -9,9 +9,9 @@ const GUIDE = 'https://github.com/blaineam/lightpost/blob/main/docs/05-your-own-
 /** The programs, by system. The Mac comes in two kinds of chip. */
 export const HELPER_FILES = [
   ['windows', 'Windows', 'lightpost-helper-windows-x64.exe'],
-  ['mac', 'Mac (Apple chip)', 'lightpost-helper-mac-apple-silicon'],
-  ['mac-intel', 'Mac (Intel chip)', 'lightpost-helper-mac-intel'],
-  ['linux', 'Linux', 'lightpost-helper-linux-x64'],
+  ['mac', 'Mac (Apple chip)', 'lightpost-helper-mac-apple-silicon.dmg'],
+  ['mac-intel', 'Mac (Intel chip)', 'lightpost-helper-mac-intel.dmg'],
+  ['linux', 'Linux', 'lightpost-helper-linux-x64.AppImage'],
 ];
 
 /** The system the owner is on: 'windows', 'mac', 'linux', 'phone' or '' when unknown. */

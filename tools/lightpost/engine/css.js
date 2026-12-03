@@ -2,13 +2,13 @@
 // rules. Layout rules only ever reference tokens, never literal colours (the
 // photo scrim and lightbox, which sit on photographs, are the exceptions).
 
-import { CHEER_CSS } from './cheer.js?v=d98de3a079';
-import { contrast } from './color.js?v=d98de3a079';
-import { backgroundCss } from './backdrops.js?v=d98de3a079';
-import { FONTS, fontFiles, fontStack } from './fonts.js?v=d98de3a079';
-import { layoutCss } from './layouts.js?v=d98de3a079';
-import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=d98de3a079';
-import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, customTone, resolveDesign } from './theme.js?v=d98de3a079';
+import { CHEER_CSS } from './cheer.js?v=a97374b098';
+import { contrast } from './color.js?v=a97374b098';
+import { backgroundCss } from './backdrops.js?v=a97374b098';
+import { FONTS, fontFiles, fontStack } from './fonts.js?v=a97374b098';
+import { layoutCss } from './layouts.js?v=a97374b098';
+import { BASE, DIRECTION, MOTION, RESUME_PRINT } from './styles.js?v=a97374b098';
+import { CORNERS, FONT_PAIRS, ON_PHOTO, SCRIM_ALPHA, buildPalette, customTone, resolveDesign } from './theme.js?v=a97374b098';
 
 // Chosen sizes and colour win over whatever the style does.
 const size = (name, hero, title, closing) => [
