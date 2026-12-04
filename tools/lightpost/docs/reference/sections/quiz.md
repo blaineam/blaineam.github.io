@@ -38,6 +38,8 @@ In `content/site.json`, a section is an object with `"type": "quiz"` and the set
       "text": "You know this well."
     }
   ],
+  "reward": "",
+  "pass": "0",
   "share": true,
   "time": "0",
   "shuffle": false,
@@ -58,6 +60,8 @@ In `content/site.json`, a section is an object with `"type": "quiz"` and the set
 | `questions` | list |  | Questions. At most 40. |
 | `review` | true or false |  | At the end, show which answers were right |
 | `tiers` | list |  | Results by score. The highest one the visitor reaches is shown. Start one at 0 so everyone gets a result. At most 8. |
+| `reward` | text |  | Reward message (optional). A code, a link or a kind word shown only to people who reach the pass mark. It is part of the page, so it is a treat, not a secret. |
+| `pass` | choice | `0` `50` `60` `70` `80` `90` `100` | Who sees the reward |
 | `share` | true or false |  | Offer a button to share the score |
 | `time` | choice | `0` `30` `60` `120` `300` `600` | Time limit. The clock starts when the visitor answers the first question. A tick box lets anyone who needs more time turn it off. |
 | `shuffle` | true or false |  | Mix up the order of the questions and their choices each time |

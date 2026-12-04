@@ -2,8 +2,8 @@
 // only carry the shell and the facts the owner typed; the counting and the live "what is left"
 // come from the owner's own edge Worker, through engine/runtime-events.js.
 
-import { clockOf, count, edgeKey, eventIcs, giftKeys, icsHref, isDay, parseHours, upcoming } from './events.js?v=1682bc4206';
-import { esc, plainText, cleanUrl, slugify } from './safe.js?v=1682bc4206';
+import { clockOf, count, edgeKey, eventIcs, giftKeys, icsHref, isDay, parseHours, upcoming } from './events.js?v=12c219bd30';
+import { esc, plainText, cleanUrl, slugify } from './safe.js?v=12c219bd30';
 
 const time = (language, clock) => {
   const [hour, minute] = clock.split(':').map(Number);

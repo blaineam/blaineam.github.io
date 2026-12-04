@@ -3,12 +3,12 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=1682bc4206';
-import { createUnlocker } from './lock.js?v=1682bc4206';
-import { qrLite } from './qr-lite.js?v=1682bc4206';
-import { initEvents } from './runtime-events.js?v=1682bc4206';
-import { evaluateFormula, initPlay } from './play-client.js?v=1682bc4206';
-import { initRecipes } from './recipe-client.js?v=1682bc4206';
+import { cheerMatches, initCheer } from './cheer.js?v=12c219bd30';
+import { createUnlocker } from './lock.js?v=12c219bd30';
+import { qrLite } from './qr-lite.js?v=12c219bd30';
+import { initEvents } from './runtime-events.js?v=12c219bd30';
+import { evaluateFormula, initPlay } from './play-client.js?v=12c219bd30';
+import { initRecipes } from './recipe-client.js?v=12c219bd30';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for
@@ -1303,7 +1303,9 @@ export function initMembers(window, enhanceScope = enhance) {
     const sendLink = async (url, body) => call(edge, 'POST', url, body, null);
     const close = (response, where) => {
       if (response.ok) return true;
-      note(where, response.status === 0 || response.status >= 500 ? failure() : say('That code or link did not work. It may have expired. Ask for a new one.'), true);
+      note(where, response.status === 0 || response.status >= 500 ? failure() : say('That link or code did not work. It may have expired or been used already. Enter your email above to get a new one.'), true);
+      // A link that failed leaves the visitor at the sign-in form, ready to ask for another.
+      app.querySelector('[data-lp-login] [name=email]').focus();
       return false;
     };
 

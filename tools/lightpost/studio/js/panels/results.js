@@ -2,10 +2,10 @@
 // each person's answers one at a time, and spreadsheets. Read from the owner's own Lightpost
 // server (edge/worker.js) with the admin key, which is only kept when the owner asks.
 
-import { answerWords, playKey, questionLabels, responsesCsv, summarize } from '../../../engine/play.js?v=1682bc4206';
-import { button, check, field, h, input } from '../dom.js?v=1682bc4206';
-import { raw, tr } from '../i18n.js?v=1682bc4206';
-import { edgeClient } from './inbox.js?v=1682bc4206';
+import { answerWords, playKey, questionLabels, responsesCsv, summarize } from '../../../engine/play.js?v=12c219bd30';
+import { button, check, field, h, input } from '../dom.js?v=12c219bd30';
+import { raw, tr } from '../i18n.js?v=12c219bd30';
+import { edgeClient } from './inbox.js?v=12c219bd30';
 
 const KEY = 'lightpost-edge-key';
 const remembered = (window) => {
@@ -93,6 +93,10 @@ export function resultsPanel(app, section) {
         h('div', { class: 'row' },
           button('Newer', () => { at = Math.max(0, at - 1); paint(); }, { disabled: at === 0 }),
           button('Older', () => { at = Math.min(items.length - 1, at + 1); paint(); }, { disabled: at === items.length - 1 }),
+          item.answers?.nick ? button('Remove name from the board', async () => {
+            await api.remove(`/admin/play/${play}/${item.id}/name`);
+            show();
+          }, { class: 'quiet' }) : null,
           button('Delete this response', async () => {
             await api.remove(`/admin/play/${play}/${item.id}`);
             show();

@@ -610,7 +610,7 @@ Every Monday, and whenever you choose **Actions, Check my website, Run workflow*
 - whether your copy still has the older kind of update button, with how to get the newer one;
 - the same check-up the editor shows under **Publish**, run on `content/site.json`.
 
-It then opens **one** issue in your repository called "Your website check-up", with what to fix, most urgent first. The next week it updates that same issue, and when everything is fine it adds a note and closes it. You are never sent a new issue each week.
+Each item in it starts with one plain sentence under **Why it matters** (for example, that browsers warn visitors when a certificate has run out), then says what to do, with a **Fix it** link to the GitHub page where the fix is done (your Pages settings, the publish page or the update page) when there is one. It then opens **one** issue in your repository called "Your website check-up", with what to fix, most urgent first. The next week it updates that same issue, and when everything is fine it adds a note and closes it. You are never sent a new issue each week.
 
 It does nothing until your site is published, and it does not run in copies that are not websites. To turn it off, add a repository variable named `HEALTHCHECK` with the value `off` (Settings, Secrets and variables, Actions, Variables). If it cannot find your address, add a variable named `SITE_URL`.
 
@@ -1267,9 +1267,11 @@ A time that is full is still shown, marked **Full**. A guest can choose it and *
 
 Add **RSVP** for a wedding or any invitation. Guests answer yes, no or maybe. Choose **Most people in one answer** (more than one lets a guest add the names of the people coming with them), an optional overall limit, an **answer by** date, and **meal choices**, one per line, which each person picks from. The first answer from an email shows the guest a **personal link**: opening it fills the form with their answer to change it (and frees their place for the waiting list if they are bringing fewer). Answering again with the same email also replaces the earlier answer, and nothing on the page shows who has already answered. When the event is full a guest can join a **waiting list** instead, and is emailed once if someone drops out.
 
+**Seats and tables.** In the RSVP list each guest has a **Seat or table** box: type "Table 4" (or anything) and press **Save seat**. It shows in the printed list and the spreadsheet, and the guest sees it at the top of their personal link ("Your seat or table: Table 4"), so there is nothing to look up at the door.
+
 ## Event tickets
 
-Add **Event tickets**. List each ticket type with its price in words, whether it is free, how many there are in all, and the most in one order. When a type sells out it is greyed and cannot be ordered, even by two people at once. Lightpost does **not** process payment. Paste your own Stripe, PayPal or similar link as the **Payment link**; the buyer is sent there after ordering, and you mark the order paid yourself in the editor. Every order gets an 8 letter code that the buyer sees, with the same code as a **QR code** picture, to show at the door. Sold-out tickets offer a **waiting list** too; the first person waiting is told when enough tickets come back.
+Add **Event tickets**. List each ticket type with its price in words, whether it is free, how many there are in all, and the most in one order. When a type sells out it is greyed and cannot be ordered, even by two people at once. Lightpost does **not** process payment. Paste your own Stripe, PayPal or similar link as the **Payment link**; the buyer is sent there after ordering, and you mark the order paid yourself in the editor. Every order gets an 8 letter code that the buyer sees, with the same code as a **QR code** picture, to show at the door. A guest can **cancel a free or not yet paid ticket** from their own ticket page (it asks twice), which gives the tickets back to the next person waiting; a ticket you have marked **paid** can be cancelled only by you, in the editor, because Lightpost never handles the money. Sold-out tickets offer a **waiting list** too; the first person waiting is told when enough tickets come back.
 
 At the event open the panel, pick the section, type the **Code at the door** and press **Check in**, or press **Scan with the camera** and hold the ticket up: it checks the person in as soon as it reads the code. The camera button appears only where the browser can read QR codes (Chrome and Edge can; **Safari on iPhone cannot**), and where it cannot, the panel says so and the typed code is the way: it is the short code printed under the QR code on the ticket, and it works with spaces, dashes or small letters, and with the Enter key. It says who it is and how many have come in. Part of an order can be let in too, and a cancelled order never can.
 
@@ -1279,7 +1281,7 @@ Add **Gift registry** and list the gifts: name, a link to where to buy it, a pri
 
 ## Your own calendar
 
-Under a Booking section's list, **Calendar address** is a private web address. Add it to Apple Calendar, Google Calendar or Outlook (as a subscribed calendar) and every booking shows up there, with the guest's name, room and contact details, and cancelled ones disappear. Anyone who has the address can read the bookings, so treat it like a password. If it was shared by mistake, press **Make a new address**: the old one stops working at once. Lightpost's server keeps no log of it.
+Under a Booking section's list, **Calendar address** is a private web address. Add it to Apple Calendar, Google Calendar or Outlook (as a subscribed calendar) and every booking shows up there, with the guest's name, room and contact details, and cancelled ones disappear. Anyone who has the address can read the bookings, so treat it like a password. **Open in my calendar app** subscribes your phone or computer in one press. If it was shared by mistake, press **Make a new address**: the old one stops working at once. Lightpost's server keeps no log of it.
 
 ## Writing to your guests
 
@@ -1287,7 +1289,7 @@ Under a guest list, **Message your guests** sends one email to everyone on it: t
 
 ## Emails and reminders
 
-If your server can send email (the same service as for members: set it up in the Helper) the guest gets a **confirmation** of a booking with their link, **one reminder the day before**, and a **place opened up** message from a waiting list, in their own language. For this, set the section's address (the editor does it from your site's address when you **Send my setup**), and for RSVP and tickets type the **Day of the event**. Without email nothing is sent and everything else still works.
+If your server can send email (the same service as for members: set it up in the Helper) the guest gets a **confirmation** of a booking with their link, an email with the **personal link to their RSVP answer** after their first answer, an email with their **ticket code** and the link back to the ticket, **one reminder the day before**, and a **place opened up** message from a waiting list, in their own language. For this, set the section's address (the editor does it from your site's address when you **Send my setup**), and for RSVP and tickets type the **Day of the event**. Without email nothing is sent and everything else still works.
 
 ## Lists for you, and print-outs
 
@@ -1332,13 +1334,15 @@ One vote for each browser: the page remembers on the visitor's device that they 
 
 Add questions. Each is answered by **picking one choice**, **picking every right choice** or **typing a short answer**. For choices, write one on each line and put the number of the right one in **The right answer** (for several: `1,3`). For typed answers, write the answers you accept separated by `|`; capitals, accents' spacing and punctuation do not matter. A line under **A line shown after answering** explains the answer.
 
-Under **Results by score** add tiers ("From 80 percent: Well done"). The highest tier the visitor reaches is shown, with their score and, if you want, a review of which answers were right. The share button uses the phone's share sheet, or copies the score and the page address.
+Under **Results by score** add tiers ("From 80 percent: Well done"). The highest tier the visitor reaches is shown, with their score and, if you want, a review of which answers were right. The share button uses the phone's share sheet, or copies the score and the page address. **Save a picture of my result** next to it saves a plain card with the quiz title and the result (an SVG picture, made in the visitor's browser; nothing is sent anywhere).
+
+**A reward for passing.** Write a **Reward message** (a discount code, a link, a kind word) and choose **Who sees the reward**: everyone who finishes, or only those who reach 50 to 100 percent. It shows under the result. Like the answers, it is in the page source, so use it for a treat, not for anything private.
 
 **A bank of questions.** Tick **Mix up the order** and the questions and their choices come in a different order for each visitor and each try. Under **How many questions to ask** choose 5, 10, 15 or 20 and write a longer list than that: each visitor gets a different set. Scores are out of the number asked, and results and spreadsheets still refer to each question as you wrote it. The printed page keeps your own order.
 
 **Time limit.** Choose a limit from 30 seconds to 10 minutes. The clock starts when the visitor answers the first question, is shown in words (never colour alone), is announced at 30 and 10 seconds left, and ends the quiz with whatever has been answered. Anyone who ticks **I need more time** turns the clock off for good, so the limit never shuts out someone who needs longer.
 
-**Top scores board.** Tick **Show a top scores board** (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in **Results and answers**, or press **Reset the top scores board** to start a new round: the names go, every answer and score stays. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.
+**Top scores board.** Tick **Show a top scores board** (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in **Results and answers**, or open the response and press **Remove name from the board** to drop one name (its answer and score stay), or press **Reset the top scores board** to start a new round: the names go, every answer and score stays. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.
 
 The right answers are part of the page, so someone who views the page source can find them. A quiz is for fun and learning, not for exams.
 
@@ -1439,7 +1443,7 @@ A **Recipe index** lists every recipe on your site that is not hidden, private o
 
 For each recipe Lightpost writes the structured data (schema.org `Recipe`) that search engines use to show a recipe with its photo and times: name, photo, description, author, date, preparation, cooking and total time, servings, course, cuisine, keywords, diets, every ingredient, every step (with its photo) and nutrition. It comes from the same fields the page shows, so the two never disagree. It is written when you give the site its web address in the publish settings. The page also gets Open Graph tags (type "article", and the recipe photo as the picture).
 
-Lightpost never writes ratings into that data. Making up star ratings is against the search engines' rules, and the **check-up** warns when a recipe is missing its photo, ingredients or steps, which are what search engines ask for.
+Lightpost never writes ratings into that data. Making up star ratings is against the search engines' rules. When a recipe has no author, the site's name is given as the author, which search engines recommend. The **check-up** warns when a recipe is missing its photo, ingredients or steps, or has a date that is not year-month-day, and suggests adding a preparation or cooking time and, if you list nutrition, the calories. Those are what search engines ask for before they show a recipe with its photo, times and calories.
 
 ## Ratings and comments (optional)
 
@@ -1528,6 +1532,10 @@ In a course or publication, each locked post (lesson) a member opens ends with a
 
 When your payment provider reports it, your server emails the member: a **welcome** the first time a plan opens something for them, a note when a **payment fails** (access stays open a few days; the note points to their account to update payment details), and a note when their **membership ends** or is refunded. Each is sent once: a repeated message from the provider says nothing new. They are written in your site's language and link only to the account page, never with a sign-in secret. Turn them off with **Email people when…** in the members panel. In the same panel, **Send a test email** shows whether your mail service accepts a message.
 
+### Access that is about to end
+
+Once a day your server also emails people whose **fixed-term access** ends within three days: access you gave them until a date, a gift code, or an import with an end date. They are told once for each end date, in your site's language, with a link to their account page. Access that comes from a subscription is left alone because it renews by itself. It uses the same **Email people when…** switch, runs in the daily job your server already has, and needs your mail service.
+
 ## Gift codes
 
 A **gift code** opens a level, group or product for a number of days, once. In the **Gift codes** part of the members panel choose what it opens and for how long (0 days is for good), how many to make (up to 100), and, if you like, for how many days the code itself can be used. To send one to a person, type their email address and a line of your own: your server emails the code in the language your editor is set to. Otherwise copy the codes and sell or hand them out yourself.
@@ -1538,11 +1546,11 @@ People type the code under **Redeem a gift code** on their account page (turn it
 
 ## Managing people
 
-**Members and customer accounts** lists everyone, with a search. For each person you can give or take away access (a level, a group or a product, optionally until a date), send an invitation, block them (which ends their sessions at once), or delete them. A person can also **download their own data** (a file with their details, access, orders, subscriptions and activity) and delete their own account from their account page. If they still have a subscription running, your server stops it at the end of the period when it can (Stripe with your key), and otherwise asks them to cancel it first, so nobody is charged after they leave. **Add someone** invites them by email. **Import** takes a spreadsheet (columns `email`, `name`, `tier`, `group`, `product`, `until`); **Download people** exports one. **Who opened what** lists the latest sign-ins and page views, and downloads as a spreadsheet. It holds no addresses or browser details, and entries older than six months are removed.
+**Members and customer accounts** lists everyone, with a search. For each person you can give or take away access (a level, a group or a product, optionally until a date), send an invitation, block them (which ends their sessions at once), or delete them. A person can also **download their own data** (a file with their details, access, orders, subscriptions and activity) and delete their own account from their account page. If they still have a subscription running, your server stops it at the end of the period when it can (Stripe with your key), and otherwise asks them to cancel it first, so nobody is charged after they leave. **Add someone** invites them by email. **Import** takes a spreadsheet (tick **Email an invitation to the new people** to invite those who are new, up to 50 per file; invite the rest from the list) (columns `email`, `name`, `tier`, `group`, `product`, `until`); **Download people** exports one. **Who opened what** lists the latest sign-ins and page views, and downloads as a spreadsheet. It holds no addresses or browser details, and entries older than six months are removed.
 
 ## Privacy and safety
 
-Sign-in links are never put in an address a server could log: the secret comes after the `#`, which a browser never sends, and is removed from the address bar at once. Your server never tells anyone whether an email address is a member. Sign-in codes lock after five wrong tries. See the security note in [the edge API](https://wemiller.com/tools/lightpost/docs/develop/edge-api.md).
+A link or code that has expired or been used says so and leaves the visitor in the email box to ask for a new one. Sign-in links are never put in an address a server could log: the secret comes after the `#`, which a browser never sends, and is removed from the address bar at once. Your server never tells anyone whether an email address is a member. Sign-in codes lock after five wrong tries. See the security note in [the edge API](https://wemiller.com/tools/lightpost/docs/develop/edge-api.md).
 
 
 ---
@@ -2809,7 +2817,6 @@ Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer gu
 | `ramadan` | Ramadan | the month of Ramadan (can differ by a day) | Ramadan Mubarak! | `crescents` |
 | `eid` | Eid al-Fitr | three days after Ramadan (can differ by a day) | Eid Mubarak! | `crescents` |
 | `spring` | Spring | Mar 20 to Apr 30 | Hello, spring! | `petals` |
-| `pride` | Pride | June | Happy Pride! | `confetti` |
 | `july4` | US Independence Day | Jul 1 to 4 | Happy Fourth of July! | `stars` |
 | `summer` | Summer | Jun 21 to Aug 31 | Happy summer! | `fireflies` |
 | `halloween` | Halloween | Oct 15 to 31 | Happy Halloween! | `bats` |
@@ -5434,6 +5441,8 @@ In `content/site.json`, a section is an object with `"type": "quiz"` and the set
       "text": "You know this well."
     }
   ],
+  "reward": "",
+  "pass": "0",
   "share": true,
   "time": "0",
   "shuffle": false,
@@ -5454,6 +5463,8 @@ In `content/site.json`, a section is an object with `"type": "quiz"` and the set
 | `questions` | list |  | Questions. At most 40. |
 | `review` | true or false |  | At the end, show which answers were right |
 | `tiers` | list |  | Results by score. The highest one the visitor reaches is shown. Start one at 0 so everyone gets a result. At most 8. |
+| `reward` | text |  | Reward message (optional). A code, a link or a kind word shown only to people who reach the pass mark. It is part of the page, so it is a treat, not a secret. |
+| `pass` | choice | `0` `50` `60` `70` `80` `90` `100` | Who sees the reward |
 | `share` | true or false |  | Offer a button to share the score |
 | `time` | choice | `0` `30` `60` `120` `300` `600` | Time limit. The clock starts when the visitor answers the first question. A tick box lets anyone who needs more time turn it off. |
 | `shuffle` | true or false |  | Mix up the order of the questions and their choices each time |
@@ -6245,11 +6256,124 @@ Source: https://wemiller.com/tools/lightpost/docs/help/glossary/
 
 Source: https://wemiller.com/tools/lightpost/docs/help/changelog/
 
+## Seats and tables for RSVPs
+
+- Each guest in the RSVP list has a **Seat or table** box with **Save seat**. It prints, is in the spreadsheet, and the guest sees it
+  on their personal link ("Your seat or table: Table 4"). Edge: migration `0028_rsvp_seats`, `POST /admin/rsvps/<n>/seat`.
+  Documented and translated into all nine languages.
+
+## Reminder before access ends
+
+- Your server's daily job now emails people whose fixed-term access (given by you until a date, a gift code or an import) ends within
+  three days, once per end date, in your site's language, linking to their account page. Subscription access is left alone because it renews
+  by itself. It follows the same on/off switch as the other member notices. Migration `0027_member_access_reminded`.
+## Take one name off a quiz's top scores board
+
+- In Results and answers, a response that gave a name has **Remove name from the board**: the name goes, the answer and score stay. Edge: `DELETE /admin/play/<id>/<entry>/name`. Wording in all nine languages.
+
+## You can see that the daily round ran
+
+- The server's daily jobs (tidying up, booking reminders, and any a feature adds) now each run on their own, so one that fails never stops
+  the others. After each round the server notes when it ran and which jobs finished, never any text from an error. **Check my server**
+  in the Helper says when it last ran and which part did not finish. Translated into all eight languages.
+
+## New Store screenshots of the Helper
+
+- The Microsoft Store pictures of the Helper are retaken from the new app's own page, in all nine languages, now five per language: finding
+  a domain, buying it, the DNS steps, publishing from a folder, and **Check my server**. They use a made-up bakery and stand-ins for the
+  outside services, so nothing real is shown. **Check my server** also names the mail service properly ("Resend", not "resend").
+- The nine Store listings now name **Check my server** too (in the description and the feature list), in the same words as its screenshot's caption.
+
+## Guests can give a ticket back
+
+- On their ticket page a guest can **cancel a free or not yet paid ticket** (the button asks twice). The tickets go back, the next person on
+  the waiting list is told, and a paid ticket stays yours to cancel and refund, since Lightpost never handles the money. Edge:
+  `POST /tix/<id>/cancel`. Documented and translated into all nine languages.
+
+## The Pride occasion is removed from the holiday cheer
+
+- The **Pride** occasion (its decorations, greeting, June dates, and its place in the list) is gone from Lightpost's holiday cheer, from
+  the editor and from every translation. Nothing replaces it: the **Custom** occasion lets an owner set up their own dates, greeting and
+  decorations. A website that was saved with Pride still opens normally. In a calendar the Pride entry is simply left out, and if it was
+  the occasion switched on by hand the decorations are turned off (not swapped for a different one). A test covers both.
+
+## Check-up items link to where the fix is done
+
+- The weekly check-up's items now end with a **Fix it** link to the right page on your own repository: Pages settings for a website that
+  does not open or a certificate problem, the publish page for broken pages, pictures or a missing sitemap, and the update page for the
+  older update button. Items with no single place to fix them (a domain that must be renewed where you bought it) have no link.
+## A sign-in link that does not work says what to do next
+
+- When a sign-in link or code has expired or was already used, the page now says so in plain words, puts the cursor in the email
+  box so the visitor can ask for a new one at once, and says nothing that would show whether the address is a member.
+  Translated into all nine languages, with a test.
+
+## The server's request limits, checked by tests
+
+- A test fails if the server counts a kind of request under a name that has no limit (it would then never be limited), or if a limit is
+  never used. Another floods every public lookup route from one address and checks that each one is stopped with "too many requests".
+
+## A reward for passing a quiz
+
+- A quiz can show a **reward message** (a code, a link or a kind word) to everyone who finishes or only to people who reach a pass mark of 50 to 100 percent. It is part of the page, so it is a treat and not a secret. Wording in all nine languages.
+
+## Emails for answers and tickets, and a calendar button
+
+- A guest's first RSVP answer is now emailed back with the personal link to it, and a ticket order is emailed with its check-in code and the
+  link back to the ticket (needs the email service and the section's page address, as for booking confirmations). In the guest's language.
+- **Open in my calendar app** beside your booking calendar address subscribes your phone or computer in one press.
+- Translated into all nine languages.
+
+## The first-run questions are easier on a phone
+
+- On a phone the interview's buttons stay at the bottom of the screen (Next on its own line, Skip and Not now side by side), so a long
+  question, such as the extras with their checkboxes, never hides them. Long choices wrap inside the box and the list of what the
+  extras need stays inside it too. Checked at 375 px wide: no sideways scrolling.
+
+## Check-up items say why they matter
+
+- Every kind of finding in the weekly check-up's issue now starts with one plain sentence under **Why it matters** (visitors see an
+  error page, browsers warn them, messages are lost), followed by what to do. The note is written in English, as the rest of the issue is.
+
 ## The Store step says why it could not sign in
 
 - The Helper release's Microsoft Store step now strips stray spaces and line breaks from the four Partner Center secrets before signing
   in, and when Microsoft still refuses it says so in plain words (usually an expired or mis-copied client secret) and that nothing was
   submitted. The release itself and every build were never affected. Documented in `docs/DEVELOPING.md`.
+## Invite people when you import them
+
+- Importing a spreadsheet of members can now **email an invitation to the new people** in it (not to those already here or blocked), up to
+  50 per file so your mail service is not flooded; the panel says how many were invited and how many were left for you to invite from
+  the list. Translated into all nine languages, with tests.
+
+## The Helper can find and erase one person
+
+- In the Helper, **Find or erase one person**: type an email address to see what your server holds under it (form messages, sign-ups,
+  help requests, bookings, replies, orders, gift claims, member accounts), or erase it all. Erasing asks once more first, and the member
+  account is removed only if you tick its box. If a subscription still bills them, nothing is erased and you are told why.
+  Translated into all eight languages; the address is sent in the request body, never in a web address.
+
+## The photo helper shows its progress
+
+- Applying a watermark or a new size to many photos now says which one it is on ("Working on photo 3 of 40…"), so a long gallery no longer looks stuck. Translated into all nine languages.
+- The command line (`scripts/photo.mjs`) still only removes hidden details and reads sizes. Watermarks need to redraw the picture, which takes the editor's canvas; the command line has none, and Lightpost adds no tools to fake one. Use the Photo helper in the editor for watermarks.
+
+## A picture of a quiz or picker result
+
+- With **Offer a button to share** on, a quiz or "which one are you" result also offers **Save a picture of my result**: a plain card (a dark background and white words, as an SVG picture) saved to the visitor's downloads, ready to keep or post. It is made in the browser and nothing is sent anywhere. Wording in all nine languages.
+
+## Recipes: closer to what Google asks for
+
+- A recipe with no author now names the site as its author in the search-engine data, which Google recommends. The check-up also warns
+  about a date that is not year-month-day and suggests adding a preparation or cooking time and the calories when you list nutrition.
+  Documented and translated into all nine languages.
+
+## History fits a phone
+
+- The phone-width test also covers comparing two versions and the Check a backup file dialog (both fit).
+
+- On a phone, opening a version's outline, comparison or page list in History pushed the dialog wider than the screen. They now open
+  under the version's buttons across the whole card. The phone-width test opens all three, in every editor language.
 
 ## The weekly check-up finds dead links to other websites
 
@@ -7348,7 +7472,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | Call | Answer |
 |---|---|
 | `GET /live` | `{ now, live, today: { views, visitors }, topPages: [{ path, views, visitors }], topReferrers: [{ referrer, views, visitors }], topCountries: [{ country, views, visitors }] }`; `live` is distinct visitors in the last 5 minutes; tops are today's, 10 each (`referrer: ""` is direct, `country: "XX"` unknown) |
-| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, mailDomain, stripe, gumroad }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `mailDomain` is only the domain of `MAIL_FROM`, never the full address; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
+| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, mailDomain, stripe, gumroad, cron }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `mailDomain` is only the domain of `MAIL_FROM`, never the full address; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
 | `POST /admin/person/export` | body `{ "email": "…" }`. Everything held under one address, for someone who asks what you know about them: `{ email, forms, subscribers, tickets (with their messages), bookings, rsvps, orders, claims, members }`. Form messages are found by their text (case does not matter, `_` and `%` are plain letters). Nothing secret (tokens, codes, password data) is included |
 | `POST /admin/person/erase` | body `{ "email": "…", "members": false }`. Erases the same: form messages, the sign-up, help requests and their messages, bookings, replies to invitations, orders and gift claims. With `"members": true` the member account goes too, with its access, purchases and sign-ins, through the same removal a member's own "delete my account" uses: what this Worker can stop it stops (a Stripe subscription is set to end), and if anything else still bills it answers `409 subscription_active` **before erasing anything**. Answers `{ ok, deleted: { members, forms, subscribers, messages, tickets, bookings, rsvps, orders, claims }, membersKept }`. It does not reach the services a sign-up was passed on to (Mailchimp and the rest), nor backups |
 | `GET /admin/stats?days=30` | `{ days: [{ day, views, visitors }], topPages, topReferrers, topCountries }`, 1 to 90 days, oldest first, zero-filled; tops sum the days (visitors are summed per day, so not unique across days) |
@@ -7359,6 +7483,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | `GET /admin/play/<playId>?limit=500` | `{ playId, total, items: [{ id, kind, answers, score, max, result, at }] }`, newest first, `limit` up to 1000 |
 | `GET /admin/export/play?playId=` | a CSV file (up to 10 000 newest answers, one column per answer name, lists joined with `; `), formula-safe |
 | `DELETE /admin/play/<playId>/<entryId>` | removes one answer (a poll's totals go down with it); `404` if unknown |
+| `DELETE /admin/play/<playId>/<entryId>/name` | takes one name off a quiz's top scores board; the answer and score are kept; `404` if unknown |
 | `DELETE /admin/play/<playId>/board` | empties a quiz's top scores board; every answer and score is kept |
 | `DELETE /admin/play/<playId>` | removes every answer and the poll's totals |
 | `DELETE /admin/forms/<id>` | `{ ok: true }` or `404` |
@@ -7405,7 +7530,7 @@ and `DELETE /admin/cfg/<kind>/<id>` removes one (the answers stay).
 
 ### Email to guests
 
-Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a `page` in the section's setup; with either missing nothing is sent and everything else works. The words come in the guest's language (`lang`, one of the nine; English otherwise): a confirmation with a link to see, move or cancel the booking (`<page>#manage=<token>`), **one reminder** the day before (a booking's day by the owner's `zone`, an event's `date` by UTC, for people who said yes, and tickets that are free or paid), and "a place opened up". Reminders are sent by the scheduled run (the same daily schedule as the tidy-up) and each guest gets one. The Worker's `remind(env, now, fetch)` is exported for testing.
+Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a `page` in the section's setup; with either missing nothing is sent and everything else works. The words come in the guest's language (`lang`, one of the nine; English otherwise): a confirmation with a link to see, move or cancel the booking (`<page>#manage=<token>`), **one reminder** the day before (a booking's day by the owner's `zone`, an event's `date` by UTC, for people who said yes, and tickets that are free or paid), "a place opened up", the first RSVP answer from an address (with `<page>#rsvp=<token>`), and a ticket order (with its check-in code and `<page>#ticket=<token>`). Reminders are sent by the scheduled run (the same daily schedule as the tidy-up) and each guest gets one. The Worker's `remind(env, now, fetch)` is exported for testing.
 
 ### RSVPs
 
@@ -7418,6 +7543,7 @@ Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a
 
 - `GET /tix/<id>` → `{ title, types: [{ …setup, left }] }` (`left` is `null` when unlimited).
 - `POST /tix/<id>` with `{ type, quantity, name, email, _hp? }` → `201 { ok, token, code, status, payUrl }`. `code` is an 8 character check-in code; `status` is `confirmed` (free) or `unpaid` (then show `payUrl` to the visitor); `409 sold_out` once the type's `limit` would be passed.
+- `POST /tix/<id>/cancel` with `{ token }` → `200 { ok }`: the guest gives back a free or not yet paid order from their own link. The tickets go back, the first person on the waiting list is told, and the owner's webhook gets `order-cancelled`. `409 paid` for a paid order (the owner took the money and must cancel and refund it themselves), `404` for an unknown or already cancelled one.
 - `GET /tix/<id>/<token>` → `{ ticket, quantity, code, status, payUrl }` for the visitor's own ticket page.
 
 ### Gift registry
@@ -7434,6 +7560,7 @@ Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a
 | `POST /admin/bookings/<n>/cancel` | `{ ok }` |
 | `GET /admin/rsvps?id=` | `{ items: [{ …, attending, guests, party: [{ name, meal }] }], attending }` by name |
 | `DELETE /admin/rsvps/<n>` | `{ ok }` |
+| `POST /admin/rsvps/<n>/seat` | body `{ seat }` (up to 60 characters; empty clears it) → `{ ok, seat }`. A seat or table in the owner's words; it shows in the list and the spreadsheet (`seat or table`) and on the guest's personal link (`seat` in `GET /rsvp/<id>/<token>`), and survives the guest changing their answer |
 | `GET /admin/orders?id=` | `{ items: [{ id, cfg, type, quantity, name, email, code, status, checked_in, at }] }` |
 | `POST /admin/orders/<n>/paid`, `/unpaid`, `/cancel` | `{ ok }`; cancelling gives the tickets back |
 | `POST /admin/orders/<n>/checkin` | body `{ people? }` (default everyone) → `{ ok, checkedIn, quantity }`; `400` past the order or when cancelled |
@@ -7530,7 +7657,7 @@ products the plan is set to give, until `renews` plus three days (35 days from n
 | `POST /admin/members/<id>/grant` `{ kind, name, until? }` | |
 | `POST /admin/members/<id>/revoke` `{ kind, name }` | |
 | `POST /admin/members/<id>/invite`, `POST /admin/members/invite` `{ ids: [up to 25] }` | `{ ok, sent, mail }` |
-| `POST /admin/members/import` `{ csv }` | columns `email name tier group product until` (commas or semicolons, several names separated by `;` or `|`), up to 2 000 rows; `{ added, updated, skipped, errors: [{ row }] }`; nobody is emailed |
+| `POST /admin/members/import` `{ csv }` | columns `email name tier group product until` (commas or semicolons, several names separated by `;` or `|`), up to 2 000 rows; `{ added, updated, skipped, errors: [{ row }], invited, notInvited }`; nobody is emailed unless `invite: true` (with `lang`, `next`), which invites only the people who are new in this import (not blocked ones), 50 at most per import, the rest are counted in `notInvited` |
 | `GET /admin/export/members`, `GET /admin/export/access-log` | CSV files (cells that start with `=`, `+`, `-` or `@` are prefixed with `'`) |
 | `POST /admin/members/gifts` `{ kind: "tier" \| "group" \| "product", name, days?, validDays?, count?, to?, note?, lang? }`, `GET /admin/members/gifts`, `DELETE /admin/members/gifts/<id>` | make 1 to 100 gift codes (`days` of access, 0 for good; `validDays` for how long a code can be redeemed, 0 for always); the codes (12 letters, shown as `XXXX-XXXX-XXXX`) are returned once, `201 { ok, codes }`, and kept only as `SHA-256(SALT \| "gift" \| code)`. With `to` (one code only) the code is emailed in `lang`, with `note`. The list never shows a code: `{ items: [{ id, kind, name, days, note, created, expires, redeemed, by }] }`; an unused code can be withdrawn. Migration `0023_member_gifts` |
 | `POST /admin/members/test-mail` `{ to }` | sends one message through the owner's mail service: `{ ok, configured, sent }`. Never a link or a code |
@@ -7559,6 +7686,7 @@ products the plan is set to give, until `renews` plus three days (35 days from n
   address bar, emails are in bodies, members have numeric ids. Nothing is logged by the Worker. The access log holds the member,
   what and which piece, with no address or browser, and ages out after 180 days. A member can erase themselves.
 - **Notices.** A payment event emails the member only when it changes something (a plan opens something new, a first failure, an end, a first refund), so replays and retries are silent. The message holds the account page address and nothing secret; blocked members and owners who turned notices off get nothing. The settings also hold `notices` (default on) and `language`.
+- **Expiry reminders.** The daily scheduled run (`expiring`) mails people whose manual, gift or import access ends within three days, once per end date (`member_access.reminded`, migration `0027_member_access_reminded`), at most 50 a day; subscription access is skipped because it moves on with each renewal. A message that the mail service refused is tried again the next day. Same `notices` switch; the link goes to the account page only.
 - **Gift codes.** 60 random bits from a 32-letter alphabet, stored as a salted hash and shown once. A redemption is one atomic update (`redeemed_by = 0` and not expired), so two people cannot both use a code, and wrong guesses are limited per member as well as per visitor. Every refusal looks alike.
 - **Deleting an account** never leaves a subscription charging (see `DELETE /m/me`). The sign-in code check hashes the guess for every address, known or not, so its time tells nothing.
 - **Private feeds.** The feed address holds 256 random bits and is stored only as a SHA-256 hash, so it cannot be shown again; a new address ends the old one. Because it is a bearer secret in a URL it is sent with `no-referrer`, `noindex` and `no-store`, and a blocked member's feed answers `404`. Anyone holding the address can read what that member may read, so it is as private as a password.
@@ -7580,7 +7708,7 @@ webhook, newsletter) are re-sent every time.
 
 The Helper can attach the Worker to a name on one of your own Cloudflare websites (for example `edge.rosasbakery.com`; the website must be active at Cloudflare).
 
-The Helper's second section reads the server with the admin key (`readInbox`) and checks it (`selfTest`): the two CSV exports, the ticket list, thread, reply, close and reopen calls above, and `GET /admin/check`. The Helper's window may only reach Cloudflare, GitHub and public DNS, so these calls go through two small commands of the program instead (`edge_allow` and `edge_request` in `helper-app/src-tauri/src/main.rs`, rules in `src/edge.rs`):
+The Helper's second section reads the server with the admin key (`readInbox`) and checks it (`selfTest`): the two CSV exports, the ticket list, thread, reply, close and reopen calls above, `GET /admin/check`, and the person export and erase calls (the **Find or erase one person** box: it shows what is held under an address, and erasing asks once more before it acts; the member account goes too only when its box is ticked, and a subscription that still bills stops it with a plain message). The Helper's window may only reach Cloudflare, GitHub and public DNS, so these calls go through two small commands of the program instead (`edge_allow` and `edge_request` in `helper-app/src-tauri/src/main.rs`, rules in `src/edge.rs`):
 
 - `edge_allow` shows a window of the system's own that asks, in the owner's language, whether the Helper may send the admin key to that server. Only a secure address on a public name is accepted (no IP numbers, `localhost` or local-network names, no user name in the address). The answer lasts until the Helper is closed; nothing else can add a server.
 - `edge_request` talks only to a server that was allowed: GET or POST, a plain path made of letters, digits and `/-_.?=&%`, an `authorization: Bearer` header and a small JSON body. It never follows a redirect, gives up after 20 seconds and reads at most 4 MB.
@@ -7608,6 +7736,8 @@ The Helper puts Cloudflare's answers in plain words, in the owner's language: th
 ## The daily round
 
 The Helper always sets a daily schedule (cron `17 3 * * *`); the Worker does only what is set up: tidying by `RETENTION_DAYS`, booking reminders, and removing expired member sign-ins and links (always, whatever `RETENTION_DAYS` says). Before this, the schedule existed only when a retention time was chosen, so booking reminders never ran for anyone who had not.
+
+Each job in the round (`DAILY` in `edge/worker.js`: `cleanup`, `remind`, and any a feature adds there) runs on its own, so one that fails never stops the others. To add a job, add it to `DAILY`; it gets `(env, now, fetch)`, and may answer a number, which is noted as its count. After every round the Worker notes `{ at, jobs: { name: { ok, count?, error? } } }`: a failure is noted by its kind only (for example `TypeError`), never by its text, so no address can end up in it, and nothing is logged. `GET /admin/check` shows it as `cron` (`null` before the first round), and the Helper's **Check my server** says when the round last ran and which job did not finish.
 
 ## Updating a server that is already running
 

@@ -30,9 +30,11 @@ A time that is full is still shown, marked **Full**. A guest can choose it and *
 
 Add **RSVP** for a wedding or any invitation. Guests answer yes, no or maybe. Choose **Most people in one answer** (more than one lets a guest add the names of the people coming with them), an optional overall limit, an **answer by** date, and **meal choices**, one per line, which each person picks from. The first answer from an email shows the guest a **personal link**: opening it fills the form with their answer to change it (and frees their place for the waiting list if they are bringing fewer). Answering again with the same email also replaces the earlier answer, and nothing on the page shows who has already answered. When the event is full a guest can join a **waiting list** instead, and is emailed once if someone drops out.
 
+**Seats and tables.** In the RSVP list each guest has a **Seat or table** box: type "Table 4" (or anything) and press **Save seat**. It shows in the printed list and the spreadsheet, and the guest sees it at the top of their personal link ("Your seat or table: Table 4"), so there is nothing to look up at the door.
+
 ## Event tickets
 
-Add **Event tickets**. List each ticket type with its price in words, whether it is free, how many there are in all, and the most in one order. When a type sells out it is greyed and cannot be ordered, even by two people at once. Lightpost does **not** process payment. Paste your own Stripe, PayPal or similar link as the **Payment link**; the buyer is sent there after ordering, and you mark the order paid yourself in the editor. Every order gets an 8 letter code that the buyer sees, with the same code as a **QR code** picture, to show at the door. Sold-out tickets offer a **waiting list** too; the first person waiting is told when enough tickets come back.
+Add **Event tickets**. List each ticket type with its price in words, whether it is free, how many there are in all, and the most in one order. When a type sells out it is greyed and cannot be ordered, even by two people at once. Lightpost does **not** process payment. Paste your own Stripe, PayPal or similar link as the **Payment link**; the buyer is sent there after ordering, and you mark the order paid yourself in the editor. Every order gets an 8 letter code that the buyer sees, with the same code as a **QR code** picture, to show at the door. A guest can **cancel a free or not yet paid ticket** from their own ticket page (it asks twice), which gives the tickets back to the next person waiting; a ticket you have marked **paid** can be cancelled only by you, in the editor, because Lightpost never handles the money. Sold-out tickets offer a **waiting list** too; the first person waiting is told when enough tickets come back.
 
 At the event open the panel, pick the section, type the **Code at the door** and press **Check in**, or press **Scan with the camera** and hold the ticket up: it checks the person in as soon as it reads the code. The camera button appears only where the browser can read QR codes (Chrome and Edge can; **Safari on iPhone cannot**), and where it cannot, the panel says so and the typed code is the way: it is the short code printed under the QR code on the ticket, and it works with spaces, dashes or small letters, and with the Enter key. It says who it is and how many have come in. Part of an order can be let in too, and a cancelled order never can.
 
@@ -42,7 +44,7 @@ Add **Gift registry** and list the gifts: name, a link to where to buy it, a pri
 
 ## Your own calendar
 
-Under a Booking section's list, **Calendar address** is a private web address. Add it to Apple Calendar, Google Calendar or Outlook (as a subscribed calendar) and every booking shows up there, with the guest's name, room and contact details, and cancelled ones disappear. Anyone who has the address can read the bookings, so treat it like a password. If it was shared by mistake, press **Make a new address**: the old one stops working at once. Lightpost's server keeps no log of it.
+Under a Booking section's list, **Calendar address** is a private web address. Add it to Apple Calendar, Google Calendar or Outlook (as a subscribed calendar) and every booking shows up there, with the guest's name, room and contact details, and cancelled ones disappear. Anyone who has the address can read the bookings, so treat it like a password. **Open in my calendar app** subscribes your phone or computer in one press. If it was shared by mistake, press **Make a new address**: the old one stops working at once. Lightpost's server keeps no log of it.
 
 ## Writing to your guests
 
@@ -50,7 +52,7 @@ Under a guest list, **Message your guests** sends one email to everyone on it: t
 
 ## Emails and reminders
 
-If your server can send email (the same service as for members: set it up in the Helper) the guest gets a **confirmation** of a booking with their link, **one reminder the day before**, and a **place opened up** message from a waiting list, in their own language. For this, set the section's address (the editor does it from your site's address when you **Send my setup**), and for RSVP and tickets type the **Day of the event**. Without email nothing is sent and everything else still works.
+If your server can send email (the same service as for members: set it up in the Helper) the guest gets a **confirmation** of a booking with their link, an email with the **personal link to their RSVP answer** after their first answer, an email with their **ticket code** and the link back to the ticket, **one reminder the day before**, and a **place opened up** message from a waiting list, in their own language. For this, set the section's address (the editor does it from your site's address when you **Send my setup**), and for RSVP and tickets type the **Day of the event**. Without email nothing is sent and everything else still works.
 
 ## Lists for you, and print-outs
 

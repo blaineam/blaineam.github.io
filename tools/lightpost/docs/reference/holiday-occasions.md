@@ -16,7 +16,6 @@ Used by `cheer.items[].id` and `cheer.items[].effect`. See the [holiday cheer gu
 | `ramadan` | Ramadan | the month of Ramadan (can differ by a day) | Ramadan Mubarak! | `crescents` |
 | `eid` | Eid al-Fitr | three days after Ramadan (can differ by a day) | Eid Mubarak! | `crescents` |
 | `spring` | Spring | Mar 20 to Apr 30 | Hello, spring! | `petals` |
-| `pride` | Pride | June | Happy Pride! | `confetti` |
 | `july4` | US Independence Day | Jul 1 to 4 | Happy Fourth of July! | `stars` |
 | `summer` | Summer | Jun 21 to Aug 31 | Happy summer! | `fireflies` |
 | `halloween` | Halloween | Oct 15 to 31 | Happy Halloween! | `bats` |

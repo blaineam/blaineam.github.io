@@ -1,11 +1,124 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## Seats and tables for RSVPs
+
+- Each guest in the RSVP list has a **Seat or table** box with **Save seat**. It prints, is in the spreadsheet, and the guest sees it
+  on their personal link ("Your seat or table: Table 4"). Edge: migration `0028_rsvp_seats`, `POST /admin/rsvps/<n>/seat`.
+  Documented and translated into all nine languages.
+
+## Reminder before access ends
+
+- Your server's daily job now emails people whose fixed-term access (given by you until a date, a gift code or an import) ends within
+  three days, once per end date, in your site's language, linking to their account page. Subscription access is left alone because it renews
+  by itself. It follows the same on/off switch as the other member notices. Migration `0027_member_access_reminded`.
+## Take one name off a quiz's top scores board
+
+- In Results and answers, a response that gave a name has **Remove name from the board**: the name goes, the answer and score stay. Edge: `DELETE /admin/play/<id>/<entry>/name`. Wording in all nine languages.
+
+## You can see that the daily round ran
+
+- The server's daily jobs (tidying up, booking reminders, and any a feature adds) now each run on their own, so one that fails never stops
+  the others. After each round the server notes when it ran and which jobs finished, never any text from an error. **Check my server**
+  in the Helper says when it last ran and which part did not finish. Translated into all eight languages.
+
+## New Store screenshots of the Helper
+
+- The Microsoft Store pictures of the Helper are retaken from the new app's own page, in all nine languages, now five per language: finding
+  a domain, buying it, the DNS steps, publishing from a folder, and **Check my server**. They use a made-up bakery and stand-ins for the
+  outside services, so nothing real is shown. **Check my server** also names the mail service properly ("Resend", not "resend").
+- The nine Store listings now name **Check my server** too (in the description and the feature list), in the same words as its screenshot's caption.
+
+## Guests can give a ticket back
+
+- On their ticket page a guest can **cancel a free or not yet paid ticket** (the button asks twice). The tickets go back, the next person on
+  the waiting list is told, and a paid ticket stays yours to cancel and refund, since Lightpost never handles the money. Edge:
+  `POST /tix/<id>/cancel`. Documented and translated into all nine languages.
+
+## The Pride occasion is removed from the holiday cheer
+
+- The **Pride** occasion (its decorations, greeting, June dates, and its place in the list) is gone from Lightpost's holiday cheer, from
+  the editor and from every translation. Nothing replaces it: the **Custom** occasion lets an owner set up their own dates, greeting and
+  decorations. A website that was saved with Pride still opens normally. In a calendar the Pride entry is simply left out, and if it was
+  the occasion switched on by hand the decorations are turned off (not swapped for a different one). A test covers both.
+
+## Check-up items link to where the fix is done
+
+- The weekly check-up's items now end with a **Fix it** link to the right page on your own repository: Pages settings for a website that
+  does not open or a certificate problem, the publish page for broken pages, pictures or a missing sitemap, and the update page for the
+  older update button. Items with no single place to fix them (a domain that must be renewed where you bought it) have no link.
+## A sign-in link that does not work says what to do next
+
+- When a sign-in link or code has expired or was already used, the page now says so in plain words, puts the cursor in the email
+  box so the visitor can ask for a new one at once, and says nothing that would show whether the address is a member.
+  Translated into all nine languages, with a test.
+
+## The server's request limits, checked by tests
+
+- A test fails if the server counts a kind of request under a name that has no limit (it would then never be limited), or if a limit is
+  never used. Another floods every public lookup route from one address and checks that each one is stopped with "too many requests".
+
+## A reward for passing a quiz
+
+- A quiz can show a **reward message** (a code, a link or a kind word) to everyone who finishes or only to people who reach a pass mark of 50 to 100 percent. It is part of the page, so it is a treat and not a secret. Wording in all nine languages.
+
+## Emails for answers and tickets, and a calendar button
+
+- A guest's first RSVP answer is now emailed back with the personal link to it, and a ticket order is emailed with its check-in code and the
+  link back to the ticket (needs the email service and the section's page address, as for booking confirmations). In the guest's language.
+- **Open in my calendar app** beside your booking calendar address subscribes your phone or computer in one press.
+- Translated into all nine languages.
+
+## The first-run questions are easier on a phone
+
+- On a phone the interview's buttons stay at the bottom of the screen (Next on its own line, Skip and Not now side by side), so a long
+  question, such as the extras with their checkboxes, never hides them. Long choices wrap inside the box and the list of what the
+  extras need stays inside it too. Checked at 375 px wide: no sideways scrolling.
+
+## Check-up items say why they matter
+
+- Every kind of finding in the weekly check-up's issue now starts with one plain sentence under **Why it matters** (visitors see an
+  error page, browsers warn them, messages are lost), followed by what to do. The note is written in English, as the rest of the issue is.
+
 ## The Store step says why it could not sign in
 
 - The Helper release's Microsoft Store step now strips stray spaces and line breaks from the four Partner Center secrets before signing
   in, and when Microsoft still refuses it says so in plain words (usually an expired or mis-copied client secret) and that nothing was
   submitted. The release itself and every build were never affected. Documented in `docs/DEVELOPING.md`.
+## Invite people when you import them
+
+- Importing a spreadsheet of members can now **email an invitation to the new people** in it (not to those already here or blocked), up to
+  50 per file so your mail service is not flooded; the panel says how many were invited and how many were left for you to invite from
+  the list. Translated into all nine languages, with tests.
+
+## The Helper can find and erase one person
+
+- In the Helper, **Find or erase one person**: type an email address to see what your server holds under it (form messages, sign-ups,
+  help requests, bookings, replies, orders, gift claims, member accounts), or erase it all. Erasing asks once more first, and the member
+  account is removed only if you tick its box. If a subscription still bills them, nothing is erased and you are told why.
+  Translated into all eight languages; the address is sent in the request body, never in a web address.
+
+## The photo helper shows its progress
+
+- Applying a watermark or a new size to many photos now says which one it is on ("Working on photo 3 of 40…"), so a long gallery no longer looks stuck. Translated into all nine languages.
+- The command line (`scripts/photo.mjs`) still only removes hidden details and reads sizes. Watermarks need to redraw the picture, which takes the editor's canvas; the command line has none, and Lightpost adds no tools to fake one. Use the Photo helper in the editor for watermarks.
+
+## A picture of a quiz or picker result
+
+- With **Offer a button to share** on, a quiz or "which one are you" result also offers **Save a picture of my result**: a plain card (a dark background and white words, as an SVG picture) saved to the visitor's downloads, ready to keep or post. It is made in the browser and nothing is sent anywhere. Wording in all nine languages.
+
+## Recipes: closer to what Google asks for
+
+- A recipe with no author now names the site as its author in the search-engine data, which Google recommends. The check-up also warns
+  about a date that is not year-month-day and suggests adding a preparation or cooking time and the calories when you list nutrition.
+  Documented and translated into all nine languages.
+
+## History fits a phone
+
+- The phone-width test also covers comparing two versions and the Check a backup file dialog (both fit).
+
+- On a phone, opening a version's outline, comparison or page list in History pushed the dialog wider than the screen. They now open
+  under the version's buttons across the whole card. The phone-width test opens all three, in every editor language.
 
 ## The weekly check-up finds dead links to other websites
 

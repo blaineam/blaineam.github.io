@@ -1,8 +1,8 @@
 // Holiday cheer: choose what decorates the website, and when.
 
-import { CHEER_EFFECTS, CHEER_ORDER, OCCASIONS, nextCheerDay } from '../../../engine/cheer.js?v=1682bc4206';
-import { button, check, field, h, input, select } from '../dom.js?v=1682bc4206';
-import { raw, uiLanguage } from '../i18n.js?v=1682bc4206';
+import { CHEER_EFFECTS, CHEER_ORDER, OCCASIONS, nextCheerDay } from '../../../engine/cheer.js?v=12c219bd30';
+import { button, check, field, h, input, select } from '../dom.js?v=12c219bd30';
+import { raw, uiLanguage } from '../i18n.js?v=12c219bd30';
 
 const blank = (id) => ({ id, from: '', to: '', greeting: '', effect: '' });
 const itemFor = (cheer, id) => cheer.items.find((x) => x.id === id);

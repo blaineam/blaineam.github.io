@@ -2,12 +2,12 @@
 // goes online, and a timeline of earlier versions (published ones from GitHub,
 // and drafts kept on this device) that can be read and restored.
 
-import { describe, diffSites, outline, summarize } from '../../../engine/diff.js?v=1682bc4206';
-import { mediaPaths, normalizeSite } from '../../../engine/model.js?v=1682bc4206';
-import { button, h } from '../dom.js?v=1682bc4206';
-import { raw, tr } from '../i18n.js?v=1682bc4206';
-import { checkup } from './publish.js?v=1682bc4206';
-import { checkSite } from '../../../engine/health.js?v=1682bc4206';
+import { describe, diffSites, outline, summarize } from '../../../engine/diff.js?v=12c219bd30';
+import { mediaPaths, normalizeSite } from '../../../engine/model.js?v=12c219bd30';
+import { button, h } from '../dom.js?v=12c219bd30';
+import { raw, tr } from '../i18n.js?v=12c219bd30';
+import { checkup } from './publish.js?v=12c219bd30';
+import { checkSite } from '../../../engine/health.js?v=12c219bd30';
 
 const say = (text) => raw(text);
 const when = (date) => new Date(date).toLocaleString();

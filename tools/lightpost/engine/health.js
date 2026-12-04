@@ -1,20 +1,20 @@
 // The pre-publish check-up, in words a non-technical person can act on.
 // "error" blocks publishing; "warning" and "tip" do not.
 
-import { contrast } from './color.js?v=1682bc4206';
-import { checkoutInfo } from './commerce.js?v=1682bc4206';
-import { parseAudio, parseVideo } from './embeds.js?v=1682bc4206';
-import { MEDIA_PATH, postDay, usedMediaIds } from './model.js?v=1682bc4206';
-import { playProblems } from './play.js?v=1682bc4206';
-import { recipeProblems } from './recipe.js?v=1682bc4206';
-import { cleanUrl } from './safe.js?v=1682bc4206';
-import { isDay, knownZone, parseDays, parseHours } from './events.js?v=1682bc4206';
-import { MAX_COLUMNS, MAX_ROWS, tableProblem } from './table.js?v=1682bc4206';
-import { SECTIONS } from './schema.js?v=1682bc4206';
-import { languageName } from './languages.js?v=1682bc4206';
-import { translationStatus } from './translate.js?v=1682bc4206';
-import { findSecrets } from './secrets.js?v=1682bc4206';
-import { buildPalette, resolveDesign } from './theme.js?v=1682bc4206';
+import { contrast } from './color.js?v=12c219bd30';
+import { checkoutInfo } from './commerce.js?v=12c219bd30';
+import { parseAudio, parseVideo } from './embeds.js?v=12c219bd30';
+import { MEDIA_PATH, postDay, usedMediaIds } from './model.js?v=12c219bd30';
+import { playProblems } from './play.js?v=12c219bd30';
+import { recipeProblems } from './recipe.js?v=12c219bd30';
+import { cleanUrl } from './safe.js?v=12c219bd30';
+import { isDay, knownZone, parseDays, parseHours } from './events.js?v=12c219bd30';
+import { MAX_COLUMNS, MAX_ROWS, tableProblem } from './table.js?v=12c219bd30';
+import { SECTIONS } from './schema.js?v=12c219bd30';
+import { languageName } from './languages.js?v=12c219bd30';
+import { translationStatus } from './translate.js?v=12c219bd30';
+import { findSecrets } from './secrets.js?v=12c219bd30';
+import { buildPalette, resolveDesign } from './theme.js?v=12c219bd30';
 
 export const LIMITS = {
   /** Cloudflare's per-file limit, the strictest of the supported hosts. */

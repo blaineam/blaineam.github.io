@@ -242,6 +242,8 @@ export function initEvents(window, qr = () => '') {
         was.party.slice(1).forEach((p, i) => { fill(`guest${i}`, p.name); fill(`meal${i}`, p.meal); });
         fill('note', was.note);
         refresh();
+        // Where the owner has put them, if they have.
+        if (was.seat) form.before(el('p', { class: 'book__chosen', role: 'status' }, say('Your seat or table: {0}', was.seat)));
       }, () => show(status, say('We could not find that answer.'), true));
     }
     submitting(form, async () => {
@@ -278,7 +280,32 @@ export function initEvents(window, qr = () => '') {
       picture.innerHTML = qr(ticket.code, words);
       if (picture.firstChild) parts.push(picture);
       if (ticket.payUrl && /^https:\/\//.test(ticket.payUrl)) parts.push(el('p', {}, el('a', { class: 'btn', href: ticket.payUrl, rel: 'noopener' }, say('Pay now'))));
-      settle(box, ...parts, ...linkBox(say('Keep this link to see your ticket again:'), pageLink('ticket', token)));
+      // A free or not yet paid ticket can be given back from here (the second press does it); a paid one is the organiser's to cancel.
+      const rest = [];
+      if (ticket.status === 'unpaid' || ticket.status === 'confirmed') {
+        const status = note();
+        const give = el('button', { class: 'btn btn--ghost', type: 'button' }, say('Cancel this ticket'));
+        let sure = false;
+        give.addEventListener('click', async () => {
+          if (!sure) {
+            sure = true;
+            give.textContent = say('Press again to cancel this ticket.');
+            return;
+          }
+          give.disabled = true;
+          try {
+            await ask(`${base}/cancel`, { token });
+            settle(box, el('p', {}, say('Your ticket was cancelled.')));
+          } catch (error) {
+            sure = false;
+            give.disabled = false;
+            give.textContent = say('Cancel this ticket');
+            show(status, fail(error, { paid: 'This ticket is already paid for. Please ask the organiser to cancel it.' }), true);
+          }
+        });
+        rest.push(el('p', { class: 'actions' }, give), status);
+      }
+      settle(box, ...parts, ...linkBox(say('Keep this link to see your ticket again:'), pageLink('ticket', token)), ...rest);
     };
     const token = hash('ticket');
     if (token) {
@@ -315,7 +342,7 @@ export function initEvents(window, qr = () => '') {
         const made = await ask(base, { type: kind.value, quantity: Number(amount.value), name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), _hp: form.elements._hp.value })
           .catch((error) => { throw new Error(fail(error, { sold_out: 'Sorry, there are not enough tickets left.' })); });
         const type = data.types.find((x) => x.key === kind.value);
-        receipt({ code: made.code, payUrl: made.payUrl, ticket: type.name, quantity: Number(amount.value) }, made.token);
+        receipt({ code: made.code, payUrl: made.payUrl, status: made.status, ticket: type.name, quantity: Number(amount.value) }, made.token);
       }, status);
       return finish(...(gone.length ? [form, queue()] : [form]));
     }).catch(() => finish(unreachable(load)));

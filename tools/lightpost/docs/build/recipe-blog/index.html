@@ -11,11 +11,10 @@
 <meta property="og:description" content="Recipes with scaling, US and metric amounts, cook mode, print cards, an index with search, a shopping list and search-engine data.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.bccf31b2d384.json">
+<body data-root="../../" data-search="../../assets/search.a906369b2913.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -48,7 +47,7 @@
 <p>A <strong>Recipe index</strong> lists every recipe on your site that is not hidden, private or locked. Choose the order (newest first by date, A to Z, or your page order), how many columns, and whether to <strong>Group the cards</strong> by course or cuisine. The groups are real headings, so they work without JavaScript. With JavaScript, visitors also get a search box (it looks through names, descriptions, tags and ingredients) and course, cuisine, diet and tag filters, with a count announced for screen readers.</p>
 <h2 id="search-engines-and-sharing">Search engines and sharing<a class="anchor" href="#search-engines-and-sharing" aria-label="Link to this heading">#</a></h2>
 <p>For each recipe Lightpost writes the structured data (schema.org <code>Recipe</code>) that search engines use to show a recipe with its photo and times: name, photo, description, author, date, preparation, cooking and total time, servings, course, cuisine, keywords, diets, every ingredient, every step (with its photo) and nutrition. It comes from the same fields the page shows, so the two never disagree. It is written when you give the site its web address in the publish settings. The page also gets Open Graph tags (type &quot;article&quot;, and the recipe photo as the picture).</p>
-<p>Lightpost never writes ratings into that data. Making up star ratings is against the search engines' rules, and the <strong>check-up</strong> warns when a recipe is missing its photo, ingredients or steps, which are what search engines ask for.</p>
+<p>Lightpost never writes ratings into that data. Making up star ratings is against the search engines' rules. When a recipe has no author, the site's name is given as the author, which search engines recommend. The <strong>check-up</strong> warns when a recipe is missing its photo, ingredients or steps, or has a date that is not year-month-day, and suggests adding a preparation or cooking time and, if you list nutrition, the calories. Those are what search engines ask for before they show a recipe with its photo, times and calories.</p>
 <h2 id="ratings-and-comments-optional">Ratings and comments (optional)<a class="anchor" href="#ratings-and-comments-optional" aria-label="Link to this heading">#</a></h2>
 <p>Tick <strong>Ask visitors to rate it and leave a comment</strong> and the recipe gets a small form: one to five stars, a name and a comment. It needs your own Lightpost server (see <em>Contact forms, maps and social</em>) and works like any other form there: the answers arrive in your <strong>Inbox</strong> under the name <code>recipe-</code> followed by the section's id, with the recipe's name, and you can download them. Comments are not shown on the page, so there is nothing to moderate. Everything else works without a server.</p>
 <h2 id="languages-accessibility-and-phones">Languages, accessibility and phones<a class="anchor" href="#languages-accessibility-and-phones" aria-label="Link to this heading">#</a></h2>
@@ -73,6 +72,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>

@@ -11,11 +11,10 @@
 <meta property="og:description" content="Polls, quizzes, surveys, calculators, checklists, flashcards and small games, with results you can read and export.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../" data-search="../../assets/search.bccf31b2d384.json">
+<body data-root="../../" data-search="../../assets/search.a906369b2913.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -41,10 +40,11 @@
 <p>One vote for each browser: the page remembers on the visitor's device that they voted, and your server keeps one vote for each of those notes (kept as a one-way hash, never the note itself). Someone determined can vote again from another browser, so use polls for fun and feedback, not for elections. Poll totals can be read by anyone who knows your server's address, whatever the &quot;results&quot; setting says; that setting only decides what the page shows.</p>
 <h2 id="quiz">Quiz<a class="anchor" href="#quiz" aria-label="Link to this heading">#</a></h2>
 <p>Add questions. Each is answered by <strong>picking one choice</strong>, <strong>picking every right choice</strong> or <strong>typing a short answer</strong>. For choices, write one on each line and put the number of the right one in <strong>The right answer</strong> (for several: <code>1,3</code>). For typed answers, write the answers you accept separated by <code>|</code>; capitals, accents' spacing and punctuation do not matter. A line under <strong>A line shown after answering</strong> explains the answer.</p>
-<p>Under <strong>Results by score</strong> add tiers (&quot;From 80 percent: Well done&quot;). The highest tier the visitor reaches is shown, with their score and, if you want, a review of which answers were right. The share button uses the phone's share sheet, or copies the score and the page address.</p>
+<p>Under <strong>Results by score</strong> add tiers (&quot;From 80 percent: Well done&quot;). The highest tier the visitor reaches is shown, with their score and, if you want, a review of which answers were right. The share button uses the phone's share sheet, or copies the score and the page address. <strong>Save a picture of my result</strong> next to it saves a plain card with the quiz title and the result (an SVG picture, made in the visitor's browser; nothing is sent anywhere).</p>
+<p><strong>A reward for passing.</strong> Write a <strong>Reward message</strong> (a discount code, a link, a kind word) and choose <strong>Who sees the reward</strong>: everyone who finishes, or only those who reach 50 to 100 percent. It shows under the result. Like the answers, it is in the page source, so use it for a treat, not for anything private.</p>
 <p><strong>A bank of questions.</strong> Tick <strong>Mix up the order</strong> and the questions and their choices come in a different order for each visitor and each try. Under <strong>How many questions to ask</strong> choose 5, 10, 15 or 20 and write a longer list than that: each visitor gets a different set. Scores are out of the number asked, and results and spreadsheets still refer to each question as you wrote it. The printed page keeps your own order.</p>
 <p><strong>Time limit.</strong> Choose a limit from 30 seconds to 10 minutes. The clock starts when the visitor answers the first question, is shown in words (never colour alone), is announced at 30 and 10 seconds left, and ends the quiz with whatever has been answered. Anyone who ticks <strong>I need more time</strong> turns the clock off for good, so the limit never shuts out someone who needs longer.</p>
-<p><strong>Top scores board.</strong> Tick <strong>Show a top scores board</strong> (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in <strong>Results and answers</strong>, or press <strong>Reset the top scores board</strong> to start a new round: the names go, every answer and score stays. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.</p>
+<p><strong>Top scores board.</strong> Tick <strong>Show a top scores board</strong> (needs your server). Visitors may type a name before they start; after finishing, the ten best scores with names appear under their result. Only visitors who give a name are listed, names are plain text of up to 20 characters, and you can delete any entry in <strong>Results and answers</strong>, or open the response and press <strong>Remove name from the board</strong> to drop one name (its answer and score stay), or press <strong>Reset the top scores board</strong> to start a new round: the names go, every answer and score stays. Scores come from the visitor's browser, so a determined person can post a false one: keep it for fun.</p>
 <p>The right answers are part of the page, so someone who views the page source can find them. A quiz is for fun and learning, not for exams.</p>
 <h2 id="survey">Survey<a class="anchor" href="#survey" aria-label="Link to this heading">#</a></h2>
 <p>Questions can be a line of text, a longer text, one choice, a list, any number of choices, yes or no, a rating from 1 to 5, a scale from 0 to 10, a number or a date. Tick <strong>Must be answered</strong> for required ones. Visitors see one question at a time with a progress line and a Back button, and a thank-you message at the end.</p>
@@ -82,6 +82,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>

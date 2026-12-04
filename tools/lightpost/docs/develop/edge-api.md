@@ -165,7 +165,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | Call | Answer |
 |---|---|
 | `GET /live` | `{ now, live, today: { views, visitors }, topPages: [{ path, views, visitors }], topReferrers: [{ referrer, views, visitors }], topCountries: [{ country, views, visitors }] }`; `live` is distinct visitors in the last 5 minutes; tops are today's, 10 each (`referrer: ""` is direct, `country: "XX"` unknown) |
-| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, mailDomain, stripe, gumroad }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `mailDomain` is only the domain of `MAIL_FROM`, never the full address; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
+| `GET /admin/check` | `{ ok, version, database, migrations, sites, editors, webhook, newsletter, keepDays, mail, mailDomain, stripe, gumroad, cron }`: what is set up, never a secret (`mail` is the member-mail provider's name or `''`; `mailDomain` is only the domain of `MAIL_FROM`, never the full address; `stripe` and `gumroad` say whether the payment hook's secret is set). `migrations` lists the database updates applied (from `_migrations`); the Helper compares it with the updates this version needs and names any that are missing. The Helper's **Check my server** button uses it |
 | `POST /admin/person/export` | body `{ "email": "…" }`. Everything held under one address, for someone who asks what you know about them: `{ email, forms, subscribers, tickets (with their messages), bookings, rsvps, orders, claims, members }`. Form messages are found by their text (case does not matter, `_` and `%` are plain letters). Nothing secret (tokens, codes, password data) is included |
 | `POST /admin/person/erase` | body `{ "email": "…", "members": false }`. Erases the same: form messages, the sign-up, help requests and their messages, bookings, replies to invitations, orders and gift claims. With `"members": true` the member account goes too, with its access, purchases and sign-ins, through the same removal a member's own "delete my account" uses: what this Worker can stop it stops (a Stripe subscription is set to end), and if anything else still bills it answers `409 subscription_active` **before erasing anything**. Answers `{ ok, deleted: { members, forms, subscribers, messages, tickets, bookings, rsvps, orders, claims }, membersKept }`. It does not reach the services a sign-up was passed on to (Mailchimp and the rest), nor backups |
 | `GET /admin/stats?days=30` | `{ days: [{ day, views, visitors }], topPages, topReferrers, topCountries }`, 1 to 90 days, oldest first, zero-filled; tops sum the days (visitors are summed per day, so not unique across days) |
@@ -176,6 +176,7 @@ in `SITE_ORIGINS` or `ADMIN_ORIGINS`.
 | `GET /admin/play/<playId>?limit=500` | `{ playId, total, items: [{ id, kind, answers, score, max, result, at }] }`, newest first, `limit` up to 1000 |
 | `GET /admin/export/play?playId=` | a CSV file (up to 10 000 newest answers, one column per answer name, lists joined with `; `), formula-safe |
 | `DELETE /admin/play/<playId>/<entryId>` | removes one answer (a poll's totals go down with it); `404` if unknown |
+| `DELETE /admin/play/<playId>/<entryId>/name` | takes one name off a quiz's top scores board; the answer and score are kept; `404` if unknown |
 | `DELETE /admin/play/<playId>/board` | empties a quiz's top scores board; every answer and score is kept |
 | `DELETE /admin/play/<playId>` | removes every answer and the poll's totals |
 | `DELETE /admin/forms/<id>` | `{ ok: true }` or `404` |
@@ -222,7 +223,7 @@ and `DELETE /admin/cfg/<kind>/<id>` removes one (the answers stay).
 
 ### Email to guests
 
-Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a `page` in the section's setup; with either missing nothing is sent and everything else works. The words come in the guest's language (`lang`, one of the nine; English otherwise): a confirmation with a link to see, move or cancel the booking (`<page>#manage=<token>`), **one reminder** the day before (a booking's day by the owner's `zone`, an event's `date` by UTC, for people who said yes, and tickets that are free or paid), and "a place opened up". Reminders are sent by the scheduled run (the same daily schedule as the tidy-up) and each guest gets one. The Worker's `remind(env, now, fetch)` is exported for testing.
+Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a `page` in the section's setup; with either missing nothing is sent and everything else works. The words come in the guest's language (`lang`, one of the nine; English otherwise): a confirmation with a link to see, move or cancel the booking (`<page>#manage=<token>`), **one reminder** the day before (a booking's day by the owner's `zone`, an event's `date` by UTC, for people who said yes, and tickets that are free or paid), "a place opened up", the first RSVP answer from an address (with `<page>#rsvp=<token>`), and a ticket order (with its check-in code and `<page>#ticket=<token>`). Reminders are sent by the scheduled run (the same daily schedule as the tidy-up) and each guest gets one. The Worker's `remind(env, now, fetch)` is exported for testing.
 
 ### RSVPs
 
@@ -235,6 +236,7 @@ Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a
 
 - `GET /tix/<id>` → `{ title, types: [{ …setup, left }] }` (`left` is `null` when unlimited).
 - `POST /tix/<id>` with `{ type, quantity, name, email, _hp? }` → `201 { ok, token, code, status, payUrl }`. `code` is an 8 character check-in code; `status` is `confirmed` (free) or `unpaid` (then show `payUrl` to the visitor); `409 sold_out` once the type's `limit` would be passed.
+- `POST /tix/<id>/cancel` with `{ token }` → `200 { ok }`: the guest gives back a free or not yet paid order from their own link. The tickets go back, the first person on the waiting list is told, and the owner's webhook gets `order-cancelled`. `409 paid` for a paid order (the owner took the money and must cancel and refund it themselves), `404` for an unknown or already cancelled one.
 - `GET /tix/<id>/<token>` → `{ ticket, quantity, code, status, payUrl }` for the visitor's own ticket page.
 
 ### Gift registry
@@ -251,6 +253,7 @@ Needs the same email service as members (`MAIL_PROVIDER` and its settings) and a
 | `POST /admin/bookings/<n>/cancel` | `{ ok }` |
 | `GET /admin/rsvps?id=` | `{ items: [{ …, attending, guests, party: [{ name, meal }] }], attending }` by name |
 | `DELETE /admin/rsvps/<n>` | `{ ok }` |
+| `POST /admin/rsvps/<n>/seat` | body `{ seat }` (up to 60 characters; empty clears it) → `{ ok, seat }`. A seat or table in the owner's words; it shows in the list and the spreadsheet (`seat or table`) and on the guest's personal link (`seat` in `GET /rsvp/<id>/<token>`), and survives the guest changing their answer |
 | `GET /admin/orders?id=` | `{ items: [{ id, cfg, type, quantity, name, email, code, status, checked_in, at }] }` |
 | `POST /admin/orders/<n>/paid`, `/unpaid`, `/cancel` | `{ ok }`; cancelling gives the tickets back |
 | `POST /admin/orders/<n>/checkin` | body `{ people? }` (default everyone) → `{ ok, checkedIn, quantity }`; `400` past the order or when cancelled |
@@ -347,7 +350,7 @@ products the plan is set to give, until `renews` plus three days (35 days from n
 | `POST /admin/members/<id>/grant` `{ kind, name, until? }` | |
 | `POST /admin/members/<id>/revoke` `{ kind, name }` | |
 | `POST /admin/members/<id>/invite`, `POST /admin/members/invite` `{ ids: [up to 25] }` | `{ ok, sent, mail }` |
-| `POST /admin/members/import` `{ csv }` | columns `email name tier group product until` (commas or semicolons, several names separated by `;` or `|`), up to 2 000 rows; `{ added, updated, skipped, errors: [{ row }] }`; nobody is emailed |
+| `POST /admin/members/import` `{ csv }` | columns `email name tier group product until` (commas or semicolons, several names separated by `;` or `|`), up to 2 000 rows; `{ added, updated, skipped, errors: [{ row }], invited, notInvited }`; nobody is emailed unless `invite: true` (with `lang`, `next`), which invites only the people who are new in this import (not blocked ones), 50 at most per import, the rest are counted in `notInvited` |
 | `GET /admin/export/members`, `GET /admin/export/access-log` | CSV files (cells that start with `=`, `+`, `-` or `@` are prefixed with `'`) |
 | `POST /admin/members/gifts` `{ kind: "tier" \| "group" \| "product", name, days?, validDays?, count?, to?, note?, lang? }`, `GET /admin/members/gifts`, `DELETE /admin/members/gifts/<id>` | make 1 to 100 gift codes (`days` of access, 0 for good; `validDays` for how long a code can be redeemed, 0 for always); the codes (12 letters, shown as `XXXX-XXXX-XXXX`) are returned once, `201 { ok, codes }`, and kept only as `SHA-256(SALT \| "gift" \| code)`. With `to` (one code only) the code is emailed in `lang`, with `note`. The list never shows a code: `{ items: [{ id, kind, name, days, note, created, expires, redeemed, by }] }`; an unused code can be withdrawn. Migration `0023_member_gifts` |
 | `POST /admin/members/test-mail` `{ to }` | sends one message through the owner's mail service: `{ ok, configured, sent }`. Never a link or a code |
@@ -376,6 +379,7 @@ products the plan is set to give, until `renews` plus three days (35 days from n
   address bar, emails are in bodies, members have numeric ids. Nothing is logged by the Worker. The access log holds the member,
   what and which piece, with no address or browser, and ages out after 180 days. A member can erase themselves.
 - **Notices.** A payment event emails the member only when it changes something (a plan opens something new, a first failure, an end, a first refund), so replays and retries are silent. The message holds the account page address and nothing secret; blocked members and owners who turned notices off get nothing. The settings also hold `notices` (default on) and `language`.
+- **Expiry reminders.** The daily scheduled run (`expiring`) mails people whose manual, gift or import access ends within three days, once per end date (`member_access.reminded`, migration `0027_member_access_reminded`), at most 50 a day; subscription access is skipped because it moves on with each renewal. A message that the mail service refused is tried again the next day. Same `notices` switch; the link goes to the account page only.
 - **Gift codes.** 60 random bits from a 32-letter alphabet, stored as a salted hash and shown once. A redemption is one atomic update (`redeemed_by = 0` and not expired), so two people cannot both use a code, and wrong guesses are limited per member as well as per visitor. Every refusal looks alike.
 - **Deleting an account** never leaves a subscription charging (see `DELETE /m/me`). The sign-in code check hashes the guess for every address, known or not, so its time tells nothing.
 - **Private feeds.** The feed address holds 256 random bits and is stored only as a SHA-256 hash, so it cannot be shown again; a new address ends the old one. Because it is a bearer secret in a URL it is sent with `no-referrer`, `noindex` and `no-store`, and a blocked member's feed answers `404`. Anyone holding the address can read what that member may read, so it is as private as a password.
@@ -397,7 +401,7 @@ webhook, newsletter) are re-sent every time.
 
 The Helper can attach the Worker to a name on one of your own Cloudflare websites (for example `edge.rosasbakery.com`; the website must be active at Cloudflare).
 
-The Helper's second section reads the server with the admin key (`readInbox`) and checks it (`selfTest`): the two CSV exports, the ticket list, thread, reply, close and reopen calls above, and `GET /admin/check`. The Helper's window may only reach Cloudflare, GitHub and public DNS, so these calls go through two small commands of the program instead (`edge_allow` and `edge_request` in `helper-app/src-tauri/src/main.rs`, rules in `src/edge.rs`):
+The Helper's second section reads the server with the admin key (`readInbox`) and checks it (`selfTest`): the two CSV exports, the ticket list, thread, reply, close and reopen calls above, `GET /admin/check`, and the person export and erase calls (the **Find or erase one person** box: it shows what is held under an address, and erasing asks once more before it acts; the member account goes too only when its box is ticked, and a subscription that still bills stops it with a plain message). The Helper's window may only reach Cloudflare, GitHub and public DNS, so these calls go through two small commands of the program instead (`edge_allow` and `edge_request` in `helper-app/src-tauri/src/main.rs`, rules in `src/edge.rs`):
 
 - `edge_allow` shows a window of the system's own that asks, in the owner's language, whether the Helper may send the admin key to that server. Only a secure address on a public name is accepted (no IP numbers, `localhost` or local-network names, no user name in the address). The answer lasts until the Helper is closed; nothing else can add a server.
 - `edge_request` talks only to a server that was allowed: GET or POST, a plain path made of letters, digits and `/-_.?=&%`, an `authorization: Bearer` header and a small JSON body. It never follows a redirect, gives up after 20 seconds and reads at most 4 MB.
@@ -425,6 +429,8 @@ The Helper puts Cloudflare's answers in plain words, in the owner's language: th
 ## The daily round
 
 The Helper always sets a daily schedule (cron `17 3 * * *`); the Worker does only what is set up: tidying by `RETENTION_DAYS`, booking reminders, and removing expired member sign-ins and links (always, whatever `RETENTION_DAYS` says). Before this, the schedule existed only when a retention time was chosen, so booking reminders never ran for anyone who had not.
+
+Each job in the round (`DAILY` in `edge/worker.js`: `cleanup`, `remind`, and any a feature adds there) runs on its own, so one that fails never stops the others. To add a job, add it to `DAILY`; it gets `(env, now, fetch)`, and may answer a number, which is noted as its count. After every round the Worker notes `{ at, jobs: { name: { ok, count?, error? } } }`: a failure is noted by its kind only (for example `TypeError`), never by its text, so no address can end up in it, and nothing is logged. `GET /admin/check` shows it as `cron` (`null` before the first round), and the Helper's **Check my server** says when the round last ran and which job did not finish.
 
 ## Updating a server that is already running
 

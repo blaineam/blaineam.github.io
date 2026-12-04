@@ -11,11 +11,10 @@
 <meta property="og:description" content="Scored questions with right and wrong answers, result tiers and a score to share. Works without a server.">
 <meta property="og:type" content="article">
 <meta name="color-scheme" content="light dark">
-<script src="../../../assets/theme.8ab497ea6b6f.js?v=54f17e53"></script>
-<link rel="stylesheet" href="../../../assets/docs.1a5633636d30.css?v=91173cc7">
-<meta name="twitter:card" content="summary">
+<script src="../../../assets/theme.8ab497ea6b6f.js"></script>
+<link rel="stylesheet" href="../../../assets/docs.1a5633636d30.css">
 </head>
-<body data-root="../../../" data-search="../../../assets/search.bccf31b2d384.json">
+<body data-root="../../../" data-search="../../../assets/search.a906369b2913.json">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top">
   <button class="top__menu" type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -64,6 +63,8 @@
       <span class="k">&quot;text&quot;</span>: <span class="s">&quot;You know this well.&quot;</span>
     }
   ],
+  <span class="k">&quot;reward&quot;</span>: <span class="s">&quot;&quot;</span>,
+  <span class="k">&quot;pass&quot;</span>: <span class="s">&quot;0&quot;</span>,
   <span class="k">&quot;share&quot;</span>: <span class="n">true</span>,
   <span class="k">&quot;time&quot;</span>: <span class="s">&quot;0&quot;</span>,
   <span class="k">&quot;shuffle&quot;</span>: <span class="n">false</span>,
@@ -73,7 +74,7 @@
   <span class="k">&quot;shared&quot;</span>: <span class="s">&quot;&quot;</span>
 }</code></pre><button type="button" class="copy" data-copy>Copy</button></figure>
 <h2 id="settings">Settings<a class="anchor" href="#settings" aria-label="Link to this heading">#</a></h2>
-<div class="table"><table><thead><tr><th>Setting</th><th>Kind</th><th>Choices</th><th>What it does</th></tr></thead><tbody><tr><td><code>heading</code></td><td>text</td><td></td><td>Heading. Select a few words and press Highlight to make them stand out.</td></tr><tr><td><code>intro</code></td><td>text</td><td></td><td>Short introduction</td></tr><tr><td><code>mode</code></td><td>choice</td><td><code>all</code> <code>each</code></td><td>How it runs</td></tr><tr><td><code>questions</code></td><td>list</td><td></td><td>Questions. At most 40.</td></tr><tr><td><code>review</code></td><td>true or false</td><td></td><td>At the end, show which answers were right</td></tr><tr><td><code>tiers</code></td><td>list</td><td></td><td>Results by score. The highest one the visitor reaches is shown. Start one at 0 so everyone gets a result. At most 8.</td></tr><tr><td><code>share</code></td><td>true or false</td><td></td><td>Offer a button to share the score</td></tr><tr><td><code>time</code></td><td>choice</td><td><code>0</code> <code>30</code> <code>60</code> <code>120</code> <code>300</code> <code>600</code></td><td>Time limit. The clock starts when the visitor answers the first question. A tick box lets anyone who needs more time turn it off.</td></tr><tr><td><code>shuffle</code></td><td>true or false</td><td></td><td>Mix up the order of the questions and their choices each time</td></tr><tr><td><code>pick</code></td><td>choice</td><td><code>0</code> <code>5</code> <code>10</code> <code>15</code> <code>20</code></td><td>How many questions to ask. Fill the list with more questions than you ask, and each visitor gets a different set. Choose a smaller number than you wrote.</td></tr><tr><td><code>board</code></td><td>true or false</td><td></td><td>Show a top scores board (needs your server; visitors choose a name)</td></tr><tr><td><code>buttonLabel</code></td><td>text</td><td></td><td>Button text</td></tr><tr><td><code>shared</code></td><td>text</td><td></td><td>Same name on several pages (optional). Put a poll, quiz or survey on more than one page, give each copy the same name here, and they share their answers, totals and the one vote.</td></tr></tbody></table></div>
+<div class="table"><table><thead><tr><th>Setting</th><th>Kind</th><th>Choices</th><th>What it does</th></tr></thead><tbody><tr><td><code>heading</code></td><td>text</td><td></td><td>Heading. Select a few words and press Highlight to make them stand out.</td></tr><tr><td><code>intro</code></td><td>text</td><td></td><td>Short introduction</td></tr><tr><td><code>mode</code></td><td>choice</td><td><code>all</code> <code>each</code></td><td>How it runs</td></tr><tr><td><code>questions</code></td><td>list</td><td></td><td>Questions. At most 40.</td></tr><tr><td><code>review</code></td><td>true or false</td><td></td><td>At the end, show which answers were right</td></tr><tr><td><code>tiers</code></td><td>list</td><td></td><td>Results by score. The highest one the visitor reaches is shown. Start one at 0 so everyone gets a result. At most 8.</td></tr><tr><td><code>reward</code></td><td>text</td><td></td><td>Reward message (optional). A code, a link or a kind word shown only to people who reach the pass mark. It is part of the page, so it is a treat, not a secret.</td></tr><tr><td><code>pass</code></td><td>choice</td><td><code>0</code> <code>50</code> <code>60</code> <code>70</code> <code>80</code> <code>90</code> <code>100</code></td><td>Who sees the reward</td></tr><tr><td><code>share</code></td><td>true or false</td><td></td><td>Offer a button to share the score</td></tr><tr><td><code>time</code></td><td>choice</td><td><code>0</code> <code>30</code> <code>60</code> <code>120</code> <code>300</code> <code>600</code></td><td>Time limit. The clock starts when the visitor answers the first question. A tick box lets anyone who needs more time turn it off.</td></tr><tr><td><code>shuffle</code></td><td>true or false</td><td></td><td>Mix up the order of the questions and their choices each time</td></tr><tr><td><code>pick</code></td><td>choice</td><td><code>0</code> <code>5</code> <code>10</code> <code>15</code> <code>20</code></td><td>How many questions to ask. Fill the list with more questions than you ask, and each visitor gets a different set. Choose a smaller number than you wrote.</td></tr><tr><td><code>board</code></td><td>true or false</td><td></td><td>Show a top scores board (needs your server; visitors choose a name)</td></tr><tr><td><code>buttonLabel</code></td><td>text</td><td></td><td>Button text</td></tr><tr><td><code>shared</code></td><td>text</td><td></td><td>Same name on several pages (optional). Put a poll, quiz or survey on more than one page, give each copy the same name here, and they share their answers, totals and the one vote.</td></tr></tbody></table></div>
 <p><strong>Inside <code>questions</code>,</strong> each item has:</p>
 <div class="table"><table><thead><tr><th>Setting</th><th>Kind</th><th>Choices</th><th>What it does</th></tr></thead><tbody><tr><td><code>question</code></td><td>text</td><td></td><td>Question</td></tr><tr><td><code>type</code></td><td>choice</td><td><code>single</code> <code>multiple</code> <code>text</code></td><td>Answered by</td></tr><tr><td><code>options</code></td><td>text</td><td></td><td>Choices. One on each line. Not needed for typed answers.</td></tr><tr><td><code>correct</code></td><td>text</td><td></td><td>The right answer. For choices, the number of the right one (or numbers, like 1,3). For typed answers, the answers you accept, separated by |.</td></tr><tr><td><code>explain</code></td><td>text</td><td></td><td>A line shown after answering (optional)</td></tr></tbody></table></div>
 <p><strong>Inside <code>tiers</code>,</strong> each item has:</p>
@@ -99,6 +100,6 @@
     <button class="finder__close" type="button" data-finder-close>Close</button>
   </form>
 </dialog>
-<script src="../../../assets/docs.f82355661df0.js?v=4e8f2983" defer></script>
+<script src="../../../assets/docs.f82355661df0.js" defer></script>
 </body>
 </html>
