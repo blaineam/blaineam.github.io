@@ -15,7 +15,7 @@
   <link rel="icon" href="assets/icon.svg?v=eae37202" type="image/svg+xml">
   <link rel="stylesheet" href="../../apps/app-showcase.css?v=353680bd">
   <link rel="stylesheet" href="../_shared/tools.css?v=759d01b2">
-  <link rel="stylesheet" href="mk.css?v=94b865bc">
+  <link rel="stylesheet" href="mk.css?v=d4efb84d">
   <style>
     /* Lightpost: a dusk sky and one cool lamp. */
     :root {
@@ -281,14 +281,12 @@
             <h3 class="tl-display" data-i18n="download-the-helper.21f57d">Download the Helper</h3>
             <p class="mk-dl__phone" id="mk-dl-phone" hidden data-i18n="you-are-on-a.255998">You are on a phone. Open this page on a computer to download the Helper. It runs on Windows, Mac and Linux.</p>
             <ul class="mk-dl__list" id="mk-dl-list">
-              <li data-os="win"><a class="mk-btn mk-dl__btn" href="https://github.com/blaineam/lightpost/releases/latest/download/lightpost-helper-windows-x64.exe" rel="noopener noreferrer"><span data-i18n="download-for-windows.e03d00">Download for Windows</span></a><small data-i18n="windows-10-or-11.f8598f">Windows 10 or 11</small></li>
+              <li data-os="win"><a class="mk-btn mk-dl__btn mk-dl__btn--store" href="https://apps.microsoft.com/detail/9PMPBWLH4X17?cid=wm-tools-lightpost" rel="noopener noreferrer"><span data-i18n="get-it-from-the.e720f1">Get it from the Microsoft Store</span></a><small data-i18n="windows-10-or-11.f8598f">Windows 10 or 11</small></li>
               <li data-os="mac"><a class="mk-btn mk-dl__btn" href="https://github.com/blaineam/lightpost/releases/latest/download/lightpost-helper-mac-apple-silicon" rel="noopener noreferrer"><span data-i18n="download-for-mac-with.aa3260">Download for Mac with Apple chip</span></a><a class="mk-btn mk-dl__btn" href="https://github.com/blaineam/lightpost/releases/latest/download/lightpost-helper-mac-intel" rel="noopener noreferrer"><span data-i18n="download-for-mac-with.8ef7a8">Download for Mac with Intel chip</span></a><small data-i18n="not-sure-open-the.d8a9b1">Not sure? Open the Apple menu and choose About This Mac. It names the chip.</small></li>
               <li data-os="linux"><a class="mk-btn mk-dl__btn" href="https://github.com/blaineam/lightpost/releases/latest/download/lightpost-helper-linux-x64" rel="noopener noreferrer"><span data-i18n="download-for-linux.f56d77">Download for Linux</span></a><a class="mk-btn mk-dl__btn" href="https://github.com/blaineam/lightpost/releases/latest/download/lightpost-helper-linux-arm64" rel="noopener noreferrer"><span data-i18n="download-for-linux-arm.52bcfd">Download for Linux (ARM)</span></a></li>
             </ul>
-            <!-- TODO: once the Microsoft Store listing is live (in certification, Store ID 9PMPBWLH4X17),
-                 add a "Get it from the Microsoft Store" link to https://apps.microsoft.com/detail/9PMPBWLH4X17?cid=wm-tools-lightpost here. -->
-            <p class="mk-dl__links"><a href="https://github.com/blaineam/lightpost/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="all-downloads-on-github.53d7c1">All downloads on GitHub</a><a href="docs/publish/your-own-domain/" data-i18n="read-the-guide-your.0b4e1c">Read the guide: Your own domain</a></p>
-            <p class="mk-dl__note" data-i18n-html="mac-the-program-is.4af139"><b>Mac:</b> the program is signed and notarized by Apple. <b>Windows:</b> it is not signed yet, so Windows may warn you once. Choose More info, then Run anyway.</p>
+            <p class="mk-dl__links"><a href="https://github.com/blaineam/lightpost/releases/latest/download/lightpost-helper-windows-x64.exe" rel="noopener noreferrer" data-i18n="windows-installer-exe-not.60c619">Windows installer (.exe, not signed)</a><a href="https://github.com/blaineam/lightpost/releases/latest" target="_blank" rel="noopener noreferrer" data-i18n="all-downloads-on-github.53d7c1">All downloads on GitHub</a><a href="docs/publish/your-own-domain/" data-i18n="read-the-guide-your.0b4e1c">Read the guide: Your own domain</a></p>
+            <p class="mk-dl__note" data-i18n-html="mac-the-program-is.8fd309"><b>Mac:</b> the program is signed and notarized by Apple. <b>Windows:</b> the Microsoft Store version is signed by Microsoft. The .exe on GitHub is not signed, so Windows may warn you once. Choose More info, then Run anyway.</p>
           </div>
           <div class="mk-dl__facts">
             <h3 data-i18n="private-by-design.3aaa9f">Private by design</h3>
@@ -446,7 +444,7 @@
         <a href="/tools/blade/" class="footer-link">Blade</a>
         <a href="/tools/monkr/" class="footer-link">Monkr</a>
         <a href="/tools/shoutfetti/" class="footer-link">Shoutfetti</a>
-        <a href="/tools/snapeye/" class="footer-link">SnapEye</a>
+        <a href="/tools/snapeye/" class="footer-link" data-i18n="snapeye.7d4493">SnapEye</a>
         <a href="/tools/tom/" class="footer-link">Tom</a>
         <a href="/apps/" class="footer-link" data-i18n="all-apps.429449">All Apps</a>
         <a href="/privacy/" class="footer-link" data-i18n="privacy.cf0148">Privacy</a>

@@ -222,7 +222,7 @@
  "download-for-linux.f56d77": "Scarica per Linux",
  "download-for-mac-with.8ef7a8": "Scarica per Mac con chip Intel",
  "download-for-mac-with.aa3260": "Scarica per Mac con chip Apple",
- "download-for-windows.e03d00": "Scarica per Windows",
+ "get-it-from-the.e720f1": "Scaricalo da Microsoft Store",
  "download-the-helper.21f57d": "Scarica l’Helper",
  "free-and-open-source.04e5d9": "Gratuito e open source (AGPL-3.0)",
  "free-hosting-set-up.a94ac0": "Hosting gratuito, configurato per te",
@@ -233,7 +233,7 @@
  "it-turns-on-free.6b14c0": "Attiva per te l’hosting gratuito di GitHub Pages e il lucchetto (HTTPS), poi aspetta che il sito risponda al tuo indirizzo.",
  "keys-and-tokens-are.907e4e": "Chiavi e token servono per una sola richiesta e non vengono mai salvati",
  "later-it-opens-the.e0b5bf": "In seguito apre l’editor completo di Lightpost sul tuo computer con anteprima dal vivo, così le modifiche sono a un clic dai tuoi visitatori.",
- "mac-the-program-is.4af139": "<b>Mac:</b> il programma è firmato e notarizzato da Apple. <b>Windows:</b> non è ancora firmato, quindi Windows potrebbe avvisarti una volta. Scegli “Ulteriori informazioni”, poi “Esegui comunque”.",
+ "mac-the-program-is.8fd309": "<b>Mac:</b> il programma è firmato e autenticato da Apple. <b>Windows:</b> la versione di Microsoft Store è firmata da Microsoft. Il file .exe su GitHub non è firmato, quindi Windows potrebbe avvisarti una volta. Scegli Altre informazioni, poi Esegui comunque.",
  "meet-the-lightpost-helper.c964de": "Ecco Lightpost Helper",
  "no-lightpost-server-account.91c876": "Nessun server Lightpost, account, abbonamento o tracciamento",
  "not-sure-open-the.d8a9b1": "Non sei sicuro? Apri il menu Apple e scegli “Informazioni su questo Mac”. Indica il chip.",
@@ -247,5 +247,6 @@
  "want-your-own-address.0f5232": "Vuoi un indirizzo tuo? Scarica Lightpost Helper, gratis →",
  "windows-10-or-11.f8598f": "Windows 10 o 11",
  "you-are-on-a.255998": "Sei su un telefono. Apri questa pagina su un computer per scaricare l’Helper. Funziona su Windows, Mac e Linux.",
- "you-need-a-free.a670ff": "Serve un account GitHub gratuito. Per comprare lì un dominio serve anche un account Cloudflare gratuito con una carta."
+ "you-need-a-free.a670ff": "Serve un account GitHub gratuito. Per comprare lì un dominio serve anche un account Cloudflare gratuito con una carta.",
+ "windows-installer-exe-not.60c619": "Programma di installazione per Windows (.exe, non firmato)"
 }

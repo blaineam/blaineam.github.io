@@ -222,7 +222,7 @@
  "download-for-linux.f56d77": "Download für Linux",
  "download-for-mac-with.8ef7a8": "Download für Mac mit Intel-Chip",
  "download-for-mac-with.aa3260": "Download für Mac mit Apple-Chip",
- "download-for-windows.e03d00": "Download für Windows",
+ "get-it-from-the.e720f1": "Im Microsoft Store holen",
  "download-the-helper.21f57d": "Den Helper herunterladen",
  "free-and-open-source.04e5d9": "Kostenlos und Open Source (AGPL-3.0)",
  "free-hosting-set-up.a94ac0": "Kostenloses Hosting, für dich eingerichtet",
@@ -233,7 +233,7 @@
  "it-turns-on-free.6b14c0": "Er schaltet kostenloses GitHub-Pages-Hosting und das Schloss (HTTPS) für dich ein und wartet, bis deine Website unter deiner Adresse antwortet.",
  "keys-and-tokens-are.907e4e": "Schlüssel und Tokens werden für eine einzige Anfrage verwendet und nie gespeichert",
  "later-it-opens-the.e0b5bf": "Später öffnet er den vollständigen Lightpost-Editor auf deinem Computer mit Live-Vorschau, sodass Änderungen nur einen Klick von deinen Besuchern entfernt sind.",
- "mac-the-program-is.4af139": "<b>Mac:</b> Das Programm ist von Apple signiert und notarisiert. <b>Windows:</b> Es ist noch nicht signiert, daher warnt Windows dich möglicherweise einmal. Wähle „Weitere Informationen“ und dann „Trotzdem ausführen“.",
+ "mac-the-program-is.8fd309": "<b>Mac:</b> Das Programm ist von Apple signiert und notarisiert. <b>Windows:</b> Die Version aus dem Microsoft Store ist von Microsoft signiert. Die .exe auf GitHub ist nicht signiert, daher warnt Windows dich eventuell einmal. Wähle „Weitere Informationen“, dann „Trotzdem ausführen“.",
  "meet-the-lightpost-helper.c964de": "Lerne den Lightpost Helper kennen",
  "no-lightpost-server-account.91c876": "Kein Lightpost-Server, kein Konto, kein Abo, kein Tracking",
  "not-sure-open-the.d8a9b1": "Unsicher? Öffne das Apple-Menü und wähle „Über diesen Mac“. Dort steht der Chip.",
@@ -247,5 +247,6 @@
  "want-your-own-address.0f5232": "Eigene Adresse gewünscht? Hol dir den kostenlosen Lightpost Helper →",
  "windows-10-or-11.f8598f": "Windows 10 oder 11",
  "you-are-on-a.255998": "Du bist auf einem Smartphone. Öffne diese Seite auf einem Computer, um den Helper herunterzuladen. Er läuft unter Windows, Mac und Linux.",
- "you-need-a-free.a670ff": "Du brauchst ein kostenloses GitHub-Konto. Für den Domain-Kauf dort außerdem ein kostenloses Cloudflare-Konto mit Karte."
+ "you-need-a-free.a670ff": "Du brauchst ein kostenloses GitHub-Konto. Für den Domain-Kauf dort außerdem ein kostenloses Cloudflare-Konto mit Karte.",
+ "windows-installer-exe-not.60c619": "Windows-Installer (.exe, nicht signiert)"
 }

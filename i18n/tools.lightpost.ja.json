@@ -222,7 +222,7 @@
  "download-for-linux.f56d77": "Linux版をダウンロード",
  "download-for-mac-with.8ef7a8": "Intelチップ搭載Mac版をダウンロード",
  "download-for-mac-with.aa3260": "Appleチップ搭載Mac版をダウンロード",
- "download-for-windows.e03d00": "Windows版をダウンロード",
+ "get-it-from-the.e720f1": "Microsoft Store で入手",
  "download-the-helper.21f57d": "Helperをダウンロード",
  "free-and-open-source.04e5d9": "無料・オープンソース（AGPL-3.0）",
  "free-hosting-set-up.a94ac0": "無料ホスティングを設定",
@@ -233,7 +233,7 @@
  "it-turns-on-free.6b14c0": "無料のGitHub Pagesホスティングと鍵マーク（HTTPS）をオンにし、サイトがあなたのアドレスで表示されるまで待ちます。",
  "keys-and-tokens-are.907e4e": "キーやトークンは1回のリクエストにだけ使われ、保存されません",
  "later-it-opens-the.e0b5bf": "あとからは、パソコン上でライブプレビュー付きの完全なLightpostエディタを開きます。変更はクリック一つで訪問者に届きます。",
- "mac-the-program-is.4af139": "<b>Mac：</b>このプログラムはAppleの署名と公証を受けています。<b>Windows：</b>まだ署名されていないため、一度だけ警告が出ることがあります。「詳細情報」を選び、「実行」を選んでください。",
+ "mac-the-program-is.8fd309": "<b>Mac：</b>プログラムは Apple の署名と公証を受けています。<b>Windows：</b>Microsoft Store 版は Microsoft の署名付きです。GitHub の .exe は署名されていないため、Windows が一度だけ警告することがあります。「詳細情報」を選び、「実行」を押してください。",
  "meet-the-lightpost-helper.c964de": "Lightpost Helperのご紹介",
  "no-lightpost-server-account.91c876": "Lightpostのサーバー、アカウント、購読、追跡は一切ありません",
  "not-sure-open-the.d8a9b1": "わからない場合は、Appleメニューから「このMacについて」を開くと、チップが表示されます。",
@@ -247,5 +247,6 @@
  "want-your-own-address.0f5232": "自分のアドレスがほしい？ 無料のLightpost Helperを入手 →",
  "windows-10-or-11.f8598f": "Windows 10または11",
  "you-are-on-a.255998": "スマートフォンをお使いです。Helperをダウンロードするには、このページをパソコンで開いてください。Windows、Mac、Linuxで動作します。",
- "you-need-a-free.a670ff": "無料のGitHubアカウントが必要です。そこでドメインを購入するには、カード登録済みの無料のCloudflareアカウントも必要です。"
+ "you-need-a-free.a670ff": "無料のGitHubアカウントが必要です。そこでドメインを購入するには、カード登録済みの無料のCloudflareアカウントも必要です。",
+ "windows-installer-exe-not.60c619": "Windows インストーラー（.exe、未署名）"
 }

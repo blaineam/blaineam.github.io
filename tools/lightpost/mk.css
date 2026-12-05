@@ -160,6 +160,7 @@
 .mk-dl__btn { color: var(--tl-hero-ink); border-color: rgba(255,255,255,.35); background: rgba(255,255,255,.06); text-align: center; line-height: 1.25; padding-block: .6rem; max-width: 100%; }
 .mk-dl__btn:hover { background: rgba(255,255,255,.14); }
 .mk-dl__btn::before { content: "↓"; font-weight: 800; color: var(--tl-hero-em); }
+.mk-dl__btn--store::before { content: "↗"; }
 .mk-dl.is-detected .mk-dl__list li.is-first { order: -1; }
 .mk-dl.is-detected li.is-first .mk-dl__btn { background: var(--tl-btn); color: var(--tl-btn-ink); border-color: transparent; box-shadow: 0 10px 30px -8px var(--tl-glow), 0 2px 6px rgba(0,0,0,.25); }
 .mk-dl.is-detected li.is-first .mk-dl__btn::before { color: var(--tl-btn-ink); }
