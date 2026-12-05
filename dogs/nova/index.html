@@ -32,8 +32,8 @@
   <link rel="apple-touch-icon" href="/profile.jpg?v=e8036801">
   <link rel="icon" type="image/jpeg" href="/assets/avatar.jpg?v=78b5b49b">
   <script>(function(){var d=document.documentElement,q=new URLSearchParams(location.search),v=q.get("v"),m=q.get("mode"),h={"120.media":"photo","www.120.media":"photo","luma.dog":"luma","www.luma.dog":"luma","supernova.dog":"luma","www.supernova.dog":"luma","millers.dog":"luma","www.millers.dog":"luma"}[location.hostname.toLowerCase()];var w=/^(120(\.media)?|photos?|photography)$/i.test(v||"")?"photo":/^(dogs?|pets?|pups?|pupp(y|ies)|luma|nova|millers(\.dog)?)$/i.test(v||"")?"luma":m==="hire"||m==="maker"?m:h||d.getAttribute("data-view");d.setAttribute("data-view",w);var u=d.getAttribute("data-pup");var hs={"maker":"/slides/thumbs/bmp-21.webp?v=a81aa8e4 640w, /slides/hero/bmp-21.webp?v=7bdb3909 1024w, /slides/bmp-21.webp?v=c38bb18f 1600w","photo":"/slides/thumbs/bmp-17.webp?v=0bc6d2ca 640w, /slides/hero/bmp-17.webp?v=c1cafd37 1024w, /slides/bmp-17.webp?v=08ac32d8 1600w","luma":"/slides/thumbs/bmp-68.webp?v=1aa747e6 640w, /slides/hero/bmp-68.webp?v=c185b746 1024w, /slides/bmp-68.webp?v=900534da 1600w","pup-luma":"/slides/thumbs/bmp-68.webp?v=1aa747e6 640w, /slides/hero/bmp-68.webp?v=c185b746 1024w, /slides/bmp-68.webp?v=900534da 1600w","pup-nova":"/slides/thumbs/bmp-184.webp?v=487b4ce9 640w, /slides/hero/bmp-184.webp?v=a4d07417 1024w, /slides/bmp-184.webp?v=739bc660 1512w"}[w==="luma"&&u?"pup-"+u:w];if(hs){var k=document.createElement("link");k.rel="preload";k.as="image";k.setAttribute("imagesrcset",hs);k.setAttribute("imagesizes","100vw");k.setAttribute("fetchpriority","high");document.head.appendChild(k)}d.classList.add("js");var th=null;try{th=localStorage.getItem("wm-theme");if(th==="light"||th==="dark")d.setAttribute("data-theme",th);else th=null}catch(e){}if(th?th==="light":(window.matchMedia&&matchMedia("(prefers-color-scheme: light)").matches))d.setAttribute("data-hero","light");try{var c=navigator.connection;if(c&&(c.saveData||/2g/.test(c.effectiveType||"")))d.classList.add("lite")}catch(e){}})();</script>
-  <link rel="stylesheet" href="/assets/site.min.css?v=edffbdae">
-  <script src="/assets/site.min.js?v=edde8ca7" defer></script>
+  <link rel="stylesheet" href="/assets/site.css?v=2f933ce3">
+  <script src="/assets/site.js?v=20d09f48" defer></script>
   <script src="/i18n/i18n.js?v=3ef767c6" defer data-page="index" data-pos="bottom-right" data-own-switcher></script>
   <script type="application/ld+json">{"@context":"http://schema.org/","@type":"Person","name":"Blaine Miller","image":"https://wemiller.com/profile.jpg","url":"https://wemiller.com","jobTitle":"Senior Software Engineer","address":{"@type":"PostalAddress","addressLocality":"Bakersfield","addressRegion":"CA","addressCountry":"US"},"knowsAbout":["Kubernetes","Apache Kafka","ClickHouse","AWS","RF signal processing","iOS development","Swift","Astrophotography"],"sameAs":["https://www.linkedin.com/in/millerblaine/","https://github.com/blaineam","https://www.youtube.com/@AppsByBlaine","https://www.instagram.com/apps.by.blaine/","https://x.com/apps_by_blaine","https://www.producthunt.com/@blaineam"]}</script>
 </head>
@@ -128,7 +128,7 @@
         </div>
 
         <dl class="stats">
-          <div data-views="maker hire"><dt data-i18n="stat.apps">apps shipped</dt><dd data-count="25+" data-stat="stat.apps">25+</dd></div>
+          <div data-views="maker hire"><dt data-i18n="stat.apps">apps shipped</dt><dd data-count="30+" data-stat="stat.apps">30+</dd></div>
           <div data-views="maker hire"><dt data-i18n="stat.years">years building</dt><dd data-count="14+" data-stat="stat.years">14+</dd></div>
           <div data-views="maker"><dt data-i18n="stat.media">photos &amp; panoramas</dt><dd data-count="403" data-stat="stat.media">403</dd></div>
           <div data-views="photo"><dt data-i18n="stat.photos">photographs</dt><dd data-count="189" data-stat="stat.photos">189</dd></div>
@@ -264,6 +264,42 @@
           <div class="year reveal">
             <h3 class="year__n">2026</h3>
             <div class="year__items">
+              <details class="tl" id="p-parlor" data-app="parlor" data-since="2026-12">
+                <summary>
+                  <span class="tl__icon"><img src="/projects/parlor.webp?v=bace3350" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+                  <span class="tl__head"><strong>Parlor</strong><time datetime="2026-12" data-i18n="tl.parlor.date">December, 2026</time></span>
+                  <span class="tl__chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="tl__body">
+                  <p data-i18n-html="tl.parlor.desc">A free, open-source retro game player for iPhone, iPad, Mac and Apple TV, built for the couch: pick up a controller (or up to eight), invite friends with a link, and play. Import your own games, keep saves and states in sync over iCloud, rewind, and play together over netplay. No ads, no tracking, no accounts, and it ships no commercial games or BIOS. Called Neon Parlor on the App Store; version 1.0 is in App Store review and not live yet. An Android beta shares the same engine. AGPL-3.0.</p>
+                  <ul class="chips"><li data-i18n="tag.swift">swift</li><li data-i18n="tag.swiftui">swiftui</li><li data-i18n="tag.emulation">emulation</li><li data-i18n="tag.netplay">netplay</li><li data-i18n="tag.ios">ios</li><li data-i18n="tag.ipados">ipados</li><li data-i18n="tag.macos">macos</li><li data-i18n="tag.tvos">tvos</li><li data-i18n="tag.android">android</li><li data-i18n="tag.open-source">open source</li></ul>
+                  <a class="tl__go" href="/apps/parlor/"><span data-i18n="tl.visit">Visit</span> Parlor <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </details>
+              <details class="tl" id="p-snapeye" data-app="snapeye" data-since="2026-12">
+                <summary>
+                  <span class="tl__icon"><img src="/projects/snapeye.webp?v=76f68488" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+                  <span class="tl__head"><strong>SnapEye</strong><time datetime="2026-12" data-i18n="tl.snapeye.date">December, 2026</time></span>
+                  <span class="tl__chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="tl__body">
+                  <p data-i18n-html="tl.snapeye.desc">A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.</p>
+                  <ul class="chips"><li data-i18n="tag.rust">rust</li><li data-i18n="tag.tauri">tauri</li><li data-i18n="tag.swiftui">swiftui</li><li data-i18n="tag.kotlin">kotlin</li><li data-i18n="tag.screen-capture">screen capture</li><li data-i18n="tag.windows">windows</li><li data-i18n="tag.linux">linux</li><li data-i18n="tag.open-source">open source</li></ul>
+                  <a class="tl__go" href="/tools/snapeye/"><span data-i18n="tl.visit">Visit</span> SnapEye <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </details>
+              <details class="tl" id="p-lightpost" data-app="lightpost" data-since="2026-12">
+                <summary>
+                  <span class="tl__icon"><img src="/projects/lightpost.webp?v=f0f44396" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+                  <span class="tl__head"><strong>Lightpost</strong><time datetime="2026-12" data-i18n="tl.lightpost.date">December, 2026</time></span>
+                  <span class="tl__chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="tl__body">
+                  <p data-i18n-html="tl.lightpost.desc">A free, open-source website builder that publishes fast, accessible, private static sites with no server to run and no subscription. Pick what the site should do, choose a finished sample design, click the page and type, then publish to GitHub Pages, Cloudflare, Amazon S3, a USB stick or a folder. Also builds from a plain-language brief with an AI assistant. AGPL-3.0.</p>
+                  <ul class="chips"><li data-i18n="tag.javascript">javascript</li><li data-i18n="tag.static-sites">static sites</li><li data-i18n="tag.node-js">node.js</li><li data-i18n="tag.accessibility">accessibility</li><li data-i18n="tag.open-source">open source</li><li data-i18n="tag.web">web</li></ul>
+                  <a class="tl__go" href="/tools/lightpost/"><span data-i18n="tl.visit">Visit</span> Lightpost <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </details>
               <details class="tl" id="p-afterglow" data-app="afterglow" data-since="2026-11">
                 <summary>
                   <span class="tl__icon"><img src="/projects/afterglow.webp?v=c1f11f86" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
@@ -274,6 +310,30 @@
                   <p data-i18n-html="tl.afterglow.desc">Phone VR, done properly. A native XR platform that turns an iPhone in a printable viewer into a real headset: 6DoF head tracking from ARKit, stereo passthrough laid over the LiDAR depth so the room has its own depth, hand tracking on the Neural Engine, and a glass window interface that hangs in your room. A WebKit browser with a custom WebXR layer gives pages your hands, immersive VR and AR sessions, and hit tests against your real surfaces. Spatial photos and video play in stereo, 360 photos become the room, and twelve games with lit 3D graphics run around you, from mini golf at your feet to a coaster on a new course every ride. Rewritten from a Unity prototype into Swift 6 and Metal with single-pass stereo, tuned to hold its frame rate on a phone. Free and open source (Apache-2.0).</p>
                   <ul class="chips"><li data-i18n="tag.swift-6">swift 6</li><li data-i18n="tag.metal">metal</li><li data-i18n="tag.arkit">arkit</li><li data-i18n="tag.vision">vision</li><li data-i18n="tag.webkit">webkit</li><li data-i18n="tag.webxr">webxr</li><li data-i18n="tag.avfoundation">avfoundation</li><li data-i18n="tag.watchos">watchos</li><li data-i18n="tag.ios">ios</li><li data-i18n="tag.open-source">open source</li></ul>
                   <a class="tl__go" href="/apps/afterglow/"><span data-i18n="tl.visit">Visit</span> Afterglow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </details>
+              <details class="tl" id="p-shoutfetti" data-app="shoutfetti" data-since="2026-11">
+                <summary>
+                  <span class="tl__icon"><img src="/projects/shoutfetti.webp?v=1633051f" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+                  <span class="tl__head"><strong>Shoutfetti</strong><time datetime="2026-11" data-i18n="tl.shoutfetti.date">November, 2026</time></span>
+                  <span class="tl__chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="tl__body">
+                  <p data-i18n-html="tl.shoutfetti.desc">A self-hosted marketing desk for one-person businesses: plan social posts with pictures and video, make flyers and labels, keep contacts and their consent, and send texts and emails from your own computer. Early stage: tested against simulated services, and each channel stays off until switched on. Available in nine languages. AGPL-3.0.</p>
+                  <ul class="chips"><li data-i18n="tag.typescript">typescript</li><li data-i18n="tag.node-js">node.js</li><li data-i18n="tag.self-hosted">self-hosted</li><li data-i18n="tag.cloudflare">cloudflare</li><li data-i18n="tag.open-source">open source</li><li data-i18n="tag.web">web</li></ul>
+                  <a class="tl__go" href="/tools/shoutfetti/"><span data-i18n="tl.visit">Visit</span> Shoutfetti <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                </div>
+              </details>
+              <details class="tl" id="p-blade" data-app="blade" data-since="2026-11">
+                <summary>
+                  <span class="tl__icon"><img src="/projects/blade.webp?v=b45f28ee" alt="" width="40" height="40" loading="lazy" decoding="async"></span>
+                  <span class="tl__head"><strong>Blade</strong><time datetime="2026-11" data-i18n="tl.blade.date">November, 2026</time></span>
+                  <span class="tl__chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+                </summary>
+                <div class="tl__body">
+                  <p data-i18n-html="tl.blade.desc">More than 900 web tools that run entirely in your browser, with no ads, accounts, uploads or tracking. Chain tools into pipelines called Blades, share them with a link, call them from Apple Shortcuts or the command line, and use them offline. Available in nine languages. Free and open source under MIT.</p>
+                  <ul class="chips"><li data-i18n="tag.javascript">javascript</li><li data-i18n="tag.web-tools">web tools</li><li data-i18n="tag.pwa">pwa</li><li data-i18n="tag.cli">cli</li><li data-i18n="tag.open-source">open source</li><li data-i18n="tag.web">web</li></ul>
+                  <a class="tl__go" href="/tools/blade/"><span data-i18n="tl.visit">Visit</span> Blade <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
               </details>
               <details class="tl" id="p-shepherd" data-app="shepherd" data-since="2026-10">
@@ -600,7 +660,7 @@
                 <div class="tl__body">
                   <p data-i18n-html="tl.lamdi.desc">A mobile app for when you just want to preview that static site you might be working on. It spins up a light web server and allows you to test out your web page from anywhere.</p>
                   <ul class="chips"><li data-i18n="tag.made-it-to-the-top-50-in-the-developer-app-store-category">Made it to the top 50 in the Developer App Store Category</li><li data-i18n="tag.swift">swift</li><li data-i18n="tag.swift-ui">swift UI</li><li data-i18n="tag.rclone">rclone</li><li data-i18n="tag.xcode">xcode</li><li data-i18n="tag.macos">macOS</li><li data-i18n="tag.ios">iOS</li><li data-i18n="tag.ipados">ipadOS</li></ul>
-                  <a class="tl__go" href="https://apps.apple.com/us/app/lamdi/id6446975599?pt=118981620&amp;ct=wm-dogs-nova&amp;mt=8" rel="noopener"><span data-i18n="tl.visit">Visit</span> Lamdi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+                  <a class="tl__go" href="https://apps.apple.com/us/app/lamdi/id6446975599?pt=118981620&amp;ct=wm-home&amp;mt=8" rel="noopener"><span data-i18n="tl.visit">Visit</span> Lamdi <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
                 </div>
               </details>
             </div>

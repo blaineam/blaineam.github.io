@@ -210,7 +210,12 @@ New or changed English strings are reported by the build
 <!-- apps:start -->
 | Project | What it is | Released |
 |---|---|---|
+| [**Parlor**](https://wemiller.com/apps/parlor/) | Retro games, together | December 2026 |
+| [**SnapEye**](https://wemiller.com/tools/snapeye/) | Screenshots, recording and a live Studio in one free app | December 2026 |
+| [**Lightpost**](https://wemiller.com/tools/lightpost/) | A free website builder for fast, private static sites | December 2026 |
 | [**Afterglow**](https://wemiller.com/apps/afterglow/) | Phone VR, done properly | November 2026 |
+| [**Shoutfetti**](https://wemiller.com/tools/shoutfetti/) | A self-hosted marketing desk for one-person businesses | November 2026 |
+| [**Blade**](https://wemiller.com/tools/blade/) | 900+ web tools that run in your browser | November 2026 |
 | [**Shepherd**](https://wemiller.com/apps/shepherd/) | The guardian your home network never had | October 2026 |
 | [**Tom**](https://wemiller.com/tools/tom/) | A music machine — melodies in seconds, songs like Lego | September 2026 |
 | [**Scripture Alone**](https://wemiller.com/apps/scripture-alone/) | The Word, and nothing in the way | September 2026 |
@@ -255,7 +260,7 @@ source of truth for app metadata and the [`/apps`](https://wemiller.com/apps) sh
 | [Books](https://wemiller.com/books) | Photo journals, page by page |
 | [Puzzles](https://wemiller.com/puzzles) | Interactive puzzles and brain teasers |
 | [Speed Test](https://wemiller.com/speedtest) | In-browser network speed test |
-| [Developer Tools](https://wemiller.com/tools/) | ARK, the app-pipeline suite behind every app here, plus Monkr and Tom, free and open source |
+| [Developer Tools](https://wemiller.com/tools/) | ARK, the app-pipeline suite behind every app here, plus Monkr, Tom, Blade, Lightpost, Shoutfetti and SnapEye, free and open source |
 | [Support](https://wemiller.com/support) | Fund future development of the free apps |
 
 ---

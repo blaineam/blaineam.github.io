@@ -3,7 +3,7 @@
 
 **I build what's missing, the way it should have been.**
 
-I build what's missing, the way it should have been. 14+ years as a software engineer across real-time data platforms, infrastructure and mobile, and 25+ apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma.
+I build what's missing, the way it should have been. 14+ years as a software engineer across real-time data platforms, infrastructure and mobile, and 30+ apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma.
 
 [wemiller.com](https://wemiller.com) · [Apps](https://wemiller.com/apps/) · [Photography](https://wemiller.com/?v=120) · [Resume](https://wemiller.com/resume/) · `curl -sL wemiller.com/shell | sh`
 
@@ -11,13 +11,13 @@ I build what's missing, the way it should have been. 14+ years as a software eng
 
 | | | |
 |---|---|---|
+| [**Parlor**](https://wemiller.com/apps/parlor/) | Retro games, together | December 2026 |
+| [**SnapEye**](https://wemiller.com/tools/snapeye/) | Screenshots, recording and a live Studio in one free app | December 2026 |
+| [**Lightpost**](https://wemiller.com/tools/lightpost/) | A free website builder for fast, private static sites | December 2026 |
 | [**Afterglow**](https://wemiller.com/apps/afterglow/) | Phone VR, done properly | November 2026 |
+| [**Shoutfetti**](https://wemiller.com/tools/shoutfetti/) | A self-hosted marketing desk for one-person businesses | November 2026 |
+| [**Blade**](https://wemiller.com/tools/blade/) | 900+ web tools that run in your browser | November 2026 |
 | [**Shepherd**](https://wemiller.com/apps/shepherd/) | The guardian your home network never had | October 2026 |
 | [**Tom**](https://wemiller.com/tools/tom/) | A music machine — melodies in seconds, songs like Lego | September 2026 |
-| [**Scripture Alone**](https://wemiller.com/apps/scripture-alone/) | The Word, and nothing in the way | September 2026 |
-| [**Lathe**](https://wemiller.com/apps/lathe/) | A free Mac downloader, and the media engine behind Sami | September 2026 |
-| [**Kern**](https://wemiller.com/apps/kern/) | Handle letters with care | August 2026 |
-| [**Revela**](https://wemiller.com/apps/revela/) | Shoot film. Wait for it. | July 2026 |
-| [**Haven**](https://wemiller.com/apps/haven/) | A private, post-quantum social network for the people you love | June 2026 |
 
 [Everything else →](https://wemiller.com/#projects)

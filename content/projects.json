@@ -1,5 +1,65 @@
 [
   {
+    "id": "parlor",
+    "title": "Parlor",
+    "date": "2026-12",
+    "dateLabel": "December, 2026",
+    "tagline": "Retro games, together",
+    "icon": "parlor.webp",
+    "link": "/apps/parlor/",
+    "description": "A free, open-source retro game player for iPhone, iPad, Mac and Apple TV, built for the couch: pick up a controller (or up to eight), invite friends with a link, and play. Import your own games, keep saves and states in sync over iCloud, rewind, and play together over netplay. No ads, no tracking, no accounts, and it ships no commercial games or BIOS. Called Neon Parlor on the App Store; version 1.0 is in App Store review and not live yet. An Android beta shares the same engine. AGPL-3.0.",
+    "stack": [
+      "swift",
+      "swiftui",
+      "emulation",
+      "netplay",
+      "ios",
+      "ipados",
+      "macos",
+      "tvos",
+      "android",
+      "open source"
+    ]
+  },
+  {
+    "id": "snapeye",
+    "title": "SnapEye",
+    "date": "2026-12",
+    "dateLabel": "December, 2026",
+    "tagline": "Screenshots, recording and a live Studio in one free app",
+    "icon": "snapeye.webp",
+    "link": "/tools/snapeye/",
+    "description": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+    "stack": [
+      "rust",
+      "tauri",
+      "swiftui",
+      "kotlin",
+      "screen capture",
+      "windows",
+      "linux",
+      "open source"
+    ]
+  },
+  {
+    "id": "lightpost",
+    "title": "Lightpost",
+    "date": "2026-12",
+    "dateLabel": "December, 2026",
+    "tagline": "A free website builder for fast, private static sites",
+    "icon": "lightpost.webp",
+    "link": "/tools/lightpost/",
+    "description": "A free, open-source website builder that publishes fast, accessible, private static sites with no server to run and no subscription. Pick what the site should do, choose a finished sample design, click the page and type, then publish to GitHub Pages, Cloudflare, Amazon S3, a USB stick or a folder. Also builds from a plain-language brief with an AI assistant. AGPL-3.0.",
+    "stack": [
+      "javascript",
+      "static sites",
+      "node.js",
+      "accessibility",
+      "open source",
+      "web"
+    ]
+  },
+  {
     "id": "afterglow",
     "title": "Afterglow",
     "date": "2026-11",
@@ -29,6 +89,42 @@
       "apps/afterglow/assets/gallery/photo-360.jpg",
       "apps/afterglow/assets/gallery/place-world.jpg",
       "apps/afterglow/assets/gallery/browser-page.jpg"
+    ]
+  },
+  {
+    "id": "shoutfetti",
+    "title": "Shoutfetti",
+    "date": "2026-11",
+    "dateLabel": "November, 2026",
+    "tagline": "A self-hosted marketing desk for one-person businesses",
+    "icon": "shoutfetti.webp",
+    "link": "/tools/shoutfetti/",
+    "description": "A self-hosted marketing desk for one-person businesses: plan social posts with pictures and video, make flyers and labels, keep contacts and their consent, and send texts and emails from your own computer. Early stage: tested against simulated services, and each channel stays off until switched on. Available in nine languages. AGPL-3.0.",
+    "stack": [
+      "typescript",
+      "node.js",
+      "self-hosted",
+      "cloudflare",
+      "open source",
+      "web"
+    ]
+  },
+  {
+    "id": "blade",
+    "title": "Blade",
+    "date": "2026-11",
+    "dateLabel": "November, 2026",
+    "tagline": "900+ web tools that run in your browser",
+    "icon": "blade.webp",
+    "link": "/tools/blade/",
+    "description": "More than 900 web tools that run entirely in your browser, with no ads, accounts, uploads or tracking. Chain tools into pipelines called Blades, share them with a link, call them from Apple Shortcuts or the command line, and use them offline. Available in nine languages. Free and open source under MIT.",
+    "stack": [
+      "javascript",
+      "web tools",
+      "pwa",
+      "cli",
+      "open source",
+      "web"
     ]
   },
   {

@@ -8,7 +8,7 @@ Every entry below has been checked against its platform's length limit.
 111 / 160 characters
 
 ```text
-Senior software engineer. 25+ apps shipped, many of them free and open source. I also photograph the night sky.
+Senior software engineer. 30+ apps shipped, many of them free and open source. I also photograph the night sky.
 ```
 
 ## X / Twitter bio
@@ -16,7 +16,7 @@ Senior software engineer. 25+ apps shipped, many of them free and open source. I
 111 / 160 characters
 
 ```text
-Senior software engineer. 25+ apps shipped, many of them free and open source. I also photograph the night sky.
+Senior software engineer. 30+ apps shipped, many of them free and open source. I also photograph the night sky.
 ```
 
 ## Instagram bio
@@ -24,7 +24,7 @@ Senior software engineer. 25+ apps shipped, many of them free and open source. I
 111 / 150 characters
 
 ```text
-Senior software engineer. 25+ apps shipped, many of them free and open source. I also photograph the night sky.
+Senior software engineer. 30+ apps shipped, many of them free and open source. I also photograph the night sky.
 ```
 
 ## Threads / Bluesky
@@ -32,7 +32,7 @@ Senior software engineer. 25+ apps shipped, many of them free and open source. I
 211 / 256 characters
 
 ```text
-Senior software engineer: real-time data platforms and Kubernetes by day, 25+ shipped apps by night — a private social network with no servers, phone VR, a home-network guardian. I also photograph the night sky.
+Senior software engineer: real-time data platforms and Kubernetes by day, 30+ shipped apps by night — a private social network with no servers, phone VR, a home-network guardian. I also photograph the night sky.
 ```
 
 ## LinkedIn headline
@@ -40,7 +40,7 @@ Senior software engineer: real-time data platforms and Kubernetes by day, 25+ sh
 211 / 220 characters
 
 ```text
-Senior software engineer: real-time data platforms and Kubernetes by day, 25+ shipped apps by night — a private social network with no servers, phone VR, a home-network guardian. I also photograph the night sky.
+Senior software engineer: real-time data platforms and Kubernetes by day, 30+ shipped apps by night — a private social network with no servers, phone VR, a home-network guardian. I also photograph the night sky.
 ```
 
 ## Mastodon
@@ -48,7 +48,7 @@ Senior software engineer: real-time data platforms and Kubernetes by day, 25+ sh
 500 / 500 characters
 
 ```text
-I build what's missing, the way it should have been. 14+ years as a software engineer across real-time data platforms, infrastructure and mobile, and 25+ apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma.
+I build what's missing, the way it should have been. 14+ years as a software engineer across real-time data platforms, infrastructure and mobile, and 30+ apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma.
 ```
 
 ## LinkedIn About / YouTube
@@ -56,5 +56,5 @@ I build what's missing, the way it should have been. 14+ years as a software eng
 500 / 2000 characters
 
 ```text
-I build what's missing, the way it should have been. 14+ years as a software engineer across real-time data platforms, infrastructure and mobile, and 25+ apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma.
+I build what's missing, the way it should have been. 14+ years as a software engineer across real-time data platforms, infrastructure and mobile, and 30+ apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma.
 ```
