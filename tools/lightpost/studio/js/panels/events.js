@@ -2,12 +2,12 @@
 // (edge/worker.js). The sections' setup is sent from here, and each list can be downloaded as a
 // spreadsheet or printed for the door.
 
-import { edgeSections, edgeSetup, giftKeys } from '../../../engine/events.js?v=12c219bd30';
-import { publicUrl } from '../../../engine/build.js?v=12c219bd30';
-import { esc, plainText } from '../../../engine/safe.js?v=12c219bd30';
-import { button, check, field, h, input, select, textarea } from '../dom.js?v=12c219bd30';
-import { raw, tr } from '../i18n.js?v=12c219bd30';
-import { edgeClient, remember, remembered, save } from './inbox.js?v=12c219bd30';
+import { edgeSections, edgeSetup, giftKeys } from '../../../engine/events.js?v=7f691680b8';
+import { publicUrl } from '../../../engine/build.js?v=7f691680b8';
+import { esc, plainText } from '../../../engine/safe.js?v=7f691680b8';
+import { button, check, field, h, input, select, textarea } from '../dom.js?v=7f691680b8';
+import { raw, tr } from '../i18n.js?v=7f691680b8';
+import { edgeClient, remember, remembered, save } from './inbox.js?v=7f691680b8';
 
 const STATUS = {
   booked: 'Booked', cancelled: 'Cancelled', confirmed: 'Confirmed', unpaid: 'Unpaid', paid: 'Paid', yes: 'Yes', no: 'No', maybe: 'Maybe', reserved: 'Reserved', purchased: 'Bought', pledged: 'Chipping in',
@@ -56,7 +56,7 @@ const KINDS = {
     path: (id) => `/admin/claims?id=${id}&limit=200`,
     head: ['Gift', 'How many', 'Status', 'Name', 'Email', 'Note'],
     row: (c) => [c.item, c.quantity, word(c.kind), c.name, c.email, c.note],
-    actions: (c, api) => [['Remove', () => api.remove(`/admin/claims/${c.id}`)]],
+    actions: (c, api) => [...(c.kind === 'reserved' ? [['Mark as bought', () => api.post(`/admin/claims/${c.id}/bought`)]] : []), ['Remove', () => api.remove(`/admin/claims/${c.id}`)]],
     sheet: 'registry',
     thanks: true,
   },

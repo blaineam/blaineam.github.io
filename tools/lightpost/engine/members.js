@@ -10,10 +10,10 @@
 // with a placeholder (`lpk-<id>-end`) that the visitor's browser swaps for the file once it has
 // been fetched with the member's session.
 
-import { accessNames, normalizeSite, postDay, postPages, usedMediaIds } from './model.js?v=12c219bd30';
-import { lockedPart, publicBody, sealBody, splitPaywall } from './paywall.js?v=12c219bd30';
-import { renderMain, renderPostRest } from './render.js?v=12c219bd30';
-import { plainMarkdown, trimTo } from './seo.js?v=12c219bd30';
+import { accessNames, normalizeSite, postDay, postPages, usedMediaIds } from './model.js?v=7f691680b8';
+import { lockedPart, publicBody, sealBody, splitPaywall } from './paywall.js?v=7f691680b8';
+import { renderMain, renderPostRest } from './render.js?v=7f691680b8';
+import { plainMarkdown, trimTo } from './seo.js?v=7f691680b8';
 
 export const LOCK_TYPE = 'memberlock';
 const MEDIA = '@media';

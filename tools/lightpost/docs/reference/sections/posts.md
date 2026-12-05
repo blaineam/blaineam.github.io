@@ -19,6 +19,7 @@ In `content/site.json`, a section is an object with `"type": "posts"` and the se
   "show": "all",
   "dates": true,
   "feed": true,
+  "comments": false,
   "items": [
     {
       "title": "Our first post",
@@ -49,6 +50,7 @@ In `content/site.json`, a section is an object with `"type": "posts"` and the se
 | `show` | choice | `all` `3` `6` `12` | Show on this page. Every post always has its own page, and “All posts” lists them all. |
 | `dates` | true or false |  | Show the date and who wrote it |
 | `feed` | true or false |  | Offer a feed people can follow (RSS) |
+| `comments` | true or false |  | Let signed-in members comment on each post |
 | `items` | list |  | Posts |
 | `archiveDays` | text |  | Posts older than this many days are for subscribers. Optional. When you publish, older posts that have no setting of their own are kept for signed-in members. |
 

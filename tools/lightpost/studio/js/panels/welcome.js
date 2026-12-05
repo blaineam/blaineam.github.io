@@ -1,14 +1,14 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js?v=12c219bd30';
-import { icon } from '../../../engine/icons.js?v=12c219bd30';
-import { STARTERS, createStarter } from '../../../engine/starters.js?v=12c219bd30';
-import { findTheme } from '../../../engine/theme.js?v=12c219bd30';
-import { button, field, h, input, svg } from '../dom.js?v=12c219bd30';
-import { raw } from '../i18n.js?v=12c219bd30';
-import { interviewBlock } from './interview.js?v=12c219bd30';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=12c219bd30';
-import { connectSteps } from './publish.js?v=12c219bd30';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=7f691680b8';
+import { icon } from '../../../engine/icons.js?v=7f691680b8';
+import { STARTERS, createStarter } from '../../../engine/starters.js?v=7f691680b8';
+import { findTheme } from '../../../engine/theme.js?v=7f691680b8';
+import { button, field, h, input, svg } from '../dom.js?v=7f691680b8';
+import { raw } from '../i18n.js?v=7f691680b8';
+import { interviewBlock } from './interview.js?v=7f691680b8';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=7f691680b8';
+import { connectSteps } from './publish.js?v=7f691680b8';
 
 function starterCard(app, id, starter, name) {
   const site = createStarter(id);

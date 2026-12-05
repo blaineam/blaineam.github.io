@@ -1,10 +1,10 @@
-import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=12c219bd30';
+import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=7f691680b8';
 // One description per section type. It drives defaults, clean-up of loaded
 // files, and the forms in the editor, so the three cannot drift apart.
 
-import { ICON_NAMES } from './icons.js?v=12c219bd30';
-import { playSections } from './play-schema.js?v=12c219bd30';
-import { recipeSections } from './recipe-schema.js?v=12c219bd30';
+import { ICON_NAMES } from './icons.js?v=7f691680b8';
+import { playSections } from './play-schema.js?v=7f691680b8';
+import { recipeSections } from './recipe-schema.js?v=7f691680b8';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const text = (key, label, extra) => f(key, 'text', label, extra);
@@ -199,6 +199,7 @@ export const SECTIONS = {
       select('show', 'Show on this page', [['all', 'Every post'], ['3', 'The newest 3'], ['6', 'The newest 6'], ['12', 'The newest 12']], { help: 'Every post always has its own page, and “All posts” lists them all.' }),
       toggle('dates', 'Show the date and who wrote it', true),
       toggle('feed', 'Offer a feed people can follow (RSS)', true),
+      toggle('comments', 'Let signed-in members comment on each post', false),
       list('items', 'Posts', 'post', [
         text('title', 'Title'),
         text('date', 'Date', { placeholder: '2027-06-14', help: 'Year-month-day. A post dated in the future stays hidden until the first time you publish on or after that day.' }),
@@ -610,6 +611,11 @@ export const SECTIONS = {
       list('items', 'Files', 'file', [text('label', 'Name'), f('file', 'file', 'The file')], { max: 50 }),
     ],
     sample: { heading: 'Member *downloads*', items: [] },
+  },
+  comments: {
+    label: 'Member comments', icon: 'heart', description: 'Signed-in members read and write comments on this page. You can hide or remove any of them. Needs your own Lightpost server and an account page.',
+    fields: [heading, intro],
+    sample: { heading: 'Join the *conversation*', text: '' },
   },
   memberlock: {
     label: 'Members-only section', icon: 'heart', internal: true, description: 'Stands in for words and files kept on your own server.',

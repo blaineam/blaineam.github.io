@@ -61,7 +61,7 @@ Fetch [llms.txt](https://wemiller.com/tools/lightpost/docs/llms.txt) for a map o
 ### Reference
 
 - [The site file](https://wemiller.com/tools/lightpost/docs/reference/site-file.md): Everything in content/site.json: meta, brand, design, header, footer, pages and media.
-- [Sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md): The 52 kinds of section you can put on a page.
+- [Sections](https://wemiller.com/tools/lightpost/docs/reference/sections.md): The 53 kinds of section you can put on a page.
 - [Settings every section shares](https://wemiller.com/tools/lightpost/docs/reference/common-settings.md): Background, spacing, entrance, anchors, links and highlighted words, which work on every section.
 - [A page’s own style and menu](https://wemiller.com/tools/lightpost/docs/reference/page-style-and-menu.md): Give one page its own look, menu and footer.
 - [Styles](https://wemiller.com/tools/lightpost/docs/reference/styles.md): 960 ready-made styles: 120 families, each in the palettes that suit it.

@@ -2,7 +2,7 @@
 // People paste tab-separated cells (from Excel, Numbers, Sheets), comma
 // separated lines (a CSV) or lines with | between the cells; all three work.
 
-import { parseCsv } from './csv.js?v=12c219bd30';
+import { parseCsv } from './csv.js?v=7f691680b8';
 
 export const MAX_COLUMNS = 12;
 export const MAX_ROWS = 200;

@@ -1,6 +1,80 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## Mark a gift as bought, and a keyboard check of the ticket page
+
+- In the gift list, a reserved gift has **Mark as bought**, so the owner can tell guests it is taken for good (a chip-in on a group
+  gift stays a pledge). Edge: `POST /admin/claims/<n>/bought`. Documented and translated into all nine languages.
+- A new browser test drives a guest's ticket page and the give-it-to-someone-else form by keyboard alone (Tab to the button, Enter,
+  type, Enter, answer takes focus) and audits both with axe in light and dark; it found nothing to fix.
+- Checked and left as is: waitlist promotion with its email, the spreadsheet and print list, and door check-in already exist.
+
+## Comments appear as soon as a member signs in on the same page
+
+- When a page has both the account section and member comments, signing in (or out, or deleting the account) there now opens or closes the comments at once; before, the visitor had to reload the page. A new browser test builds one demo site with this week's features (RSVP, free tickets handed on, poll, survey that remembers answers, sign-in with comments, a table), uses it end to end against the real edge Worker, and checks it with axe, for console errors and for broken links, in Chrome and Safari's engine.
+
+## Member comments in the first-run questions
+
+- The "anything more than read?" question now also offers **Comment, once signed in (member comments)**. It adds a Member comments section and, because
+  comments are for signed-in members, the sign-in section too (once, even if members is ticked as well). The last screen says what it needs.
+  Translated into all nine languages.
+
+## A fuller account page, and honest limits on data download and deletion
+
+- The account page lists **Your comments** (when the site has comments), with a way to delete each and a note for those the owner is still
+  holding back.
+- Under **Download my data** and **Delete my account** the page now says plainly that they cover what this site's own server holds, not the
+  payment provider, the email service or backups. The downloaded file says the same. The members guide describes the whole account page
+  and what erasure does and does not reach. Translated into all nine languages, with tests.
+
+## Surveys remember answers until they are sent
+
+- A visitor who leaves a survey half done finds their answers still there when they come back, and the page says so. They are kept only on that device and are forgotten once the answers are sent or the survey is started again. Wording in all nine languages.
+
+## Handing on a ticket and comments, tightened
+
+- A ticket can be handed on 3 times an hour, and one address can receive 3 hand-overs an hour, so it cannot be used to write to strangers.
+- Finding or erasing one person now includes the comments their member account made (they go with the account).
+- Moderating a comment that no longer exists says so instead of answering "ok".
+- **Check my server** also says how many emails the daily limit held back for the next round. Translated into all eight languages.
+
+## The Helper shows how the build is going, and the first questions offer RSVP
+
+- After **Publish this folder** the Helper follows GitHub's build and says "still building", "Your website is live." or that the build failed, with a link
+  to it. New route `/api/folder/status` (the commit must be hex). Tested against a faked GitHub, not a real account.
+- The first-run "anything more than read?" question now offers **Say yes to an invitation (an RSVP)**, with a note that seats and tables come later.
+  Translated into all nine languages.
+
+## Give a ticket to someone else
+
+- A guest can hand their ticket on from their own ticket page: they type the new person's name and email, and the ticket gets a new
+  code and a new link. The old QR code and link stop working at once, and the new person is emailed the ticket in the language it
+  was handed over in. It works for free, unpaid and paid tickets (no money moves) but not once the ticket was checked in at the door.
+  Edge: `POST /tix/<id>/transfer`, webhook `order-transferred` (new holder's name only). Documented and translated into all nine languages.
+- Already in place and checked this round: the waiting list opens a place and emails the next person when a booking, RSVP or ticket
+  is given back, and each list has a spreadsheet download and a print view in the editor.
+
+
+## A last day for a survey
+
+- A survey can have a **Last day to answer** (year-month-day), as a poll already could. After it the page says "This survey is closed." instead of showing the questions. As for polls, the day is checked in the visitor's browser, so it is a courtesy, not a lock. Wording in all nine languages.
+## Members-only comments
+
+- A new **Member comments** section for any page, and a switch on News sections to let signed-in members comment on each post. Only
+  signed-in members see or write comments, by name and never by email address, and the words live on your own server, not in the
+  published page. Members can delete their own; 20 an hour each.
+- You moderate from the members panel: see who wrote what and where, hide, show or remove any, and optionally **hold new comments
+  until I approve them**. Blocked members stop being heard. Comments are in a member's data download and go with their account.
+  Migration `0029_member_comments`. Translated into all nine languages, with edge, page and panel tests.
+
+## Reminders no longer get lost when many go out at once
+
+- A server may only make so many outside calls in one run, and each email is one. A daily round now sends at most 40 emails (more with
+  `DAILY_MAIL_MAX`), counts the rest as held, and sends them the next day: guests of an event on the day itself, bookings that morning.
+  Nobody is written to twice.
+- One broken booking or event set-up no longer stops everyone else's reminders.
+- A member's list of orders is now limited like the other member calls, and a test makes sure none is left out.
+
 ## Seats and tables for RSVPs
 
 - Each guest in the RSVP list has a **Seat or table** box with **Save seat**. It prints, is in the spreadsheet, and the guest sees it

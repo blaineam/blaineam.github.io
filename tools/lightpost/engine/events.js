@@ -2,7 +2,7 @@
 // build, the editor and the check-up. The counting itself happens on the owner's own edge Worker
 // (edge/worker.js), which is sent a "setup" made from these sections (edgeSetups).
 
-import { plainText, slugify } from './safe.js?v=12c219bd30';
+import { plainText, slugify } from './safe.js?v=7f691680b8';
 
 /** Section types that talk to the edge Worker, and the kind of setup each one sends. */
 export const EDGE_KINDS = { booking: 'booking', rsvp: 'rsvp', eventtickets: 'tickets', registry: 'registry' };

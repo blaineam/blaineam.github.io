@@ -59,6 +59,18 @@ When someone pays, they get access by themselves. A subscription keeps access un
 
 **Cancel, resume and update payment details** on the account page work like this: with your Stripe secret key in the Helper, your server cancels or resumes at the end of the period itself and opens Stripe's customer portal. Without it, the buttons open your own billing page (Stripe portal link or Gumroad membership page) that you give the Helper. Your server then learns the result from the provider's next message.
 
+## Comments
+
+Add a **Member comments** section to any page, or switch on **Let signed-in members comment on each post** in a News section, and signed-in members can read and write comments there. Visitors who are not signed in see only a prompt to sign in; the comments are kept on your own server and are never in the published page. Members see each other's **name** (never an email address), can delete their own comments, and are limited to 20 an hour. You see them all in the members panel under **Comments**, with who wrote them and where, and can hide, show or remove any. **Hold new comments until I approve them** (Levels and payments) keeps new ones back until you show them. A blocked member's comments stop showing. They are included in the member's data download and deleted with their account.
+
+Comments need an account page on the same site, so people have somewhere to sign in. Anyone signed in can read the comments on a page, even one whose words are locked to a level, so keep comments off posts where that matters.
+
+## What a member sees on their account page
+
+Their details, what they can open and when each membership ends, their orders and downloads, their subscriptions (with cancel, resume and update details), their gift-code box, **Your progress** in a course, **Your comments** (with a way to delete each), a private feed link, and security: change password or email, **Sign out everywhere**, **Download my data** and **Delete my account**.
+
+**Downloading and deleting reach only what your own server holds.** The download is a file with their account, access, orders, subscriptions, lessons done, comments and activity; deleting removes all of that from your server (a gift code they used stays used, with no name). Neither one can reach your payment provider's records, your email service, or backups, which keep their own records on their own schedule, and the account page and the downloaded file both say so. If someone asks you to erase those too, that is done in those services. A deletion is refused while a subscription is still billing, so nobody is charged after they leave.
+
 ## Course progress
 
 In a course or publication, each locked post (lesson) a member opens ends with a **Mark as done** button, which they can undo. Their account page lists what they have done under **Your progress**. Only lessons they can open can be marked, and the list goes with their account if they delete it.

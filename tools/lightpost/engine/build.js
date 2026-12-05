@@ -2,26 +2,26 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=12c219bd30';
-import { buildCss, designFontFiles } from './css.js?v=12c219bd30';
-import { embedDocument } from './embed-frame.js?v=12c219bd30';
-import { mediaPaths, normalizeSite, pageView, postPages, productPages, usedMediaIds } from './model.js?v=12c219bd30';
-import { postsFeed } from './feed.js?v=12c219bd30';
-import { renderBlogIndex, renderNotFound, renderPage, renderPost, renderProduct } from './render.js?v=12c219bd30';
-import { usesEvents } from './events.js?v=12c219bd30';
-import { PLAY_TYPES } from './play-schema.js?v=12c219bd30';
-import { RECIPE_TYPES } from './recipe-schema.js?v=12c219bd30';
-import { exposedMember } from './members.js?v=12c219bd30';
-import { runtimeScript } from './runtime.js?v=12c219bd30';
-import { searchIndex } from './search.js?v=12c219bd30';
-import { THEME_SCRIPT } from './runtime.js?v=12c219bd30';
-import { siteDictionary, siteText } from './site-text.js?v=12c219bd30';
-import { cheerConfig } from './cheer.js?v=12c219bd30';
-import { esc } from './safe.js?v=12c219bd30';
-import { isRtl, languageName } from './languages.js?v=12c219bd30';
-import { rtlCss } from './rtl.js?v=12c219bd30';
-import { localizeSite } from './translate.js?v=12c219bd30';
-import { buildPalette, resolveDesign } from './theme.js?v=12c219bd30';
+import { bestInk, ensureContrast } from './color.js?v=7f691680b8';
+import { buildCss, designFontFiles } from './css.js?v=7f691680b8';
+import { embedDocument } from './embed-frame.js?v=7f691680b8';
+import { mediaPaths, normalizeSite, pageView, postPages, productPages, usedMediaIds } from './model.js?v=7f691680b8';
+import { postsFeed } from './feed.js?v=7f691680b8';
+import { renderBlogIndex, renderNotFound, renderPage, renderPost, renderProduct } from './render.js?v=7f691680b8';
+import { usesEvents } from './events.js?v=7f691680b8';
+import { PLAY_TYPES } from './play-schema.js?v=7f691680b8';
+import { RECIPE_TYPES } from './recipe-schema.js?v=7f691680b8';
+import { exposedMember } from './members.js?v=7f691680b8';
+import { runtimeScript } from './runtime.js?v=7f691680b8';
+import { searchIndex } from './search.js?v=7f691680b8';
+import { THEME_SCRIPT } from './runtime.js?v=7f691680b8';
+import { siteDictionary, siteText } from './site-text.js?v=7f691680b8';
+import { cheerConfig } from './cheer.js?v=7f691680b8';
+import { esc } from './safe.js?v=7f691680b8';
+import { isRtl, languageName } from './languages.js?v=7f691680b8';
+import { rtlCss } from './rtl.js?v=7f691680b8';
+import { localizeSite } from './translate.js?v=7f691680b8';
+import { buildPalette, resolveDesign } from './theme.js?v=7f691680b8';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;
@@ -93,7 +93,7 @@ export async function buildSite(input, { read, readFont = async () => null, base
   if (hidden) {
     throw new Error(`“${hidden}” is members-only but is not yet kept on your server. Open it in the editor, send it to your server from the Members panel and save again. Nothing was published.`);
   }
-  const members = site.pages.some((p) => p.sections.some((s) => ['account', 'memberlock', 'memberfiles'].includes(s.type)));
+  const members = site.pages.some((p) => p.sections.some((s) => ['account', 'memberlock', 'memberfiles', 'comments'].includes(s.type) || (s.type === 'posts' && s.comments)));
   const locks = site.pages.some((p) => p.protected || p.sections.some((s) => s.type === 'unlock'));
   const cheer = cheerConfig(site.cheer, siteText(site.meta.language));
   const events = usesEvents(site);

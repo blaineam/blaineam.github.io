@@ -38,6 +38,7 @@ In `content/site.json`, a section is an object with `"type": "survey"` and the s
   "buttonLabel": "",
   "thanks": "Thank you! Your answers are in.",
   "emailTo": "",
+  "closes": "",
   "shared": ""
 }
 ```
@@ -52,6 +53,7 @@ In `content/site.json`, a section is an object with `"type": "survey"` and the s
 | `buttonLabel` | text |  | Send button text |
 | `thanks` | text |  | Thank-you message |
 | `emailTo` | text |  | Email address (used when there is no Lightpost server). Without your own server, the answers open in the visitor’s email app, ready to send to you. |
+| `closes` | text |  | Last day to answer (optional). Year-month-day. After it, the survey shows "This survey is closed." instead of its questions. |
 | `shared` | text |  | Same name on several pages (optional). Put a poll, quiz or survey on more than one page, give each copy the same name here, and they share their answers, totals and the one vote. |
 
 **Inside `questions`,** each item has:

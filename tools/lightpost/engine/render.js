@@ -1,26 +1,26 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=12c219bd30';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=12c219bd30';
-import { bulletsOf } from './resume-coach.js?v=12c219bd30';
-import { parseAudio, parseVideo } from './embeds.js?v=12c219bd30';
-import { describeLink, icon } from './icons.js?v=12c219bd30';
-import { backgroundLayer } from './backdrops.js?v=12c219bd30';
-import { layoutClasses } from './layouts.js?v=12c219bd30';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=12c219bd30';
-import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=12c219bd30';
-import { inline, markdown } from './markdown.js?v=12c219bd30';
-import { alignments, parseTable } from './table.js?v=12c219bd30';
-import { eventSections } from './render-events.js?v=12c219bd30';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=12c219bd30';
-import { isRtl } from './languages.js?v=12c219bd30';
-import { rtlCss } from './rtl.js?v=12c219bd30';
-import { PLAY_TYPES, renderPlay } from './play.js?v=12c219bd30';
-import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=12c219bd30';
-import { publicBody, splitPaywall } from './paywall.js?v=12c219bd30';
-import { siteText } from './site-text.js?v=12c219bd30';
-import { buildPalette, resolveDesign } from './theme.js?v=12c219bd30';
+import { artwork } from './art.js?v=7f691680b8';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=7f691680b8';
+import { bulletsOf } from './resume-coach.js?v=7f691680b8';
+import { parseAudio, parseVideo } from './embeds.js?v=7f691680b8';
+import { describeLink, icon } from './icons.js?v=7f691680b8';
+import { backgroundLayer } from './backdrops.js?v=7f691680b8';
+import { layoutClasses } from './layouts.js?v=7f691680b8';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=7f691680b8';
+import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=7f691680b8';
+import { inline, markdown } from './markdown.js?v=7f691680b8';
+import { alignments, parseTable } from './table.js?v=7f691680b8';
+import { eventSections } from './render-events.js?v=7f691680b8';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=7f691680b8';
+import { isRtl } from './languages.js?v=7f691680b8';
+import { rtlCss } from './rtl.js?v=7f691680b8';
+import { PLAY_TYPES, renderPlay } from './play.js?v=7f691680b8';
+import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=7f691680b8';
+import { publicBody, splitPaywall } from './paywall.js?v=7f691680b8';
+import { siteText } from './site-text.js?v=7f691680b8';
+import { buildPalette, resolveDesign } from './theme.js?v=7f691680b8';
 
 /**
  * @typedef {object} Context
@@ -820,10 +820,12 @@ const RENDER = {
     const orders = s.orders ? `<section class="account__block"><h3>${esc(h.t('Your orders'))}</h3><ul class="account__list" data-lp-orders></ul></section>` : '';
     const subs = s.subscriptions ? `<section class="account__block"><h3>${esc(h.t('Your subscriptions'))}</h3><ul class="account__list" data-lp-subs></ul></section>` : '';
     const gifts = s.gifts ? `<section class="account__block"><h3>${esc(h.t('Redeem a gift code'))}</h3><form class="form" data-lp-redeem><label for="${id('gc')}">${esc(h.t('Gift code'))}</label><input id="${id('gc')}" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" required><button class="btn" type="submit">${esc(h.t('Redeem'))}</button>${status}</form></section>` : '';
+    const usesComments = h.site.pages.some((pg) => pg.sections.some((x) => x.type === 'comments' || (x.type === 'posts' && x.comments)));
+    const mine = usesComments ? `<section class="account__block" hidden><h3>${esc(h.t('Your comments'))}</h3><ul class="account__list" data-lp-mycomments></ul></section>` : '';
     const progress = `<section class="account__block" hidden><h3>${esc(h.t('Your progress'))}</h3><ul class="account__list" data-lp-progress></ul></section>`;
     const feed = s.feed ? `<section class="account__block"><h3>${esc(h.t('Your private feed'))}</h3><p>${esc(h.t('Copy this link into your feed reader. It is yours alone: making a new one stops the old one.'))}</p><p><button type="button" class="btn btn--ghost btn--small" data-lp-feed-make>${esc(h.t('Make my private feed link'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-feed-stop>${esc(h.t('Stop my private feed'))}</button></p><input class="help__link" data-lp-feed-link readonly hidden aria-label="${esc(h.t('Your private feed'))}"><p class="form__status" role="status" aria-live="polite" data-lp-note></p></section>` : '';
-    const security = `<section class="account__block"><h3>${esc(s.password ? h.t('Password and email') : h.t('Email address'))}</h3>${s.password ? `<form class="form" data-lp-newpassword><label for="${id('np')}">${esc(h.t('New password (10 characters or more)'))}</label><input id="${id('np')}" name="password" type="password" autocomplete="new-password" minlength="10" required><label for="${id('cp')}" data-lp-current hidden>${esc(h.t('Current password'))}</label><input id="${id('cp')}" name="current" type="password" autocomplete="current-password" hidden><button class="btn" type="submit">${esc(h.t('Save password'))}</button>${status}</form>` : ''}<form class="form" data-lp-newemail><label for="${id('ne')}">${esc(h.t('New email address'))}</label><input id="${id('ne')}" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">${esc(h.t('Send confirmation link'))}</button>${status}</form><p><button type="button" class="btn btn--ghost btn--small" data-lp-logout-all>${esc(h.t('Sign out everywhere'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-export>${esc(h.t('Download my data'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-delete data-confirm="${esc(h.t('This deletes your account and everything we hold about you. Delete it?'))}">${esc(h.t('Delete my account'))}</button></p>${status}</section>`;
-    const signedIn = `<div data-lp-pane="out" hidden><p class="account__who"><span data-lp-who></span> <button type="button" class="btn btn--ghost btn--small" data-lp-logout>${esc(h.t('Sign out'))}</button></p><section class="account__block"><h3>${esc(h.t('Your access'))}</h3><ul class="account__list" data-lp-access></ul></section>${detail}${gifts}${orders}${subs}${progress}${feed}${security}</div>`;
+    const security = `<section class="account__block"><h3>${esc(s.password ? h.t('Password and email') : h.t('Email address'))}</h3>${s.password ? `<form class="form" data-lp-newpassword><label for="${id('np')}">${esc(h.t('New password (10 characters or more)'))}</label><input id="${id('np')}" name="password" type="password" autocomplete="new-password" minlength="10" required><label for="${id('cp')}" data-lp-current hidden>${esc(h.t('Current password'))}</label><input id="${id('cp')}" name="current" type="password" autocomplete="current-password" hidden><button class="btn" type="submit">${esc(h.t('Save password'))}</button>${status}</form>` : ''}<form class="form" data-lp-newemail><label for="${id('ne')}">${esc(h.t('New email address'))}</label><input id="${id('ne')}" name="email" type="email" autocomplete="email" required><button class="btn" type="submit">${esc(h.t('Send confirmation link'))}</button>${status}</form><p><button type="button" class="btn btn--ghost btn--small" data-lp-logout-all>${esc(h.t('Sign out everywhere'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-export>${esc(h.t('Download my data'))}</button> <button type="button" class="btn btn--ghost btn--small" data-lp-delete data-confirm="${esc(h.t('This deletes your account and everything we hold about you. Delete it?'))}">${esc(h.t('Delete my account'))}</button></p><p class="account__note">${esc(h.t('Downloading or deleting covers what this site’s own server holds about you. It cannot reach your payment provider, your email service or backups, which keep their own records.'))}</p>${status}</section>`;
+    const signedIn = `<div data-lp-pane="out" hidden><p class="account__who"><span data-lp-who></span> <button type="button" class="btn btn--ghost btn--small" data-lp-logout>${esc(h.t('Sign out'))}</button></p><section class="account__block"><h3>${esc(h.t('Your access'))}</h3><ul class="account__list" data-lp-access></ul></section>${detail}${gifts}${orders}${subs}${progress}${mine}${feed}${security}</div>`;
     const words = { done: h.t('Done.'), saved: h.t('Saved.'), bad: h.t('Something went wrong. Please try again in a moment.') };
     return { cls: 'account', html: `<div class="wrap wrap--narrow" data-lp-app data-lp-edge="${esc(h.edge.url)}" data-lp-home="${esc(h.ctx.page(h.page))}" data-lp-signup="${h.site.members.signup ? 1 : 0}" data-lp-done="${esc(words.done)}" data-lp-saved="${esc(words.saved)}">${sectionHead(h, s)}${signedOut}${signedIn}<noscript><p>${esc(h.t('This page needs JavaScript to sign in.'))}</p></noscript></div>` };
   },
@@ -834,6 +836,11 @@ const RENDER = {
       ? `<ul class="downloads">${items.map((item) => `<li><a class="btn btn--ghost" href="${esc(h.mediaUrl(item.file))}" download="${esc(h.site.media[item.file].name)}">${esc(item.label || h.site.media[item.file].name)}</a></li>`).join('')}</ul>`
       : (h.ctx.editing ? '<p class="empty">Add the files people can download.</p>' : '');
     return { cls: 'memberfiles', html: `<div class="wrap wrap--narrow">${sectionHead(h, s)}${list}</div>` };
+  },
+
+  comments(h, s) {
+    const body = commentsMarkup(h, threadPath(h.ctx.page(h.page)));
+    return { cls: 'comments-section', html: body ? `<div class="wrap wrap--narrow">${sectionHead(h, s)}${body}</div>` : (h.ctx.editing ? '<div class="wrap wrap--narrow"><p class="empty">Set up your Lightpost server in the Grow tab. Until then, visitors will not see this section.</p></div>' : '') };
   },
 
   memberlock(h, s) {
@@ -1190,6 +1197,20 @@ function structuredData(site, page, ctx, description, socialUrl, product, post) 
   return data.filter(Boolean).map((d) => `<script type="application/ld+json">${safeJson(d)}</script>`).join('');
 }
 
+/** A place for signed-in members to talk. The words are kept on the owner's own server; this is only the frame. */
+function commentsMarkup(h, thread) {
+  if (!h.edge.url) return '';
+  if (h.ctx.editing) return `<div class="comments"><h2 class="comments__title">${esc(h.t('Comments'))}</h2><p class="empty">Signed-in members read and write comments here.</p></div>`;
+  h.edge.used = true;
+  const id = `cm-${thread.replace(/[^A-Za-z0-9]/g, '').slice(0, 40)}`;
+  const account = h.accountHref();
+  const signIn = account ? ` <a class="btn btn--ghost btn--small" href="${esc(account)}" data-lp-signin>${esc(h.t('Sign in'))}</a>` : '';
+  return `<div class="comments" data-lp-comments data-lp-edge="${esc(h.edge.url)}" data-lp-thread="${esc(thread)}"><h2 class="comments__title">${esc(h.t('Comments'))}</h2><p data-lp-comments-gate hidden>${esc(h.t('Sign in to read and write comments.'))}${signIn}</p><div data-lp-comments-box hidden><ul class="comments__list" data-lp-comments-list></ul><form class="form" data-lp-comment-form><label for="${id}">${esc(h.t('Write a comment'))}</label><textarea id="${id}" name="body" rows="4" maxlength="2000" required></textarea><button class="btn" type="submit">${esc(h.t('Post comment'))}</button><p class="form__status" role="status" aria-live="polite" data-lp-note></p></form></div></div>`;
+}
+
+/** The path a page or post is reached at, the same on every visit: what its comments hang from. */
+const threadPath = (address) => new URL(address, 'https://thread.invalid').pathname;
+
 /** What stands where members-only words were taken out: a prompt to sign in, or to subscribe when the owner has a payment link. */
 function gateMarkup(h, { lock, page = false, post = false, mode, names }) {
   h.edge.used = true;
@@ -1410,7 +1431,7 @@ export function renderPost(whole, entry, ctx) {
   const link = (other, label, cls) => (other ? `<a class="${cls}" href="${esc(ctx.post(other.slug))}"><small>${esc(h.t(label))}</small><span>${esc(other.item.title)}</span></a>` : '');
   const nav = at >= 0 && list.length > 1 ? `<nav class="post-page__nav" aria-label="${esc(h.t('Posts'))}">${link(list[at + 1], 'Older post', 'post-page__prev')}${link(list[at - 1], 'Newer post', 'post-page__next')}</nav>` : '';
   const back = `<p class="detail__back"><a href="${esc(ctx.page(home))}"><span class="arrow" aria-hidden="true">&larr;</span> ${esc(h.t('Back to {0}', plainText(section.heading) || home.title))}</a></p>`;
-  const main = `<article class="section tone-plain post-page"><div class="wrap wrap--narrow">${back}<header class="post-page__head">${postMeta(h, entry)}<h1 class="detail__title">${esc(item.title)}</h1>${picture}</header>${postBody(h, item, slug)}${tags.length ? `<ul class="post__tags" aria-label="${esc(h.t('Tags'))}">${tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${nav}</div></article>`;
+  const main = `<article class="section tone-plain post-page"><div class="wrap wrap--narrow">${back}<header class="post-page__head">${postMeta(h, entry)}<h1 class="detail__title">${esc(item.title)}</h1>${picture}</header>${postBody(h, item, slug)}${tags.length ? `<ul class="post__tags" aria-label="${esc(h.t('Tags'))}">${tags.map((x) => `<li>${esc(x)}</li>`).join('')}</ul>` : ''}${nav}${section.comments ? commentsMarkup(h, threadPath(ctx.post(slug))) : ''}</div></article>`;
   return shell(h, {
     title: `${item.title} · ${site.meta.name}`,
     description: postSummary(item),

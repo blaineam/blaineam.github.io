@@ -2,7 +2,7 @@
 
 # Sections
 
-A page is a list of sections. There are 52 kinds. Each page here lists every setting, with a starting point you can copy.
+A page is a list of sections. There are 53 kinds. Each page here lists every setting, with a starting point you can copy.
 
 | Section | Type | Good for |
 |---|---|---|
@@ -44,6 +44,7 @@ A page is a list of sections. There are 52 kinds. Each page here lists every set
 | [Help desk](https://wemiller.com/tools/lightpost/docs/reference/sections/helpdesk.md) | `helpdesk` | Visitors open a request and come back to see your reply. Needs your own Lightpost server (Grow tab). |
 | [Member account](https://wemiller.com/tools/lightpost/docs/reference/sections/account.md) | `account` | Visitors sign up and sign in, see their details, orders and subscription. Needs your own Lightpost server (Grow tab). |
 | [Downloads](https://wemiller.com/tools/lightpost/docs/reference/sections/memberfiles.md) | `memberfiles` | A list of files to download. Set “Who can see this” to keep them for members. |
+| [Member comments](https://wemiller.com/tools/lightpost/docs/reference/sections/comments.md) | `comments` | Signed-in members read and write comments on this page. You can hide or remove any of them. Needs your own Lightpost server and an account page. |
 | [Members-only section](https://wemiller.com/tools/lightpost/docs/reference/sections/memberlock.md) | `memberlock` | Stands in for words and files kept on your own server. |
 | [Call to action](https://wemiller.com/tools/lightpost/docs/reference/sections/cta.md) | `cta` | A bold nudge to do one thing. |
 | [Poll](https://wemiller.com/tools/lightpost/docs/reference/sections/poll.md) | `poll` | One question, live results, one vote each. Needs your own Lightpost server (Grow tab). |
