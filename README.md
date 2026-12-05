@@ -386,3 +386,12 @@ python3 -m http.server 8000     # then open http://localhost:8000
 ---
 
 [wemiller.com](https://wemiller.com)
+
+---
+
+## License
+
+The code that builds and runs this site (the HTML, CSS, JavaScript, scripts and workflows) is
+released under the [GNU Affero General Public License v3.0](LICENSE). The photographs, panoramas,
+books and writing are not part of that license. [CONTENT-LICENSE.md](CONTENT-LICENSE.md) has the
+plain-language version. See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md).
