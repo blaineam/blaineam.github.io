@@ -8,14 +8,14 @@
       "title": "Parlor",
       "tagline": "Retro games, together",
       "page_url": "/apps/parlor/",
-      "app_store_url": null,
+      "app_store_url": "https://apps.apple.com/us/app/neon-parlor/id6842304681?pt=118981620&ct=wm-apps&mt=8",
       "source_url": "https://github.com/blaineam/Parlor",
       "icon_url": "/apps/_shared/icons/parlor.png",
       "released": "2026-12",
       "updated": "2026-12",
-      "status": "in review",
+      "status": "live",
       "price": "free",
-      "note": "A free, open-source (AGPL-3.0) retro game player for iPhone, iPad, Mac and Apple TV, called Neon Parlor on the App Store. Up to eight controllers, invite friends with a link, iCloud sync, rewind, netplay. Ships no commercial games or BIOS. 1.0 is in App Store review and not live yet; an Android beta shares the same engine."
+      "note": "A free, open-source (AGPL-3.0) retro game player for iPhone, iPad, Mac and Apple TV, called Neon Parlor on the App Store. Up to eight controllers, invite friends with a link, iCloud sync, rewind, netplay. Ships no commercial games or BIOS. An Android beta shares the same engine."
     },
     {
       "id": "snapeye",
@@ -58,9 +58,9 @@
       "icon_url": "/apps/_shared/icons/shoutfetti.png",
       "released": "2026-11",
       "updated": "2026-11",
-      "status": "early",
+      "status": "live",
       "price": "free",
-      "note": "A free, open-source (AGPL-3.0-or-later) self-hosted marketing desk: social posts with video, flyers, labels, contacts with consent, texts and email, in nine languages. Early stage, tested against simulated services."
+      "note": "A free, open-source (AGPL-3.0-or-later) self-hosted marketing desk: social posts with video, flyers, labels, contacts with consent, texts and email, in nine languages."
     },
     {
       "id": "blade",

@@ -7,7 +7,7 @@
     "tagline": "Retro games, together",
     "icon": "parlor.webp",
     "link": "/apps/parlor/",
-    "description": "A free, open-source retro game player for iPhone, iPad, Mac and Apple TV, built for the couch: pick up a controller (or up to eight), invite friends with a link, and play. Import your own games, keep saves and states in sync over iCloud, rewind, and play together over netplay. No ads, no tracking, no accounts, and it ships no commercial games or BIOS. Called Neon Parlor on the App Store; version 1.0 is in App Store review and not live yet. An Android beta shares the same engine. AGPL-3.0.",
+    "description": "A free, open-source retro game player for iPhone, iPad, Mac and Apple TV, built for the couch: pick up a controller (or up to eight), invite friends with a link, and play. Import your own games, keep saves and states in sync over iCloud, rewind, and play together over netplay. No ads, no tracking, no accounts, and it ships no commercial games or BIOS. Called Neon Parlor on the App Store. An Android beta shares the same engine. AGPL-3.0.",
     "stack": [
       "swift",
       "swiftui",
@@ -99,7 +99,7 @@
     "tagline": "A self-hosted marketing desk for one-person businesses",
     "icon": "shoutfetti.webp",
     "link": "/tools/shoutfetti/",
-    "description": "A self-hosted marketing desk for one-person businesses: plan social posts with pictures and video, make flyers and labels, keep contacts and their consent, and send texts and emails from your own computer. Early stage: tested against simulated services, and each channel stays off until switched on. Available in nine languages. AGPL-3.0.",
+    "description": "A self-hosted marketing desk for one-person businesses: plan social posts with pictures and video, make flyers and labels, keep contacts and their consent, and send texts and emails from your own computer. Each channel stays off until switched on. Available in nine languages. AGPL-3.0.",
     "stack": [
       "typescript",
       "node.js",
