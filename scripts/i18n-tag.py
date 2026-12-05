@@ -67,6 +67,7 @@ PAGES += [
     ("terms/index.html", "terms", "https://wemiller.com/terms/", "bottom-right"),
     ("404.html", "404", "https://wemiller.com/404.html", "bottom-right"),
     ("dotfiles/index.html", "dotfiles", "https://wemiller.com/dotfiles/", "bottom-right"),
+    ("android-beta/index.html", "android-beta", "https://wemiller.com/android-beta/", "bottom-right"),
 ]
 
 # Depth pages (docs/app-page-design.md §2): apps/<slug>/{features,pricing,faq}/index.html, each
