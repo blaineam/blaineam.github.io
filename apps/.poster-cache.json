@@ -1,5 +1,5 @@
 {
-  "fingerprint": "2a9ab4677a1476e8cd081be6ff0200724d65a636e8b78746c0a3a6937b78410e",
+  "fingerprint": "19d5125723838e7fd1b4c532f38002e2023b7df3aea8816df1428bdc1c085d61",
   "apps": [
     "enter-space",
     "haven",
@@ -23,7 +23,8 @@
     "scripture-alone",
     "afterglow",
     "lathe",
-    "glint"
+    "glint",
+    "parlor"
   ],
-  "generatedAt": "2026-12-05T20:10:09.799Z"
+  "generatedAt": "2026-12-05T20:19:35.163Z"
 }
