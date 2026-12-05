@@ -2,10 +2,10 @@
 // each person's answers one at a time, and spreadsheets. Read from the owner's own Lightpost
 // server (edge/worker.js) with the admin key, which is only kept when the owner asks.
 
-import { answerWords, playKey, questionLabels, responsesCsv, summarize } from '../../../engine/play.js?v=7f691680b8';
-import { button, check, field, h, input } from '../dom.js?v=7f691680b8';
-import { raw, tr } from '../i18n.js?v=7f691680b8';
-import { edgeClient } from './inbox.js?v=7f691680b8';
+import { answerWords, playKey, questionLabels, responsesCsv, summarize } from '../../../engine/play.js?v=4b6189ed1a';
+import { button, check, field, h, input } from '../dom.js?v=4b6189ed1a';
+import { raw, tr } from '../i18n.js?v=4b6189ed1a';
+import { edgeClient } from './inbox.js?v=4b6189ed1a';
 
 const KEY = 'lightpost-edge-key';
 const remembered = (window) => {

@@ -1,15 +1,15 @@
 // Everything about "this website on this device": autosave, media bytes, the
 // GitHub connection, sync, backup and download.
 
-import { buildSite, publicUrl } from '../../engine/build.js?v=7f691680b8';
-import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=7f691680b8';
-import { unlocker } from '../../engine/lock.js?v=7f691680b8';
-import { sealSite } from '../../engine/private.js?v=7f691680b8';
-import { mergeVault, openMembers, pruneVault, sealMembers } from '../../engine/members.js?v=7f691680b8';
-import { backupFiles, readBackup } from '../../engine/backup.js?v=7f691680b8';
-import { createZip, readZip } from '../../engine/zip.js?v=7f691680b8';
-import { createGitHub, parseRepo, toBase64 } from './github.js?v=7f691680b8';
-import { EDIT_PAGE } from '../../engine/editpage.js?v=7f691680b8';
+import { buildSite, publicUrl } from '../../engine/build.js?v=4b6189ed1a';
+import { MEDIA_PATH, mediaPaths, newId, normalizeSite, usedMediaIds } from '../../engine/model.js?v=4b6189ed1a';
+import { unlocker } from '../../engine/lock.js?v=4b6189ed1a';
+import { sealSite } from '../../engine/private.js?v=4b6189ed1a';
+import { mergeVault, openMembers, pruneVault, sealMembers } from '../../engine/members.js?v=4b6189ed1a';
+import { backupFiles, readBackup } from '../../engine/backup.js?v=4b6189ed1a';
+import { createZip, readZip } from '../../engine/zip.js?v=4b6189ed1a';
+import { createGitHub, parseRepo, toBase64 } from './github.js?v=4b6189ed1a';
+import { EDIT_PAGE } from '../../engine/editpage.js?v=4b6189ed1a';
 
 const TYPES = { webp: 'image/webp', jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', gif: 'image/gif', avif: 'image/avif', ico: 'image/x-icon', mp4: 'video/mp4', webm: 'video/webm', mp3: 'audio/mpeg', m4a: 'audio/mp4', ogg: 'audio/ogg', wav: 'audio/wav', woff2: 'font/woff2', woff: 'font/woff', ttf: 'font/ttf', otf: 'font/otf', pdf: 'application/pdf', zip: 'application/zip', epub: 'application/epub+zip', txt: 'text/plain', csv: 'text/csv' };
 export const mimeOf = (path) => TYPES[path.split('.').pop()] ?? 'application/octet-stream';

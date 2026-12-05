@@ -3,7 +3,7 @@
 // colour is already checked against, so none of them can hide the words.
 // Nothing is downloaded.
 
-import { ICON_NAMES, icon } from './icons.js?v=7f691680b8';
+import { ICON_NAMES, icon } from './icons.js?v=4b6189ed1a';
 
 const gradient = (label, paint) => ({ label, group: 'Gradient', paint });
 const pattern = (label, paint) => ({ label, group: 'Pattern', paint });

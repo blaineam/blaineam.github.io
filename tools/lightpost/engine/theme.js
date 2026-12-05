@@ -5,10 +5,10 @@
 // actually sit on. `paletteReport` enumerates those pairs so tests (and the
 // editor) can prove it.
 
-import { bestInk, contrast, ensureContrast, hexToOklch, mix, normalizeHex, oklchToHex, worstContrast } from './color.js?v=7f691680b8';
-import { composeStyle } from './catalog.js?v=7f691680b8';
-import { FONT_PAIRS } from './fonts.js?v=7f691680b8';
-import { cleanLayout } from './layouts.js?v=7f691680b8';
+import { bestInk, contrast, ensureContrast, hexToOklch, mix, normalizeHex, oklchToHex, worstContrast } from './color.js?v=4b6189ed1a';
+import { composeStyle } from './catalog.js?v=4b6189ed1a';
+import { FONT_PAIRS } from './fonts.js?v=4b6189ed1a';
+import { cleanLayout } from './layouts.js?v=4b6189ed1a';
 
 export { FONT_PAIRS };
 

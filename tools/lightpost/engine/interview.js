@@ -2,9 +2,9 @@
 // copied in word for word and nothing is invented. Every question can be skipped, and what is
 // left blank stays as the starter's own sample, which the "Make it yours" checklist points out.
 
-import { GOALS, createFromDesign } from './goals.js?v=7f691680b8';
-import { createSection } from './model.js?v=7f691680b8';
-import { findTheme } from './theme.js?v=7f691680b8';
+import { GOALS, createFromDesign } from './goals.js?v=4b6189ed1a';
+import { createSection } from './model.js?v=4b6189ed1a';
+import { findTheme } from './theme.js?v=4b6189ed1a';
 
 export const COLOURS = [
   ['', 'No favourite'],

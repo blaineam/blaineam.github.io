@@ -1,6 +1,58 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## The weekly check no longer waves a certificate through
+
+- The check-up of a live site now checks its security certificate the way a browser does, instead of accepting any certificate to read its end date. A certificate that has run out is still reported as run out; any other certificate trouble is left to the other checks, which cannot open the site either.
+
+## The Store update keeps the packages and pictures the draft copied
+
+- The Store refused the update ("keep all file entries for existing packages"): a new draft copies the last published submission, and we had replaced its package list with only the
+  new one. The update now sends every package and picture the draft already has marked `PendingDelete` (a rerun's own package is replaced, never doubled) plus the new ones to upload,
+  and keeps the draft's other listing fields. Languages only the draft has are left alone. Tested offline with a fake draft (`helper-msix/store/payload.mjs`).
+
+## A failed Store call shows everything msstore said
+
+- When a call to `msstore` fails, `ms-submit.mjs` now shows what it printed on both streams, and again with `-v`, with the signed upload address and every Partner Center secret blanked
+  out (`helper-msix/store/scrub.mjs`). It also says how big the draft's text is before it sends it. The last run stopped at `submission update` with exit 255 and nothing printed,
+  so the real cause is still to be read from the next log.
+
+## The Store steps can turn the screenshots into PNGs
+
+- The Store sign-in now works; the next step stopped because the runner had no image tool. The shared Store steps install ImageMagick and convert one screenshot first as a check, so a
+  missing tool or blocked policy is reported before anything is sent. The sign-in report also now prints only fixed text (a length from a fixed table, yes or no), so no
+  value made from a secret can reach a log, which also answers a code-scanning alert (clear-text logging).
+
+## Check-in and sign-in codes are chosen evenly
+
+- Ticket check-in codes were drawn with a plain remainder over 31 letters, which made a few letters slightly likelier than the rest. They now use one shared draw that redraws bytes from the uneven tail, so every letter is equally likely (member sign-in and gift codes use it too, with no change in what they look like). Release notes shown in the Helper have stray tags removed until none is left. A duplicated block in the edge's statement list and several unused test variables were tidied. The certificate check still reads an expired certificate's end date on purpose, and says so in the code.
+
+## The Store job can run on Linux, and can be tried again without a release
+
+- The Store job failed because `msstore` could not load the Linux keyring libraries. The Store steps now install `libsecret`, `gnome-keyring` and `dbus` and run
+  `msstore` in a D-Bus session with an unlocked keyring (the fix the tool's own issue tracker describes; not yet proven on GitHub's runner). The sign-in report names a missing library and
+  says that this is the computer, not the credentials.
+- A new workflow, **Send the Helper to the Store**, sends the package of any earlier "Build Helper" run (draft or commit) from `main`, so a try needs no new tag. The release workflow
+  uses the same shared steps (`.github/actions/store-submit`).
+
+## The Store job says why its sign-in failed
+
+- The release workflow's Store sign-in now runs `helper-msix/store/prepare.mjs`. It prints only safe facts about the four Partner Center values (lengths, and whether
+  the tenant and client IDs are GUIDs, the seller ID is digits, and the secret looks like a Secret ID instead of its Value), runs `msstore` verbosely, shows the
+  service's reason with every secret blanked out, and tells "Microsoft refused the sign-in" apart from "the settings are not valid". Tested offline with a stand-in for `msstore`.
+
+## One command to release the Helper
+
+- `npm run release:helper -- <patch|minor|major|X.Y.Z> [--dry-run] [--yes]` checks that main is clean, level with origin and green, works out the next
+  version, writes the release notes from this changelog, shows them, and only after a yes creates and pushes the annotated tag `helper-vX.Y.Z`. The Helper
+  release workflow now uses the tag's text as the release notes. Documented in `docs/DEVELOPING.md`; tested with stand-ins for git and gh.
+
+## On Windows, the Helper comes from the Microsoft Store
+
+- The Helper card in the editor now sends Windows owners to the Lightpost Helper in the Microsoft Store ("Get it from the Microsoft Store"),
+  and the "Windows may warn you" hint is gone for it. Mac and Linux are as before. The plain Windows `.exe` stays on the releases page, and
+  the docs and README name it as another way (with the "More info, Run anyway" hint for that file). Translated into all nine languages.
+
 ## Mark a gift as bought, and a keyboard check of the ticket page
 
 - In the gift list, a reserved gift has **Mark as bought**, so the owner can tell guests it is taken for good (a chip-in on a group

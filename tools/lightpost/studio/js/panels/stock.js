@@ -1,8 +1,8 @@
 // "Find a free photo": the search window inside the picture chooser.
 
-import { raw, tr } from '../i18n.js?v=7f691680b8';
-import { button, check, field, h, input } from '../dom.js?v=7f691680b8';
-import { PEXELS_HOME, PEXELS_KEY_PAGE } from '../stock.js?v=7f691680b8';
+import { raw, tr } from '../i18n.js?v=4b6189ed1a';
+import { button, check, field, h, input } from '../dom.js?v=4b6189ed1a';
+import { PEXELS_HOME, PEXELS_KEY_PAGE } from '../stock.js?v=4b6189ed1a';
 
 const link = (href, text) => h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, text);
 
