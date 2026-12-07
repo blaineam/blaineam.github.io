@@ -1,11 +1,12 @@
+import "../i18n/boot.js";   // the person's language, loaded before anything is drawn
 import { answerOffer } from "../phone.js";
-import { friendlyError } from "../lib.js";
+import { friendlyError, setNote } from "../lib.js";
 
 const $ = (id) => document.getElementById(id);
 const hashParam = (k) => decodeURIComponent((location.hash.match(new RegExp(`[#&]${k}=([^&]+)`)) || [])[1] || "");
 const PILL = { idle: "Not joined", review: "Waiting", connected: "In the green room", unsupported: "Unavailable" };
 const say = (m, phase) => {
-  $("note").textContent = m;
+  setNote($("note"), m);
   if (phase) { $("pill").dataset.phase = phase; $("pill-text").textContent = PILL[phase]; }
 };
 
@@ -45,7 +46,9 @@ async function fillPickers() {
   const fill = (sel, kind, current) => {
     const el = $(sel); el.textContent = "";
     for (const d of list.filter((x) => x.kind === kind)) {
-      const o = document.createElement("option"); o.value = d.deviceId; o.textContent = d.label || (kind === "videoinput" ? "Camera" : "Microphone"); el.appendChild(o);
+      const o = document.createElement("option"); o.value = d.deviceId; o.textContent = d.label || (kind === "videoinput" ? "Camera" : "Microphone");
+      if (d.label) o.setAttribute("data-no-i18n", "");   // the device's own name
+      el.appendChild(o);
     }
     if (current) el.value = current;
   };
@@ -140,7 +143,7 @@ function teardown() {
   if (wake) { wake.release?.().catch?.(() => {}); wake = null; }
   $("room").hidden = true; $("live-row").hidden = true; $("reply").hidden = true;
   $("title").textContent = "Join the call";
-  $("sub").textContent = "You are joining a live show. The host sees and hears you only after you press Join. Nothing is uploaded to a server.";
+  $("sub").textContent = "You are joining a live show. The host sees and hears you only after you press Join, and may record or stream the show.";
   offerCode = ""; $("pair-code").value = "";
   $("code").value = ""; mailbox.base = ""; mailbox.id = "";   // an invite and its mailbox slot work once
   if (location.hash) history.replaceState(null, "", location.pathname);

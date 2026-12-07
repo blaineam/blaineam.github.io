@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>if (!/^en/i.test(new URLSearchParams(location.search).get("lang") || navigator.language || "en")) { document.documentElement.style.visibility = "hidden"; setTimeout(function () { document.documentElement.style.visibility = ""; }, 3000); }</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Join the call</title>
 <meta name="description" content="Join a live show from your phone or laptop. Allow your camera and microphone, check yourself, and the host brings you in. No app, no account.">
@@ -48,7 +49,7 @@
   <div class="guest">
     <header>
       <h1 id="title">Join the call</h1>
-      <p class="sub" id="sub">You are joining a live show. The host sees and hears you only after you press Join. Nothing is uploaded to a server.</p>
+      <p class="sub" id="sub">You are joining a live show. The host sees and hears you only after you press Join, and may record or stream the show.</p>
     </header>
     <p id="note" class="note" role="status" aria-live="polite" style="margin:0;min-height:1.4em"></p>
 
@@ -101,6 +102,6 @@
     <p class="why">Keep this page open and your screen awake while you are in the call. Works in Chrome, Safari, Firefox and Edge on a phone or laptop.</p>
   </div>
 </main>
-<script type="module" src="guest.js?v=c609a9c6"></script>
+<script type="module" src="guest.js?v=33c6b0d6"></script>
 </body>
 </html>
