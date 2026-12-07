@@ -26,8 +26,8 @@ Limits to know: 20,000 files per deploy and 25 MiB per file on the free plan (th
 
 ## One-time setup
 
-1. Create an API token from the **Edit Cloudflare Workers** template, scoped to the account that owns
-   the Worker, and save it: `gh secret set CLOUDFLARE_WORKERS_TOKEN -R blaineam/blaineam.github.io`.
+1. The repository secret `CLOUDFLARE_API_TOKEN` needs **Workers Scripts: Edit** on the account that owns
+   the Worker (and, while the purge job exists, **Cache Purge** on the zone).
 2. `gh variable set CLOUDFLARE_ACCOUNT_ID -R blaineam/blaineam.github.io --body <account id>`.
 3. Point wemiller.com at the Worker (Workers & Pages > wemiller > Settings > Domains & Routes >
    Add > Custom domain).
