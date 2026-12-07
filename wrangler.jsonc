@@ -1,0 +1,18 @@
+// wemiller.com is served by Cloudflare Workers static assets (no Worker code, just the files).
+// The directory is the unpacked output of the build job in .github/workflows/deploy-pages.yml:
+// the same tree GitHub Pages is given. See docs/hosting.md.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wemiller",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./site",
+    // /apps -> /apps/ (301) and /apps/ -> apps/index.html, exactly like GitHub Pages.
+    "html_handling": "auto-trailing-slash",
+    // Unknown paths get the site's 404.html with a real 404 status.
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": false }
+}

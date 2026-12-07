@@ -1,0 +1,16 @@
+# Served by Cloudflare Workers static assets (wrangler.jsonc). Pages and files are fresh on
+# every deploy because the Worker's assets are replaced atomically, so HTML needs no purge;
+# files whose address carries a ?v= stamp (or whose name is unique) may be kept for a year.
+/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+/slides/*
+  Cache-Control: public, max-age=31536000, immutable
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/og/*
+  Cache-Control: public, max-age=31536000, immutable
+/apps/*/assets/*
+  Cache-Control: public, max-age=31536000, immutable
