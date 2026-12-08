@@ -34,6 +34,11 @@ Limits to know: 20,000 files per deploy and 25 MiB per file on the free plan (th
 
 ## Rolling back
 
-Re-add the proxied DNS records that point wemiller.com at GitHub Pages (`185.199.108.153` and the
-other three GitHub Pages addresses) and remove the custom domain from the Worker. GitHub Pages has
-the latest build the whole time.
+wemiller.com has been served by the Worker since 2026-12-08. GitHub Pages still gets every build, so
+it holds the latest copy. To go back: remove the custom domain from the Worker (Workers & Pages >
+wemiller > Settings > Domains & Routes), then restore the apex record GitHub Pages needs (a proxied
+CNAME to `blaineam.github.io`, or A records for GitHub Pages' published addresses). The
+`CNAME` file in this repo keeps the Pages side set to wemiller.com.
+
+The `purge` job stays: a Cloudflare cache rule on the zone still sits in front of the Worker
+(responses show `cf-cache-status: HIT`), so a deploy purges what changed.
