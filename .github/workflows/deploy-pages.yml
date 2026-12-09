@@ -305,7 +305,7 @@ jobs:
           mkdir site
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C site
           rm -f site/wrangler.jsonc
-          npx --yes wrangler@4 deploy --message "$GITHUB_SHA"
+          npx --yes wrangler@4.172.1 deploy --message "$GITHUB_SHA"
 
   # Cloudflare keeps pages and files for up to a year (cache-control: max-age=31536000), so a deploy
   # that is live at GitHub Pages can still be served stale from the edge. This forgets what the
