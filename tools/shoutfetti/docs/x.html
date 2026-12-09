@@ -16,7 +16,7 @@
 <script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
 <link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
 </head>
-<body data-root="" data-search="assets/search.a2792ce631.js">
+<body data-root="" data-search="assets/search.771c8506f4.js">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top" role="banner">
   <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -57,6 +57,16 @@
 <ul><li><strong>&quot;X says the developer account has no credit left.&quot;</strong> Add credit in the X developer portal. Then schedule the post again.</li><li><strong>&quot;X no longer accepts this sign-in.&quot;</strong> Someone removed the app from the X account, or the app's keys were reset. Press <strong>Add another account</strong> and log in to the same one again.</li><li><strong>The login page says the callback does not match.</strong> The Callback URI in the X app must be exactly the one Shoutfetti shows, including <code>https://</code> and no trailing slash.</li><li><strong>&quot;X answered 403.&quot;</strong> The app needs <strong>Read and write</strong> permission. Fix it in the X app, then press <strong>Add another account</strong> and log in to the same one again.</li><li><strong>A video failed.</strong> Use an MP4 under 512 MB, and a length your X account allows.</li></ul>
 <h2 id="keeping-it-safe">Keeping it safe<a class="anchor" href="#keeping-it-safe" aria-label="Link to this section">#</a></h2>
 <ul><li>The client secret and your login are stored encrypted on this computer, and never shown again. <strong>Disconnect</strong> removes them.</li><li>Shoutfetti only posts what you approved, and never repeats a post it cannot be sure about.</li><li>You can also remove the app in X at any time, under <strong>Settings, then Security and account access, then Apps and sessions</strong>.</li></ul>
+<h3 id="links-and-what-works-before-approval-x">Links and what works before approval: X<a class="anchor" href="#links-and-what-works-before-approval-x" aria-label="Link to this section">#</a></h3>
+<p><strong>Works now for your own account, if the developer account has credit.</strong></p>
+<p>Where to get each value:</p>
+<ul><li>Where to find the X client ID: &lt;https://developer.x.com/en/portal/dashboard&gt; <em>(not verified)</em></li><li>Where to find the X client secret: &lt;https://developer.x.com/en/portal/dashboard&gt; <em>(not verified)</em></li></ul>
+<p>Get set up:</p>
+<ol><li>Create a project and an app in the X developer portal. &lt;https://developer.x.com/en/portal/dashboard&gt; <em>(not verified)</em></li><li>Turn on user authentication (OAuth 2.0, type Web App) and add the redirect address below as the callback URI. (the address is shown on the card, with a Copy button)</li><li>Add credit, because X bills each post. &lt;https://docs.x.com/x-api/getting-started/pricing&gt; <em>(not verified)</em></li></ol>
+<p>What works right away:</p>
+<ul><li>Posting to your own account straight away. X bills each post to the developer account, from credit you add first. (&lt;https://docs.x.com/x-api/getting-started/pricing&gt; <em>(not verified)</em>)</li></ul>
+<p>What needs approval first:</p>
+<ul><li>Nothing needs approval for your own posts. Longer posts or other limits depend on your X account and plan. (&lt;https://docs.x.com/x-api/getting-started/pricing&gt; <em>(not verified)</em>)</li></ul>
 <p>See also: <a href="social-and-calendar.html">Social posts and the calendar</a>, <a href="facebook-instagram.html">Facebook and Instagram directly</a>, <a href="keeping-it-safe.html">Keeping it safe</a>.</p>
     </article>
     <footer class="doc__foot">
@@ -64,7 +74,7 @@
       <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="facebook-instagram.html" rel="prev"><small>Previous</small><span>Post to Facebook and Instagram directly</span></a><a class="pager__next" href="youtube.html" rel="next"><small>Next</small><span>Post to YouTube directly</span></a></nav>
     </footer>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#is-this-right-for-you">Is this right for you?</a></li><li class="toc__2"><a href="#what-it-can-and-cannot-do">What it can and cannot do</a></li><li class="toc__2"><a href="#what-you-need">What you need</a></li><li class="toc__2"><a href="#step-1-make-an-x-app">Step 1: Make an X app</a></li><li class="toc__2"><a href="#step-2-tell-shoutfetti-about-the-app">Step 2: Tell Shoutfetti about the app</a></li><li class="toc__2"><a href="#step-3-log-in-with-x">Step 3: Log in with X</a></li><li class="toc__3"><a href="#more-than-one-x-account">More than one X account</a></li><li class="toc__2"><a href="#step-4-post">Step 4: Post</a></li><li class="toc__2"><a href="#what-to-expect">What to expect</a></li><li class="toc__2"><a href="#if-something-does-not-work">If something does not work</a></li><li class="toc__2"><a href="#keeping-it-safe">Keeping it safe</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#is-this-right-for-you">Is this right for you?</a></li><li class="toc__2"><a href="#what-it-can-and-cannot-do">What it can and cannot do</a></li><li class="toc__2"><a href="#what-you-need">What you need</a></li><li class="toc__2"><a href="#step-1-make-an-x-app">Step 1: Make an X app</a></li><li class="toc__2"><a href="#step-2-tell-shoutfetti-about-the-app">Step 2: Tell Shoutfetti about the app</a></li><li class="toc__2"><a href="#step-3-log-in-with-x">Step 3: Log in with X</a></li><li class="toc__3"><a href="#more-than-one-x-account">More than one X account</a></li><li class="toc__2"><a href="#step-4-post">Step 4: Post</a></li><li class="toc__2"><a href="#what-to-expect">What to expect</a></li><li class="toc__2"><a href="#if-something-does-not-work">If something does not work</a></li><li class="toc__2"><a href="#keeping-it-safe">Keeping it safe</a></li><li class="toc__3"><a href="#links-and-what-works-before-approval-x">Links and what works before approval: X</a></li></ul></aside>
 </div>
 <footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
 <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>

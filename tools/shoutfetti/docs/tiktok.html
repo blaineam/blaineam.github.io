@@ -16,7 +16,7 @@
 <script src="assets/theme.430fdefa04.js?v=4b138ac5"></script>
 <link rel="stylesheet" href="assets/docs.4e4c1a7984.css?v=97931492">
 </head>
-<body data-root="" data-search="assets/search.a2792ce631.js">
+<body data-root="" data-search="assets/search.771c8506f4.js">
 <a class="skip" href="#main">Skip to the page</a>
 <header class="top" role="banner">
   <button type="button" data-menu aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
@@ -56,6 +56,16 @@
 <ul><li><strong>&quot;TikTok has not audited this app.&quot;</strong> A direct post needs the audit, and a private TikTok account. Choose <strong>Only me</strong>, or send it to drafts, or use SmartPost for TikTok.</li><li><strong>&quot;TikTok no longer accepts this sign-in.&quot;</strong> The login lasts a day and is renewed by itself, and the renewal lasts a year. If it fails, you removed the app's access or its permissions changed. Press <strong>Add another account</strong> and log in to the same one again.</li><li><strong>&quot;TikTok does not offer that choice of who can watch.&quot;</strong> Your account does not allow that choice right now. Pick another.</li><li><strong>The login page shows an error about scope.</strong> You ticked a permission your app has not been given. Untick it, save, and log in again.</li><li><strong>&quot;TikTok says this account has posted too much.&quot;</strong> Try again tomorrow.</li><li><strong>A video was refused.</strong> Use an MP4 or MOV, in a size and length TikTok allows.</li></ul>
 <h2 id="keeping-it-safe">Keeping it safe<a class="anchor" href="#keeping-it-safe" aria-label="Link to this section">#</a></h2>
 <ul><li>The client secret and your login are stored encrypted on this computer and never shown again. <strong>Disconnect</strong> removes them.</li><li>Shoutfetti only sends what you approved, and a video is sent once.</li><li>You can remove the app in TikTok at any time, under <strong>Settings and privacy, then Security and permissions, then Apps and services</strong>.</li></ul>
+<h3 id="links-and-what-works-before-approval-tiktok">Links and what works before approval: TikTok<a class="anchor" href="#links-and-what-works-before-approval-tiktok" aria-label="Link to this section">#</a></h3>
+<p><strong>Drafts work now. Public posting needs TikTok’s audit.</strong></p>
+<p>Where to get each value:</p>
+<ul><li>Where to find the TikTok client key: &lt;https://developers.tiktok.com/apps/&gt; <em>(not verified)</em></li><li>Where to find the TikTok client secret: &lt;https://developers.tiktok.com/apps/&gt; <em>(not verified)</em></li></ul>
+<p>Get set up:</p>
+<ol><li>Create an app in the TikTok developer portal and add Login Kit and Content Posting API. &lt;https://developers.tiktok.com/apps/&gt; <em>(not verified)</em></li><li>Add the redirect address below as a Redirect URI under Login Kit. (the address is shown on the card, with a Copy button)</li><li>To post directly rather than to drafts: have the app audited. &lt;https://developers.tiktok.com/doc/content-sharing-guidelines&gt; <em>(not verified)</em></li></ol>
+<p>What works right away:</p>
+<ul><li>Sending videos to your TikTok drafts, where you tap Post yourself. (&lt;https://developers.tiktok.com/doc/content-posting-api-get-started&gt; <em>(not verified)</em>)</li><li>Direct posts from an unaudited app, but only as private videos. (&lt;https://developers.tiktok.com/doc/content-sharing-guidelines&gt; <em>(not verified)</em>)</li></ul>
+<p>What needs approval first:</p>
+<ul><li>Public direct posts: TikTok must audit the app first. (&lt;https://developers.tiktok.com/doc/content-sharing-guidelines&gt; <em>(not verified)</em>)</li></ul>
 <p>See also: <a href="social-and-calendar.html">Social posts and the calendar</a>, <a href="youtube.html">YouTube directly</a>, <a href="x.html">X directly</a>.</p>
     </article>
     <footer class="doc__foot">
@@ -63,7 +73,7 @@
       <nav class="pager" aria-label="Previous and next page"><a class="pager__prev" href="youtube.html" rel="prev"><small>Previous</small><span>Post to YouTube directly</span></a><a class="pager__next" href="haven.html" rel="next"><small>Next</small><span>Post to your Haven circles</span></a></nav>
     </footer>
   </main>
-  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#what-it-can-and-cannot-do">What it can and cannot do</a></li><li class="toc__2"><a href="#what-you-need">What you need</a></li><li class="toc__2"><a href="#step-1-make-a-tiktok-app">Step 1: Make a TikTok app</a></li><li class="toc__2"><a href="#step-2-get-the-app-approved">Step 2: Get the app approved</a></li><li class="toc__2"><a href="#step-3-connect-it">Step 3: Connect it</a></li><li class="toc__3"><a href="#more-than-one-tiktok-account">More than one TikTok account</a></li><li class="toc__2"><a href="#step-4-post">Step 4: Post</a></li><li class="toc__2"><a href="#what-to-expect">What to expect</a></li><li class="toc__2"><a href="#if-something-does-not-work">If something does not work</a></li><li class="toc__2"><a href="#keeping-it-safe">Keeping it safe</a></li></ul></aside>
+  <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul><li class="toc__2"><a href="#what-it-can-and-cannot-do">What it can and cannot do</a></li><li class="toc__2"><a href="#what-you-need">What you need</a></li><li class="toc__2"><a href="#step-1-make-a-tiktok-app">Step 1: Make a TikTok app</a></li><li class="toc__2"><a href="#step-2-get-the-app-approved">Step 2: Get the app approved</a></li><li class="toc__2"><a href="#step-3-connect-it">Step 3: Connect it</a></li><li class="toc__3"><a href="#more-than-one-tiktok-account">More than one TikTok account</a></li><li class="toc__2"><a href="#step-4-post">Step 4: Post</a></li><li class="toc__2"><a href="#what-to-expect">What to expect</a></li><li class="toc__2"><a href="#if-something-does-not-work">If something does not work</a></li><li class="toc__2"><a href="#keeping-it-safe">Keeping it safe</a></li><li class="toc__3"><a href="#links-and-what-works-before-approval-tiktok">Links and what works before approval: TikTok</a></li></ul></aside>
 </div>
 <footer class="site-foot" role="contentinfo"><p>Shoutfetti is free and open source (AGPL-3.0). <a href="https://wemiller.com/tools/shoutfetti/">Shoutfetti home</a> · <a href="https://github.com/blaineam/Shoutfetti" rel="noopener">Source code</a></p></footer>
 <div id="announce" class="visually-hidden" role="status" aria-live="polite"></div>
