@@ -12,21 +12,15 @@
 #   haven-relay run --link "haven-relay://circle#...."   # paste the link the app shows you
 #   haven-relay run                                       # restart later: reuses the saved link
 #
-# THE CLASSIC WAY (--bucket): self-host a plain S3 bucket with `rclone serve s3` and point
-# Haven at it (needs a public IP / port-forward / VPS). Prefer a managed bucket (R2/B2/S3)?
-# You don't need this script — see README.md.
+# Want an S3-style store instead of the default local-disk mailbox? Run the same binary with
+# `haven-relay run --link <code> --s3` (rclone serve s3 on loopback, reached over Haven Net), or
+# `--rclone-remote <remote:path>` for another backend. Prefer a managed bucket (R2/B2/S3)? You
+# don't need this script -- see README.md.
 #
 # Usage:
-#   sh install.sh                       # install the haven-relay binary (recommended)
-#   sh install.sh --bucket [--native]   # classic rclone-serve-s3 bucket instead
-#   sh install.sh --bucket --port 8333 --dir ~/haven-bridge
+#   sh install.sh                       # install the haven-relay binary
 set -eu
 
-MODE=relay        # relay | bucket
-BUCKET_MODE=docker
-PORT=8333
-DATADIR="${HAVEN_BRIDGE_DIR:-$HOME/haven-bridge}"
-BUCKET=haven
 PREFIX="${PREFIX:-$HOME/.local/bin}"
 REPO="${HAVEN_RELAY_REPO:-blaineam/haven}"   # GitHub releases host the prebuilt binaries
 RELAY_DATA="${HAVEN_RELAY_DATA:-}"   # custom storage path for the relay (identity + sealed-blob store)
@@ -34,10 +28,6 @@ WANT_SERVICE=1                       # auto-set up start-on-restart (platform-de
 
 while [ $# -gt 0 ]; do
   case "$1" in
-    --bucket) MODE=bucket ;;
-    --native) BUCKET_MODE=native ;;
-    --port)   PORT="$2"; shift ;;
-    --dir)    DATADIR="$2"; shift ;;
     --store|--data) RELAY_DATA="$2"; shift ;;   # custom relay storage path (where sealed blobs live)
     --no-service)   WANT_SERVICE=0 ;;            # skip the auto-start setup
     --prefix) PREFIX="$2"; shift ;;
@@ -52,6 +42,180 @@ DATA_ARG=""
 
 OS="$(uname -s 2>/dev/null || echo unknown)"
 ARCH="$(uname -m 2>/dev/null || echo unknown)"
+
+# ─────────────────────────────────────────────────────────────────────────────────────
+# Integrity: nothing downloaded here is run before it has been checked.
+# ─────────────────────────────────────────────────────────────────────────────────────
+# Public keys whose signature a release must carry (the same list the relay itself trusts for its
+# self-updates: core/haven-relay/src/update/sig.rs; Scripts/check-relay-installer-keys.sh keeps
+# the two equal). One 64-hex Ed25519 key per word.
+TRUSTED_KEYS="d8bc33972be5ce11151f40b0ad50edcd967047b91faccbcd64faf9ffb738943d"
+
+fail() { echo "✗ $*" >&2; exit 1; }
+
+sha256_of() {
+  if command -v sha256sum >/dev/null 2>&1; then sha256sum "$1" | cut -d' ' -f1
+  elif command -v shasum >/dev/null 2>&1; then shasum -a 256 "$1" | cut -d' ' -f1
+  elif command -v openssl >/dev/null 2>&1; then openssl dgst -sha256 "$1" | sed 's/^.*= //'
+  else fail "no sha256sum, shasum or openssl found: cannot check the download"
+  fi
+}
+
+# Hex text -> the raw bytes, in plain POSIX sh (no xxd, no perl).
+hex2bin() {
+  _h="$1"
+  while [ -n "$_h" ]; do
+    _b="${_h%"${_h#??}"}"; _h="${_h#??}"
+    # shellcheck disable=SC2059
+    printf "\\$(printf '%03o' "$((0x$_b))")"
+  done
+}
+
+# Which tool can check an Ed25519 signature on THIS machine? Tried in order, first that works wins:
+#   openssl     the system openssl (OpenSSL 1.1.1+ and 3.x; Apple's LibreSSL cannot),
+#   openssl@3   Homebrew's openssl@3, if installed (Apple silicon or Intel prefix),
+#   python3     RFC 8032 verification in plain Python (standard library only; no packages needed).
+# If none can, the install STOPS with instructions. A signature that cannot be checked is not skipped.
+ED_OPENSSL=openssl
+ED_BACKEND=""
+
+# Can the openssl named by $1 check an Ed25519 signature?
+openssl_has_ed25519() {
+  command -v "$1" >/dev/null 2>&1 || [ -x "$1" ] || return 1
+  _t="$(mktemp -d)"
+  "$1" genpkey -algorithm ED25519 -out "$_t/k.pem" >/dev/null 2>&1 \
+    && printf x > "$_t/m" \
+    && "$1" pkeyutl -sign -inkey "$_t/k.pem" -rawin -in "$_t/m" -out "$_t/s" >/dev/null 2>&1 \
+    && "$1" pkeyutl -verify -inkey "$_t/k.pem" -rawin -in "$_t/m" -sigfile "$_t/s" >/dev/null 2>&1
+  _rc=$?
+  rm -rf "$_t"
+  return $_rc
+}
+
+# Is a working python3 here (3.6+, for hashlib and int.from_bytes)?
+python_ok() {
+  command -v python3 >/dev/null 2>&1 && python3 -I -c 'import sys, hashlib; assert sys.version_info >= (3, 6)' >/dev/null 2>&1
+}
+
+# HAVEN_ED25519_BACKEND (openssl | python3 | anything else = none) restricts the choice; the tests use it to
+# exercise each path. It can only remove options, never skip the check.
+pick_ed25519_backend() {
+  [ -n "$ED_BACKEND" ] && return 0
+  _only="${HAVEN_ED25519_BACKEND:-}"
+  if [ -z "$_only" ] || [ "$_only" = openssl ]; then
+    if openssl_has_ed25519 openssl; then ED_OPENSSL=openssl; ED_BACKEND=openssl
+    else
+      for _o in /opt/homebrew/opt/openssl@3/bin/openssl /usr/local/opt/openssl@3/bin/openssl; do
+        if openssl_has_ed25519 "$_o"; then ED_OPENSSL="$_o"; ED_BACKEND=openssl; break; fi
+      done
+    fi
+  fi
+  if [ -z "$ED_BACKEND" ] && { [ -z "$_only" ] || [ "$_only" = python3 ]; } && python_ok; then ED_BACKEND=python3; fi
+  [ -n "$ED_BACKEND" ] && return 0
+  fail "this machine has nothing that can check the release signature (its openssl lacks Ed25519 and there is no python3). Nothing was installed.
+  Install one and run this again:   OpenSSL 3 from Homebrew (the openssl@3 package; macOS)   |   install python3 or OpenSSL 1.1.1+ (Linux)"
+}
+
+# ed25519_verify <public key hex> <message file> <signature file (raw 64 bytes)>; returns 0 when valid.
+ed25519_verify() {
+  _pk="$1"; _msg="$2"; _sgf="$3"
+  case "$ED_BACKEND" in
+    openssl)
+      _kd="$(mktemp -d)"
+      hex2bin "302a300506032b6570032100$_pk" > "$_kd/key.der"
+      "$ED_OPENSSL" pkeyutl -verify -pubin -inkey "$_kd/key.der" -keyform DER -rawin -in "$_msg" -sigfile "$_sgf" >/dev/null 2>&1
+      _vr=$?
+      rm -rf "$_kd"
+      return $_vr ;;
+    python3)
+      python3 -I - "$_pk" "$_msg" "$_sgf" <<'PY'
+# RFC 8032 section 6 verification (Ed25519, cofactorless check [S]B == R + [k]A), standard library only.
+import sys, hashlib
+p = 2**255 - 19
+q = 2**252 + 27742317777372353535851937790883648493
+d = -121665 * pow(121666, p - 2, p) % p
+I = pow(2, (p - 1) // 4, p)
+def inv(x): return pow(x, p - 2, p)
+def add(P, Q):
+    A = (P[1] - P[0]) * (Q[1] - Q[0]) % p; B = (P[1] + P[0]) * (Q[1] + Q[0]) % p
+    C = 2 * P[3] * Q[3] * d % p; D = 2 * P[2] * Q[2] % p
+    E, F, G, H = B - A, D - C, D + C, B + A
+    return (E * F % p, G * H % p, F * G % p, E * H % p)
+def mul(s, P):
+    Q = (0, 1, 1, 0)
+    while s > 0:
+        if s & 1: Q = add(Q, P)
+        P = add(P, P); s >>= 1
+    return Q
+def same(P, Q):
+    return (P[0] * Q[2] - Q[0] * P[2]) % p == 0 and (P[1] * Q[2] - Q[1] * P[2]) % p == 0
+def recover_x(y, sign):
+    if y >= p: return None
+    x2 = (y * y - 1) * inv(d * y * y + 1) % p
+    if x2 == 0: return None if sign else 0
+    x = pow(x2, (p + 3) // 8, p)
+    if (x * x - x2) % p != 0: x = x * I % p
+    if (x * x - x2) % p != 0: return None
+    if (x & 1) != sign: x = p - x
+    return x
+def decompress(s):
+    if len(s) != 32: return None
+    y = int.from_bytes(s, "little"); sign = y >> 255; y &= (1 << 255) - 1
+    x = recover_x(y, sign)
+    return None if x is None else (x, y, 1, x * y % p)
+gy = 4 * inv(5) % p; gx = recover_x(gy, 0); G = (gx, gy, 1, gx * gy % p)
+try:
+    pub = bytes.fromhex(sys.argv[1]); msg = open(sys.argv[2], "rb").read(); sig = open(sys.argv[3], "rb").read()
+    A = decompress(pub); R = decompress(sig[:32])
+    ok = len(sig) == 64 and A is not None and R is not None and int.from_bytes(sig[32:], "little") < q
+    if ok:
+        h = int.from_bytes(hashlib.sha512(sig[:32] + pub + msg).digest(), "little") % q
+        ok = same(mul(int.from_bytes(sig[32:], "little"), G), add(R, mul(h, A)))
+except Exception:
+    ok = False
+sys.exit(0 if ok else 1)
+PY
+      ;;
+    *) return 1 ;;
+  esac
+}
+
+# verify_release <file> <asset-name> <dir holding SHA256SUMS and <asset>.sig>
+# 1. the file's SHA-256 must be the one SHA256SUMS lists for that asset name;
+# 2. the .sig must name the same asset and hash, and carry a valid Ed25519 signature by a trusted
+#    release key over (version, asset, hash): the message the relay's own updater verifies.
+# Fails closed: if no tool here can check an Ed25519 signature (see pick_ed25519_backend) the install
+# aborts with instructions; it never falls back to the same-origin checksum alone.
+verify_release() {
+  _f="$1"; _asset="$2"; _d="$3"
+  _got="$(sha256_of "$_f")"
+  _want="$(awk -v a="$_asset" '$2 == a || $2 == "*" a { print $1; exit }' "$_d/SHA256SUMS")"
+  [ -n "$_want" ] || fail "SHA256SUMS does not list $_asset"
+  [ "$_got" = "$_want" ] || fail "checksum mismatch for $_asset (got $_got, release lists $_want). Nothing was installed."
+
+  [ -s "$_d/$_asset.sig" ] || fail "the release has no signature file for $_asset. Nothing was installed."
+  [ "$(head -n1 "$_d/$_asset.sig" | tr -d '\r')" = "haven-relay-sig v1" ] || fail "unrecognised signature file"
+  _sv="$(awk '$1 == "version" { print $2 }' "$_d/$_asset.sig")"
+  _sa="$(awk '$1 == "asset" { print $2 }' "$_d/$_asset.sig")"
+  _ss="$(awk '$1 == "sha256" { print $2 }' "$_d/$_asset.sig")"
+  _sg="$(awk '$1 == "sig" { print $2 }' "$_d/$_asset.sig")"
+  [ "$_sa" = "$_asset" ] || fail "the signature is for $_sa, not $_asset"
+  [ "$_ss" = "$_got" ] || fail "the signature is for different bytes than the ones downloaded"
+  case "$_sv$_sg" in *[!A-Za-z0-9.+_-]*) fail "malformed signature file" ;; esac
+  [ -n "$_sv" ] && [ "${#_sg}" = 128 ] || fail "malformed signature"
+
+  pick_ed25519_backend
+  _w="$(mktemp -d)"
+  { printf 'haven-relay/release-signature/v1\000%s\000%s\000' "$_sv" "$_asset"; hex2bin "$_got"; } > "$_w/msg"
+  hex2bin "$_sg" > "$_w/sig"
+  _ok=1
+  for _k in $TRUSTED_KEYS; do
+    if ed25519_verify "$_k" "$_w/msg" "$_w/sig"; then _ok=0; break; fi
+  done
+  rm -rf "$_w"
+  [ "$_ok" = 0 ] || fail "the release signature does not verify against Haven's release key. Nothing was installed."
+  echo "✓ Checksum and release signature verified ($ED_BACKEND)."
+}
 
 # ─────────────────────────────────────────────────────────────────────────────────────
 # THE EASY WAY — install the haven-relay static binary.
@@ -70,7 +234,9 @@ install_relay() {
   esac
 
   mkdir -p "$PREFIX"
-  URL="https://github.com/${REPO}/releases/latest/download/haven-relay-${TARGET}"
+  ASSET="haven-relay-${TARGET}"
+  BASE="https://github.com/${REPO}/releases/latest/download"
+  URL="$BASE/$ASSET"
   echo "▸ Downloading haven-relay ($TARGET)…"
   # Download beside the target and RENAME into place, rather than writing over it.
   #
@@ -79,7 +245,13 @@ install_relay() {
   # busy") on Linux — and the error below then blamed a missing release asset, which sent people
   # looking in entirely the wrong place. rename(2) swaps the directory entry instead of touching
   # the running inode, so it succeeds while the old binary keeps serving until it is restarted.
-  if curl -fsSL "$URL" -o "$PREFIX/haven-relay.new"; then
+  CHECK_DIR="$(mktemp -d)"
+  trap 'rm -rf "$CHECK_DIR"' EXIT
+  if curl -fsSL "$URL" -o "$PREFIX/haven-relay.new" \
+     && curl -fsSL "$BASE/SHA256SUMS" -o "$CHECK_DIR/SHA256SUMS" \
+     && curl -fsSL "$URL.sig" -o "$CHECK_DIR/$ASSET.sig"; then
+    # Checked BEFORE it is made executable or moved into place: a failure leaves nothing behind.
+    ( verify_release "$PREFIX/haven-relay.new" "$ASSET" "$CHECK_DIR" ) || { rm -f "$PREFIX/haven-relay.new"; exit 1; }
     chmod +x "$PREFIX/haven-relay.new"
     UPGRADE=0
     [ -e "$PREFIX/haven-relay" ] && UPGRADE=1
@@ -90,7 +262,7 @@ install_relay() {
     fi
   else
     rm -f "$PREFIX/haven-relay.new"
-    echo "✗ Could not download a prebuilt binary (no release asset yet for $TARGET?)."
+    echo "✗ Could not download a prebuilt binary (no release asset, checksum list or signature yet for $TARGET?)."
     echo "  Build from source instead:"
     echo "      git clone https://github.com/${REPO} && cd haven/core"
     echo "      cargo build --release -p haven-relay"
@@ -154,77 +326,7 @@ install_relay() {
   echo "═══════════════════════════════════════════════════════════════"
 }
 
-# ─────────────────────────────────────────────────────────────────────────────────────
-# THE CLASSIC WAY — self-host an S3 bucket with rclone serve s3.
-# ─────────────────────────────────────────────────────────────────────────────────────
-start_bucket() {
-  mkdir -p "$DATADIR/data/$BUCKET"   # the folder named '$BUCKET' IS the S3 bucket
+# Lets relay/install.test.mjs load the functions above without installing anything.
+[ "${HAVEN_INSTALL_SOURCE_ONLY:-}" = 1 ] && return 0
 
-  CREDFILE="$DATADIR/.haven-bridge-creds"
-  if [ -f "$CREDFILE" ]; then
-    . "$CREDFILE"
-  else
-    AKEY="haven$(head -c 9 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-    SKEY="$(head -c 24 /dev/urandom | od -An -tx1 | tr -d ' \n')"
-    printf 'AKEY=%s\nSKEY=%s\n' "$AKEY" "$SKEY" > "$CREDFILE"
-    chmod 600 "$CREDFILE"
-  fi
-
-  echo "▸ Haven bucket (rclone serve s3 — MIT)  OS=$OS ARCH=$ARCH mode=$BUCKET_MODE"
-  echo "▸ Data dir: $DATADIR"
-
-  if [ "$BUCKET_MODE" = docker ]; then
-    command -v docker >/dev/null 2>&1 || { echo "✗ Docker not found. Re-run with --native."; exit 1; }
-    docker rm -f haven-bridge >/dev/null 2>&1 || true
-    docker run -d --name haven-bridge --restart unless-stopped \
-      -p "$PORT:8333" -v "$DATADIR/data:/data" \
-      rclone/rclone serve s3 /data --addr :8333 --auth-key "$AKEY,$SKEY" >/dev/null
-    echo "✓ rclone serve s3 running in Docker (container: haven-bridge, auto-restarts)."
-  else
-    BIN="$DATADIR/rclone"
-    if ! command -v rclone >/dev/null 2>&1 && [ ! -x "$BIN" ]; then
-      case "$OS-$ARCH" in
-        Linux-x86_64)  RC="linux-amd64" ;;
-        Linux-aarch64) RC="linux-arm64" ;;
-        Darwin-arm64)  RC="osx-arm64" ;;
-        Darwin-x86_64) RC="osx-amd64" ;;
-        *) echo "✗ No native rclone build for $OS-$ARCH. Use Docker (drop --native)."; exit 1 ;;
-      esac
-      echo "▸ Downloading rclone ($RC)…"
-      curl -fsSL "https://downloads.rclone.org/rclone-current-${RC}.zip" -o "$DATADIR/rclone.zip"
-      unzip -oj "$DATADIR/rclone.zip" '*/rclone' -d "$DATADIR" >/dev/null
-      rm -f "$DATADIR/rclone.zip"; chmod +x "$BIN"
-    fi
-    RCLONE="$(command -v rclone || echo "$BIN")"
-    nohup "$RCLONE" serve s3 "$DATADIR/data" --addr ":$PORT" --auth-key "$AKEY,$SKEY" \
-      >"$DATADIR/rclone.log" 2>&1 &
-    echo "✓ rclone serve s3 running natively (pid $!, log: $DATADIR/rclone.log)."
-  fi
-
-  LANIP="$(ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}' || echo 127.0.0.1)"
-  cat <<EOF
-
-═══════════════════════════════════════════════════════════════
-✓ Your Haven bucket is live (rclone serve s3 — MIT, fully open source).
-
-Paste these into Haven → You → Advanced → Storage → Custom S3 bucket,
-then turn on "Volunteer as tribute":
-
-   Endpoint:    $LANIP:$PORT
-   Region:      us-east-1
-   Bucket:      $BUCKET
-   Access key:  $AKEY
-   Secret key:  $SKEY
-
-• For your circle to reach it from anywhere, expose the port (router
-  port-forward, Tailscale, or a small VPS). Everything stored is sealed.
-• Tip: the haven-relay binary needs NONE of this — no ports, no public host.
-  Re-run without --bucket to use it instead.
-═══════════════════════════════════════════════════════════════
-EOF
-}
-
-case "$MODE" in
-  relay)  install_relay ;;
-  bucket) start_bucket ;;
-esac
+install_relay
