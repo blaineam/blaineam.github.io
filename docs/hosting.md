@@ -14,7 +14,7 @@ artifact. Two jobs publish that artifact:
   atomically, so there is nothing to purge.
 
 `_headers` sets the headers (long-lived caching for stamped files under `/slides`, `/assets`, `/og`
-and `/apps/*/assets`; everything else revalidates). `.assetsignore` keeps hidden and build-only files
+and `/apps/*/assets`; everything else revalidates). `.assetsignore` keeps hidden and build-only files (but not `.well-known`, which app-link verification needs)
 out. Unknown paths get `404.html` with a real 404, and `/apps` redirects to `/apps/`.
 
 ## Why not GitHub Pages alone

@@ -1,5 +1,8 @@
 # Same as the Pages artifact: hidden files and build-only files are never served.
 .*
+# Android App Links and Apple Universal Links are verified from /.well-known/ at the domain root,
+# so it must ship even though it is a hidden folder (it was silently dropped before 2026-12-11).
+!.well-known
 node_modules
 wrangler.jsonc
 .assetsignore
