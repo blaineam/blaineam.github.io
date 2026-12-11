@@ -289,7 +289,9 @@ jobs:
         uses: actions/checkout@v7
         with:
           persist-credentials: false
-          sparse-checkout: wrangler.jsonc
+          sparse-checkout: |
+            wrangler.jsonc
+            .well-known
           sparse-checkout-cone-mode: false
 
       - name: Download the Pages artifact
@@ -305,6 +307,10 @@ jobs:
           mkdir site
           tar -xf "$RUNNER_TEMP/pages/artifact.tar" -C site
           rm -f site/wrangler.jsonc
+          # upload-pages-artifact leaves hidden folders out of the tarball, but Android App Links and
+          # Apple Universal Links are verified at /.well-known/ on the domain root, so add it back.
+          cp -R .well-known site/.well-known
+          test -f site/.well-known/assetlinks.json
           npx --yes wrangler@4.172.1 deploy --message "$GITHUB_SHA"
 
   # Cloudflare keeps pages and files for up to a year (cache-control: max-age=31536000), so a deploy
