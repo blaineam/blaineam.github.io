@@ -1,0 +1,42 @@
+<!doctype html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://wemiller.com/android-repo/">
+<title>Installing apps from this repository</title>
+<style>
+body{font:16px/1.55 -apple-system,system-ui,sans-serif;margin:0;background:#f4f6fa;color:#1c2433}
+main{max-width:660px;margin:0 auto;padding:24px}h1{margin:.2em 0 .1em}h2{margin:1.4em 0 .3em;font-size:1.1em}
+.card{background:#fff;border-radius:16px;padding:18px 20px;margin:14px 0;box-shadow:0 1px 4px #0001}
+code{background:#eef1f7;padding:2px 6px;border-radius:6px;word-break:break-all}ol{padding-left:1.2em}li{margin:.3em 0}
+small,.muted{color:#5b6579}
+</style>
+<main>
+<h1>Installing apps from this repository</h1>
+<p class="muted">These are the same apps as on Google Play, delivered directly. Each app's page has a normal Install button; this page explains what to expect.</p>
+
+<div class="card"><h2>Installing an app (about a minute)</h2>
+<ol>
+<li>Open the app's page and tap <b>Download and install</b>.</li>
+<li>The first time, Android says your browser isn't allowed to install apps. Tap <b>Settings</b>, switch on <b>Allow from this source</b>, then go back.</li>
+<li>Tap <b>Install</b>.</li>
+</ol>
+<p>Android asks for that permission once for each app that does the installing (your browser, or an update app). Nothing here can skip that step; it is Android's own check, and you can switch it off again afterwards.</p></div>
+
+<div class="card"><h2>Play Protect</h2>
+<p>Google Play Protect may offer to scan an app that did not come from Play, or may ask you to confirm. That prompt comes from your phone and Google, not from us, and what it shows varies by device and version. If it asks, choosing the scan option is fine.</p></div>
+
+<div class="card"><h2>Paid features</h2>
+<p>Apps installed from here are free to install. Where an app has optional paid features, you subscribe or buy on the web (with account sign-in or a licence key) and the app unlocks them. Purchases are not made through Google Play, and the Play versions of the apps do not include them.</p></div>
+
+<div class="card"><h2>Google's developer verification</h2>
+<p>These apps' package names and signing keys are registered with Google's Android developer verification. Google says verified apps install as usual. Google's rules start in a few countries in 2026 and apply worldwide from 2027.</p></div>
+
+<div class="card"><h2>Getting updates</h2>
+<p><b>With the F-Droid app:</b> open this link on your phone, or add it under Settings, Repositories:<br><code>https://github.com/blaineam/android-repo/releases/download/rolling</code><br>
+Check that the fingerprint shown matches:<br><code>19:3F:B5:52:53:2F:63:16:E4:BB:7E:67:1C:95:1B:56:93:DB:D1:D7:3B:56:71:69:A6:0D:67:71:51:43:26:DC</code></p>
+<p>The F-Droid app itself needs the same "allow installs" permission as above. On recent Android versions an app that installed another app may update it without asking, but only when Android's conditions are met (including the app's targeted Android version), so some updates may still ask you to tap Install. We can't promise silent updates.</p>
+<p><b>Other repository apps</b> (Droid-ify, Neo Store, Obtainium and similar) can usually add a repository by address. We have not tested each one, so use the F-Droid app if you want the path we have checked.</p>
+<p><b>Without any update app:</b> come back to the app's page and install the newer version over the old one. Your data stays.</p></div>
+
+<div class="card"><h2>Is this file really from us?</h2>
+<p>Each app page shows the file's SHA-256 and the signing key's SHA-256. The signing key stays the same across versions, so Android will refuse an update that was signed by anyone else.</p></div>
+</main>
