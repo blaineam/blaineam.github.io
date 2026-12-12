@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing · KeyStone Keyboard</title>
+  <meta name="description" content="KeyStone is free to use. KeyStone Pro is an optional $4.99 one-time in-app purchase for themes, Liquid Glass keys, clipboard history, GIF search and more.">
+  <link rel="canonical" href="https://wemiller.com/apps/keystone/pricing/">
+  <meta property="og:title" content="Pricing · KeyStone Keyboard">
+  <meta property="og:description" content="KeyStone is free to use. KeyStone Pro is an optional $4.99 one-time in-app purchase for themes, Liquid Glass keys, clipboard history, GIF search and more.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wemiller.com/apps/keystone/pricing/">
+  <meta property="og:image" content="https://wemiller.com/apps/keystone/assets/images/poster.jpg">
+  <link rel="stylesheet" href="../../app-showcase.css?v=353680bd">
+  <link rel="stylesheet" href="../../_shared/depth.css?v=1d90991e">
+  <style>
+    :root {
+      --app-primary: #2F6FED;
+      --app-secondary: #5AB4FF;
+      --app-accent: #EAF1FD;
+      --primary-color: #0B1B3A;
+      --secondary-color: #5AB4FF;
+      --ks-face: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+      --ks-paper: #F6F9FF;
+      --ks-paper-2: #EAF1FD;
+      --ks-body: #2B3A55;
+      --ks-quiet: #5A6882;
+      --ks-rule: rgba(11, 27, 58, 0.12);
+      --ks-accent-ink: #1F5BD8;
+      --ks-hero-bg:
+        radial-gradient(circle at 80% 14%, rgba(90, 180, 255, 0.34) 0%, transparent 52%),
+        radial-gradient(circle at 8% 90%, rgba(47, 111, 237, 0.30) 0%, transparent 55%),
+        linear-gradient(165deg, #07122B 0%, #0E2457 55%, #153A86 100%);
+      --ks-hero-ink: #F4F8FF;
+      --ks-button: #2F6FED;
+      --ks-button-ink: #FFFFFF;
+      --ks-button-glow: rgba(47, 111, 237, 0.34);
+      --ks-focus: #FFFFFF;
+      --bg-primary: var(--ks-paper);
+      --bg-secondary: var(--ks-paper-2);
+      --text-primary: #0B1B3A;
+      --text-secondary: var(--ks-body);
+      --text-muted: var(--ks-quiet);
+      --glass-bg: rgba(246, 249, 255, 0.82);
+      --glass-border: rgba(11, 27, 58, 0.08);
+      --glass-shadow: none;
+      --dp-ink: #0B1B3A; --dp-body: #2B3A55; --dp-quiet: #5A6882; --dp-rule: rgba(11, 27, 58, 0.12);
+      --dp-accent: #1F5BD8; --dp-paper: #F6F9FF; --dp-paper-2: #EAF1FD; --dp-card: #FFFFFF; --dp-measure: 1040px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --primary-color: #F4F8FF;
+        --ks-paper: #0A1226; --ks-paper-2: #101B38;
+        --ks-body: #C9D5EC; --ks-quiet: #94A4C4;
+        --ks-rule: rgba(244, 248, 255, 0.13);
+        --ks-accent-ink: #8EC3FF;
+        --text-primary: #F4F8FF;
+        --glass-bg: rgba(10, 18, 38, 0.82);
+        --glass-border: rgba(244, 248, 255, 0.08);
+        --dp-ink: #F4F8FF; --dp-body: #C9D5EC; --dp-quiet: #94A4C4; --dp-rule: rgba(244, 248, 255, 0.13);
+        --dp-accent: #8EC3FF; --dp-paper: #0A1226; --dp-paper-2: #101B38; --dp-card: #131F40;
+      }
+    }
+    body { background: var(--ks-paper); font-family: var(--ks-face); }
+    .nav-links .nav-link, .nav-links .btn-buy { white-space: nowrap; }
+    .floating-appstore { background: var(--ks-button); color: var(--ks-button-ink); box-shadow: 0 10px 30px var(--ks-button-glow); }
+
+    /* ---- Keyboard illustrations (decorative, drawn in CSS) -------------- */
+    .ks-kb { --kb-bg: #D3D6DE; --kb-key: #FFFFFF; --kb-key2: #AEB3BF; --kb-ink: #0B1B3A; --kb-line: rgba(0,0,0,.28);
+      width: 100%; border-radius: 22px 22px 0 0; padding: 10px 8px 14px; background: var(--kb-bg);
+      font: 500 15px/1 var(--ks-face); color: var(--kb-ink); position: relative; box-sizing: border-box; user-select: none; }
+    .ks-kb * { box-sizing: border-box; }
+    .ks-kb--dark { --kb-bg: #26282F; --kb-key: #4A4D57; --kb-key2: #343740; --kb-ink: #F4F8FF; --kb-line: rgba(0,0,0,.5); }
+    .ks-kb-tools { display: flex; justify-content: space-between; align-items: center; padding: 0 6px 9px; gap: 6px; }
+    .ks-kb-tools i { display: block; width: 26px; height: 8px; border-radius: 6px; background: currentColor; opacity: .22; }
+    .ks-kb-tools i:first-child { width: 34px; } .ks-kb-tools i:nth-child(3) { width: 40px; opacity: .5; background: var(--ks-button); }
+    .ks-row { display: flex; gap: 5px; margin-bottom: 8px; justify-content: center; }
+    .ks-row b { flex: 1 1 0; min-width: 0; height: 40px; border-radius: 6px; background: var(--kb-key); box-shadow: 0 1px 0 var(--kb-line);
+      display: grid; place-items: center; font-weight: 500; }
+    .ks-row b.fn { background: var(--kb-key2); flex-grow: 1.45; }
+    .ks-row b.sp { flex-grow: 5.5; }
+    .ks-row.is-inset { padding: 0 5.2%; }
+    .ks-row.is-num b { height: 34px; font-size: 14px; }
+    .ks-row:last-child { margin-bottom: 0; }
+    .ks-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+    .ks-kb--glass { --kb-bg: transparent; --kb-key: rgba(255,255,255,.26); --kb-key2: rgba(255,255,255,.14); --kb-ink: #FFFFFF; --kb-line: rgba(255,255,255,.22);
+      background: linear-gradient(150deg, #1D4ED8 0%, #38B6FF 55%, #7C5CFF 100%); border-radius: 22px; padding-top: 14px; }
+    .ks-kb--glass .ks-row b { backdrop-filter: blur(10px) saturate(1.5); -webkit-backdrop-filter: blur(10px) saturate(1.5);
+      border: 1px solid rgba(255,255,255,.38); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 4px 10px rgba(5,20,70,.25); }
+    .ks-kb-bar { margin: 0 6px 9px; height: 30px; border-radius: 15px; background: var(--kb-key); display: flex; align-items: center; padding: 0 12px; font-size: 13px; opacity: .95; }
+    .ks-kb-bar span { opacity: .55; }
+    .ks-gifs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding: 0 2px 8px; }
+    .ks-gifs i { display: block; aspect-ratio: 1 / .8; border-radius: 8px; }
+    .ks-gifs i:nth-child(1) { background: linear-gradient(135deg, #2F6FED, #5AB4FF); }
+    .ks-gifs i:nth-child(2) { background: linear-gradient(135deg, #7C5CFF, #38B6FF); }
+    .ks-gifs i:nth-child(3) { background: linear-gradient(135deg, #12A38A, #5AE0C0); }
+    .ks-gifs i:nth-child(4) { background: linear-gradient(135deg, #EF5DA8, #7C5CFF); }
+    .ks-gifs i:nth-child(5) { background: linear-gradient(135deg, #1F3F99, #2F6FED); }
+    .ks-gifs i:nth-child(6) { background: linear-gradient(135deg, #FF7A59, #EF5DA8); }
+    .ks-powered { text-align: center; font-size: 12px; letter-spacing: .02em; opacity: .8; padding: 2px 0 0; }
+    .ks-clip { display: grid; gap: 6px; padding: 0 2px 4px; }
+    .ks-clip div { background: var(--kb-key); border-radius: 10px; padding: 11px 12px; font-size: 13px; display: flex; justify-content: space-between; gap: 10px; }
+    .ks-clip div span:last-child { opacity: .45; }
+
+    /* ---- Type & layout --------------------------------------------------- */
+    .ks-eyebrow { font-size: .8rem; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--ks-accent-ink); margin: 0 0 1rem; }
+    .ks-eyebrow .ks-num { font-weight: 400; letter-spacing: .08em; margin-right: .8em; opacity: .85; }
+    .ks-display { font-weight: 700; background: none; -webkit-text-fill-color: currentColor; color: var(--primary-color);
+      font-size: clamp(2rem, 5vw, 3.4rem); line-height: 1.06; letter-spacing: -.025em; margin: 0 0 1.3rem; text-wrap: balance; }
+    .ks-lede { font-size: clamp(1.08rem, 1.8vw, 1.28rem); line-height: 1.6; color: var(--ks-body); margin: 0 0 1.2rem; text-wrap: pretty; }
+    .ks-lede a, .faq-answer a, .dp-fine a, .ks-indep a { color: var(--ks-accent-ink); }
+    .ks-hero { position: relative; background: var(--ks-hero-bg); color: #fff; text-align: center; padding: calc(76px + clamp(3rem, 8vw, 6rem)) 16px 0; overflow: hidden; }
+    .ks-hero-icon { width: 84px; height: 84px; display: block; margin: 0 auto 1.4rem; border-radius: 22%; filter: drop-shadow(0 14px 26px rgba(0,0,0,.45)); }
+    .ks-hero h1 { font-weight: 700; background: none; -webkit-background-clip: border-box; background-clip: border-box;
+      -webkit-text-fill-color: var(--ks-hero-ink); color: var(--ks-hero-ink); font-size: clamp(2.4rem, 7.6vw, 5.4rem);
+      line-height: 1.03; letter-spacing: -.03em; max-width: 14ch; margin: 0 auto 1.5rem; text-wrap: balance; }
+    .ks-hero-standfirst { font-size: clamp(1.06rem, 2vw, 1.3rem); line-height: 1.55; color: rgba(255,255,255,.84); max-width: 44ch; margin: 0 auto 2rem; text-wrap: pretty; }
+    .ks-cta { display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem; }
+    .ks-cta .btn-buy { background: var(--ks-button); color: var(--ks-button-ink); padding: .8rem 1.5rem; min-height: 44px; border-radius: 999px; box-shadow: 0 10px 28px var(--ks-button-glow); }
+    .ks-cta .btn-buy:focus-visible { outline: 3px solid var(--ks-focus); outline-offset: 3px; }
+    .ks-soon { margin: 1rem 0 0; font-size: .95rem; color: rgba(255,255,255,.7); }
+    .ks-hero-device { margin: clamp(2.6rem, 6vw, 4rem) auto 0; width: min(88vw, 400px); }
+    .ks-statement { max-width: 900px; margin: 0 auto; padding: clamp(4rem, 10vw, 7rem) 16px; text-align: center; }
+    .ks-statement p { font-size: clamp(1.4rem, 3.4vw, 2.3rem); line-height: 1.3; color: var(--primary-color); margin: 0; text-wrap: balance; font-weight: 600; letter-spacing: -.015em; }
+    .ks-ornament { display: block; width: 44px; height: 4px; margin: 0 auto 1.8rem; border-radius: 4px; background: var(--ks-button); }
+    .ks-chapter { max-width: 1120px; margin: 0 auto; padding: clamp(4rem, 9vw, 7rem) 16px; border-top: 1px solid var(--ks-rule); scroll-margin-top: 70px; }
+    .ks-spread { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+    .ks-copy { max-width: 34rem; }
+    @media (min-width: 900px) { .ks-spread { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .ks-chapter.is-flipped .ks-copy { order: 2; } }
+    .ks-figure { margin: 0 auto; width: min(92vw, 400px); }
+    .ks-figure .ks-kb { border-radius: 22px; box-shadow: 0 30px 50px rgba(11,27,58,.22), 0 6px 12px rgba(11,27,58,.12); padding-bottom: 14px; }
+    .ks-indep { font-size: .95rem; line-height: 1.55; color: var(--ks-quiet); margin: .4rem 0 0; }
+    .ks-indep strong { color: var(--primary-color); }
+    .ks-privacy { background: var(--ks-hero-bg); color: var(--ks-hero-ink); padding: clamp(4.5rem, 10vw, 8rem) 16px; scroll-margin-top: 60px; }
+    .ks-privacy-inner { max-width: 820px; margin: 0 auto; text-align: center; }
+    .ks-privacy .ks-eyebrow { color: #A9D3FF; }
+    .ks-privacy .ks-display { color: var(--ks-hero-ink); }
+    .ks-privacy .security-badges { justify-content: center; }
+    .ks-privacy .security-badge { background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.2); color: #fff; }
+    .ks-privacy .security-audit-note { color: rgba(255,255,255,.84); max-width: 60ch; margin: 1.6rem auto 0; line-height: 1.6; }
+    .ks-privacy .ks-indep { color: rgba(255,255,255,.78); max-width: 60ch; margin: 1.2rem auto 0; }
+    .ks-privacy .ks-indep strong { color: #fff; } .ks-privacy .ks-indep a { color: #A9D3FF; }
+    .faq-section { max-width: 820px; padding: clamp(4rem, 9vw, 6rem) 16px; }
+    .faq-section .ks-eyebrow, .faq-section h2 { text-align: center; }
+    .faq-section h2 { font-weight: 700; background: none; -webkit-text-fill-color: currentColor; color: var(--primary-color); font-size: clamp(1.9rem, 4vw, 2.8rem); margin: 0 0 2.2rem; }
+    .faq-item { background: none; backdrop-filter: none; -webkit-backdrop-filter: none; border: none; border-top: 1px solid var(--ks-rule); border-radius: 0; margin: 0; }
+    .faq-item:last-child { border-bottom: 1px solid var(--ks-rule); }
+    .faq-question { font-size: 1.1rem; font-weight: 600; padding: 1.25rem 0; gap: 1rem; }
+    .faq-question:hover { color: var(--ks-accent-ink); }
+    .faq-icon { font-size: .8rem; color: var(--ks-accent-ink); }
+    .faq-answer { padding: 0; } .faq-item.active .faq-answer { padding: 0 0 1.4rem; }
+    .faq-answer p { font-size: 1rem; line-height: 1.68; color: var(--ks-body); }
+    .ks-more { text-align: center; margin: 1.6rem 0 0; }
+    .ks-closing { text-align: center; padding: clamp(4rem, 9vw, 6.5rem) 16px; background: var(--ks-paper-2); }
+    .ks-closing h2 { font-weight: 700; background: none; -webkit-text-fill-color: currentColor; color: var(--primary-color); font-size: clamp(1.9rem, 4.4vw, 3rem); margin: 0 0 1.6rem; text-wrap: balance; }
+    .ks-closing .btn-buy { background: var(--ks-button); color: var(--ks-button-ink); padding: .8rem 1.5rem; border-radius: 999px; }
+    .ks-sub { margin: 1rem 0 0; color: var(--ks-quiet); }
+    .ks-footnote { max-width: 760px; margin: 1.2rem auto 0; font-size: .85rem; line-height: 1.55; color: var(--text-muted); text-align: center; }
+    .ks-footnote a { color: inherit; text-decoration: underline; }
+    html.ks-motion [data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    html.ks-motion [data-reveal].is-in { opacity: 1; transform: none; }
+  </style>
+  <link rel="alternate" hreflang="x-default" href="https://wemiller.com/apps/keystone/pricing/">
+  <link rel="alternate" hreflang="en" href="https://wemiller.com/apps/keystone/pricing/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://wemiller.com/apps/keystone/pricing/?lang=zh-Hans">
+  <link rel="alternate" hreflang="ja" href="https://wemiller.com/apps/keystone/pricing/?lang=ja">
+  <link rel="alternate" hreflang="de" href="https://wemiller.com/apps/keystone/pricing/?lang=de">
+  <link rel="alternate" hreflang="fr" href="https://wemiller.com/apps/keystone/pricing/?lang=fr">
+  <link rel="alternate" hreflang="es" href="https://wemiller.com/apps/keystone/pricing/?lang=es">
+  <link rel="alternate" hreflang="ko" href="https://wemiller.com/apps/keystone/pricing/?lang=ko">
+  <link rel="alternate" hreflang="pt-BR" href="https://wemiller.com/apps/keystone/pricing/?lang=pt-BR">
+  <link rel="alternate" hreflang="it" href="https://wemiller.com/apps/keystone/pricing/?lang=it">
+  <script src="/i18n/i18n.js?v=3ef767c6" defer data-page="apps.keystone.pricing" data-pos="bottom-left"></script>
+</head>
+<body>
+  <nav class="app-nav">
+    <div class="nav-container">
+      <a href="../../" class="nav-logo nav-brand" title="← Apps" aria-label="← Apps"
+         data-i18n-attr="title:apps.2d61f2;aria-label:apps.2d61f2">
+        <span class="nav-brand-back" aria-hidden="true">←</span>
+        <img class="nav-brand-icon" src="../assets/images/icon.png?v=7e9bcf62" alt="" width="60" height="60">
+        <span class="nav-brand-name" data-i18n="keystone.2d17e1">KeyStone</span>
+      </a>
+      <button class="mobile-menu-toggle" aria-label="Menu">☰</button>
+      <ul class="nav-links">
+        <li><a href="../" class="nav-link" data-i18n="overview.0efc2e">Overview</a></li>
+        <li><a href="../features/" class="nav-link" data-i18n="features.fc338f">Features</a></li>
+        <li><a href="../pricing/" class="nav-link" aria-current="page" data-i18n="pricing.a0d9bb">Pricing</a></li>
+        <li><a href="../faq/" class="nav-link" data-i18n="faq.03688b">FAQ</a></li>
+        <li><a href="https://github.com/blaineam/KeyStone-Keyboard" target="_blank" rel="noopener noreferrer" class="btn-buy" data-cta>GitHub</a></li>
+      </ul>
+    </div>
+  </nav>
+  <main>
+    <header class="dp-header">
+      <p class="dp-eyebrow" data-i18n="keystone.2d17e1">KeyStone</p>
+      <h1 data-i18n="free-to-use-pro.97197a">Free to use. Pro is optional.</h1>
+      <p class="dp-standfirst" data-i18n="the-keyboard-is-free.6929ac">The keyboard is free. If you want the extras, KeyStone Pro is one purchase, once. No subscription.</p>
+      <ul class="dp-jumps"><li><a href="#plans" data-i18n="plans.cf2e5f">Plans</a></li><li><a href="#compare" data-i18n="what-is-included.2d1064">What is included</a></li><li><a href="#note" data-i18n="a-note.85f920">A note</a></li></ul>
+    </header>
+    <section class="dp-section" id="plans">
+      <h2 data-i18n="choose-your-plan.12a7bc">Choose your plan</h2>
+      <div class="dp-plans">
+        <div class="dp-plan">
+          <p class="dp-plan-name" data-i18n="keystone.2d17e1">KeyStone</p>
+          <p class="dp-price">$0 <small data-i18n="free.4ff88a">free</small></p>
+          <p data-i18n="swipe-typing-autocorrect-emoji.1efbd6">Swipe typing, autocorrect, emoji search, the number row, gestures and Apple writing tools.</p>
+        </div>
+        <div class="dp-plan is-featured">
+          <span class="dp-plan-badge" data-i18n="optional.0c6c41">Optional</span>
+          <p class="dp-plan-name" data-i18n="keystone-pro.5241a1">KeyStone Pro</p>
+          <p class="dp-price">$4.99 <small data-i18n="once.186383">once</small></p>
+          <p data-i18n="an-in-app-purchase.630a60">An in-app purchase for themes, the theme designer, Liquid Glass keys, accent colours, clipboard history, GIF search and the developer symbols page.</p>
+        </div>
+      </div>
+      <p class="dp-fine" data-i18n="us-price-shown-the.ca7147">US price shown; the App Store shows yours. Coming soon to the App Store.</p>
+    </section>
+
+    <section class="dp-section" id="compare">
+      <h2 data-i18n="what-is-included.2d1064">What is included</h2>
+      <div class="dp-table-wrap">
+        <table class="dp-compare">
+          <thead>
+            <tr><th scope="col" data-i18n="feature.ad565d">Feature</th><th scope="col" data-i18n="free.75f527">Free</th><th scope="col" class="is-us" data-i18n="pro-in-app-purchase.ce3c52">Pro (in-app purchase)</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row" data-i18n="swipe-typing-autocorrect-suggestions.5e8f79">Swipe typing, autocorrect, suggestions</th><td class="yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="emoji-with-search.9598c5">Emoji with search</th><td class="yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="number-row-undo-and.ae9f48">Number row, undo and redo, delete by word</th><td class="yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="apple-writing-tools.4d3ebe">Apple writing tools</th><td class="yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="themes-and-custom-theme.f2f118">Themes and custom theme designer</th><td class="no"><span class="dp-sr" data-i18n="no.816c52">No</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="liquid-glass-keys-and.b1b913">Liquid Glass keys and custom accent colour</th><td class="no"><span class="dp-sr" data-i18n="no.816c52">No</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="clipboard-history.295763">Clipboard history</th><td class="no"><span class="dp-sr" data-i18n="no.816c52">No</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="gif-search.fafab1">GIF search</th><td class="no"><span class="dp-sr" data-i18n="no.816c52">No</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+            <tr><th scope="row" data-i18n="developer-symbols-page.c2489d">Developer symbols page</th><td class="no"><span class="dp-sr" data-i18n="no.816c52">No</span></td><td class="is-us yes"><span class="dp-sr" data-i18n="yes.5397e0">Yes</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="dp-section" id="note">
+      <h2 data-i18n="a-note-on-pro.f65b8b">A note on Pro</h2>
+      <p class="dp-lede" data-i18n="paid-features-are-completely.e14e5a">Paid features are completely optional. Paying funds new features and the fixes each new device and OS update needs. KeyStone is one person maintaining 24+ apps in spare time, and if you find it useful, your support is appreciated. The free keyboard stays free either way.</p>
+      <p class="dp-fine" data-i18n="gif-search-is-powered.0fd6cc">GIF search is powered by KLIPY. KeyStone is independently developed and is not affiliated with or endorsed by KLIPY.</p>
+    </section>
+  </main>
+
+  <section class="dp-closing">
+    <h2 data-i18n="the-keyboard-you-know.f5ecfc">The keyboard you know. Quietly better.</h2>
+    <a href="https://github.com/blaineam/KeyStone-Keyboard" target="_blank" rel="noopener noreferrer" class="btn-buy" data-cta data-i18n="follow-along-on-github.ff353c">Follow along on GitHub</a>
+    <p class="dp-alt" data-i18n-html="coming-soon-to-the.fee5ef">Coming soon to the App Store. <a href="../">Back to the overview</a></p>
+  </section>
+
+<footer class="footer">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="../../" class="footer-link" data-i18n="all-apps.429449">All Apps</a>
+        <a href="../../pinline/" class="footer-link">Pinline</a>
+        <a href="../../enter-space/" class="footer-link">Enter Space</a>
+        <a href="../../blip/" class="footer-link">Blip</a>
+        <a href="../../ari-helper/" class="footer-link">Ari Helper</a>
+        <a href="../../sami/" class="footer-link">Sami</a>
+        <a href="../../tilebreak/" class="footer-link">Tilebreak</a>
+        <a href="../../mi-speaks/" class="footer-link">Mi Speaks</a>
+        <a href="../../embr/" class="footer-link">Embr</a>
+        <a href="../../deepsi/" class="footer-link">DeepSi</a>
+        <a href="../../luma-editor/" class="footer-link">Luma Editor</a>
+        <a href="../../wise-flyer/" class="footer-link">Wise Flyer</a>
+        <a href="../../glint/" class="footer-link">Glint</a>
+        <a href="../../parlor/" class="footer-link">Parlor</a>
+        <a href="/privacy/" class="footer-link" data-i18n="privacy.cf0148">Privacy</a>
+        <a href="/terms/" class="footer-link" data-i18n="terms.a55a27">Terms</a>
+        <a href="/support/" class="footer-link" data-i18n="support.f32d5a">Support</a>
+        <a href="/" class="footer-link" data-i18n="portfolio.036b18">Portfolio</a>
+      </div>
+
+      <div class="footer-social-links">
+        <a href="https://x.com/apps_by_blaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/apps.by.blaine/" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@AppsByBlaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+            <p class="ks-footnote" data-i18n-html="keystone-is-independently-developed.ccf818">KeyStone is independently developed and is not affiliated with or endorsed by KLIPY. GIF search is <a href="https://klipy.com" target="_blank" rel="noopener noreferrer">Powered by KLIPY</a>.</p>
+      <p style="color: var(--text-muted); margin-top: var(--spacing-md);" data-i18n-html="blaine-miller-all-rights.b327c2">
+        © <span id="year"></span> Blaine Miller. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <script src="../../app-showcase.js?v=bec2b426"></script>
+</body>
+</html>

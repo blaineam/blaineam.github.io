@@ -38,6 +38,7 @@ ORDER = [
     ("wise-flyer",  "Wise Flyer"),
     ("glint",       "Glint"),
     ("parlor",      "Parlor"),
+    ("keystone",    "KeyStone"),
 ]
 
 # Pages outside the grid order that use the same full list. They are not in
