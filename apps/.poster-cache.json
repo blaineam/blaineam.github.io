@@ -1,5 +1,5 @@
 {
-  "fingerprint": "19d5125723838e7fd1b4c532f38002e2023b7df3aea8816df1428bdc1c085d61",
+  "fingerprint": "730fa5ce46fb48a6063fc9c3de7f8dd9b88d3cd3519735a8d310339e70a1ac7b",
   "apps": [
     "enter-space",
     "haven",
@@ -10,6 +10,7 @@
     "mi-speaks",
     "revela",
     "tilebreak",
+    "keystone",
     "kern",
     "tri-add",
     "zap",
@@ -26,5 +27,5 @@
     "glint",
     "parlor"
   ],
-  "generatedAt": "2026-12-12T23:12:49.619Z"
+  "generatedAt": "2026-12-12T23:45:04.186Z"
 }
