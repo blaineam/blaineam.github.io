@@ -40,7 +40,7 @@ jobs:
     steps:
       # Persist-credentials so the regeneration commit below can push back.
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: true
           # `fetch-depth: 0` isn't needed — we only need HEAD for the
@@ -55,7 +55,7 @@ jobs:
         # hands that missing version straight to semver and dies with
         # `Invalid Version:`, so every deploy since #34 has failed before
         # reaching the build. sharp 0.35.5 itself wants node >=20.9.
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: "24"
           cache: "npm"
@@ -242,14 +242,14 @@ jobs:
         run: rm -rf scripts/node_modules
 
       - name: Configure Pages
-        uses: actions/configure-pages@v6
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
 
       # retention-days: 1 caps billed Actions storage — the default is 90
        # days, which caused unexpired `github-pages` artifacts (~420 MB each)
        # to stack up at 3.7 GB+ after a day of frequent redeploys. Only the
        # latest artifact is ever served by Pages; older ones are dead weight.
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@v5
+        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
         with:
           path: .
           retention-days: 1
@@ -263,7 +263,7 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v5
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5
 
   # wemiller.com on Cloudflare Workers static assets: the exact tree GitHub Pages is given (the
   # `github-pages` artifact, which already leaves out dotfiles), uploaded as the Worker's assets.
@@ -286,7 +286,7 @@ jobs:
 
       - name: Checkout the Worker's config
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           sparse-checkout: |
@@ -296,7 +296,7 @@ jobs:
 
       - name: Download the Pages artifact
         if: env.CLOUDFLARE_API_TOKEN != '' && env.CLOUDFLARE_ACCOUNT_ID != ''
-        uses: actions/download-artifact@v8
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
           name: github-pages
           path: ${{ runner.temp }}/pages
@@ -328,7 +328,7 @@ jobs:
       actions: read
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           sparse-checkout: scripts/purge-cloudflare.mjs

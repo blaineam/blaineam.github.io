@@ -41,7 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout portfolio
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: true
 
@@ -49,7 +49,7 @@ jobs:
       # inside the app repo is always `docs/`. Add more lines here to
       # onboard a new app — no other workflow changes needed.
       - name: Mirror Blip docs
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Blip
           path: .mirror/blip
@@ -57,7 +57,7 @@ jobs:
           persist-credentials: false
 
       - name: Mirror Glint docs
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Glint
           path: .mirror/glint
@@ -65,7 +65,7 @@ jobs:
           persist-credentials: false
 
       - name: Mirror Parlor docs
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Parlor
           path: .mirror/parlor
@@ -73,7 +73,7 @@ jobs:
           persist-credentials: false
 
       - name: Mirror Lathe docs
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Lathe
           path: .mirror/lathe
@@ -85,7 +85,7 @@ jobs:
       # landing page). Follows the Blip/Glint pattern (a single rsync), not Haven's more complex
       # one, since Shepherd has no equivalent of Haven's relay install scripts.
       - name: Mirror Shepherd site
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/shepherd
           path: .mirror/shepherd
@@ -95,7 +95,7 @@ jobs:
       # Haven's landing site lives in web/ (not docs/), and the site links to the
       # relay install scripts — both mirrored in the Haven block under "Sync into apps/".
       - name: Mirror Haven site
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/haven
           path: .mirror/haven
@@ -106,7 +106,7 @@ jobs:
       # marketing page at /tools/tom/ is authored here. tom.wemiller.com now only
       # redirects to these paths.
       - name: Mirror Tom web app
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Tom
           path: .mirror/tom
@@ -116,7 +116,7 @@ jobs:
       # Lightpost's editor (studio/ + engine/) is served at /tools/lightpost/studio/;
       # the marketing page at /tools/lightpost/ is authored here.
       - name: Mirror Lightpost
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/lightpost
           path: .mirror/lightpost
@@ -127,7 +127,7 @@ jobs:
       # /tools/monkr/app/. Its device frames and backgrounds (~145 MB) stay on
       # monkr.wemiller.com and load cross-origin, so they're left out of the checkout too.
       - name: Check out Monkr (without its media)
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Monkr
           path: .mirror/monkr
@@ -143,7 +143,7 @@ jobs:
             !/static/backgrounds/
 
       - name: Set up Node for the Monkr build
-        uses: actions/setup-node@v7
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: 22
           cache: npm
@@ -161,7 +161,7 @@ jobs:
       # docs/ and is served at /tools/snapeye/. Nothing here is authored in this repo. A failed
       # checkout leaves the previous copy in place.
       - name: Mirror SnapEye
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         continue-on-error: true
         with:
           repository: blaineam/SnapEye
@@ -174,7 +174,7 @@ jobs:
       # docs/guide/ by the repo's own script and served at /tools/shoutfetti/docs/. Nothing here is
       # authored in this repo. A failed checkout or build leaves the previous copy in place.
       - name: Mirror Shoutfetti
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         continue-on-error: true
         with:
           repository: blaineam/Shoutfetti
@@ -200,7 +200,7 @@ jobs:
       # ARK's website lives in the ark repo's site/ (pages, assets and the i18n dictionaries);
       # it is served at /tools/ark/. Edit it there, not here.
       - name: Mirror ARK site
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/ark
           path: .mirror/ark
@@ -208,7 +208,7 @@ jobs:
           persist-credentials: false
 
       - name: Check out Blade
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           repository: blaineam/Blade
           path: .mirror/blade
