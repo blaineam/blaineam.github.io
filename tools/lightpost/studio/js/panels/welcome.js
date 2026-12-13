@@ -1,14 +1,15 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js?v=4b6189ed1a';
-import { icon } from '../../../engine/icons.js?v=4b6189ed1a';
-import { STARTERS, createStarter } from '../../../engine/starters.js?v=4b6189ed1a';
-import { findTheme } from '../../../engine/theme.js?v=4b6189ed1a';
-import { button, field, h, input, svg } from '../dom.js?v=4b6189ed1a';
-import { raw } from '../i18n.js?v=4b6189ed1a';
-import { interviewBlock } from './interview.js?v=4b6189ed1a';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=4b6189ed1a';
-import { connectSteps } from './publish.js?v=4b6189ed1a';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=9de32983a3';
+import { icon } from '../../../engine/icons.js?v=9de32983a3';
+import { STARTERS, createStarter } from '../../../engine/starters.js?v=9de32983a3';
+import { findTheme } from '../../../engine/theme.js?v=9de32983a3';
+import { button, field, h, input, svg } from '../dom.js?v=9de32983a3';
+import { raw } from '../i18n.js?v=9de32983a3';
+import { interviewBlock } from './interview.js?v=9de32983a3';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=9de32983a3';
+import { hostedBox } from './hosted.js?v=9de32983a3';
+import { connectSteps } from './publish.js?v=9de32983a3';
 
 function starterCard(app, id, starter, name) {
   const site = createStarter(id);
@@ -80,7 +81,8 @@ function goalPicker(app, name) {
   return h('section', { class: 'welcome__block' }, h('h2', {}, 'What should your website do for you?'), grid, results);
 }
 
-export function welcomeScreen(app, { published }) {
+/** `hosted`: the visitor followed the "Request an account" link from the Lightpost Hosted site, so its account box leads the page. */
+export function welcomeScreen(app, { published, hosted = false }) {
   const name = input('', () => {}, { placeholder: 'For example: Rosa’s Bakery', autocomplete: 'organization' });
   const otherName = input('', () => {}, { placeholder: 'For example: Rosa’s Bakery', autocomplete: 'organization' });
   const existing = published
@@ -112,6 +114,7 @@ export function welcomeScreen(app, { published }) {
     h('div', { class: 'welcome__language' }, app.languagePicker()),
     h('h1', {}, 'Let’s get your website online'),
     h('p', { class: 'lead' }, 'No code. No monthly fee. Choose your goal, pick a design, make it yours. You can change every choice later.'),
+    hosted ? hostedBox(app) : null,
     existing,
     interviewBlock(app),
     goalPicker(app, name),

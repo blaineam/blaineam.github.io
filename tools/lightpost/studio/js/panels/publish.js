@@ -1,13 +1,14 @@
 // Getting online: the check-up, one-button publishing to GitHub, or a ZIP for
 // any other host.
 
-import { raw, tr } from '../i18n.js?v=4b6189ed1a';
-import { canPublish, checkSite } from '../../../engine/health.js?v=4b6189ed1a';
-import { button, check, field, h, input, select } from '../dom.js?v=4b6189ed1a';
-import { guessRepo, tokenUrl } from '../github.js?v=4b6189ed1a';
-import { helperCard } from './helper.js?v=4b6189ed1a';
-import { onlineBox } from './online.js?v=4b6189ed1a';
-import { updateNote } from '../update-note.js?v=4b6189ed1a';
+import { raw, tr } from '../i18n.js?v=9de32983a3';
+import { canPublish, checkSite } from '../../../engine/health.js?v=9de32983a3';
+import { button, check, field, h, input, select } from '../dom.js?v=9de32983a3';
+import { guessRepo, tokenUrl } from '../github.js?v=9de32983a3';
+import { helperCard } from './helper.js?v=9de32983a3';
+import { hostedBox } from './hosted.js?v=9de32983a3';
+import { onlineBox } from './online.js?v=9de32983a3';
+import { updateNote } from '../update-note.js?v=9de32983a3';
 
 export const GUIDES = 'https://github.com/blaineam/lightpost/blob/main/docs';
 
@@ -233,6 +234,8 @@ export function publishPanel(app) {
     ready ? button('Download for offline viewing (no web server needed)', () => app.downloadWebsite({ offline: true }), { class: 'wide' }) : null,
     h('p', { class: 'help' }, 'The offline copy opens straight from a folder or USB stick, so a site never has to be public. Password pages and locked downloads need a web address.'),
     h('ul', {}, h('li', {}, guide('03-publish-with-cloudflare.md', 'Cloudflare guide')), h('li', {}, guide('04-publish-with-s3.md', 'Amazon S3 guide')), h('li', {}, guide('05-your-own-domain.md', 'Use your own domain'))),
+    // Optional paid hosting is offered only where the editor is on the web, since payment and sign-in come back to its address.
+    app.project.localMode ? null : hostedBox(app),
     h('h3', {}, 'History and backup'),
     h('p', { class: 'help' }, app.project.persistent ? 'Your work saves automatically in this browser. A backup keeps it safe if the browser is cleared.' : 'This browser is not letting us save. Download a backup before you close this page.'),
     h('p', {}, button('See earlier versions and drafts', () => app.openHistory())),

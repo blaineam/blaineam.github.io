@@ -1,37 +1,37 @@
 // The editor application. Everything environmental (network, storage, canvas,
 // downloads) is injected, so the whole app can be driven in tests.
 
-import { publicUrl } from '../../engine/build.js?v=4b6189ed1a';
-import { restorePage } from '../../engine/diff.js?v=4b6189ed1a';
-import { createFromDesign } from '../../engine/goals.js?v=4b6189ed1a';
-import { samplePath } from '../../engine/samples.js?v=4b6189ed1a';
-import { createStarter } from '../../engine/starters.js?v=4b6189ed1a';
-import { createPage, createSection, mediaPaths, newId, uniqueSlug } from '../../engine/model.js?v=4b6189ed1a';
-import { findSecrets } from '../../engine/secrets.js?v=4b6189ed1a';
-import { checkSite, canPublish } from '../../engine/health.js?v=4b6189ed1a';
-import { slugify } from '../../engine/safe.js?v=4b6189ed1a';
-import { LANGUAGES } from '../../engine/i18n.js?v=4b6189ed1a';
-import { button, field, h, input, select, svg, uid } from './dom.js?v=4b6189ed1a';
-import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=4b6189ed1a';
-import { ACCEPT, lockDownload, processFile } from './media.js?v=4b6189ed1a';
-import { createProject } from './project.js?v=4b6189ed1a';
-import { createPreview } from './preview.js?v=4b6189ed1a';
-import { createStock } from './stock.js?v=4b6189ed1a';
-import { stockSearch } from './panels/stock.js?v=4b6189ed1a';
-import { createFormatBar } from './formatbar.js?v=4b6189ed1a';
-import { createStore, setPath } from './store.js?v=4b6189ed1a';
-import { brandPanel, designPanel } from './panels/look.js?v=4b6189ed1a';
-import { reviewCode } from './panels/extras.js?v=4b6189ed1a';
-import { libraryPanel } from './panels/library.js?v=4b6189ed1a';
-import { pagePanel } from './panels/page.js?v=4b6189ed1a';
-import { checkBackup, openHistory, reviewPublish } from './panels/history.js?v=4b6189ed1a';
-import { publishPanel } from './panels/publish.js?v=4b6189ed1a';
-import { qrPanel } from './panels/qr.js?v=4b6189ed1a';
-import { settingsPanel } from './panels/settings.js?v=4b6189ed1a';
-import { buildFromInterview } from '../../engine/interview.js?v=4b6189ed1a';
-import { welcomeScreen } from './panels/welcome.js?v=4b6189ed1a';
-import { growPanel, scoresPanel } from './panels/insights.js?v=4b6189ed1a';
-import { cardsPanel } from './panels/cards.js?v=4b6189ed1a';
+import { publicUrl } from '../../engine/build.js?v=9de32983a3';
+import { restorePage } from '../../engine/diff.js?v=9de32983a3';
+import { createFromDesign } from '../../engine/goals.js?v=9de32983a3';
+import { samplePath } from '../../engine/samples.js?v=9de32983a3';
+import { createStarter } from '../../engine/starters.js?v=9de32983a3';
+import { createPage, createSection, mediaPaths, newId, uniqueSlug } from '../../engine/model.js?v=9de32983a3';
+import { findSecrets } from '../../engine/secrets.js?v=9de32983a3';
+import { checkSite, canPublish } from '../../engine/health.js?v=9de32983a3';
+import { slugify } from '../../engine/safe.js?v=9de32983a3';
+import { LANGUAGES } from '../../engine/i18n.js?v=9de32983a3';
+import { button, field, h, input, select, svg, uid } from './dom.js?v=9de32983a3';
+import { raw, setLanguage, tr, uiLanguage } from './i18n.js?v=9de32983a3';
+import { ACCEPT, lockDownload, processFile } from './media.js?v=9de32983a3';
+import { createProject } from './project.js?v=9de32983a3';
+import { createPreview } from './preview.js?v=9de32983a3';
+import { createStock } from './stock.js?v=9de32983a3';
+import { stockSearch } from './panels/stock.js?v=9de32983a3';
+import { createFormatBar } from './formatbar.js?v=9de32983a3';
+import { createStore, setPath } from './store.js?v=9de32983a3';
+import { brandPanel, designPanel } from './panels/look.js?v=9de32983a3';
+import { reviewCode } from './panels/extras.js?v=9de32983a3';
+import { libraryPanel } from './panels/library.js?v=9de32983a3';
+import { pagePanel } from './panels/page.js?v=9de32983a3';
+import { checkBackup, openHistory, reviewPublish } from './panels/history.js?v=9de32983a3';
+import { publishPanel } from './panels/publish.js?v=9de32983a3';
+import { qrPanel } from './panels/qr.js?v=9de32983a3';
+import { settingsPanel } from './panels/settings.js?v=9de32983a3';
+import { buildFromInterview } from '../../engine/interview.js?v=9de32983a3';
+import { welcomeScreen } from './panels/welcome.js?v=9de32983a3';
+import { growPanel, scoresPanel } from './panels/insights.js?v=9de32983a3';
+import { cardsPanel } from './panels/cards.js?v=9de32983a3';
 
 export const TABS = [
   ['page', 'Pages', pagePanel],
@@ -823,15 +823,21 @@ export function createApp({ root, env }) {
       } catch (error) {
         app.toast(error.message, { tone: 'bad' });
       }
+      // The Lightpost Hosted site links here with #hosted: take the visitor straight to the account request.
+      const wantsHosted = env.window.location.hash === '#hosted' && !project.localMode;
       if (saved) {
         await app.mount(saved, await project.history());
+        if (wantsHosted) {
+          app.showTab('publish');
+          env.schedule(() => root.querySelector('.hosted')?.scrollIntoView?.({ block: 'start' }), 0);
+        }
         await app.syncOnStart();
         await app.remindBackup();
         return;
       }
       // A brand-new copy of the template still has its placeholder site.
       const real = published.site && published.site.meta.name !== 'My website' ? published.site : null;
-      root.replaceChildren(welcomeScreen(app, { published: real }), toasts);
+      root.replaceChildren(welcomeScreen(app, { published: real, hosted: wantsHosted }), toasts);
     },
     /** A gentle nudge when the backup the person asked to be reminded about is overdue. */
     async remindBackup() {

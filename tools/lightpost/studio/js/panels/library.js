@@ -1,9 +1,9 @@
 // "Photos & files": every upload, with descriptions and clean-up.
 
-import { raw } from '../i18n.js?v=4b6189ed1a';
-import { usedMediaIds } from '../../../engine/model.js?v=4b6189ed1a';
-import { button, check, field, h, input } from '../dom.js?v=4b6189ed1a';
-import { photoHelper } from './photos.js?v=4b6189ed1a';
+import { raw } from '../i18n.js?v=9de32983a3';
+import { usedMediaIds } from '../../../engine/model.js?v=9de32983a3';
+import { button, check, field, h, input } from '../dom.js?v=9de32983a3';
+import { photoHelper } from './photos.js?v=9de32983a3';
 
 // A web copy bigger than this makes a page slow on a phone.
 const LARGE = 1024 * 1024;

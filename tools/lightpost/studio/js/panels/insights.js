@@ -1,16 +1,16 @@
 // "Scores" and "Grow": how good the site is, quick fixes, and how to get it
 // noticed.
 
-import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=4b6189ed1a';
-import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=4b6189ed1a';
-import { analysePage } from '../../../engine/seo.js?v=4b6189ed1a';
-import { button, check, field, h, input, select } from '../dom.js?v=4b6189ed1a';
-import { renderFields } from '../forms.js?v=4b6189ed1a';
-import { setPath } from '../store.js?v=4b6189ed1a';
-import { box, copyRow } from './extras.js?v=4b6189ed1a';
-import { eventsPanel } from './events.js?v=4b6189ed1a';
-import { inboxPanel } from './inbox.js?v=4b6189ed1a';
-import { membersPanel } from './members.js?v=4b6189ed1a';
+import { CATEGORIES, auditSite } from '../../../engine/audit.js?v=9de32983a3';
+import { campaignUrl, toolbox } from '../../../engine/toolbox.js?v=9de32983a3';
+import { analysePage } from '../../../engine/seo.js?v=9de32983a3';
+import { button, check, field, h, input, select } from '../dom.js?v=9de32983a3';
+import { renderFields } from '../forms.js?v=9de32983a3';
+import { setPath } from '../store.js?v=9de32983a3';
+import { box, copyRow } from './extras.js?v=9de32983a3';
+import { eventsPanel } from './events.js?v=9de32983a3';
+import { inboxPanel } from './inbox.js?v=9de32983a3';
+import { membersPanel } from './members.js?v=9de32983a3';
 
 const external = (href, text, attrs = {}) => h('a', { href, target: '_blank', rel: 'noopener', ...attrs }, text);
 const grade = (score) => (score >= 90 ? 'good' : score >= 50 ? 'fair' : 'poor');
