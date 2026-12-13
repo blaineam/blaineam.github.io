@@ -2,8 +2,8 @@
 // see how each ingredient line was understood (its amount, its unit and its words), so a
 // mistake shows before a visitor scales the recipe.
 
-import { parseIngredients, parseRecipeText } from '../../../engine/recipe.js?v=9de32983a3';
-import { button, field, h, textarea } from '../dom.js?v=9de32983a3';
+import { parseIngredients, parseRecipeText } from '../../../engine/recipe.js?v=66143c8f6a';
+import { button, field, h, textarea } from '../dom.js?v=66143c8f6a';
 
 /** What was recognised on each ingredient line, as short readable rows. */
 export function readIngredients(text) {

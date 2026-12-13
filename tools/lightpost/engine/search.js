@@ -1,11 +1,11 @@
 // What visitors can search: the words of every public page, collected when the
 // site is built. Nothing leaves the visitor's device.
 
-import { postPages, postTags, productPages } from './model.js?v=9de32983a3';
-import { publicBody } from './paywall.js?v=9de32983a3';
-import { plainMarkdown } from './seo.js?v=9de32983a3';
-import { SECTIONS } from './schema.js?v=9de32983a3';
-import { plainText } from './safe.js?v=9de32983a3';
+import { postPages, postTags, productPages } from './model.js?v=66143c8f6a';
+import { publicBody } from './paywall.js?v=66143c8f6a';
+import { plainMarkdown } from './seo.js?v=66143c8f6a';
+import { SECTIONS } from './schema.js?v=66143c8f6a';
+import { plainText } from './safe.js?v=66143c8f6a';
 
 const TEXT = new Set(['text', 'textarea', 'markdown']);
 

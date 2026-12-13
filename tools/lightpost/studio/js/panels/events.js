@@ -2,12 +2,12 @@
 // (edge/worker.js). The sections' setup is sent from here, and each list can be downloaded as a
 // spreadsheet or printed for the door.
 
-import { edgeSections, edgeSetup, giftKeys } from '../../../engine/events.js?v=9de32983a3';
-import { publicUrl } from '../../../engine/build.js?v=9de32983a3';
-import { esc, plainText } from '../../../engine/safe.js?v=9de32983a3';
-import { button, check, field, h, input, select, textarea } from '../dom.js?v=9de32983a3';
-import { raw, tr } from '../i18n.js?v=9de32983a3';
-import { edgeClient, remember, remembered, save } from './inbox.js?v=9de32983a3';
+import { edgeSections, edgeSetup, giftKeys } from '../../../engine/events.js?v=66143c8f6a';
+import { publicUrl } from '../../../engine/build.js?v=66143c8f6a';
+import { esc, plainText } from '../../../engine/safe.js?v=66143c8f6a';
+import { button, check, field, h, input, select, textarea } from '../dom.js?v=66143c8f6a';
+import { raw, tr } from '../i18n.js?v=66143c8f6a';
+import { edgeClient, remember, remembered, save } from './inbox.js?v=66143c8f6a';
 
 const STATUS = {
   booked: 'Booked', cancelled: 'Cancelled', confirmed: 'Confirmed', unpaid: 'Unpaid', paid: 'Paid', yes: 'Yes', no: 'No', maybe: 'Maybe', reserved: 'Reserved', purchased: 'Bought', pledged: 'Chipping in',

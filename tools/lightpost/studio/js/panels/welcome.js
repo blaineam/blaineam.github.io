@@ -1,15 +1,15 @@
 // First visit: pick a starting point, or open a site that already exists.
 
-import { GOALS, createFromDesign } from '../../../engine/goals.js?v=9de32983a3';
-import { icon } from '../../../engine/icons.js?v=9de32983a3';
-import { STARTERS, createStarter } from '../../../engine/starters.js?v=9de32983a3';
-import { findTheme } from '../../../engine/theme.js?v=9de32983a3';
-import { button, field, h, input, svg } from '../dom.js?v=9de32983a3';
-import { raw } from '../i18n.js?v=9de32983a3';
-import { interviewBlock } from './interview.js?v=9de32983a3';
-import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=9de32983a3';
-import { hostedBox } from './hosted.js?v=9de32983a3';
-import { connectSteps } from './publish.js?v=9de32983a3';
+import { GOALS, createFromDesign } from '../../../engine/goals.js?v=66143c8f6a';
+import { icon } from '../../../engine/icons.js?v=66143c8f6a';
+import { STARTERS, createStarter } from '../../../engine/starters.js?v=66143c8f6a';
+import { findTheme } from '../../../engine/theme.js?v=66143c8f6a';
+import { button, field, h, input, svg } from '../dom.js?v=66143c8f6a';
+import { raw } from '../i18n.js?v=66143c8f6a';
+import { interviewBlock } from './interview.js?v=66143c8f6a';
+import { thumbnail, thumbnailHtml } from '../thumbnail.js?v=66143c8f6a';
+import { hostedBox } from './hosted.js?v=66143c8f6a';
+import { connectSteps } from './publish.js?v=66143c8f6a';
 
 function starterCard(app, id, starter, name) {
   const site = createStarter(id);
@@ -108,13 +108,14 @@ export function welcomeScreen(app, { published, hosted = false }) {
     field('Name for your new site', otherName),
     h('ul', { class: 'starters' }),
   );
+  const language = h('div', { class: 'welcome__language' }, app.languagePicker());
+  const heading = h('h1', {}, 'Let’s get your website online');
+  const lead = h('p', { class: 'lead' }, 'No code. No monthly fee. Choose your goal, pick a design, make it yours. You can change every choice later.');
   return h(
     'main',
-    { class: 'welcome', id: 'main' },
-    h('div', { class: 'welcome__language' }, app.languagePicker()),
-    h('h1', {}, 'Let’s get your website online'),
-    h('p', { class: 'lead' }, 'No code. No monthly fee. Choose your goal, pick a design, make it yours. You can change every choice later.'),
-    hosted ? hostedBox(app) : null,
+    { class: hosted ? 'welcome welcome--hosted' : 'welcome', id: 'main' },
+    // From the Hosted site the dark band holds the heading and the account box together, so no edge crosses the card.
+    ...(hosted ? [h('header', { class: 'welcome__hero' }, h('div', { class: 'welcome__inner' }, language, heading, lead, hostedBox(app)))] : [language, heading, lead]),
     existing,
     interviewBlock(app),
     goalPicker(app, name),

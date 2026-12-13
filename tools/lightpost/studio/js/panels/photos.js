@@ -2,13 +2,13 @@
 // untouched original as an encrypted download. Everything happens on this
 // device; no photo is ever uploaded.
 
-import { createSection } from '../../../engine/model.js?v=9de32983a3';
-import { DEFAULT_MARK, cleanMark, paintMark } from '../../../engine/watermark.js?v=9de32983a3';
-import { raw, tr } from '../i18n.js?v=9de32983a3';
-import { button, check, field, h, input, select, uid } from '../dom.js?v=9de32983a3';
-import { mimeOf } from '../project.js?v=9de32983a3';
-import { remakePhoto } from '../media.js?v=9de32983a3';
-import { sellerKeySetup } from './extras.js?v=9de32983a3';
+import { createSection } from '../../../engine/model.js?v=66143c8f6a';
+import { DEFAULT_MARK, cleanMark, paintMark } from '../../../engine/watermark.js?v=66143c8f6a';
+import { raw, tr } from '../i18n.js?v=66143c8f6a';
+import { button, check, field, h, input, select, uid } from '../dom.js?v=66143c8f6a';
+import { mimeOf } from '../project.js?v=66143c8f6a';
+import { remakePhoto } from '../media.js?v=66143c8f6a';
+import { sellerKeySetup } from './extras.js?v=66143c8f6a';
 
 const SIZES = [
   ['standard', 'Standard: sharp on any screen (up to 2400 pixels wide)'],

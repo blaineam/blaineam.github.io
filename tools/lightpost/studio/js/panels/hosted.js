@@ -1,9 +1,9 @@
 // "Lightpost Hosted (optional)": sign in with a passkey, read what the plan costs and what the verification
 // fee means, and only then go to pay. The editor and publishing to GitHub or your own server stay free.
 
-import { button, check, field, h, input } from '../dom.js?v=9de32983a3';
-import { tr, uiLanguage } from '../i18n.js?v=9de32983a3';
-import { PRICES, createHosted } from '../hosted.js?v=9de32983a3';
+import { button, check, field, h, input } from '../dom.js?v=66143c8f6a';
+import { tr, uiLanguage } from '../i18n.js?v=66143c8f6a';
+import { PRICES, createHosted } from '../hosted.js?v=66143c8f6a';
 
 const say = (text, bad = false) => h('p', { class: bad ? 'problem' : 'help', role: bad ? 'alert' : 'status' }, text);
 
@@ -106,10 +106,11 @@ export function hostedBox(app) {
         parts.push(...(await account()));
       } else {
         parts.push(
-          h('p', { class: 'help' }, tr('Lightpost Hosted is a beta. Enter your email address to ask for an account. Each request is approved by hand, and we email you when yours is.')),
-          field(tr('Your email address'), input(requestEmail, (v) => { requestEmail = v; }, { type: 'email', autocomplete: 'email' })),
+          h('p', { class: 'pill' }, h('i', { 'aria-hidden': 'true' }), tr('Approval-only beta')),
+          field(tr('Your email address'), input(requestEmail, (v) => { requestEmail = v; }, { type: 'email', autocomplete: 'email', inputmode: 'email' })),
           field(tr('Invite code (only if you were given one)'), input(inviteCode, (v) => { inviteCode = v; }, { autocomplete: 'off' })),
-          h('div', { class: 'row' }, button('Create account', () => run(async () => { recovery = await hosted.signUp(inviteCode.trim(), requestEmail.trim()); inviteCode = ''; requestEmail = ''; }), { class: 'primary' }), button('Sign in', () => run(() => hosted.signIn()))),
+          h('div', { class: 'actions' }, button('Request an account', () => run(async () => { recovery = await hosted.signUp(inviteCode.trim(), requestEmail.trim()); inviteCode = ''; requestEmail = ''; }), { class: 'primary' }), button('Sign in', () => run(() => hosted.signIn()), { class: 'secondary' })),
+          h('p', { class: 'fine' }, tr('Each request is approved by hand, and we email you when yours is.')),
         );
       }
     } catch (error) {
