@@ -126,6 +126,7 @@
     .ks-spread { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
     .ks-copy { max-width: 34rem; }
     @media (min-width: 900px) { .ks-spread { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } .ks-chapter.is-flipped .ks-copy { order: 2; } }
+    .ks-shot { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 30px 50px rgba(11,27,58,.22), 0 6px 12px rgba(11,27,58,.12); }
     .ks-figure { margin: 0 auto; width: min(92vw, 400px); }
     .ks-figure .ks-kb { border-radius: 22px; box-shadow: 0 30px 50px rgba(11,27,58,.22), 0 6px 12px rgba(11,27,58,.12); padding-bottom: 14px; }
     .ks-indep { font-size: .95rem; line-height: 1.55; color: var(--ks-quiet); margin: .4rem 0 0; }
@@ -200,7 +201,7 @@
       <a href="https://github.com/blaineam/KeyStone-Keyboard" target="_blank" rel="noopener noreferrer" class="btn-buy" data-cta data-i18n="follow-along-on-github.ff353c">Follow along on GitHub</a>
     </div>
     <p class="ks-soon" data-i18n="coming-soon-to-the.d5197e">Coming soon to the App Store.</p>
-    <div class="ks-hero-device"><div class="ks-kb " aria-hidden="true"><div class="ks-kb-tools"><i></i><i></i><i></i><i></i></div><div class="ks-row is-num"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></div><div class="ks-row "><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></div><div class="ks-row is-inset"><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></div><div class="ks-row "><b class="fn">⇧</b><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b><b class="fn">⌫</b></div><div class="ks-row "><b class="fn">123</b><b class="fn">◎</b><b class="sp"></b><b class="fn">return</b></div><svg class="ks-trail" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 56 C 28 44, 34 70, 46 52 S 66 40, 76 46 S 84 64, 90 58" fill="none" stroke="#2F6FED" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div></div>
+    <div class="ks-hero-device"><img class="ks-shot" src="assets/images/kb-hero.png?v=43a6a1d4" alt="" aria-hidden="true" width="880" height="828" decoding="async"></div>
   </header>
 
   <section class="ks-statement">
@@ -217,7 +218,7 @@
           <p class="ks-lede" data-i18n="swipe-typing-autocorrect-and.a13894">Swipe typing, autocorrect and suggestions all run on your iPhone or iPad. Undo, redo and delete-by-word are a gesture away.</p>
           <a class="learn-more" href="features/#typing" data-i18n="learn-more.824d76">Learn more</a>
         </div>
-        <figure class="ks-figure" data-reveal><div class="ks-kb " aria-hidden="true"><div class="ks-kb-tools"><i></i><i></i><i></i><i></i></div><div class="ks-row "><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></div><div class="ks-row is-inset"><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></div><div class="ks-row "><b class="fn">⇧</b><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b><b class="fn">⌫</b></div><div class="ks-row "><b class="fn">123</b><b class="fn">◎</b><b class="sp"></b><b class="fn">return</b></div><svg class="ks-trail" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M12 56 C 28 44, 34 70, 46 52 S 66 40, 76 46 S 84 64, 90 58" fill="none" stroke="#2F6FED" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" opacity=".85"/></svg></div></figure>
+        <figure class="ks-figure" data-reveal><img class="ks-shot" src="assets/images/kb-typing.png?v=61b062f3" alt="" aria-hidden="true" width="880" height="720" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -229,7 +230,7 @@
           <p class="ks-lede" data-i18n="swipe-up-on-the.d2e82d">Swipe up on the toolbar to reveal a number row, swipe down to hide it. The keyboard stays as tidy as stock iOS until you ask for more.</p>
           <a class="learn-more" href="features/#typing" data-i18n="learn-more.824d76">Learn more</a>
         </div>
-        <figure class="ks-figure" data-reveal><div class="ks-kb ks-kb--dark" aria-hidden="true"><div class="ks-kb-tools"><i></i><i></i><i></i><i></i></div><div class="ks-row is-num"><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>0</b></div><div class="ks-row "><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></div><div class="ks-row is-inset"><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></div><div class="ks-row "><b class="fn">⇧</b><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b><b class="fn">⌫</b></div><div class="ks-row "><b class="fn">123</b><b class="fn">◎</b><b class="sp"></b><b class="fn">return</b></div></div></figure>
+        <figure class="ks-figure" data-reveal><img class="ks-shot" src="assets/images/kb-numbers.png?v=60fa8abd" alt="" aria-hidden="true" width="880" height="828" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -241,7 +242,7 @@
           <p class="ks-lede" data-i18n="pick-a-theme-design.b6c243">Pick a theme, design your own, or switch on translucent Liquid Glass keys with your accent colour. An optional in-app purchase.</p>
           <a class="learn-more" href="features/#pro" data-i18n="learn-more.824d76">Learn more</a>
         </div>
-        <figure class="ks-figure" data-reveal><div class="ks-kb ks-kb--glass" aria-hidden="true"><div class="ks-kb-tools"><i></i><i></i><i></i><i></i></div><div class="ks-row "><b>q</b><b>w</b><b>e</b><b>r</b><b>t</b><b>y</b><b>u</b><b>i</b><b>o</b><b>p</b></div><div class="ks-row is-inset"><b>a</b><b>s</b><b>d</b><b>f</b><b>g</b><b>h</b><b>j</b><b>k</b><b>l</b></div><div class="ks-row "><b class="fn">⇧</b><b>z</b><b>x</b><b>c</b><b>v</b><b>b</b><b>n</b><b>m</b><b class="fn">⌫</b></div><div class="ks-row "><b class="fn">123</b><b class="fn">◎</b><b class="sp"></b><b class="fn">return</b></div></div></figure>
+        <figure class="ks-figure" data-reveal><img class="ks-shot" src="assets/images/kb-themes.png?v=6c373729" alt="" aria-hidden="true" width="880" height="720" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -253,7 +254,7 @@
           <p class="ks-lede" data-i18n="gif-search-is-off.2e4894">GIF search is off until you opt in. It sends just the words you type in the GIF field, straight from your phone to KLIPY. Tap a GIF to copy it, then paste. An optional in-app purchase.</p>
           <p class="ks-indep" data-i18n-html="keystone-is-independently-developed.61c8fe"><strong>KeyStone is independently developed and is not affiliated with or endorsed by KLIPY.</strong> GIF search is <a href="https://klipy.com" target="_blank" rel="noopener noreferrer">Powered by KLIPY</a>.</p>
         </div>
-        <figure class="ks-figure" data-reveal><div class="ks-kb ks-kb--dark" aria-hidden="true"><div class="ks-kb-tools"><i></i><i></i><i></i><i></i></div><div class="ks-kb-bar" data-i18n-html="celebrate.885b29"><span>🔎</span>&nbsp;&nbsp;celebrate</div><div class="ks-gifs"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="ks-powered" data-i18n="powered-by-klipy.46d0dd">Powered by KLIPY</div></div></figure>
+        <figure class="ks-figure" data-reveal><img class="ks-shot" src="assets/images/kb-gif.png?v=cd67fede" alt="" aria-hidden="true" width="880" height="720" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -265,7 +266,7 @@
           <p class="ks-lede" data-i18n="clipboard-history-keeps-what.df929b">Clipboard history keeps what you copy, on your device only. Plus a developer symbols page for code. Optional in-app purchases.</p>
           <a class="learn-more" href="features/#pro" data-i18n="learn-more.824d76">Learn more</a>
         </div>
-        <figure class="ks-figure" data-reveal><div class="ks-kb " aria-hidden="true"><div class="ks-kb-tools"><i></i><i></i><i></i><i></i></div><div class="ks-clip"><div><span data-i18n="meet-at-7-30.56869e">Meet at 7:30 at the corner café</span><span>📌</span></div><div><span data-i18n="https-wemiller-com-apps.f7e083">https://wemiller.com/apps/keystone/</span><span>2m</span></div><div><span data-i18n="order-48213.149129">Order #48213</span><span>1h</span></div></div></div></figure>
+        <figure class="ks-figure" data-reveal><img class="ks-shot" src="assets/images/kb-clipboard.png?v=a265f77e" alt="" aria-hidden="true" width="880" height="720" loading="lazy" decoding="async"></figure>
       </div>
     </section>
   </main>
