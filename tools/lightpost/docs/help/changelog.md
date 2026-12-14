@@ -1,6 +1,10 @@
 <!-- Changelog · https://wemiller.com/tools/lightpost/docs/help/changelog/ -->
 
 # Changelog
+## Unreleased: code-scanning cleanup
+- `scripts/hosted-backup.mjs` refuses a site id from the platform that is not a plain site id (lowercase letters, digits, dashes) before using it as a folder name, so a hostile or broken platform reply cannot make the backup write outside its folder. Test added.
+- The Hosted database's read-statement check is two plain patterns instead of one mixed-anchor pattern (same behaviour). Unused imports and variables and a few test patterns tidied.
+
 ## Unreleased: Lightpost Hosted site redesign
 - The "Request an account" button now opens the editor at its Lightpost Hosted account box (`#hosted`): first on the start screen, or in Publish for a site that is already open. Before, it dropped visitors on the plain start screen.
 - Editor account screens (sign-in, request, plan, trial, identity) carry the same card, beam and pill look; German is in the informal "du" everywhere.
