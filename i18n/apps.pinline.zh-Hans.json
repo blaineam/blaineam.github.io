@@ -14,7 +14,6 @@
   "got-questions.8ecca3": "还有疑问？",
   "how-do-i-actually.17122e": "到底该怎么瞄准？",
   "how-does-the-imessage.0b81f1": "iMessage 版本怎么玩？",
-  "no-pinline-is-a.b217b5": "没有。Pinline 一次买断。没有广告，没有追踪，没有内购，没有订阅。你得到的是完整的游戏：所有模式、所有靶型、两种线上对战方式。",
   "olympic-is-paper-a.2c0526": "奥林匹克靶是纸靶——采用同心计分环的 10 环靶面（靶心 10 环，最外圈 1 环）。3D 动物靶则在白尾鹿、火鸡与野猪之间轮换，身上绘有要害区——命中心脏得分最高，打中腹部得分很低，脱靶为零。两种模式使用相同的物理演算，只是靶子的外观和计分区域不同。",
   "open-a-conversation-in.a6a814": "在“信息”中打开一段对话，点按 Pinline 的 iMessage App，选择赛制（速射 / 经典 / 锦标赛）与靶型（奥林匹克 / 3D 动物），然后发送。好友点开气泡，射出一箭，再把更新后的气泡发回来。如此往复，直到比赛结束。一箭一个气泡——就像 Wordle，只不过是射手版。",
   "pin-the-line-win.1bd25f": "对准瞄点，拿下比赛。",
@@ -39,10 +38,8 @@
   "archery-the-way-it.e86a7f": "还原真实手感的射箭。",
   "compete.75283c": "对战",
   "download-on-the-app.a9096a": "从 App Store 下载",
-  "four-ranges-from-an.fad468": "四座靶场，从高山草甸到海岸悬崖，各有自己的光线和风。射奥运十环靶，或 3D 动物的要害区。",
   "hold-to-draw-and.d37df0": "按住拉弓，瞄具随之拉近。选对距离的瞄点，迎着风瞄准，在晃动占上风前撒放。",
   "iphone-and-ipad-on.1df716": "iPhone 和 iPad，需 iOS 17 或更高版本。iPhone 上为竖屏；在 iPad 上支持所有方向，包括分屏浏览和台前调度。",
-  "no-ads-no-tracking.086f2c": "无广告、无追踪、无内购。在线对战由 Game Center 中转，Pinline 不收集任何遥测数据。",
   "no-servers-no-telemetry.d0002d": "没有服务器。没有遥测。",
   "one-on-one-compound.0a5ae2": "适用于 iPhone 和 iPad 的一对一复合弓射箭，建立在真实的瞄点码数、风和晃动之上。",
   "pass-the-phone-across.66ba4f": "把手机递给沙发上的对手，在 iMessage 里发起挑战，或在 Game Center 上匹配对局。先得 30 分者获胜。",
@@ -50,5 +47,13 @@
   "the-main-menu-solo.c84c08": "主菜单：单人回合、同机对战和在线对战",
   "the-range-on-ipad.abe1dc": "iPad 上的靶场：奥运靶、距离和风",
   "overview.0efc2e": "概览",
-  "see-all-questions.237fee": "查看全部问题"
+  "see-all-questions.237fee": "查看全部问题",
+  "four-ranges-from-an.a692bb": "四个靶场,从高山草甸到海岸悬崖,各有独特的光线与风向。可以射击奥运 10 环,或 3D 动物的要害区域。可选的付费包会增加更多靶场和外观。",
+  "no-ads-and-no.f4460e": "没有广告,不做追踪。Pinline 可免费下载,你以往能做的一切依然免费:所有模式、所有靶标和两种在线玩法。可选的一次性购买包会增加弓的外观、箭羽颜色和精选靶场,你还可以免费选择一个包。Player Won 订阅同样是可选的,订阅期间可解锁所有包。付费包在应用内会明确标注为付费。",
+  "no-ads-no-tracking.9920ed": "没有广告,不做追踪,没有遥测。在线对战由 Game Center 转发。可选的包以付费应用内购买提供。",
+  "optional-packs-paid.37eadb": "可选包(付费)",
+  "optional.0c6c41": "可选",
+  "pinline-is-free-to.0b31fa": "Pinline 可免费下载,你以往能做的一切依然免费。可选包会增加弓的外观、箭羽颜色和精选靶场(Distance Ladder、Crosswind Course、Nightfall 和 3D Trail)。它们是付费、一次性且完全可选的,你还可以免费选择一个包。Player Won 订阅同样是可选的,订阅期间可解锁所有包。",
+  "packs-help-fund-new.7effe9": "包有助于资助新功能,以及每款新 iPhone、iPad 和每个 iOS 版本所需的修复。Pinline 是由一个人在业余时间维护的 24 多款应用之一。如果你喜欢它,你的支持会让我很感激;如果不喜欢,你也没有任何损失。免费应用无论如何都保持免费。",
+  "keystone.2d17e1": "KeyStone"
 }

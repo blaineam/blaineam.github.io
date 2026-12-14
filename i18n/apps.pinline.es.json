@@ -14,7 +14,6 @@
   "got-questions.8ecca3": "¿Tienes dudas?",
   "how-do-i-actually.17122e": "¿Cómo se apunta exactamente?",
   "how-does-the-imessage.0b81f1": "¿Cómo funciona la versión para iMessage?",
-  "no-pinline-is-a.b217b5": "No. Pinline es una compra única. Sin anuncios, sin seguimiento, sin compras dentro de la app y sin suscripciones. Tienes el juego completo: todos los modos, todas las dianas y los dos modos en línea.",
   "olympic-is-paper-a.2c0526": "La olímpica es de papel: una gran diana de 10 anillos con zonas de puntuación concéntricas (10 en el centro, 1 en el borde). Animales 3D alterna entre ciervo de cola blanca, pavo y jabalí con zonas vitales pintadas: tiro al corazón para la máxima puntuación, tiro a las vísceras para pocos puntos y fallo para cero. Ambos modos usan la misma física; solo cambia el aspecto de las dianas y sus zonas de puntuación.",
   "open-a-conversation-in.a6a814": "Abre una conversación en Mensajes, toca la app de Pinline para iMessage, elige un formato (Quickfire / Classic / Tournament) y un estilo de diana (Olímpica / Animales 3D) y envíalo. Tu amigo toca la burbuja, lanza una sola flecha y te devuelve la burbuja actualizada. Repetid hasta que termine la partida. Cada flecha es una burbuja: como Wordle, pero para arqueros.",
   "pin-the-line-win.1bd25f": "Clava el pin. Gana la partida.",
@@ -39,10 +38,8 @@
   "archery-the-way-it.e86a7f": "El tiro con arco tal como se siente de verdad.",
   "compete.75283c": "Compite",
   "download-on-the-app.a9096a": "Consíguelo en el App Store",
-  "four-ranges-from-an.fad468": "Cuatro campos, de una pradera alpina a un acantilado costero, cada uno con su luz y su viento. Tira a la diana olímpica de 10 anillos o a las zonas vitales de los animales 3D.",
   "hold-to-draw-and.d37df0": "Mantén pulsado para tensar y la mira se acerca. Elige el pin de la distancia, apunta contra el viento y suelta antes de que gane el temblor.",
   "iphone-and-ipad-on.1df716": "iPhone y iPad, con iOS 17 o posterior. En iPhone se juega en vertical; en iPad funciona en cualquier orientación, también en Split View y Stage Manager.",
-  "no-ads-no-tracking.086f2c": "Sin anuncios, sin rastreo, sin compras dentro de la app. Game Center transmite las partidas en línea y Pinline no recopila telemetría.",
   "no-servers-no-telemetry.d0002d": "Sin servidores. Sin telemetría.",
   "one-on-one-compound.0a5ae2": "Tiro con arco compuesto uno contra uno para iPhone y iPad, basado en distancias de pin reales, viento y temblor.",
   "pass-the-phone-across.66ba4f": "Pasa el móvil al otro lado del sofá, envía un reto por iMessage o busca una partida en Game Center. Gana quien llegue primero a 30 puntos.",
@@ -50,5 +47,13 @@
   "the-main-menu-solo.c84c08": "El menú principal: rondas individuales, pasar y jugar y partidas online",
   "the-range-on-ipad.abe1dc": "El campo en iPad, con una diana olímpica, la distancia y el viento",
   "overview.0efc2e": "Resumen",
-  "see-all-questions.237fee": "Ver todas las preguntas"
+  "see-all-questions.237fee": "Ver todas las preguntas",
+  "four-ranges-from-an.a692bb": "Cuatro campos, desde un prado alpino hasta un acantilado costero, cada uno con su propia luz y viento. Dispara al diez olímpico o a las zonas vitales de animales 3D. Los packs de pago opcionales añaden más campos y acabados.",
+  "no-ads-and-no.f4460e": "Sin anuncios y sin rastreo. Pinline se descarga gratis, y todo lo que ya podías hacer sigue siendo gratis: todos los modos, todas las dianas y ambas formas de jugar en línea. Los packs opcionales de pago único añaden acabados de arco, colores de plumas y campos seleccionados, y puedes elegir un pack gratis. Una suscripción Player Won también es opcional y desbloquea todos los packs mientras estés suscrito. Los packs de pago están claramente marcados como de pago en la app.",
+  "no-ads-no-tracking.9920ed": "Sin anuncios, sin rastreo, sin telemetría. Game Center transmite las partidas en línea. Hay packs opcionales como compras dentro de la app de pago.",
+  "optional-packs-paid.37eadb": "Packs opcionales (de pago)",
+  "optional.0c6c41": "Opcional",
+  "pinline-is-free-to.0b31fa": "Pinline se descarga gratis, y todo lo que ya podías hacer sigue siendo gratis. Los packs opcionales añaden acabados de arco, colores de plumas y campos seleccionados (Distance Ladder, Crosswind Course, Nightfall y 3D Trail). Son de pago, de pago único y totalmente opcionales, y puedes elegir un pack gratis. Una suscripción Player Won también es opcional y desbloquea todos los packs mientras estés suscrito.",
+  "packs-help-fund-new.7effe9": "Los packs ayudan a financiar nuevas funciones y las correcciones que necesita cada nuevo iPhone, iPad y versión de iOS. Pinline es una de las más de 24 apps que mantiene una sola persona en su tiempo libre. Si te gusta, se agradece tu apoyo. Si no, no pierdes nada. La app gratuita sigue siendo gratuita en cualquier caso.",
+  "keystone.2d17e1": "KeyStone"
 }

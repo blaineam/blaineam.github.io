@@ -15,7 +15,6 @@
   "how-does-the-imessage.0b81f1": "Come funziona la versione per iMessage?",
   "iphone-and-ipad-on.1df716": "iPhone e iPad, con iOS 17 o successivo. Su iPhone si gioca in verticale; su iPad funziona in ogni orientamento, anche in Split View e con Stage Manager.",
   "is-pinline-available-in.530039": "Pinline è disponibile nell'Unione europea?",
-  "no-pinline-is-a.b217b5": "No. Pinline si acquista una volta sola. Niente pubblicità, niente tracciamento, niente acquisti in-app, niente abbonamenti. Ottieni il gioco completo: tutte le modalità, tutti i bersagli, entrambi i sistemi di gioco online.",
   "olympic-is-paper-a.2c0526": "Olimpico è su carta: un grande bersaglio a 10 anelli con cerchi concentrici di punteggio (10 al centro, 1 sul bordo). Animali 3D alterna cervo, tacchino e cinghiale con zone vitali dipinte: colpo al cuore per il massimo dei punti, colpo all'addome per pochi punti, tiro fuori bersaglio per zero. Entrambe le modalità usano la stessa fisica; cambiano solo l'aspetto dei bersagli e le zone di punteggio.",
   "open-a-conversation-in.a6a814": "Apri una conversazione in Messaggi, tocca l'app Pinline per iMessage, scegli un formato (Fuoco rapido / Classico / Torneo) e uno stile di bersaglio (Olimpico / Animali 3D), poi invia. Il tuo amico tocca il fumetto, tira una sola freccia e ti rimanda il fumetto aggiornato. Si continua fino alla fine della partita. Ogni freccia è un fumetto — come Wordle, ma per arcieri.",
   "overview.0efc2e": "Panoramica",
@@ -30,5 +29,7 @@
   "what-s-the-difference.fbcba9": "Che differenza c'è tra Olimpico e Animali 3D?",
   "why-does-my-pin.cacfb8": "Perché il pin si sposta mentre sono in trazione?",
   "yes-pass-and-play.3bd176": "Sì: la modalità Pass-and-play è completamente offline. Due tiratori, un dispositivo, nessun accesso richiesto. Le partite online (Game Center) e su iMessage hanno ovviamente bisogno di una connessione per trasmettere i turni, ma tutto il gioco gira in locale.",
-  "yes-pinline-is-on.4f2d86": "Sì. Pinline è in vendita in tutta l'Unione europea, Francia compresa. È disponibile in tutti i Paesi e le regioni dell'App Store offerti da Apple."
+  "yes-pinline-is-on.4f2d86": "Sì. Pinline è in vendita in tutta l'Unione europea, Francia compresa. È disponibile in tutti i Paesi e le regioni dell'App Store offerti da Apple.",
+  "no-ads-and-no.f4460e": "Nessuna pubblicità e nessun tracciamento. Pinline si scarica gratis, e tutto ciò che potevi già fare resta gratuito: ogni modalità, ogni bersaglio ed entrambe le formule online. Pacchetti opzionali a pagamento unico aggiungono finiture dell'arco, colori delle alette e percorsi selezionati, e puoi scegliere un pacchetto gratis. Anche un abbonamento Player Won è opzionale e sblocca tutti i pacchetti finché resti abbonato. I pacchetti a pagamento sono chiaramente indicati come tali nell'app.",
+  "keystone.2d17e1": "KeyStone"
 }

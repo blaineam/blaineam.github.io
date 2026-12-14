@@ -15,7 +15,6 @@
   "how-does-the-imessage.0b81f1": "Como funciona a versão para iMessage?",
   "iphone-and-ipad-on.1df716": "iPhone e iPad, com iOS 17 ou posterior. No iPhone o jogo é em retrato; no iPad funciona em qualquer orientação, inclusive em Split View e no Stage Manager.",
   "is-pinline-available-in.530039": "O Pinline está disponível na União Europeia?",
-  "no-pinline-is-a.b217b5": "Não. O Pinline é uma compra única. Sem anúncios, sem rastreamento, sem compras no app, sem assinaturas. Você leva o jogo inteiro: todos os modos, todos os alvos e os dois fluxos online.",
   "olympic-is-paper-a.2c0526": "O Olímpico é de papel — um alvo clássico de 10 anéis com zonas concêntricas de pontuação (10 no centro, 1 na borda). Animais 3D alterna entre veado-de-cauda-branca, peru e javali, com zonas vitais pintadas — tiro no coração vale o máximo, tiro na barriga vale pouco, errar vale zero. Os dois modos usam a mesma física; os alvos só mudam de aparência e de zonas de pontuação.",
   "open-a-conversation-in.a6a814": "Abra uma conversa no Mensagens, toque no app Pinline para iMessage, escolha um formato (Tiro Rápido / Clássico / Torneio) e um estilo de alvo (Olímpico / Animais 3D) e envie. Seu amigo toca no balão, dá uma única flechada e devolve o balão atualizado. Repita até a partida acabar. Cada flecha é um balão — tipo Wordle, mas para arqueiros.",
   "overview.0efc2e": "Visão geral",
@@ -30,5 +29,7 @@
   "what-s-the-difference.fbcba9": "Qual é a diferença entre Olímpico e Animais 3D?",
   "why-does-my-pin.cacfb8": "Por que meu pino oscila enquanto estou segurando?",
   "yes-pass-and-play.3bd176": "Sim — o modo passa-e-joga funciona totalmente offline. Dois arqueiros, um dispositivo, sem login. As partidas online (Game Center) e por iMessage precisam de conexão para transmitir os turnos, claro, mas todo o resto do jogo roda localmente.",
-  "yes-pinline-is-on.4f2d86": "Sim. Pinline está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece."
+  "yes-pinline-is-on.4f2d86": "Sim. Pinline está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece.",
+  "no-ads-and-no.f4460e": "Sem anúncios e sem rastreamento. O Pinline é grátis para baixar, e tudo o que você já podia fazer continua grátis: todos os modos, todos os alvos e as duas formas de jogar online. Pacotes opcionais de compra única adicionam acabamentos de arco, cores de penas e campos selecionados, e você pode escolher um pacote de graça. Uma assinatura Player Won também é opcional e desbloqueia todos os pacotes enquanto você for assinante. Os pacotes pagos são claramente identificados como pagos no app.",
+  "keystone.2d17e1": "KeyStone"
 }

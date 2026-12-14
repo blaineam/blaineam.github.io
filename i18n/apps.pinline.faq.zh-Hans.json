@@ -15,7 +15,6 @@
   "how-does-the-imessage.0b81f1": "iMessage 版本怎么玩？",
   "iphone-and-ipad-on.1df716": "iPhone 和 iPad，需 iOS 17 或更高版本。iPhone 上为竖屏；在 iPad 上支持所有方向，包括分屏浏览和台前调度。",
   "is-pinline-available-in.530039": "Pinline 在欧盟可以下载吗？",
-  "no-pinline-is-a.b217b5": "没有。Pinline 一次买断。没有广告，没有追踪，没有内购，没有订阅。你得到的是完整的游戏：所有模式、所有靶型、两种线上对战方式。",
   "olympic-is-paper-a.2c0526": "奥林匹克靶是纸靶——采用同心计分环的 10 环靶面（靶心 10 环，最外圈 1 环）。3D 动物靶则在白尾鹿、火鸡与野猪之间轮换，身上绘有要害区——命中心脏得分最高，打中腹部得分很低，脱靶为零。两种模式使用相同的物理演算，只是靶子的外观和计分区域不同。",
   "open-a-conversation-in.a6a814": "在“信息”中打开一段对话，点按 Pinline 的 iMessage App，选择赛制（速射 / 经典 / 锦标赛）与靶型（奥林匹克 / 3D 动物），然后发送。好友点开气泡，射出一箭，再把更新后的气泡发回来。如此往复，直到比赛结束。一箭一个气泡——就像 Wordle，只不过是射手版。",
   "overview.0efc2e": "概览",
@@ -30,5 +29,7 @@
   "what-s-the-difference.fbcba9": "奥运射箭靶和 3D 动物靶有什么区别？",
   "why-does-my-pin.cacfb8": "为什么我拉住不放时瞄点会乱飘？",
   "yes-pass-and-play.3bd176": "可以——轮流传递模式完全离线。两名射手，一台设备，无需登录。线上（Game Center）和 iMessage 对战当然需要联网来传递回合，但游戏内的一切都在本地运行。",
-  "yes-pinline-is-on.4f2d86": "是的。Pinline 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。"
+  "yes-pinline-is-on.4f2d86": "是的。Pinline 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。",
+  "no-ads-and-no.f4460e": "没有广告,不做追踪。Pinline 可免费下载,你以往能做的一切依然免费:所有模式、所有靶标和两种在线玩法。可选的一次性购买包会增加弓的外观、箭羽颜色和精选靶场,你还可以免费选择一个包。Player Won 订阅同样是可选的,订阅期间可解锁所有包。付费包在应用内会明确标注为付费。",
+  "keystone.2d17e1": "KeyStone"
 }

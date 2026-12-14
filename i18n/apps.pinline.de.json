@@ -14,7 +14,6 @@
   "got-questions.8ecca3": "Noch Fragen?",
   "how-do-i-actually.17122e": "Wie ziele ich eigentlich?",
   "how-does-the-imessage.0b81f1": "Wie funktioniert die iMessage-Version?",
-  "no-pinline-is-a.b217b5": "Nein. Pinline ist ein einmaliger Kauf. Keine Werbung, kein Tracking, keine In-App-Käufe, keine Abos. Du bekommst das komplette Spiel: alle Modi, alle Ziele, beide Online-Varianten.",
   "olympic-is-paper-a.2c0526": "Olympisch bedeutet Papier – eine 10-Ring-Zielscheibe mit konzentrischen Wertungsringen (10 im Gold, 1 am Rand). Bei 3D-Tiere wechseln sich Weißwedelhirsch, Truthahn und Wildschwein mit aufgemalten Trefferzonen ab – Herzschuss für maximale Punkte, Bauchschuss für wenige Punkte, Fehlschuss für null. Beide Modi nutzen dieselbe Physik; die Ziele sehen nur anders aus und haben andere Wertungszonen.",
   "open-a-conversation-in.a6a814": "Öffne eine Unterhaltung in Nachrichten, tippe auf die Pinline-App in iMessage, wähle ein Format (Schnellfeuer / Klassisch / Turnier) und eine Zielart (Olympisch / 3D-Tiere) und schick sie ab. Dein Gegenüber tippt auf die Blase, schießt einen einzigen Pfeil und schickt die aktualisierte Blase zurück. Das wiederholt sich, bis das Match endet. Jeder Pfeil ist eine Blase – wie Wordle, nur für Bogenschützen.",
   "pin-the-line-win.1bd25f": "Pin anlegen. Match gewinnen.",
@@ -39,10 +38,8 @@
   "archery-the-way-it.e86a7f": "Bogenschießen, wie es sich wirklich anfühlt.",
   "compete.75283c": "Wettkampf",
   "download-on-the-app.a9096a": "Laden im App Store",
-  "four-ranges-from-an.fad468": "Vier Bahnen, von der Almwiese bis zur Steilküste, jede mit eigenem Licht und Wind. Schieß auf die olympische Zehnerscheibe oder die Trefferzonen der 3D-Tiere.",
   "hold-to-draw-and.d37df0": "Halte gedrückt, um den Bogen zu spannen, und das Visier rückt heran. Wähl den Pin für die Entfernung, halte gegen den Wind und lass los, bevor das Zittern gewinnt.",
   "iphone-and-ipad-on.1df716": "iPhone und iPad ab iOS 17. Auf dem iPhone im Hochformat, auf dem iPad in jeder Ausrichtung, auch in Split View und Stage Manager.",
-  "no-ads-no-tracking.086f2c": "Keine Werbung, kein Tracking, keine In-App-Käufe. Game Center leitet Online-Matches weiter, und Pinline sammelt keine Telemetrie.",
   "no-servers-no-telemetry.d0002d": "Keine Server. Keine Telemetrie.",
   "one-on-one-compound.0a5ae2": "Eins-gegen-eins-Bogenschießen mit dem Compoundbogen für iPhone und iPad, mit echten Pin-Entfernungen, Wind und Zittern.",
   "pass-the-phone-across.66ba4f": "Reich das Handy übers Sofa, schick eine Herausforderung per iMessage oder such dir ein Match im Game Center. Wer zuerst 30 Punkte hat, gewinnt.",
@@ -50,5 +47,13 @@
   "the-main-menu-solo.c84c08": "Das Hauptmenü: Solorunden, Pass & Play und Online-Matches",
   "the-range-on-ipad.abe1dc": "Die Bahn auf dem iPad, mit olympischem Ziel, Entfernung und Wind",
   "overview.0efc2e": "Überblick",
-  "see-all-questions.237fee": "Alle Fragen ansehen"
+  "see-all-questions.237fee": "Alle Fragen ansehen",
+  "four-ranges-from-an.a692bb": "Vier Reviere, von einer Almwiese bis zu einer Küstenklippe, jedes mit eigenem Licht und Wind. Schieß auf den olympischen 10er-Ring oder auf die Trefferzonen von 3D-Tieren. Optionale kostenpflichtige Pakete bringen weitere Reviere und Ausführungen.",
+  "no-ads-and-no.f4460e": "Keine Werbung und kein Tracking. Pinline ist kostenlos herunterladbar, und alles, was du bisher konntest, bleibt kostenlos: jeder Modus, jedes Ziel und beide Online-Varianten. Optionale Einmalkauf-Pakete bringen Bogenausführungen, Federfarben und kuratierte Reviere, und ein Paket wählst du gratis. Ein Player-Won-Abo ist ebenfalls optional und schaltet alle Pakete frei, solange du es abonniert hast. Kostenpflichtige Pakete sind in der App klar als kostenpflichtig gekennzeichnet.",
+  "no-ads-no-tracking.9920ed": "Keine Werbung, kein Tracking, keine Telemetrie. Game Center vermittelt Online-Matches. Optionale Pakete gibt es als kostenpflichtige In-App-Käufe.",
+  "optional-packs-paid.37eadb": "Optionale Pakete (kostenpflichtig)",
+  "optional.0c6c41": "Optional",
+  "pinline-is-free-to.0b31fa": "Pinline ist kostenlos herunterladbar, und alles, was du bisher konntest, bleibt kostenlos. Optionale Pakete bringen Bogenausführungen, Federfarben und kuratierte Reviere (Distance Ladder, Crosswind Course, Nightfall und 3D Trail). Sie sind kostenpflichtig, einmalig und völlig optional, und ein Paket wählst du gratis. Ein Player-Won-Abo ist ebenfalls optional und schaltet alle Pakete frei, solange du es abonniert hast.",
+  "packs-help-fund-new.7effe9": "Pakete helfen, neue Funktionen und die Korrekturen zu finanzieren, die jedes neue iPhone, iPad und jede neue iOS-Version braucht. Pinline ist eine von 24+ Apps, die eine Person in ihrer Freizeit pflegt. Wenn dir die App gefällt, freut sich der Entwickler über Unterstützung. Wenn nicht, geht dir nichts verloren. Die kostenlose App bleibt in jedem Fall kostenlos.",
+  "keystone.2d17e1": "KeyStone"
 }

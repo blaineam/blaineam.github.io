@@ -14,7 +14,6 @@
   "got-questions.8ecca3": "Des questions ?",
   "how-do-i-actually.17122e": "Comment vise-t-on concrètement ?",
   "how-does-the-imessage.0b81f1": "Comment fonctionne la version iMessage ?",
-  "no-pinline-is-a.b217b5": "Non. Pinline est un achat unique. Pas de publicités, pas de suivi, pas d'achats intégrés, pas d'abonnements. Vous obtenez le jeu complet, tous les modes, toutes les cibles, les deux formules en ligne.",
   "olympic-is-paper-a.2c0526": "L'Olympique, c'est du papier — un blason à 10 zones avec des anneaux de score concentriques (10 dans le mille, 1 sur le bord). Le mode Animaux 3D alterne entre cerf de Virginie, dindon et sanglier, avec des zones vitales peintes — tir au cœur pour le maximum de points, tir au ventre pour peu de points, raté pour zéro. Les deux modes utilisent la même physique ; seules l'apparence des cibles et les zones de score changent.",
   "open-a-conversation-in.a6a814": "Ouvrez une conversation dans Messages, touchez l'app Pinline dans iMessage, choisissez un format (Tir rapide / Classique / Tournoi) et un style de cible (Olympique / Animaux 3D), puis envoyez. Votre ami touche la bulle, décoche une seule flèche et vous renvoie la bulle mise à jour. On recommence jusqu'à la fin de la partie. Chaque flèche est une bulle — comme Wordle, mais pour les archers.",
   "pin-the-line-win.1bd25f": "Alignez le pin. Gagnez le match.",
@@ -39,10 +38,8 @@
   "archery-the-way-it.e86a7f": "Le tir à l'arc tel qu'on le ressent vraiment.",
   "compete.75283c": "Compétition",
   "download-on-the-app.a9096a": "Télécharger dans l’App Store",
-  "four-ranges-from-an.fad468": "Quatre terrains, d'une prairie alpine à une falaise côtière, chacun avec sa lumière et son vent. Visez la cible olympique à 10 zones ou les zones vitales des animaux 3D.",
   "hold-to-draw-and.d37df0": "Maintenez pour bander l'arc et le viseur se resserre. Choisissez le pin de la bonne distance, visez contre le vent et lâchez avant que le tremblement ne gagne.",
   "iphone-and-ipad-on.1df716": "iPhone et iPad, sous iOS 17 ou version ultérieure. Sur iPhone, le jeu est en portrait ; sur iPad, il fonctionne dans toutes les orientations, y compris en Split View et avec Stage Manager.",
-  "no-ads-no-tracking.086f2c": "Pas de pub, pas de pistage, pas d'achats intégrés. Game Center relaie les matchs en ligne, et Pinline ne collecte aucune télémétrie.",
   "no-servers-no-telemetry.d0002d": "Aucun serveur. Aucune télémétrie.",
   "one-on-one-compound.0a5ae2": "Du tir à l'arc à poulies en un contre un pour iPhone et iPad, fondé sur de vraies distances de pins, le vent et le tremblement.",
   "pass-the-phone-across.66ba4f": "Passez le téléphone de l'autre côté du canapé, envoyez un défi dans iMessage ou trouvez un match sur Game Center. Le premier à 30 points gagne.",
@@ -50,5 +47,13 @@
   "the-main-menu-solo.c84c08": "Le menu principal : manches en solo, chacun son tour et matchs en ligne",
   "the-range-on-ipad.abe1dc": "Le terrain sur iPad, avec une cible olympique, la distance et le vent",
   "overview.0efc2e": "Aperçu",
-  "see-all-questions.237fee": "Voir toutes les questions"
+  "see-all-questions.237fee": "Voir toutes les questions",
+  "four-ranges-from-an.a692bb": "Quatre parcours, d'une prairie alpine à une falaise côtière, chacun avec sa lumière et son vent. Tirez sur le 10 olympique ou sur les zones létales d'animaux 3D. Des packs payants facultatifs ajoutent d'autres parcours et finitions.",
+  "no-ads-and-no.f4460e": "Pas de publicité et pas de suivi. Pinline se télécharge gratuitement, et tout ce que vous pouviez déjà faire reste gratuit : chaque mode, chaque cible et les deux formules en ligne. Des packs facultatifs à achat unique ajoutent des finitions d'arc, des couleurs d'empennage et des parcours sélectionnés, et vous choisissez un pack gratuit. Un abonnement Player Won est aussi facultatif et débloque tous les packs tant que vous êtes abonné. Les packs payants sont clairement signalés comme payants dans l'app.",
+  "no-ads-no-tracking.9920ed": "Pas de publicité, pas de suivi, pas de télémétrie. Game Center relaie les parties en ligne. Des packs facultatifs sont proposés en achats intégrés payants.",
+  "optional-packs-paid.37eadb": "Packs facultatifs (payants)",
+  "optional.0c6c41": "Facultatif",
+  "pinline-is-free-to.0b31fa": "Pinline se télécharge gratuitement, et tout ce que vous pouviez déjà faire reste gratuit. Des packs facultatifs ajoutent des finitions d'arc, des couleurs d'empennage et des parcours sélectionnés (Distance Ladder, Crosswind Course, Nightfall et 3D Trail). Ils sont payants, à achat unique et entièrement facultatifs, et vous choisissez un pack gratuit. Un abonnement Player Won est aussi facultatif et débloque tous les packs tant que vous êtes abonné.",
+  "packs-help-fund-new.7effe9": "Les packs aident à financer de nouvelles fonctions et les correctifs dont chaque nouvel iPhone, iPad et version d'iOS a besoin. Pinline est l'une des 24+ apps entretenues par une seule personne sur son temps libre. Si vous l'appréciez, votre soutien est bienvenu. Sinon, vous ne perdez rien. L'app gratuite reste gratuite dans tous les cas.",
+  "keystone.2d17e1": "KeyStone"
 }
