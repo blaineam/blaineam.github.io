@@ -13,6 +13,7 @@
   "are-there-ads-or.cc7da0": "Are there ads or in-app purchases?",
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. All rights reserved.",
   "built-clean.a00f77": "Built clean",
+  "can-i-play-with.dab466": "Can I play with friends?",
   "classic-is-the-full.12a3f1": "Classic is the full 144-tile set across seven layouts. Arcade is sixteen shorter boards with bigger tiles, sized for a quick clear.",
   "classic-or-a-coffee.f14ad3": "Classic, or a coffee break",
   "combo-streaks-multiply-your.df068a": "Combo streaks multiply your score up to 5×, and a hint or a misaimed tap breaks the streak. The end screen puts your personal best beside every stat.",
@@ -26,8 +27,9 @@
   "got-questions.001f6d": "Got questions?",
   "how-do-you-match.dcdeb6": "How do you match tiles?",
   "is-tilebreak-available-in.5a1587": "Is Tilebreak available in the European Union?",
+  "keystone.2d17e1": "KeyStone",
   "match-combo-clear.dee858": "Match. Combo. Clear.",
-  "no-ads-no-analytics.fc6343": "No ads, no analytics, no required sign-in. The whole game plays in airplane mode.",
+  "no-ads-no-analytics.6ed3da": "No ads, no analytics, no required sign-in. Solo games play in airplane mode; only Play with friends needs a connection.",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> No ads, no SDKs",
   "no-to-both-tilebreak.6a1a5a": "No to both. Tilebreak is a one-time purchase. There are no ads, no in-app purchases, no required sign-in, and no tracking. Game Center is opt-in for leaderboards and challenges.",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> No tracking",
@@ -55,5 +57,6 @@
   "what-s-the-difference.34bd31": "What's the difference between American and Strict rules?",
   "what-s-the-music.cd7ddb": "What's the music?",
   "yes-native-ipad-support.59fa42": "Yes — native iPad support in both portrait and landscape. The board scales up to fill the bigger screen with proportional tile size, stack lift, and side-wall depth so the visual stays consistent.",
+  "yes-tap-play-with.c05e31": "Yes. Tap Play with friends on the home screen and share the link or QR code. Friends join from iOS or a browser. Clear one board together in Co-op, or Race on identical boards with a live scoreboard. Friend games are not recorded, so your scores stay yours.",
   "yes-tilebreak-is-on.0e9e99": "Yes. Tilebreak is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers."
 }

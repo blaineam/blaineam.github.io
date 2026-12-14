@@ -42,7 +42,6 @@
   "download-on-the-app.a9096a": "Télécharger dans l’App Store",
   "every-board-is-dealt.b8917b": "Chaque plateau est distribué à partir d'une partie simulée, il peut donc toujours être vidé. Même un mélange en cours de partie redonne une disposition solvable.",
   "every-deal-can-be.99d696": "Chaque partie peut être gagnée",
-  "no-ads-no-analytics.fc6343": "Pas de pub, pas d'analytique, aucune connexion requise. Tout le jeu fonctionne en mode avion.",
   "scores-are-split-by.de47c9": "Les scores sont séparés par mode, pour que chaque plateau soit classé équitablement. Les succès sont d'abord enregistrés sur votre appareil et comptent même si vous ne vous connectez jamais.",
   "scoring.a6e081": "Score",
   "six-leaderboards-19-achievements.8800fa": "Six classements, 19 succès",
@@ -55,5 +54,9 @@
   "themes.94d518": "Thèmes",
   "two-modes.ed5749": "Deux modes",
   "overview.0efc2e": "Aperçu",
-  "see-all-questions.237fee": "Voir toutes les questions"
+  "see-all-questions.237fee": "Voir toutes les questions",
+  "can-i-play-with.dab466": "Puis-je jouer avec des amis ?",
+  "yes-tap-play-with.c05e31": "Oui. Touchez « Jouer entre amis » sur l'écran d'accueil et partagez le lien ou le code QR. Vos amis rejoignent la partie depuis iOS ou un navigateur. Videz un plateau ensemble en mode coopératif, ou lancez une course sur des plateaux identiques avec un classement en direct. Les parties entre amis ne sont pas enregistrées : vos scores restent les vôtres.",
+  "no-ads-no-analytics.6ed3da": "Pas de publicité, pas d'analyse, pas de connexion obligatoire. Les parties en solo fonctionnent en mode avion ; seul « Jouer entre amis » nécessite une connexion.",
+  "keystone.2d17e1": "KeyStone"
 }

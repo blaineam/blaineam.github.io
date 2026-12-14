@@ -46,7 +46,6 @@
   "luck.1c295a": "运气",
   "nine-english-german-spanish.2d1223": "九种：英语、德语、西班牙语、法语、意大利语、日语、韩语、巴西葡萄牙语和简体中文。题目也已翻译，顺序和答案完全一致，因此不同语言的玩家对决依然公平。",
   "nothing-zap-is-free.62ba3a": "完全免费。Zap 没有广告、不做追踪，也没有任何 App 内购买项目。",
-  "pass-the-phone-across.1cc669": "在沙发上把手机递给对方，在 iMessage 里轮流作答，或在 Game Center 上进行实时和回合制对战。",
   "race.6643dc": "抢答",
   "the-category-picker-with.1218d6": "分类选择界面，显示每个分类的题目数量",
   "the-press-your-luck.69fdcb": "搏运气的牌阵，显示本回合积分和锁定按钮",
@@ -54,5 +53,6 @@
   "the-zap-main-menu.a55b62": "Zap 主菜单，含单人游戏、Pass N' Play 和在线对战",
   "trivia-meets-blackjack-win.a0093a": "当问答遇上二十一点。先赢下抢答，再翻牌拿分，但抽到 Zap 就直接爆掉。",
   "what-does-it-cost.ed90bc": "价格是多少？",
-  "what-languages-does-zap.fead2b": "Zap 支持哪些语言？"
+  "what-languages-does-zap.fead2b": "Zap 支持哪些语言？",
+  "pass-the-phone-across.647429": "在沙发上传递手机轮流作答,在 iMessage 中轮流回合,在 Game Center 进行实时或回合制对战,或发送链接,让朋友直接用浏览器加入。"
 }

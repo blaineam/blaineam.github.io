@@ -42,7 +42,6 @@
   "download-on-the-app.a9096a": "Baixar na App Store",
   "every-board-is-dealt.b8917b": "Todo tabuleiro é distribuído a partir de uma partida simulada, então sempre pode ser limpo. Até embaralhar no meio do jogo gera um layout solucionável.",
   "every-deal-can-be.99d696": "Toda partida pode ser vencida",
-  "no-ads-no-analytics.fc6343": "Sem anúncios, sem análises, sem login obrigatório. O jogo inteiro funciona no modo avião.",
   "scores-are-split-by.de47c9": "As pontuações são separadas por modo, para que todo tabuleiro seja classificado com justiça. As conquistas ficam primeiro no seu dispositivo e contam mesmo que você nunca entre na conta.",
   "scoring.a6e081": "Pontuação",
   "six-leaderboards-19-achievements.8800fa": "Seis rankings, 19 conquistas",
@@ -55,5 +54,9 @@
   "themes.94d518": "Temas",
   "two-modes.ed5749": "Dois modos",
   "overview.0efc2e": "Visão geral",
-  "see-all-questions.237fee": "Ver todas as perguntas"
+  "see-all-questions.237fee": "Ver todas as perguntas",
+  "can-i-play-with.dab466": "Posso jogar com amigos?",
+  "yes-tap-play-with.c05e31": "Sim. Toque em \"Jogar com amigos\" na tela inicial e compartilhe o link ou o QR code. Os amigos entram pelo iOS ou por um navegador. Limpem um tabuleiro juntos no modo cooperativo, ou disputem uma corrida em tabuleiros idênticos com um placar ao vivo. As partidas com amigos não são registradas, então suas pontuações continuam sendo só suas.",
+  "no-ads-no-analytics.6ed3da": "Sem anúncios, sem análises, sem login obrigatório. Os jogos solo funcionam no modo avião; só \"Jogar com amigos\" precisa de conexão.",
+  "keystone.2d17e1": "KeyStone"
 }

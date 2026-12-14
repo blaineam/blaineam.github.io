@@ -42,7 +42,6 @@
   "download-on-the-app.a9096a": "Laden im App Store",
   "every-board-is-dealt.b8917b": "Jedes Board wird aus einem simulierten Durchlauf ausgeteilt, also lässt es sich immer abräumen. Selbst ein Mischen mitten im Spiel ergibt wieder ein lösbares Layout.",
   "every-deal-can-be.99d696": "Jedes Spiel ist zu gewinnen",
-  "no-ads-no-analytics.fc6343": "Keine Werbung, keine Analyse, keine Anmeldepflicht. Das ganze Spiel läuft im Flugmodus.",
   "scores-are-split-by.de47c9": "Die Punkte werden nach Modus getrennt, damit jedes Board fair rankt. Erfolge werden zuerst auf deinem Gerät gespeichert und zählen, auch wenn du dich nie anmeldest.",
   "scoring.a6e081": "Wertung",
   "six-leaderboards-19-achievements.8800fa": "Sechs Bestenlisten, 19 Erfolge",
@@ -55,5 +54,9 @@
   "themes.94d518": "Themes",
   "two-modes.ed5749": "Zwei Modi",
   "overview.0efc2e": "Überblick",
-  "see-all-questions.237fee": "Alle Fragen ansehen"
+  "see-all-questions.237fee": "Alle Fragen ansehen",
+  "can-i-play-with.dab466": "Kann ich mit Freunden spielen?",
+  "yes-tap-play-with.c05e31": "Ja. Tippe auf dem Startbildschirm auf „Mit Freunden spielen“ und teile den Link oder QR-Code. Freunde treten über iOS oder einen Browser bei. Räumt ein Brett gemeinsam im Koop-Modus ab oder tretet im Rennen auf identischen Brettern mit einer Live-Rangliste an. Spiele mit Freunden werden nicht aufgezeichnet, deine Ergebnisse bleiben also deine.",
+  "no-ads-no-analytics.6ed3da": "Keine Werbung, keine Analysen, keine Pflicht zur Anmeldung. Einzelspiele laufen im Flugmodus; nur „Mit Freunden spielen“ braucht eine Verbindung.",
+  "keystone.2d17e1": "KeyStone"
 }

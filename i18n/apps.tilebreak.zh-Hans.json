@@ -42,7 +42,6 @@
   "download-on-the-app.a9096a": "从 App Store 下载",
   "every-board-is-dealt.b8917b": "每一局都是根据模拟的完整通关过程发牌的，所以一定能清盘。即使中途洗牌，也会重新生成一个可解的布局。",
   "every-deal-can-be.99d696": "每一局都能赢",
-  "no-ads-no-analytics.fc6343": "无广告、无分析、无需登录。整个游戏在飞行模式下也能玩。",
   "scores-are-split-by.de47c9": "分数按模式分开统计，每个棋盘都公平排名。成就先记录在你的设备上，就算从不登录也照样算数。",
   "scoring.a6e081": "计分",
   "six-leaderboards-19-achievements.8800fa": "六个排行榜，19 项成就",
@@ -55,5 +54,9 @@
   "themes.94d518": "主题",
   "two-modes.ed5749": "两种模式",
   "overview.0efc2e": "概览",
-  "see-all-questions.237fee": "查看全部问题"
+  "see-all-questions.237fee": "查看全部问题",
+  "can-i-play-with.dab466": "可以和朋友一起玩吗?",
+  "yes-tap-play-with.c05e31": "可以。在主屏幕点按“与朋友一起玩”,并分享链接或二维码。朋友可通过 iOS 或浏览器加入。你们可以在合作模式中一起清空同一块棋盘,也可以在竞速模式中使用相同的棋盘,并查看实时计分板。与朋友的对局不会被记录,所以你的成绩仍然只属于你。",
+  "no-ads-no-analytics.6ed3da": "没有广告,没有分析,无需登录。单人游戏可在飞行模式下进行,只有“与朋友一起玩”需要联网。",
+  "keystone.2d17e1": "KeyStone"
 }

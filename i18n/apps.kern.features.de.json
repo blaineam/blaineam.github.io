@@ -67,7 +67,6 @@
   "mode-03.a69b02": "Modus 03",
   "modes.79f5b2": "Modi",
   "music-that-never-loops.54fc1a": "Musik, die nie loopt",
-  "no-accounts-no-ads.ed3960": "Keine Konten, keine Werbung, keine Analytik, keine Dritt-SDKs. Puzzles, Wertung, Welten und Musik werden komplett lokal berechnet, und das ganze Spiel funktioniert offline. Das Einzige, was je hinausgeht, ist eine Game-Center-Punktzahl, die du selbst einreichst.",
   "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Keine Werbung, keine In-App-Käufe",
   "nov-15-nov-30.01c928": "15. – 30. Nov.",
   "ocean.76022a": "Ozean",
@@ -107,5 +106,9 @@
   "winter.24615d": "Winter",
   "word-list-based-on.2f832e": "Wortliste auf Basis der gemeinfreien ENABLE-Liste, lokal kuratiert.",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Funktioniert offline",
-  "worlds.8e4d97": "Welten"
+  "worlds.8e4d97": "Welten",
+  "play-with-friends.24237e": "Mit Freunden spielen",
+  "host-a-lobby-from.e1d6ea": "Eröffne im Menü eine Lobby, teile einen Link oder QR-Code und tritt mit Freunden auf iPhone oder im Browser eines Handys im selben Rätsel an. Dafür ist eine Verbindung nötig, und Rennen sind freies Spiel: Die tägliche Bestenliste, deine Serien und Erfolge bleiben unberührt.",
+  "no-accounts-no-ads.e36414": "Keine Konten, keine Werbung, keine Analysen, keine SDKs von Drittanbietern. Rätsel, Wertung, Welten und Musik werden lokal berechnet, und das Spiel funktioniert offline. Zwei Dinge können dein Gerät verlassen, und nur, wenn du es willst: ein Game-Center-Ergebnis, das du postest, und bei einem Rennen mit Freunden dein Anzeigename und deine Rennergebnisse, weitergereicht von einem Relay, das nichts speichert oder protokolliert.",
+  "keystone.2d17e1": "KeyStone"
 }

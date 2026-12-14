@@ -8,7 +8,6 @@
   "are-there-ads-or.cc7da0": "¿Hay anuncios o compras dentro de la app?",
   "back-to-the-overview.e274c2": "Volver al resumen",
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. Todos los derechos reservados.",
-  "completely-the-full-game.310580": "Por completo. El juego funciona íntegramente en modo avión. El envío a las clasificaciones y los retos se sincronizan la próxima vez que tengas conexión.",
   "does-it-play-offline.0694d1": "¿Funciona sin conexión?",
   "does-it-work-on.c5db1d": "¿Funciona en iPad?",
   "download-on-the-app.a9096a": "Consíguelo en el App Store",
@@ -30,5 +29,11 @@
   "what-s-the-music.cd7ddb": "¿Qué música suena?",
   "yes-each-board-is.243716": "Sí. Cada tablero se genera simulando primero una partida válida (el método de eliminación inversa) y repartiendo después las fichas en el orden resultante. Incluso al barajar a mitad de partida, el nuevo tablero se regenera para que tenga solución.",
   "yes-native-ipad-support.59fa42": "Sí: compatibilidad nativa con el iPad en vertical y horizontal. El tablero se amplía para llenar la pantalla grande con un tamaño de ficha, una elevación de pila y una profundidad de paredes proporcionales, de modo que el aspecto se mantiene coherente.",
-  "yes-tilebreak-is-on.0e9e99": "Sí. Tilebreak se vende en toda la Unión Europea, Francia incluida. Está disponible en todos los países y regiones del App Store que ofrece Apple."
+  "yes-tilebreak-is-on.0e9e99": "Sí. Tilebreak se vende en toda la Unión Europea, Francia incluida. Está disponible en todos los países y regiones del App Store que ofrece Apple.",
+  "can-i-play-with.dab466": "¿Puedo jugar con amigos?",
+  "yes-tap-play-with.c05e31": "Sí. Toca «Jugar con amigos» en la pantalla de inicio y comparte el enlace o el código QR. Tus amigos se unen desde iOS o desde un navegador. Despejad un tablero juntos en cooperativo, o competid en tableros idénticos con un marcador en directo. Las partidas con amigos no se registran, así que tus puntuaciones siguen siendo tuyas.",
+  "does-play-with-friends.c78466": "¿«Jugar con amigos» necesita una cuenta?",
+  "no-create-a-game.27df58": "No. Crea una partida, comparte el enlace o el código QR y tus amigos se unen con un toque. Necesita conexión; el juego en solitario sigue funcionando sin conexión. Las partidas con amigos no cuentan para Game Center, los logros ni las partidas guardadas.",
+  "yes-every-solo-game.ef5589": "Sí. Todas las partidas en solitario funcionan en modo avión, y el envío de puntuaciones y los desafíos se sincronizan cuando vuelves a tener conexión. Solo «Jugar con amigos» necesita conexión.",
+  "keystone.2d17e1": "KeyStone"
 }

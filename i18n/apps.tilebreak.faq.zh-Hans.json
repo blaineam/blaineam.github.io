@@ -8,7 +8,6 @@
   "are-there-ads-or.cc7da0": "有广告或应用内购买吗？",
   "back-to-the-overview.e274c2": "返回概览",
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. 保留所有权利。",
-  "completely-the-full-game.310580": "完全可以。飞行模式下整个游戏都能正常运行。排行榜提交与挑战会在下次联网时自动同步。",
   "does-it-play-offline.0694d1": "可以离线游玩吗？",
   "does-it-work-on.c5db1d": "支持 iPad 吗？",
   "download-on-the-app.a9096a": "从 App Store 下载",
@@ -30,5 +29,11 @@
   "what-s-the-music.cd7ddb": "游戏音乐是怎么来的？",
   "yes-each-board-is.243716": "是的。每一局棋盘都先模拟一次完整可行的通关过程（逆向消除法）生成，再按得出的顺序发牌。即使中途洗牌，新的布局也会重新生成为有解的牌局。",
   "yes-native-ipad-support.59fa42": "是的——原生支持 iPad，竖屏、横屏皆可。棋盘会放大以填满更大的屏幕，牌面尺寸、堆叠层高和侧壁厚度都按比例调整，视觉效果始终如一。",
-  "yes-tilebreak-is-on.0e9e99": "是的。Tilebreak 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。"
+  "yes-tilebreak-is-on.0e9e99": "是的。Tilebreak 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。",
+  "can-i-play-with.dab466": "可以和朋友一起玩吗?",
+  "yes-tap-play-with.c05e31": "可以。在主屏幕点按“与朋友一起玩”,并分享链接或二维码。朋友可通过 iOS 或浏览器加入。你们可以在合作模式中一起清空同一块棋盘,也可以在竞速模式中使用相同的棋盘,并查看实时计分板。与朋友的对局不会被记录,所以你的成绩仍然只属于你。",
+  "does-play-with-friends.c78466": "“与朋友一起玩”需要账号吗?",
+  "no-create-a-game.27df58": "不需要。创建一局游戏,分享链接或二维码,朋友轻点一下即可加入。需要联网;单人游戏仍可离线进行。与朋友的对局不计入 Game Center、成就或已保存的游戏。",
+  "yes-every-solo-game.ef5589": "可以。所有单人游戏都能在飞行模式下进行,排行榜提交和挑战会在你重新联网后同步。只有“与朋友一起玩”需要联网。",
+  "keystone.2d17e1": "KeyStone"
 }

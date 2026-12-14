@@ -67,7 +67,6 @@
   "mode-03.a69b02": "模式 03",
   "modes.79f5b2": "模式",
   "music-that-never-loops.54fc1a": "永不循环的音乐",
-  "no-accounts-no-ads.ed3960": "无账号、无广告、无分析、无第三方 SDK。谜题、计分、世界与音乐全部在本地计算，整个游戏都能离线运行。唯一会外发的，是你自己选择提交的 Game Center 分数。",
   "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> 无广告，无内购",
   "nov-15-nov-30.01c928": "11月15日–30日",
   "ocean.76022a": "海洋",
@@ -107,5 +106,9 @@
   "winter.24615d": "冬日",
   "word-list-based-on.2f832e": "单词表基于公有领域的 ENABLE 词表，并经本地整理。",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> 可离线运行",
-  "worlds.8e4d97": "世界"
+  "worlds.8e4d97": "世界",
+  "play-with-friends.24237e": "与朋友一起玩",
+  "host-a-lobby-from.e1d6ea": "在菜单中创建房间,分享链接或二维码,即可与朋友在 iPhone 或手机浏览器上竞速同一道谜题。需要联网,竞速属于自由玩法,不会影响每日排行榜、连续记录和成就。",
+  "no-accounts-no-ads.e36414": "没有账号、广告、分析,也没有第三方 SDK。谜题、计分、世界和音乐全部在本地计算,游戏可离线运行。只有两样东西可能离开你的设备,而且只在你选择时才会发生:你发布的 Game Center 成绩,以及在与朋友竞速时你的显示名称和竞速分数,由一个不存储也不记录任何内容的中继转发。",
+  "keystone.2d17e1": "KeyStone"
 }

@@ -8,7 +8,6 @@
   "are-there-ads-or.cc7da0": "Y a-t-il des publicités ou des achats intégrés ?",
   "back-to-the-overview.e274c2": "Retour à l’aperçu",
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. Tous droits réservés.",
-  "completely-the-full-game.310580": "Totalement. Le jeu fonctionne intégralement en mode Avion. L'envoi des scores et les défis se synchronisent dès votre prochaine connexion.",
   "does-it-play-offline.0694d1": "Fonctionne-t-il hors ligne ?",
   "does-it-work-on.c5db1d": "Fonctionne-t-il sur iPad ?",
   "download-on-the-app.a9096a": "Télécharger dans l’App Store",
@@ -30,5 +29,11 @@
   "what-s-the-music.cd7ddb": "Quelle est la musique ?",
   "yes-each-board-is.243716": "Oui. Chaque plateau est généré en simulant d'abord une partie valide de bout en bout (la méthode du retrait inversé), puis en distribuant les tuiles dans l'ordre obtenu. Même après un mélange en cours de partie, la nouvelle disposition est régénérée de manière à rester solvable.",
   "yes-native-ipad-support.59fa42": "Oui — prise en charge native de l'iPad, en mode portrait comme en paysage. Le plateau s'agrandit pour remplir l'écran plus grand, avec une taille de tuile, une hauteur de pile et une profondeur de paroi latérale proportionnelles, pour un rendu visuel toujours cohérent.",
-  "yes-tilebreak-is-on.0e9e99": "Oui. Tilebreak est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple."
+  "yes-tilebreak-is-on.0e9e99": "Oui. Tilebreak est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple.",
+  "can-i-play-with.dab466": "Puis-je jouer avec des amis ?",
+  "yes-tap-play-with.c05e31": "Oui. Touchez « Jouer entre amis » sur l'écran d'accueil et partagez le lien ou le code QR. Vos amis rejoignent la partie depuis iOS ou un navigateur. Videz un plateau ensemble en mode coopératif, ou lancez une course sur des plateaux identiques avec un classement en direct. Les parties entre amis ne sont pas enregistrées : vos scores restent les vôtres.",
+  "does-play-with-friends.c78466": "« Jouer entre amis » nécessite-t-il un compte ?",
+  "no-create-a-game.27df58": "Non. Créez une partie, partagez le lien ou le code QR, et vos amis la rejoignent d'une simple touche. Une connexion réseau est nécessaire ; le jeu en solo fonctionne toujours hors ligne. Les parties entre amis ne comptent pas pour Game Center, les succès ni les parties sauvegardées.",
+  "yes-every-solo-game.ef5589": "Oui. Toutes les parties en solo fonctionnent en mode avion, et l'envoi des scores et des défis se synchronise dès que vous êtes de nouveau en ligne. Seul « Jouer entre amis » nécessite une connexion.",
+  "keystone.2d17e1": "KeyStone"
 }

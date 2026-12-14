@@ -67,7 +67,6 @@
   "mode-03.a69b02": "Modalità 03",
   "modes.79f5b2": "Modalità",
   "music-that-never-loops.54fc1a": "Musica che non va mai in loop",
-  "no-accounts-no-ads.ed3960": "Niente account, niente pubblicità, niente analytics, niente SDK di terze parti. Puzzle, punteggio, mondi e musica sono calcolati interamente in locale, e l'intero gioco funziona offline. L'unica cosa che esce, se esce, è un punteggio Game Center che scegli tu di pubblicare.",
   "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Niente pubblicità, niente acquisti",
   "nov-15-nov-30.01c928": "15 – 30 nov",
   "ocean.76022a": "Oceano",
@@ -107,5 +106,9 @@
   "winter.24615d": "Inverno",
   "word-list-based-on.2f832e": "Elenco di parole basato sulla lista ENABLE di pubblico dominio, con cura locale.",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Funziona offline",
-  "worlds.8e4d97": "Mondi"
+  "worlds.8e4d97": "Mondi",
+  "play-with-friends.24237e": "Gioca con gli amici",
+  "host-a-lobby-from.e1d6ea": "Crea una lobby dal menu, condividi un link o un codice QR e sfida gli amici sullo stesso puzzle, su iPhone o nel browser di un telefono. Serve una connessione, e le gare sono gioco libero: la classifica giornaliera, le serie e i traguardi restano intatti.",
+  "no-accounts-no-ads.e36414": "Nessun account, nessuna pubblicità, nessuna analisi, nessun SDK di terze parti. Puzzle, punteggio, mondi e musica sono calcolati in locale e il gioco funziona offline. Due cose possono lasciare il tuo dispositivo, e solo quando lo decidi tu: un punteggio di Game Center che pubblichi e, in una gara con gli amici, il tuo nome visualizzato e i punteggi della gara, inoltrati da un relay che non memorizza né registra nulla.",
+  "keystone.2d17e1": "KeyStone"
 }

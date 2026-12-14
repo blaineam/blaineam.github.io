@@ -67,7 +67,6 @@
   "mode-03.a69b02": "Mode 03",
   "modes.79f5b2": "Modes",
   "music-that-never-loops.54fc1a": "Une musique qui ne boucle jamais",
-  "no-accounts-no-ads.ed3960": "Pas de compte, pas de pub, pas d'analytique, pas de SDK tiers. Les grilles, le score, les mondes et la musique sont entièrement calculés en local, et tout le jeu fonctionne hors ligne. La seule chose qui parte jamais, c'est un score Game Center que vous choisissez de publier.",
   "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Sans pub, sans achats intégrés",
   "nov-15-nov-30.01c928": "15 – 30 nov.",
   "ocean.76022a": "Océan",
@@ -107,5 +106,9 @@
   "winter.24615d": "Hiver",
   "word-list-based-on.2f832e": "Liste de mots basée sur la liste ENABLE du domaine public, avec curation locale.",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Fonctionne hors ligne",
-  "worlds.8e4d97": "Mondes"
+  "worlds.8e4d97": "Mondes",
+  "play-with-friends.24237e": "Jouer entre amis",
+  "host-a-lobby-from.e1d6ea": "Créez un salon depuis le menu, partagez un lien ou un code QR et affrontez vos amis sur le même puzzle, sur iPhone ou dans le navigateur d'un téléphone. Une connexion est nécessaire, et les courses sont du jeu libre : le classement du jour, vos séries et vos succès ne changent pas.",
+  "no-accounts-no-ads.e36414": "Pas de compte, pas de publicité, pas d'analyse, pas de SDK tiers. Les puzzles, le score, les mondes et la musique sont calculés localement, et le jeu fonctionne hors ligne. Deux choses peuvent quitter votre appareil, et seulement si vous le décidez : un score Game Center que vous publiez et, lors d'une course entre amis, votre nom d'affichage et vos scores de course, relayés par un serveur relais qui ne stocke ni n'enregistre rien.",
+  "keystone.2d17e1": "KeyStone"
 }

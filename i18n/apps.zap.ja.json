@@ -46,7 +46,6 @@
   "luck.1c295a": "運",
   "nine-english-german-spanish.2d1223": "9言語です。英語、ドイツ語、スペイン語、フランス語、イタリア語、日本語、韓国語、ブラジルポルトガル語、簡体字中国語。問題も翻訳済みで、出題順も答えも同じなので、言語が違う相手との対戦も公平です。",
   "nothing-zap-is-free.62ba3a": "無料です。Zap には広告もトラッキングもアプリ内課金もありません。",
-  "pass-the-phone-across.1cc669": "ソファで端末を手渡しして遊ぶのも、iMessageで交互に答えるのも、Game Centerでリアルタイム対戦やターン制対戦をするのも自由です。",
   "race.6643dc": "スピード",
   "the-category-picker-with.1218d6": "各カテゴリの問題数が表示されたカテゴリ選択画面",
   "the-press-your-luck.69fdcb": "ラウンドのポットと確定ボタンが表示された運試しのカードグリッド",
@@ -54,5 +53,6 @@
   "the-zap-main-menu.a55b62": "ソロプレイ、Pass N' Play、オンライン対戦が並ぶ Zap のメインメニュー",
   "trivia-meets-blackjack-win.a0093a": "クイズ×ブラックジャック。早押しで勝ったらカードをめくってポイントを獲得。ただしZapを引いたらバーストです。",
   "what-does-it-cost.ed90bc": "料金はいくらですか？",
-  "what-languages-does-zap.fead2b": "Zap はどの言語に対応していますか？"
+  "what-languages-does-zap.fead2b": "Zap はどの言語に対応していますか？",
+  "pass-the-phone-across.647429": "ソファで端末を手渡しして遊ぶのも、iMessageで交互に答えるのも、Game Centerでリアルタイム対戦やターン制対戦をするのも、リンクを送って友だちにブラウザーから参加してもらうのも自由です。"
 }

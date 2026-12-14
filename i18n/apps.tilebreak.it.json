@@ -42,7 +42,6 @@
   "download-on-the-app.a9096a": "Scarica su App Store",
   "every-board-is-dealt.b8917b": "Ogni tavolo viene distribuito da una partita simulata, quindi si può sempre completare. Anche un rimescolamento a metà partita genera una disposizione risolvibile.",
   "every-deal-can-be.99d696": "Ogni partita si può vincere",
-  "no-ads-no-analytics.fc6343": "Niente pubblicità, niente analisi, nessun accesso obbligatorio. Tutto il gioco funziona in modalità aereo.",
   "scores-are-split-by.de47c9": "I punteggi sono divisi per modalità, così ogni tavolo è classificato in modo equo. Gli obiettivi vengono salvati prima sul tuo dispositivo e contano anche se non accedi mai.",
   "scoring.a6e081": "Punteggio",
   "six-leaderboards-19-achievements.8800fa": "Sei classifiche, 19 obiettivi",
@@ -55,5 +54,9 @@
   "themes.94d518": "Temi",
   "two-modes.ed5749": "Due modalità",
   "overview.0efc2e": "Panoramica",
-  "see-all-questions.237fee": "Vedi tutte le domande"
+  "see-all-questions.237fee": "Vedi tutte le domande",
+  "can-i-play-with.dab466": "Posso giocare con gli amici?",
+  "yes-tap-play-with.c05e31": "Sì. Tocca «Gioca con gli amici» nella schermata iniziale e condividi il link o il codice QR. Gli amici entrano da iOS o da un browser. Ripulite insieme una tavola in Co-op, oppure sfidatevi su tavole identiche con una classifica in tempo reale. Le partite con gli amici non vengono registrate, quindi i tuoi punteggi restano tuoi.",
+  "no-ads-no-analytics.6ed3da": "Nessuna pubblicità, nessuna analisi, nessun accesso obbligatorio. Le partite in solitaria funzionano in modalità aereo; solo «Gioca con gli amici» richiede una connessione.",
+  "keystone.2d17e1": "KeyStone"
 }

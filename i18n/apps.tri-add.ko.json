@@ -52,5 +52,7 @@
   "watch.d91ebf": "워치",
   "room-to-mix.167b7d": "넉넉하게 섞기",
   "on-ipad-the-board.59fe5c": "iPad에서는 보드가 넓게 펼쳐지고 방향에 맞춰 회전해요. 세로든 가로든, 전체 화면이든 창이든.",
-  "a-round-of-tri.6d5a7b": "iPad의 Tri-Add 한 라운드: 세 개의 버블 위에 있는 목표 색"
+  "a-round-of-tri.6d5a7b": "iPad의 Tri-Add 한 라운드: 세 개의 버블 위에 있는 목표 색",
+  "can-friends-join-without.3ea194": "Tri-Add를 설치하지 않은 친구도 참여할 수 있나요?",
+  "yes-start-play-with.3f91de": "네. 메뉴에서 '친구와 함께 플레이'를 시작하고 링크나 QR 코드를 공유하세요. 친구는 설치 없이 브라우저에서 참여하며, 모두가 실시간 점수판과 함께 같은 10라운드를 겨룹니다."
 }

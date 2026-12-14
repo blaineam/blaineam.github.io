@@ -67,7 +67,6 @@
   "mode-03.a69b02": "Modo 03",
   "modes.79f5b2": "Modos",
   "music-that-never-loops.54fc1a": "Música que nunca entra em loop",
-  "no-accounts-no-ads.ed3960": "Sem contas, sem anúncios, sem analytics, sem SDKs de terceiros. Quebra-cabeças, pontuação, mundos e música são todos calculados localmente, e o jogo inteiro funciona offline. A única coisa que sai, quando sai, é uma pontuação do Game Center que você escolhe publicar.",
   "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Sem anúncios nem compras",
   "nov-15-nov-30.01c928": "15 – 30 nov",
   "ocean.76022a": "Oceano",
@@ -107,5 +106,9 @@
   "winter.24615d": "Inverno",
   "word-list-based-on.2f832e": "Lista de palavras baseada na lista ENABLE de domínio público, com curadoria local.",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Funciona offline",
-  "worlds.8e4d97": "Mundos"
+  "worlds.8e4d97": "Mundos",
+  "play-with-friends.24237e": "Jogar com amigos",
+  "host-a-lobby-from.e1d6ea": "Crie uma sala pelo menu, compartilhe um link ou QR code e dispute o mesmo quebra-cabeça com amigos no iPhone ou no navegador de um celular. É preciso estar conectado, e as corridas são jogo livre: o ranking diário, suas sequências e conquistas não são afetados.",
+  "no-accounts-no-ads.e36414": "Sem contas, sem anúncios, sem análises, sem SDKs de terceiros. Quebra-cabeças, pontuação, mundos e música são calculados localmente, e o jogo funciona offline. Duas coisas podem sair do seu dispositivo, e só quando você escolhe: uma pontuação do Game Center que você publica e, em uma corrida com amigos, seu nome de exibição e as pontuações da corrida, repassados por um relay que não armazena nem registra nada.",
+  "keystone.2d17e1": "KeyStone"
 }

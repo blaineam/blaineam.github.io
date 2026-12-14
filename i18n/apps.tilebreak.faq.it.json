@@ -8,7 +8,6 @@
   "are-there-ads-or.cc7da0": "Ci sono pubblicità o acquisti in-app?",
   "back-to-the-overview.e274c2": "Torna alla panoramica",
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. Tutti i diritti riservati.",
-  "completely-the-full-game.310580": "Completamente. Il gioco funziona per intero in modalità aereo. L'invio dei punteggi in classifica e le sfide si sincronizzano la volta successiva in cui sei online.",
   "does-it-play-offline.0694d1": "Funziona offline?",
   "does-it-work-on.c5db1d": "Funziona su iPad?",
   "download-on-the-app.a9096a": "Scarica su App Store",
@@ -30,5 +29,11 @@
   "what-s-the-music.cd7ddb": "Che musica c'è?",
   "yes-each-board-is.243716": "Sì. Ogni tabellone viene generato simulando prima una partita valida (il metodo della rimozione inversa) e distribuendo poi le tessere nell'ordine risultante. Anche dopo un rimescolamento a metà partita, la nuova disposizione viene rigenerata in modo da essere risolvibile.",
   "yes-native-ipad-support.59fa42": "Sì — supporto nativo per iPad sia in verticale sia in orizzontale. Il tabellone si ingrandisce per riempire lo schermo più grande con dimensione delle tessere, rialzo delle pile e profondità delle pareti laterali proporzionali, così l'aspetto resta coerente.",
-  "yes-tilebreak-is-on.0e9e99": "Sì. Tilebreak è in vendita in tutta l'Unione europea, Francia compresa. È disponibile in tutti i Paesi e le regioni dell'App Store offerti da Apple."
+  "yes-tilebreak-is-on.0e9e99": "Sì. Tilebreak è in vendita in tutta l'Unione europea, Francia compresa. È disponibile in tutti i Paesi e le regioni dell'App Store offerti da Apple.",
+  "can-i-play-with.dab466": "Posso giocare con gli amici?",
+  "yes-tap-play-with.c05e31": "Sì. Tocca «Gioca con gli amici» nella schermata iniziale e condividi il link o il codice QR. Gli amici entrano da iOS o da un browser. Ripulite insieme una tavola in Co-op, oppure sfidatevi su tavole identiche con una classifica in tempo reale. Le partite con gli amici non vengono registrate, quindi i tuoi punteggi restano tuoi.",
+  "does-play-with-friends.c78466": "«Gioca con gli amici» richiede un account?",
+  "no-create-a-game.27df58": "No. Crea una partita, condividi il link o il codice QR e gli amici entrano con un tocco. Serve una connessione; il gioco in solitaria funziona ancora offline. Le partite con gli amici non contano per Game Center, i traguardi o le partite salvate.",
+  "yes-every-solo-game.ef5589": "Sì. Ogni partita in solitaria funziona in modalità aereo, e l'invio dei punteggi e le sfide si sincronizzano appena torni online. Solo «Gioca con gli amici» richiede una connessione.",
+  "keystone.2d17e1": "KeyStone"
 }

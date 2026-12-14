@@ -8,7 +8,6 @@
   "are-there-ads-or.cc7da0": "Gibt es Werbung oder In-App-Käufe?",
   "back-to-the-overview.e274c2": "Zurück zum Überblick",
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. Alle Rechte vorbehalten.",
-  "completely-the-full-game.310580": "Vollständig. Das komplette Spiel funktioniert im Flugmodus. Bestenlisten-Einträge und Herausforderungen werden synchronisiert, sobald du wieder online bist.",
   "does-it-play-offline.0694d1": "Funktioniert es offline?",
   "does-it-work-on.c5db1d": "Funktioniert es auf dem iPad?",
   "download-on-the-app.a9096a": "Laden im App Store",
@@ -30,5 +29,11 @@
   "what-s-the-music.cd7ddb": "Was ist das für Musik?",
   "yes-each-board-is.243716": "Ja. Jedes Spielfeld entsteht, indem zuerst ein gültiger Spielverlauf simuliert wird (die Methode des umgekehrten Entfernens) und die Steine anschließend in der daraus resultierenden Reihenfolge ausgelegt werden. Auch nach einem Mischen mitten im Spiel wird das neue Layout so neu erzeugt, dass es lösbar ist.",
   "yes-native-ipad-support.59fa42": "Ja – native iPad-Unterstützung im Hoch- und Querformat. Das Spielfeld skaliert auf den größeren Bildschirm, mit proportionaler Steingröße, Stapelhöhe und Seitenwandtiefe, damit die Optik konsistent bleibt.",
-  "yes-tilebreak-is-on.0e9e99": "Ja. Tilebreak wird in der gesamten Europäischen Union verkauft, Frankreich eingeschlossen. Die App ist in allen App-Store-Ländern und -Regionen erhältlich, die Apple anbietet."
+  "yes-tilebreak-is-on.0e9e99": "Ja. Tilebreak wird in der gesamten Europäischen Union verkauft, Frankreich eingeschlossen. Die App ist in allen App-Store-Ländern und -Regionen erhältlich, die Apple anbietet.",
+  "can-i-play-with.dab466": "Kann ich mit Freunden spielen?",
+  "yes-tap-play-with.c05e31": "Ja. Tippe auf dem Startbildschirm auf „Mit Freunden spielen“ und teile den Link oder QR-Code. Freunde treten über iOS oder einen Browser bei. Räumt ein Brett gemeinsam im Koop-Modus ab oder tretet im Rennen auf identischen Brettern mit einer Live-Rangliste an. Spiele mit Freunden werden nicht aufgezeichnet, deine Ergebnisse bleiben also deine.",
+  "does-play-with-friends.c78466": "Braucht „Mit Freunden spielen“ ein Konto?",
+  "no-create-a-game.27df58": "Nein. Erstelle ein Spiel, teile den Link oder QR-Code, und Freunde treten mit einem Tipp bei. Dafür ist ein Netzwerk nötig; Einzelspiele funktionieren weiterhin offline. Spiele mit Freunden zählen nicht für Game Center, Erfolge oder gespeicherte Spiele.",
+  "yes-every-solo-game.ef5589": "Ja. Jedes Einzelspiel funktioniert im Flugmodus, und Bestenlisten-Einträge und Herausforderungen werden synchronisiert, sobald du wieder online bist. Nur „Mit Freunden spielen“ braucht eine Verbindung.",
+  "keystone.2d17e1": "KeyStone"
 }

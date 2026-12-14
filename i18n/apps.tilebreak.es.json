@@ -42,7 +42,6 @@
   "download-on-the-app.a9096a": "Consíguelo en el App Store",
   "every-board-is-dealt.b8917b": "Cada tablero se reparte a partir de una partida simulada, así que siempre se puede despejar. Incluso barajar a mitad de partida genera un diseño resoluble.",
   "every-deal-can-be.99d696": "Cada partida se puede ganar",
-  "no-ads-no-analytics.fc6343": "Sin anuncios, sin analíticas, sin inicio de sesión obligatorio. Todo el juego funciona en modo avión.",
   "scores-are-split-by.de47c9": "Las puntuaciones se separan por modo, para que cada tablero se clasifique con justicia. Los logros se guardan primero en tu dispositivo, así que cuentan aunque nunca inicies sesión.",
   "scoring.a6e081": "Puntuación",
   "six-leaderboards-19-achievements.8800fa": "Seis clasificaciones, 19 logros",
@@ -55,5 +54,9 @@
   "themes.94d518": "Temas",
   "two-modes.ed5749": "Dos modos",
   "overview.0efc2e": "Resumen",
-  "see-all-questions.237fee": "Ver todas las preguntas"
+  "see-all-questions.237fee": "Ver todas las preguntas",
+  "can-i-play-with.dab466": "¿Puedo jugar con amigos?",
+  "yes-tap-play-with.c05e31": "Sí. Toca «Jugar con amigos» en la pantalla de inicio y comparte el enlace o el código QR. Tus amigos se unen desde iOS o desde un navegador. Despejad un tablero juntos en cooperativo, o competid en tableros idénticos con un marcador en directo. Las partidas con amigos no se registran, así que tus puntuaciones siguen siendo tuyas.",
+  "no-ads-no-analytics.6ed3da": "Sin anuncios, sin analíticas, sin inicio de sesión obligatorio. Las partidas en solitario funcionan en modo avión; solo «Jugar con amigos» necesita conexión.",
+  "keystone.2d17e1": "KeyStone"
 }

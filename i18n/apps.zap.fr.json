@@ -46,7 +46,6 @@
   "luck.1c295a": "Chance",
   "nine-english-german-spanish.2d1223": "Neuf : anglais, allemand, espagnol, français, italien, japonais, coréen, portugais du Brésil et chinois simplifié. Les questions sont traduites elles aussi, dans le même ordre et avec les mêmes réponses, pour que les duels entre langues restent équitables.",
   "nothing-zap-is-free.62ba3a": "Rien. Zap est gratuit, sans publicité, sans traceur et sans achat intégré.",
-  "pass-the-phone-across.1cc669": "Passez le téléphone sur le canapé, jouez chacun votre tour dans iMessage, ou affrontez-vous en direct et au tour par tour sur Game Center.",
   "race.6643dc": "Course",
   "the-category-picker-with.1218d6": "Le choix des catégories, avec le nombre de questions de chacune",
   "the-press-your-luck.69fdcb": "La grille de cartes, avec la cagnotte de la manche et le bouton pour l’encaisser",
@@ -54,5 +53,6 @@
   "the-zap-main-menu.a55b62": "Le menu principal de Zap avec Solo, Pass N' Play et Jeu en ligne",
   "trivia-meets-blackjack-win.a0093a": "Le quiz rencontre le blackjack. Gagnez la course aux questions, puis retournez des cartes pour marquer, mais tirez un Zap et tout est perdu.",
   "what-does-it-cost.ed90bc": "Combien ça coûte ?",
-  "what-languages-does-zap.fead2b": "Quelles langues Zap parle-t-il ?"
+  "what-languages-does-zap.fead2b": "Quelles langues Zap parle-t-il ?",
+  "pass-the-phone-across.647429": "Passez le téléphone d'un bout à l'autre du canapé, jouez à tour de rôle dans iMessage, affrontez-vous en direct ou au tour par tour sur Game Center, ou envoyez un lien : un ami vous rejoint depuis son navigateur."
 }

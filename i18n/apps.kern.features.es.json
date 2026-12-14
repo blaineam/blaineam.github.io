@@ -67,7 +67,6 @@
   "mode-03.a69b02": "Modo 03",
   "modes.79f5b2": "Modos",
   "music-that-never-loops.54fc1a": "Música que nunca se repite",
-  "no-accounts-no-ads.ed3960": "Sin cuentas, sin anuncios, sin analíticas, sin SDK de terceros. Los puzles, la puntuación, los mundos y la música se calculan por completo en local, y todo el juego funciona sin conexión. Lo único que sale alguna vez es una puntuación de Game Center que tú decides publicar.",
   "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Sin anuncios ni compras",
   "nov-15-nov-30.01c928": "15 – 30 nov",
   "ocean.76022a": "Océano",
@@ -107,5 +106,9 @@
   "winter.24615d": "Invierno",
   "word-list-based-on.2f832e": "Lista de palabras basada en la lista ENABLE de dominio público, con curación local.",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Funciona sin conexión",
-  "worlds.8e4d97": "Mundos"
+  "worlds.8e4d97": "Mundos",
+  "play-with-friends.24237e": "Jugar con amigos",
+  "host-a-lobby-from.e1d6ea": "Crea una sala desde el menú, comparte un enlace o un código QR y compite con tus amigos en el mismo puzle, en iPhone o en el navegador de un teléfono. Hace falta conexión, y las carreras son juego libre: la clasificación diaria, tus rachas y tus logros no se ven afectados.",
+  "no-accounts-no-ads.e36414": "Sin cuentas, sin anuncios, sin analíticas, sin SDK de terceros. Los puzles, la puntuación, los mundos y la música se calculan en local, y el juego funciona sin conexión. Dos cosas pueden salir de tu dispositivo, y solo cuando tú lo decides: una puntuación de Game Center que publicas y, en una carrera con amigos, tu nombre visible y tus puntuaciones de la carrera, transmitidos por un relé que no almacena ni registra nada.",
+  "keystone.2d17e1": "KeyStone"
 }
