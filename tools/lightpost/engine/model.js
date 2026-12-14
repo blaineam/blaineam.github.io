@@ -1,14 +1,14 @@
 // The site document: creation, clean-up and the few operations on it.
 
-import { isHex, normalizeHex } from './color.js?v=66143c8f6a';
-import { ACCESS_MODES, MENU_FIELDS, SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=66143c8f6a';
-import { cleanUrl, slugify } from './safe.js?v=66143c8f6a';
-import { cleanLayout } from './layouts.js?v=66143c8f6a';
-import { cleanMark } from './watermark.js?v=66143c8f6a';
-import { cleanCheer } from './cheer.js?v=66143c8f6a';
-import { isSiteLanguage } from './languages.js?v=66143c8f6a';
-import { migrateSite } from './migrations.js?v=66143c8f6a';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=66143c8f6a';
+import { isHex, normalizeHex } from './color.js?v=a77582f5c6';
+import { ACCESS_MODES, MENU_FIELDS, SECTIONS, STYLE_FIELDS, cleanFields } from './schema.js?v=a77582f5c6';
+import { cleanUrl, slugify } from './safe.js?v=a77582f5c6';
+import { cleanLayout } from './layouts.js?v=a77582f5c6';
+import { cleanMark } from './watermark.js?v=a77582f5c6';
+import { cleanCheer } from './cheer.js?v=a77582f5c6';
+import { isSiteLanguage } from './languages.js?v=a77582f5c6';
+import { migrateSite } from './migrations.js?v=a77582f5c6';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, TONES, findTheme } from './theme.js?v=a77582f5c6';
 
 export const SCHEMA_VERSION = 1;
 

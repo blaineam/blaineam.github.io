@@ -2,10 +2,10 @@
 // pages and files kept for members on the owner's own server (edge/worker.js). The admin key is the same
 // one the inbox uses.
 
-import { h, button, check, field, input, select } from '../dom.js?v=66143c8f6a';
-import { raw, tr } from '../i18n.js?v=66143c8f6a';
-import { memberContent, missingMembers, openMembers } from '../../../engine/members.js?v=66143c8f6a';
-import { edgeClient, remember, remembered, save } from './inbox.js?v=66143c8f6a';
+import { h, button, check, field, input, select } from '../dom.js?v=a77582f5c6';
+import { raw, tr } from '../i18n.js?v=a77582f5c6';
+import { memberContent, missingMembers, openMembers } from '../../../engine/members.js?v=a77582f5c6';
+import { edgeClient, remember, remembered, save } from './inbox.js?v=a77582f5c6';
 
 const PIECE = 500_000;
 const when = (at) => (at ? new Date(at).toLocaleString() : '');

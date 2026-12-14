@@ -1,15 +1,15 @@
 // The live preview: the real renderer's output inside a same-origin frame,
 // with click-to-select and type-on-the-page editing layered on from outside.
 
-import { buildCss } from '../../engine/css.js?v=66143c8f6a';
-import { mediaPaths, pageView, usedMediaIds } from '../../engine/model.js?v=66143c8f6a';
-import { renderPage } from '../../engine/render.js?v=66143c8f6a';
-import { initPlay } from '../../engine/play-client.js?v=66143c8f6a';
-import { initRecipes } from '../../engine/recipe-client.js?v=66143c8f6a';
-import { initSite } from '../../engine/runtime.js?v=66143c8f6a';
-import { cheerConfig, cheerMatches, initCheer } from '../../engine/cheer.js?v=66143c8f6a';
-import { siteText } from '../../engine/site-text.js?v=66143c8f6a';
-import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=66143c8f6a';
+import { buildCss } from '../../engine/css.js?v=a77582f5c6';
+import { mediaPaths, pageView, usedMediaIds } from '../../engine/model.js?v=a77582f5c6';
+import { renderPage } from '../../engine/render.js?v=a77582f5c6';
+import { initPlay } from '../../engine/play-client.js?v=a77582f5c6';
+import { initRecipes } from '../../engine/recipe-client.js?v=a77582f5c6';
+import { initSite } from '../../engine/runtime.js?v=a77582f5c6';
+import { cheerConfig, cheerMatches, initCheer } from '../../engine/cheer.js?v=a77582f5c6';
+import { siteText } from '../../engine/site-text.js?v=a77582f5c6';
+import { accentText, createFormatter, formatToolbar, toMarkdown, typedLinks } from './richtext.js?v=a77582f5c6';
 
 const EDIT_CSS = `
 *,*::before,*::after{animation:none!important;transition:none!important}

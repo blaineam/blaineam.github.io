@@ -2,8 +2,8 @@
 // designs filled with realistic sample content, and a checklist that walks
 // the owner from "a sample" to "unmistakably mine".
 
-import { usedMediaIds } from './model.js?v=66143c8f6a';
-import { createStarter } from './starters.js?v=66143c8f6a';
+import { usedMediaIds } from './model.js?v=a77582f5c6';
+import { createStarter } from './starters.js?v=a77582f5c6';
 
 const option = (starter, theme, label, note, photos) => ({ id: `${starter}-${theme}`, starter, theme, label, note, ...(photos !== undefined && { photos }) });
 

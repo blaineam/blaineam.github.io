@@ -1,9 +1,9 @@
 // "Lightpost Hosted (optional)": sign in with a passkey, read what the plan costs and what the verification
 // fee means, and only then go to pay. The editor and publishing to GitHub or your own server stay free.
 
-import { button, check, field, h, input } from '../dom.js?v=66143c8f6a';
-import { tr, uiLanguage } from '../i18n.js?v=66143c8f6a';
-import { PRICES, createHosted } from '../hosted.js?v=66143c8f6a';
+import { button, check, field, h, input } from '../dom.js?v=a77582f5c6';
+import { tr, uiLanguage } from '../i18n.js?v=a77582f5c6';
+import { PRICES, createHosted } from '../hosted.js?v=a77582f5c6';
 
 const say = (text, bad = false) => h('p', { class: bad ? 'problem' : 'help', role: bad ? 'alert' : 'status' }, text);
 

@@ -1,7 +1,7 @@
 // The two notes a person gets while their Lightpost Hosted account waits for the owner: that the request arrived, and that it was approved.
 // Plain text, nine languages, with the optional-support note on the one that opens the service.
 
-import { supportNote } from './support-note.js?v=66143c8f6a';
+import { supportNote } from './support-note.js?v=a77582f5c6';
 
 const TEXT = {
   en: { received: ['We received your Lightpost Hosted request', 'Thanks for asking for a Lightpost Hosted account. Each request is approved by hand while we test the service, and nothing is available until yours is. We will email you here when it is approved, and we cannot say how long that will take.'], approved: ['Your Lightpost Hosted account is approved', 'Your Lightpost Hosted account is approved. Open the editor and sign in with your passkey to get started:'] },

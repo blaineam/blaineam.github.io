@@ -1,7 +1,7 @@
 // Publishing straight from the browser to the owner's own repository using the
 // GitHub REST API. There is no Lightpost server in the middle.
 
-import { MEDIA_PATH } from '../../engine/model.js?v=66143c8f6a';
+import { MEDIA_PATH } from '../../engine/model.js?v=a77582f5c6';
 
 const API = 'https://api.github.com';
 const SITE = 'content/site.json';

@@ -3,11 +3,11 @@
 // shows. The behaviour in the visitor's browser is engine/play-client.js. Every piece renders as
 // real, readable HTML first (and prints that way); the script only makes it work.
 
-import { inline } from './markdown.js?v=66143c8f6a';
-import { evaluateFormula } from './play-client.js?v=66143c8f6a';
-import { PLAY_TYPES, RECORDING_TYPES } from './play-schema.js?v=66143c8f6a';
-import { rowsToCsv } from './csv.js?v=66143c8f6a';
-import { esc, plainText } from './safe.js?v=66143c8f6a';
+import { inline } from './markdown.js?v=a77582f5c6';
+import { evaluateFormula } from './play-client.js?v=a77582f5c6';
+import { PLAY_TYPES, RECORDING_TYPES } from './play-schema.js?v=a77582f5c6';
+import { rowsToCsv } from './csv.js?v=a77582f5c6';
+import { esc, plainText } from './safe.js?v=a77582f5c6';
 
 export { PLAY_TYPES, RECORDING_TYPES };
 
