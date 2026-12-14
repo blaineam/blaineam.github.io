@@ -180,3 +180,6 @@
 .mk-honest li { color: var(--tl-body); }
 .mk-honest li::before { content: "i"; font-style: italic; font-family: serif; color: var(--tl-accent-ink); }
 .mk-dl__list a, .mk-dl__links a, .mk-dl__note { overflow-wrap: anywhere; }
+.mk-ticks { list-style: none; margin: 0 auto 1.8rem; padding: 0; max-width: 40rem; display: grid; gap: .8rem; }
+.mk-ticks li { position: relative; padding-left: 1.8rem; line-height: 1.5; }
+.mk-ticks li::before { content: "✓"; position: absolute; left: 0; font-weight: 800; color: var(--tl-accent-ink); }

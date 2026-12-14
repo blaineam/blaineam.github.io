@@ -49,7 +49,7 @@
     "tagline": "A free website builder for fast, private static sites",
     "icon": "lightpost.webp",
     "link": "/tools/lightpost/",
-    "description": "A free, open-source website builder that publishes fast, accessible, private static sites with no server to run and no subscription. Pick what the site should do, choose a finished sample design, click the page and type, then publish to GitHub Pages, Cloudflare, Amazon S3, a USB stick or a folder. Also builds from a plain-language brief with an AI assistant. AGPL-3.0.",
+    "description": "A free, open-source website builder that publishes fast, accessible, private static sites. Pick what the site should do, choose a finished sample design, click the page and type, then publish to GitHub Pages, Cloudflare, Amazon S3, a USB stick or a folder, or apply for optional hosting. Also builds from a plain-language brief with an AI assistant. AGPL-3.0.",
     "stack": [
       "javascript",
       "static sites",
@@ -295,7 +295,7 @@
     "tagline": "Electric trivia duels",
     "icon": "zap.webp",
     "link": "/apps/zap/",
-    "description": "Electric head-to-head trivia duels for iPhone and iPad. Challenge a friend in real-time or take on Game Center opponents — answer faster and more accurately to rack up points before the clock runs out. Hundreds of questions across categories, with streaks, power-ups, and leaderboards.",
+    "description": "Press-your-luck trivia for iPhone and iPad: race to answer, then flip cards to bank points without getting Zapped. 27 categories and 5,000+ questions in nine languages, with duels on Game Center, in iMessage or by invite link, and leaderboards.",
     "stack": [
       "swift 6",
       "swiftui",
