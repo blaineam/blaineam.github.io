@@ -4,6 +4,19 @@
   "note": "Source of truth for app metadata. apps/index.html renders its OWN custom display order; this file is the chronological list.",
   "apps": [
     {
+      "id": "keystone",
+      "title": "KeyStone Keyboard",
+      "tagline": "Swipe, autocorrect, on device",
+      "page_url": "/apps/keystone/",
+      "app_store_url": "https://apps.apple.com/us/app/keystone-keyboard/id6846347280?pt=118981620&ct=wm-apps&mt=8",
+      "icon_url": "/apps/_shared/icons/keystone.png",
+      "released": "2026-12",
+      "updated": "2026-12",
+      "status": "live",
+      "price": "free",
+      "note": "A fast, private keyboard for iPhone and iPad with swipe typing, a swipe-down number row, clipboard history, emoji search and on-device writing tools. Optional extras fund new features and OS fixes."
+    },
+    {
       "id": "parlor",
       "title": "Parlor",
       "tagline": "Retro games, together",
