@@ -4,7 +4,7 @@
 // the place that shows them before payment. Who runs the service, how to reach them and the copyright agent are
 // filled in from configuration, and a line is left out when its setting is empty.
 
-import { HEAD_BITS, MARK, PAGE_CSS } from './shell.js?v=a77582f5c6';
+import { HEAD_BITS, MARK, PAGE_CSS } from './shell.js?v=e75c92c17c';
 
 export const TERMS_VERSION = '2026-12-13';
 export const TERMS_LOCALES = ['en', 'de', 'es', 'fr', 'it', 'ja', 'ko', 'pt-BR', 'zh-Hans'];

@@ -4,10 +4,10 @@
 // is engine/recipe-client.js. Every recipe renders as real, readable HTML first, and prints that
 // way; the script only adds to it.
 
-import { inline } from './markdown.js?v=a77582f5c6';
-import { RECIPE_TYPES } from './recipe-schema.js?v=a77582f5c6';
-import { plainMarkdown } from './seo.js?v=a77582f5c6';
-import { esc, plainText } from './safe.js?v=a77582f5c6';
+import { inline } from './markdown.js?v=e75c92c17c';
+import { RECIPE_TYPES } from './recipe-schema.js?v=e75c92c17c';
+import { plainMarkdown } from './seo.js?v=e75c92c17c';
+import { esc, plainText } from './safe.js?v=e75c92c17c';
 
 export { RECIPE_TYPES };
 

@@ -1,7 +1,7 @@
 // A card that points non-technical owners to the Lightpost Helper: a small program that
 // buys the domain and sets up hosting and DNS for them, so they never meet those words.
 
-import { h } from '../dom.js?v=a77582f5c6';
+import { h } from '../dom.js?v=e75c92c17c';
 
 const DOWNLOADS = 'https://github.com/blaineam/lightpost/releases/latest/download';
 const GUIDE = 'https://github.com/blaineam/lightpost/blob/main/docs/05-your-own-domain.md';

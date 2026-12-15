@@ -1,7 +1,7 @@
 // The plain sentence every hosted paywall and price page shows beside the price: the plan does not include a domain.
 // Nine languages. Native-speaker review of the eight non-English versions is still wanted.
 
-import { supportNote } from './support-note.js?v=a77582f5c6';
+import { supportNote } from './support-note.js?v=e75c92c17c';
 
 export const DOMAIN_NOTE = {
   en: 'The plan price does not include a domain. Bring your own, or buy one through Lightpost: a domain is a separate yearly purchase, and its price is shown before you pay.',

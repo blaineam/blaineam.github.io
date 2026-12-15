@@ -1,10 +1,10 @@
 // "An update is available", shown quietly in Publish and Settings. It asks GitHub once per visit,
 // never blocks anything, and shows nothing at all if it cannot tell.
 
-import { VERSION } from '../../engine/version.js?v=a77582f5c6';
-import { isNewer, latestVersion } from '../../engine/updates.js?v=a77582f5c6';
-import { h } from './dom.js?v=a77582f5c6';
-import { raw, tr } from './i18n.js?v=a77582f5c6';
+import { VERSION } from '../../engine/version.js?v=e75c92c17c';
+import { isNewer, latestVersion } from '../../engine/updates.js?v=e75c92c17c';
+import { h } from './dom.js?v=e75c92c17c';
+import { raw, tr } from './i18n.js?v=e75c92c17c';
 
 export function updateNote(app) {
   const note = h('div', { class: 'box', dataset: { update: 'note' }, hidden: true, role: 'status' });

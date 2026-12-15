@@ -2,26 +2,26 @@
 // Runs unchanged in Node (GitHub Actions, Cloudflare) and in the browser
 // ("Download my website").
 
-import { bestInk, ensureContrast } from './color.js?v=a77582f5c6';
-import { buildCss, designFontFiles } from './css.js?v=a77582f5c6';
-import { embedDocument } from './embed-frame.js?v=a77582f5c6';
-import { mediaPaths, normalizeSite, pageView, postPages, productPages, usedMediaIds } from './model.js?v=a77582f5c6';
-import { postsFeed } from './feed.js?v=a77582f5c6';
-import { renderBlogIndex, renderNotFound, renderPage, renderPost, renderProduct } from './render.js?v=a77582f5c6';
-import { usesEvents } from './events.js?v=a77582f5c6';
-import { PLAY_TYPES } from './play-schema.js?v=a77582f5c6';
-import { RECIPE_TYPES } from './recipe-schema.js?v=a77582f5c6';
-import { exposedMember } from './members.js?v=a77582f5c6';
-import { runtimeScript } from './runtime.js?v=a77582f5c6';
-import { searchIndex } from './search.js?v=a77582f5c6';
-import { THEME_SCRIPT } from './runtime.js?v=a77582f5c6';
-import { siteDictionary, siteText } from './site-text.js?v=a77582f5c6';
-import { cheerConfig } from './cheer.js?v=a77582f5c6';
-import { esc } from './safe.js?v=a77582f5c6';
-import { isRtl, languageName } from './languages.js?v=a77582f5c6';
-import { rtlCss } from './rtl.js?v=a77582f5c6';
-import { localizeSite } from './translate.js?v=a77582f5c6';
-import { buildPalette, resolveDesign } from './theme.js?v=a77582f5c6';
+import { bestInk, ensureContrast } from './color.js?v=e75c92c17c';
+import { buildCss, designFontFiles } from './css.js?v=e75c92c17c';
+import { embedDocument } from './embed-frame.js?v=e75c92c17c';
+import { mediaPaths, normalizeSite, pageView, postPages, productPages, usedMediaIds } from './model.js?v=e75c92c17c';
+import { postsFeed } from './feed.js?v=e75c92c17c';
+import { renderBlogIndex, renderNotFound, renderPage, renderPost, renderProduct } from './render.js?v=e75c92c17c';
+import { usesEvents } from './events.js?v=e75c92c17c';
+import { PLAY_TYPES } from './play-schema.js?v=e75c92c17c';
+import { RECIPE_TYPES } from './recipe-schema.js?v=e75c92c17c';
+import { exposedMember } from './members.js?v=e75c92c17c';
+import { runtimeScript } from './runtime.js?v=e75c92c17c';
+import { searchIndex } from './search.js?v=e75c92c17c';
+import { THEME_SCRIPT } from './runtime.js?v=e75c92c17c';
+import { siteDictionary, siteText } from './site-text.js?v=e75c92c17c';
+import { cheerConfig } from './cheer.js?v=e75c92c17c';
+import { esc } from './safe.js?v=e75c92c17c';
+import { isRtl, languageName } from './languages.js?v=e75c92c17c';
+import { rtlCss } from './rtl.js?v=e75c92c17c';
+import { localizeSite } from './translate.js?v=e75c92c17c';
+import { buildPalette, resolveDesign } from './theme.js?v=e75c92c17c';
 
 export async function shortHash(data) {
   const bytes = typeof data === 'string' ? new TextEncoder().encode(data) : data;

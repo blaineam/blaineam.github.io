@@ -4,8 +4,8 @@
 //   "page.<page id>.title", "site.footer.text"
 // Anything without a translation falls back to the original.
 
-import { postPages, productPages, usedMediaIds } from './model.js?v=a77582f5c6';
-import { SECTIONS, STYLE_FIELDS } from './schema.js?v=a77582f5c6';
+import { postPages, productPages, usedMediaIds } from './model.js?v=e75c92c17c';
+import { SECTIONS, STYLE_FIELDS } from './schema.js?v=e75c92c17c';
 
 const TEXT = new Set(['text', 'textarea', 'markdown']);
 // Contact details, prices, codes and answers a section reads by their English

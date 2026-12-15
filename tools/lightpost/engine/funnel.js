@@ -13,11 +13,11 @@ import ja from './funnel-text/ja.json' with { type: 'json' };
 import ko from './funnel-text/ko.json' with { type: 'json' };
 import ptBR from './funnel-text/pt-BR.json' with { type: 'json' };
 import zhHans from './funnel-text/zh-Hans.json' with { type: 'json' };
-import { domainNote } from './domain-note.js?v=a77582f5c6';
-import { supportNote } from './support-note.js?v=a77582f5c6';
-import { HEAD_BITS, MARK, PAGE_CSS, assetUrl, escape, icon } from './shell.js?v=a77582f5c6';
+import { domainNote } from './domain-note.js?v=e75c92c17c';
+import { supportNote } from './support-note.js?v=e75c92c17c';
+import { HEAD_BITS, MARK, PAGE_CSS, assetUrl, escape, icon } from './shell.js?v=e75c92c17c';
 export { assetUrl };
-import { termsLanguage } from './terms.js?v=a77582f5c6';
+import { termsLanguage } from './terms.js?v=e75c92c17c';
 
 export const FUNNEL_TEXT = { en, de, es, fr, it, ja, ko, 'pt-BR': ptBR, 'zh-Hans': zhHans };
 export const FUNNEL_LOCALES = Object.keys(FUNNEL_TEXT);
@@ -82,8 +82,8 @@ export function funnelPage(page, lang, { facts, editorUrl, reportUrl = '/report'
   const card = (k, name) => `<div class="card">${icon(name)}<h3>${t(`${k}_title`)}</h3><p>${t(`${k}_text`)}</p></div>`;
   const keep = ['f6:download', 'f2:globe', 'f7:shield', 'speed:bolt', 'f3:key', 'oss:code'].map((x) => card(...x.split(':'))).join('');
 
-  const plans = `<div class="plans"><div class="plan"><h3>${t('plan_monthly')}</h3><p class="price">${escape(facts.monthly)}</p><p class="per">${t('per_month')}</p></div>
-<div class="plan best"><p class="tag">${t('plan_best')}</p><h3>${t('plan_yearly')}</h3><p class="price">${escape(facts.yearly)}</p><p class="per">${t('per_year')}</p></div></div>`;
+  const plans = `<div class="plans"><div class="plan"><p class="pname">${t('plan_monthly')}</p><p class="price">${escape(facts.monthly)}</p><p class="per">${t('per_month')}</p></div>
+<div class="plan best"><p class="tag">${t('plan_best')}</p><p class="pname">${t('plan_yearly')}</p><p class="price">${escape(facts.yearly)}</p><p class="per">${t('per_year')}</p></div></div>`;
   const included = `<ul class="ticks">${['inc1', 'inc2', 'inc3', 'inc4'].map((k) => `<li>${icon('check')}<span>${t(k)}</span></li>`).join('')}</ul>`;
 
   const bodies = {

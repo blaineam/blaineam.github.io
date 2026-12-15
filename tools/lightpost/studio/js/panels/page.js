@@ -1,20 +1,20 @@
 // Pages, the sections on the current page, and the selected section's form.
 
-import { raw } from '../i18n.js?v=a77582f5c6';
-import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=a77582f5c6';
-import { PAGE_MENU_FIELDS, SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=a77582f5c6';
-import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, findTheme } from '../../../engine/theme.js?v=a77582f5c6';
-import { openGallery, styleName } from './gallery.js?v=a77582f5c6';
-import { icon } from '../../../engine/icons.js?v=a77582f5c6';
-import { plainText, slugify } from '../../../engine/safe.js?v=a77582f5c6';
-import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=a77582f5c6';
-import { renderFields } from '../forms.js?v=a77582f5c6';
-import { setPath } from '../store.js?v=a77582f5c6';
-import { box, catalogTools, coachBox, tableTools, lockedPage, privacyControls } from './extras.js?v=a77582f5c6';
-import { guideBox } from './guide.js?v=a77582f5c6';
-import { RECORDING_TYPES } from '../../../engine/play-schema.js?v=a77582f5c6';
-import { resultsPanel } from './results.js?v=a77582f5c6';
-import { recipeTools } from './recipes.js?v=a77582f5c6';
+import { raw } from '../i18n.js?v=e75c92c17c';
+import { createPage, createSection, newId, uniqueSlug } from '../../../engine/model.js?v=e75c92c17c';
+import { PAGE_MENU_FIELDS, SECTIONS, STYLE_FIELDS } from '../../../engine/schema.js?v=e75c92c17c';
+import { EYEBROWS, FONT_PAIRS, HEADLINE_SIZES, findTheme } from '../../../engine/theme.js?v=e75c92c17c';
+import { openGallery, styleName } from './gallery.js?v=e75c92c17c';
+import { icon } from '../../../engine/icons.js?v=e75c92c17c';
+import { plainText, slugify } from '../../../engine/safe.js?v=e75c92c17c';
+import { button, check, field, h, input, select, svg, textarea } from '../dom.js?v=e75c92c17c';
+import { renderFields } from '../forms.js?v=e75c92c17c';
+import { setPath } from '../store.js?v=e75c92c17c';
+import { box, catalogTools, coachBox, tableTools, lockedPage, privacyControls } from './extras.js?v=e75c92c17c';
+import { guideBox } from './guide.js?v=e75c92c17c';
+import { RECORDING_TYPES } from '../../../engine/play-schema.js?v=e75c92c17c';
+import { resultsPanel } from './results.js?v=e75c92c17c';
+import { recipeTools } from './recipes.js?v=e75c92c17c';
 
 const TONE_CHOICES = [['plain', 'Page colour'], ['soft', 'Soft tint'], ['brand', 'Brand colour'], ['contrast', 'Bold contrast'], ['deep', 'Deep night sky']];
 
