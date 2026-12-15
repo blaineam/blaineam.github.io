@@ -27,7 +27,7 @@
   "keystone-feels-like-stock.42c97a": "KeyStone은 기본 iOS 키보드처럼 편안하면서 스와이프 입력, 아래로 쓸어 내리는 숫자 행 등을 더했습니다. 입력한 내용은 기기 밖으로 나가지 않습니다.",
   "keystone-is-independently-developed.61c8fe": "<strong>KeyStone은 독립적으로 개발되었으며 KLIPY와 제휴 관계가 아니고 KLIPY의 보증을 받은 것도 아닙니다.</strong> GIF 검색은 <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a> 서비스입니다.",
   "keystone-is-independently-developed.ccf818": "KeyStone은 독립적으로 개발되었으며 KLIPY와 제휴 관계가 아니고 KLIPY의 보증을 받은 것도 아닙니다. GIF 검색은 <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a> 서비스입니다.",
-  "keystone-is-not-on.fa9797": "KeyStone은 아직 App Store에 출시되지 않았습니다. 출시 소식은 GitHub 프로젝트에서 확인해 주세요.",
+  "keystone-is-not-on.fa9797": "KeyStone은 iPhone과 iPad용으로 App Store에서 무료로 받을 수 있습니다.",
   "keystone.2d17e1": "KeyStone",
   "learn-more.824d76": "더 알아보기",
   "no-account-no-analytics.b87156": "<span class=\"badge-icon\">🙅</span> 계정 없음, 분석 없음",
@@ -55,7 +55,7 @@
   "typing-swipe-autocorrect-suggestions.2ea2c2": "입력, 스와이프, 자동 수정, 추천 단어, 이모티콘 검색, 숫자 행, 제스처, Apple 글쓰기 도구는 무료입니다. KeyStone Pro는 테마, 테마 디자이너, Liquid Glass 키, 강조 색상, 클립보드 기록, GIF 검색, 개발자 기호 페이지를 제공하는 선택 사항인 $4.99 1회 앱 내 구입입니다.",
   "what-does-gif-search.f7eb19": "GIF 검색은 무엇을 전송하나요?",
   "what-is-free-and.0270ee": "무료 기능은 무엇이고 KeyStone Pro는 무엇인가요?",
-  "when-can-i-get.195c05": "언제 받을 수 있나요?",
+  "when-can-i-get.195c05": "어디서 받을 수 있나요?",
   "yes-under-agpl-3.2c3ec6": "네, AGPL-3.0-or-later 라이선스로 공개되어 있습니다. 전체 소스는 GitHub의 github.com/blaineam/KeyStone-Keyboard에서 볼 수 있습니다.",
   "download-on-the-app.a9096a": "App Store에서 다운로드"
 }

@@ -27,7 +27,7 @@
   "keystone-feels-like-stock.42c97a": "KeyStone se siente como el teclado de iOS y añade escritura deslizante, una fila de números que se muestra al deslizar hacia abajo y más. Lo que escribes nunca sale de tu dispositivo.",
   "keystone-is-independently-developed.61c8fe": "<strong>KeyStone se desarrolla de forma independiente y no está afiliado a KLIPY ni cuenta con su respaldo.</strong> La búsqueda de GIF funciona con <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a>.",
   "keystone-is-independently-developed.ccf818": "KeyStone se desarrolla de forma independiente y no está afiliado a KLIPY ni cuenta con su respaldo. La búsqueda de GIF funciona con <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a>.",
-  "keystone-is-not-on.fa9797": "KeyStone todavía no está en la App Store. Sigue el proyecto en GitHub para saber cuándo se publica.",
+  "keystone-is-not-on.fa9797": "KeyStone es gratis en la App Store para iPhone y iPad.",
   "keystone.2d17e1": "KeyStone",
   "learn-more.824d76": "Más información",
   "no-account-no-analytics.b87156": "<span class=\"badge-icon\">🙅</span> Sin cuenta, sin analíticas",
@@ -55,7 +55,7 @@
   "typing-swipe-autocorrect-suggestions.2ea2c2": "Escribir, deslizar, la corrección automática, las sugerencias, la búsqueda de emoji, la fila de números, los gestos y las herramientas de escritura de Apple son gratis. KeyStone Pro es una compra dentro de la app opcional de 4,99 $, de pago único, para temas, el diseñador de temas, teclas Liquid Glass, colores de acento, historial del portapapeles, búsqueda de GIF y la página de símbolos para programar.",
   "what-does-gif-search.f7eb19": "¿Qué envía la búsqueda de GIF?",
   "what-is-free-and.0270ee": "¿Qué es gratis y qué es KeyStone Pro?",
-  "when-can-i-get.195c05": "¿Cuándo puedo conseguirlo?",
+  "when-can-i-get.195c05": "¿Dónde puedo conseguirlo?",
   "yes-under-agpl-3.2c3ec6": "Sí, bajo AGPL-3.0-or-later. El código fuente completo está en GitHub, en github.com/blaineam/KeyStone-Keyboard.",
   "download-on-the-app.a9096a": "Consíguelo en el App Store"
 }

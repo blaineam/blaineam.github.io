@@ -27,7 +27,7 @@
   "keystone-feels-like-stock.42c97a": "KeyStone ressemble au clavier d’origine d’iOS, puis ajoute la saisie par glissement, une rangée de chiffres à faire glisser vers le bas, et plus encore. Ce que vous tapez ne quitte jamais votre appareil.",
   "keystone-is-independently-developed.61c8fe": "<strong>KeyStone est développé de manière indépendante et n’est ni affilié à KLIPY, ni approuvé par KLIPY.</strong> La recherche de GIF est <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a>.",
   "keystone-is-independently-developed.ccf818": "KeyStone est développé de manière indépendante et n’est ni affilié à KLIPY, ni approuvé par KLIPY. La recherche de GIF est <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a>.",
-  "keystone-is-not-on.fa9797": "KeyStone n’est pas encore sur l’App Store. Suivez le projet GitHub pour connaître la sortie.",
+  "keystone-is-not-on.fa9797": "KeyStone est gratuit sur l’App Store pour iPhone et iPad.",
   "keystone.2d17e1": "KeyStone",
   "learn-more.824d76": "En savoir plus",
   "no-account-no-analytics.b87156": "<span class=\"badge-icon\">🙅</span> Aucun compte, aucune analyse",
@@ -55,7 +55,7 @@
   "typing-swipe-autocorrect-suggestions.2ea2c2": "La saisie, le glissement, la correction automatique, les suggestions, la recherche d’emoji, la rangée de chiffres, les gestes et les outils d’écriture d’Apple sont gratuits. KeyStone Pro est un achat intégré facultatif et unique de 4,99 $ pour les thèmes, le créateur de thèmes, les touches Liquid Glass, les couleurs d’accentuation, l’historique du presse-papiers, la recherche de GIF et la page de symboles pour développeurs.",
   "what-does-gif-search.f7eb19": "Qu’envoie la recherche de GIF ?",
   "what-is-free-and.0270ee": "Qu’est-ce qui est gratuit, et qu’est-ce que KeyStone Pro ?",
-  "when-can-i-get.195c05": "Quand pourrai-je l’obtenir ?",
+  "when-can-i-get.195c05": "Où puis-je l’obtenir ?",
   "yes-under-agpl-3.2c3ec6": "Oui, sous licence AGPL-3.0-or-later. Le code source complet est sur GitHub, à github.com/blaineam/KeyStone-Keyboard.",
   "download-on-the-app.a9096a": "Télécharger dans l’App Store"
 }

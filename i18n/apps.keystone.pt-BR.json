@@ -27,7 +27,7 @@
   "keystone-feels-like-stock.42c97a": "O KeyStone parece o teclado original do iOS e acrescenta digitação por deslize, uma linha de números ao deslizar para baixo e mais. O que você digita nunca sai do seu dispositivo.",
   "keystone-is-independently-developed.61c8fe": "<strong>O KeyStone é desenvolvido de forma independente e não é afiliado à KLIPY nem tem o endosso dela.</strong> A busca de GIFs é <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a>.",
   "keystone-is-independently-developed.ccf818": "O KeyStone é desenvolvido de forma independente e não é afiliado à KLIPY nem tem o endosso dela. A busca de GIFs é <a href=\"https://klipy.com\" target=\"_blank\" rel=\"noopener noreferrer\">Powered by KLIPY</a>.",
-  "keystone-is-not-on.fa9797": "O KeyStone ainda não está na App Store. Acompanhe o projeto no GitHub para saber do lançamento.",
+  "keystone-is-not-on.fa9797": "O KeyStone é gratuito na App Store para iPhone e iPad.",
   "keystone.2d17e1": "KeyStone",
   "learn-more.824d76": "Saiba mais",
   "no-account-no-analytics.b87156": "<span class=\"badge-icon\">🙅</span> Sem conta, sem análise de uso",
@@ -55,7 +55,7 @@
   "typing-swipe-autocorrect-suggestions.2ea2c2": "Digitação, deslize, correção automática, sugestões, busca de emojis, linha de números, gestos e as Ferramentas de Escrita da Apple são gratuitos. O KeyStone Pro é uma compra opcional dentro do app, de $4.99 uma única vez, para temas, o criador de temas, teclas Liquid Glass, cores de destaque, histórico da área de transferência, busca de GIFs e a página de símbolos para desenvolvedores.",
   "what-does-gif-search.f7eb19": "O que a busca de GIFs envia?",
   "what-is-free-and.0270ee": "O que é gratuito e o que é o KeyStone Pro?",
-  "when-can-i-get.195c05": "Quando posso ter o app?",
+  "when-can-i-get.195c05": "Onde posso ter o app?",
   "yes-under-agpl-3.2c3ec6": "Sim, sob a AGPL-3.0-or-later. O código-fonte completo está no GitHub, em github.com/blaineam/KeyStone-Keyboard.",
   "download-on-the-app.a9096a": "Baixar na App Store"
 }
