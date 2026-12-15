@@ -11,17 +11,17 @@
 //
 // Everything is deterministic: the web app and the CLI decode the same link
 // to the same blueprint, and the same blueprint renders the same audio.
-import { rng } from './rng.mjs?v=8fcc4cd2';
-import { STYLES } from './styles.mjs?v=8fcc4cd2';
-import { CONTOUR_NAMES } from './theory.mjs?v=8fcc4cd2';
-import { FORMS, autoSong, validate } from './blueprint.mjs?v=8fcc4cd2';
+import { rng } from './rng.mjs?v=69652140';
+import { STYLES } from './styles.mjs?v=69652140';
+import { CONTOUR_NAMES } from './theory.mjs?v=69652140';
+import { FORMS, autoSong, validate } from './blueprint.mjs?v=69652140';
 
 // Bare hashtags pick their style from THIS list, frozen at 0.1.0 so links
 // already shared keep their song. New styles are reached with &style=.
 const TAG_STYLES = ['synthwave', 'pop', 'chip', 'lofi', 'marimba'];
 const KEYS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'Ab', 'A', 'Bb', 'B'];
-const ADJ = ['mellow', 'sunny', 'neon', 'sleepy', 'bouncy', 'dusty', 'velvet', 'cosmic', 'lucky', 'fizzy', 'golden', 'midnight', 'breezy', 'plucky', 'humble', 'dreamy', 'zippy', 'misty', 'jolly', 'sly'];
-const NOUN = ['gecko', 'comet', 'lagoon', 'arcade', 'harbor', 'meadow', 'rocket', 'teacup', 'lantern', 'canyon', 'pixel', 'orchard', 'marble', 'firefly', 'tide', 'waffle', 'owl', 'cassette', 'kite', 'cactus'];
+export const ADJ = ['mellow', 'sunny', 'neon', 'sleepy', 'bouncy', 'dusty', 'velvet', 'cosmic', 'lucky', 'fizzy', 'golden', 'midnight', 'breezy', 'plucky', 'humble', 'dreamy', 'zippy', 'misty', 'jolly', 'sly'];
+export const NOUN = ['gecko', 'comet', 'lagoon', 'arcade', 'harbor', 'meadow', 'rocket', 'teacup', 'lantern', 'canyon', 'pixel', 'orchard', 'marble', 'firefly', 'tide', 'waffle', 'owl', 'cassette', 'kite', 'cactus'];
 
 /** Normalize anything into a hashtag-friendly seed: "#Sunset Drive!" → "sunset-drive". Numbers stay numbers. */
 export function tagOf(v) {
