@@ -473,7 +473,7 @@
   "tl.sightquick.date": "Junio de 2026",
   "tl.sightquick.desc": "Imprime una diana sin cuadrícula con código único, fotografía tu agrupación y el algoritmo de SightQuick basado en Vision encuentra cada impacto y te dice exactamente cuántos clics debes ajustar en las torretas para poner a cero. Sin conjeturas ni cálculos: solo una diana impresa, una foto y el ajuste exacto. Compras integradas de créditos de impresión consumibles; la primera diana es gratis.",
   "tl.snapeye.date": "December, 2026",
-  "tl.snapeye.desc": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+  "tl.snapeye.desc": "Capturas de pantalla, grabación de pantalla y un Studio de producción en directo, gratis y de código abierto, para Windows, Linux, macOS, iPhone, iPad, Android y el navegador. Capturar y probar Studio es gratis; grabar desde Studio y emitir en directo requieren un plan SnapEye Studio opcional, que también está incluido en Miller Suite y Miller Ultimate. El código sigue abierto bajo AGPL-3.0-or-later. La captura no nos envía nada, y no hay anuncios ni analíticas. En desarrollo y aún sin publicar.",
   "tl.threndr.date": "Octubre de 2015",
   "tl.threndr.desc": "Como proyecto final de la carrera, quería construir algo grande en nuestro condensado curso de 8 semanas. Así que monté otro sitio de comercio electrónico a medida. Para mi sorpresa, nuestro profesor dijo que fuimos el único equipo que construyó algo tan listo para producción.",
   "tl.tile-break.date": "Mayo de 2026",

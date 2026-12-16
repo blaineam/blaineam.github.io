@@ -211,7 +211,7 @@ New or changed English strings are reported by the build
 | Project | What it is | Released |
 |---|---|---|
 | [**Parlor**](https://wemiller.com/apps/parlor/) | Retro games, together | December 2026 |
-| [**SnapEye**](https://wemiller.com/tools/snapeye/) | Screenshots, recording and a live Studio in one free app | December 2026 |
+| [**SnapEye**](https://wemiller.com/tools/snapeye/) | Free screenshots and recording, plus a live Studio with an optional plan | December 2026 |
 | [**Lightpost**](https://wemiller.com/tools/lightpost/) | A free website builder for fast, private static sites | December 2026 |
 | [**Afterglow**](https://wemiller.com/apps/afterglow/) | Phone VR, done properly | November 2026 |
 | [**Shoutfetti**](https://wemiller.com/tools/shoutfetti/) | A self-hosted marketing desk for one-person businesses | November 2026 |

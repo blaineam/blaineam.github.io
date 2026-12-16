@@ -473,7 +473,7 @@
   "tl.sightquick.date": "2026年6月",
   "tl.sightquick.desc": "固有のコードが入ったグリッドなしのターゲットを印刷し、着弾群を撮影するだけ。SightQuick の Vision ベースのアルゴリズムがすべての弾痕を検出し、ゼロインまでにタレットを何クリック回せばよいかを正確に教えてくれます。勘も計算も不要——印刷したターゲットと1枚の写真だけで、狙いどおりの調整が決まります。プリントクレジットは消耗型アプリ内課金で、最初の1枚は無料です。",
   "tl.snapeye.date": "December, 2026",
-  "tl.snapeye.desc": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+  "tl.snapeye.desc": "Windows、Linux、macOS、iPhone、iPad、Android、ブラウザで使える、無料のオープンソースのスクリーンショット、画面収録、ライブ制作用Studio。キャプチャとStudioのお試しは無料で、Studioでの録画とライブ配信にはオプションのSnapEye Studioプランが必要です（Miller SuiteとMiller Ultimateにも含まれます）。ソースコードはAGPL-3.0-or-laterで公開されたままです。キャプチャでは当方に何も送信されず、広告も分析もありません。開発中で、まだ公開されていません。",
   "tl.threndr.date": "2015年10月",
   "tl.threndr.desc": "大学の最終課題では、わずか8週間の集中講義の中で、何か素晴らしいものを作りたいと考えました。そこで、またしてもオリジナルの EC サイトを一気に仕上げました。驚いたことに、教授からは「ここまで実運用に耐えるものを作ったチームは君たちだけだ」と言われました。",
   "tl.tile-break.date": "2026年5月",

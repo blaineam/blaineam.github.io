@@ -26,10 +26,10 @@
     "title": "SnapEye",
     "date": "2026-12",
     "dateLabel": "December, 2026",
-    "tagline": "Screenshots, recording and a live Studio in one free app",
+    "tagline": "Free screenshots and recording, plus a live Studio with an optional plan",
     "icon": "snapeye.webp",
     "link": "/tools/snapeye/",
-    "description": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+    "description": "Free, open-source screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, which is also included in Miller Suite and Miller Ultimate. The source stays open under AGPL-3.0-or-later. Capture sends nothing to us, and there are no ads and no analytics. In development and not yet released.",
     "stack": [
       "rust",
       "tauri",

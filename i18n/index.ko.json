@@ -473,7 +473,7 @@
   "tl.sightquick.date": "2026년 6월",
   "tl.sightquick.desc": "고유 코드가 인쇄된 격자 없는 표적을 출력해 탄착군을 촬영하면, SightQuick의 Vision 기반 알고리즘이 모든 탄착점을 찾아내 영점을 잡기 위해 터렛을 몇 클릭 돌려야 하는지 정확히 알려 줍니다. 어림짐작도, 계산도 필요 없습니다. 출력한 표적과 사진 한 장이면 정확한 보정값이 나옵니다. 인쇄 크레딧은 소모형 앱 내 구입으로 제공되며, 첫 표적은 무료입니다.",
   "tl.snapeye.date": "December, 2026",
-  "tl.snapeye.desc": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+  "tl.snapeye.desc": "Windows, Linux, macOS, iPhone, iPad, Android, 브라우저에서 쓸 수 있는 무료 오픈소스 스크린샷, 화면 녹화, 라이브 제작용 Studio입니다. 캡처와 Studio 체험은 무료이고, Studio에서 녹화하거나 라이브 방송을 하려면 선택 사항인 SnapEye Studio 플랜이 필요하며 Miller Suite와 Miller Ultimate에도 포함되어 있습니다. 소스 코드는 AGPL-3.0-or-later로 계속 공개됩니다. 캡처는 우리에게 아무것도 보내지 않으며 광고도 분석도 없습니다. 개발 중이며 아직 출시되지 않았습니다.",
   "tl.threndr.date": "2015년 10월",
   "tl.threndr.desc": "대학 마지막 프로젝트로, 8주라는 짧고 압축된 수업 기간 안에 정말 멋진 무언가를 만들고 싶었습니다. 그래서 또 한 번 맞춤형 전자상거래 사이트를 뚝딱 완성했죠. 놀랍게도 교수님은 실제 서비스에 바로 올려도 될 만큼 완성도 높은 결과물을 만든 팀은 저희뿐이라고 하셨습니다.",
   "tl.tile-break.date": "2026년 5월",

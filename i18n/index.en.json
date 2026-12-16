@@ -473,7 +473,7 @@
   "tl.sightquick.date": "June, 2026",
   "tl.sightquick.desc": "Print a uniquely-coded, gridless target, photograph your group, and SightQuick's Vision-based algorithm finds every bullet hole and tells you exactly how many clicks to dial on your turrets to zero. No guesswork, no math — just a printed target, a photo, and the precise adjustment. Consumable print-credit IAPs; the first target is free.",
   "tl.snapeye.date": "December, 2026",
-  "tl.snapeye.desc": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+  "tl.snapeye.desc": "Free, open-source screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, which is also included in Miller Suite and Miller Ultimate. The source stays open under AGPL-3.0-or-later. Capture sends nothing to us, and there are no ads and no analytics. In development and not yet released.",
   "tl.threndr.date": "October, 2015",
   "tl.threndr.desc": "As our final project in college, I wanted to build something great in our condensed 8-week course. So I threw together another custom e-commerce site. To my surprise, our professor said we were the only team to build something this ready for production.",
   "tl.tile-break.date": "May, 2026",

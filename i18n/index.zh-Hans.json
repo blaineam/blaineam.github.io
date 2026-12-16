@@ -473,7 +473,7 @@
   "tl.sightquick.date": "2026年6月",
   "tl.sightquick.desc": "打印一张带专属编码、无需网格的靶纸，拍下你的弹着组，SightQuick 基于 Vision 的算法便会找出每一个弹孔，并准确告诉你瞄准镜旋钮需要转动多少格才能归零。不用猜，也不用算——一张打印靶纸、一张照片，就能得到精确的调整量。打印额度为消耗型内购，首张靶纸免费。",
   "tl.snapeye.date": "December, 2026",
-  "tl.snapeye.desc": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+  "tl.snapeye.desc": "免费开源的截图、屏幕录制和直播制作 Studio，适用于 Windows、Linux、macOS、iPhone、iPad、Android 和浏览器。截图录屏和试用 Studio 都是免费的；在 Studio 中录制和开始直播需要可选的 SnapEye Studio 方案，Miller Suite 和 Miller Ultimate 也已包含。源代码仍以 AGPL-3.0-or-later 开放。捕获不会向我们发送任何内容，没有广告，也没有数据分析。开发中，尚未发布。",
   "tl.threndr.date": "2015年10月",
   "tl.threndr.desc": "作为大学的毕业项目，我希望在为期八周的密集课程里做出真正拿得出手的作品，于是又赶制了一个全定制的电商网站。让我意外的是，教授说我们是唯一一个把作品做到可直接上线水准的团队。",
   "tl.tile-break.date": "2026年5月",

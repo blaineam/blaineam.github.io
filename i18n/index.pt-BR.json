@@ -473,7 +473,7 @@
   "tl.sightquick.date": "junho de 2026",
   "tl.sightquick.desc": "Imprima um alvo sem grade com código exclusivo, fotografe seu agrupamento e o algoritmo baseado em Vision do SightQuick encontra cada furo de bala e informa exatamente quantos cliques ajustar nas torres da luneta para zerar. Sem achismo, sem contas — apenas um alvo impresso, uma foto e o ajuste preciso. Compras no app de créditos de impressão consumíveis; o primeiro alvo é grátis.",
   "tl.snapeye.date": "December, 2026",
-  "tl.snapeye.desc": "A free, open-source screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser, with no accounts, no ads and no analytics. Built on a shared Rust core with a tray app, a phone remote, and your phone as a wireless camera. In development and not yet released. AGPL-3.0.",
+  "tl.snapeye.desc": "Capturas de tela, gravação de tela e um Studio de produção ao vivo, gratuitos e de código aberto, para Windows, Linux, macOS, iPhone, iPad, Android e o navegador. Capturar e experimentar o Studio é grátis; gravar pelo Studio e transmitir ao vivo exigem um plano SnapEye Studio opcional, também incluído no Miller Suite e no Miller Ultimate. O código continua aberto sob a AGPL-3.0-or-later. A captura não envia nada para nós, e não há anúncios nem análises. Em desenvolvimento e ainda não lançado.",
   "tl.threndr.date": "outubro de 2015",
   "tl.threndr.desc": "Como projeto final da faculdade, eu queria construir algo grandioso no nosso curso condensado de 8 semanas. Então montei mais um site de e-commerce sob medida. Para minha surpresa, nosso professor disse que fomos a única equipe a criar algo tão pronto para produção.",
   "tl.tile-break.date": "maio de 2026",

@@ -32,7 +32,7 @@
     {
       "id": "snapeye",
       "title": "SnapEye",
-      "tagline": "Screenshots, recording and a live-production Studio in one free app",
+      "tagline": "Free screenshots and recording, plus a live-production Studio with an optional plan",
       "platform": "desktop",
       "page_url": "/tools/snapeye/",
       "app_store_url": null,
@@ -42,7 +42,7 @@
       "updated": "2026-12",
       "status": "in development",
       "price": "free",
-      "note": "A free, open-source (AGPL-3.0-or-later) screenshot, screen-recording and live-production tool for Windows, Linux, macOS, iPhone, iPad, Android and the browser. No accounts, ads or analytics. Not yet released."
+      "note": "Free, open-source (AGPL-3.0-or-later) screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, also included in Miller Suite and Miller Ultimate. Capture sends nothing to us; no ads or analytics. Not yet released."
     },
     {
       "id": "lightpost",
