@@ -11,10 +11,10 @@
 //
 // Everything is deterministic: the web app and the CLI decode the same link
 // to the same blueprint, and the same blueprint renders the same audio.
-import { rng } from './rng.mjs?v=ef2bf1ea';
-import { STYLES } from './styles.mjs?v=ef2bf1ea';
-import { CONTOUR_NAMES } from './theory.mjs?v=ef2bf1ea';
-import { FORMS, autoSong, validate } from './blueprint.mjs?v=ef2bf1ea';
+import { rng } from './rng.mjs?v=90c38333';
+import { STYLES } from './styles.mjs?v=90c38333';
+import { CONTOUR_NAMES } from './theory.mjs?v=90c38333';
+import { FORMS, autoSong, validate } from './blueprint.mjs?v=90c38333';
 
 // Bare hashtags pick their style from THIS list, frozen at 0.1.0 so links
 // already shared keep their song. New styles are reached with &style=.

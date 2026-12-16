@@ -1,20 +1,20 @@
 // Tom — web music machine. Melody Machine, Lego-style Composer and Radio, all
 // driven by the same engine as the CLI (rendered in a Web Worker).
-import { STYLES, STYLE_IDS } from './lib/styles.mjs?v=ef2bf1ea';
-import { SCALES, CONTOUR_NAMES, parseKey, noteName, spell, parseProgression, layoutChords, chordName } from './lib/theory.mjs?v=ef2bf1ea';
-import { SOUNDS, SOUND_IDS, PALETTES, SLOTS, SLOT_NAMES } from './lib/sounds.mjs?v=ef2bf1ea';
+import { STYLES, STYLE_IDS } from './lib/styles.mjs?v=90c38333';
+import { SCALES, CONTOUR_NAMES, parseKey, noteName, spell, parseProgression, layoutChords, chordName } from './lib/theory.mjs?v=90c38333';
+import { SOUNDS, SOUND_IDS, PALETTES, SLOTS, SLOT_NAMES } from './lib/sounds.mjs?v=90c38333';
 import {
   BLOCK_TYPES, BLOCK_ORDER, DRUM_LEVELS, FORMS, makeBlock, emptySong, autoSong, autoFill, autoBlock,
   melodySong, validate,
-} from './lib/blueprint.mjs?v=ef2bf1ea';
-import { blockMelody, timeline, resolve } from './lib/arrange.mjs?v=ef2bf1ea';
-import { rng } from './lib/rng.mjs?v=ef2bf1ea';
-import { encodeWav } from './lib/wav.mjs?v=ef2bf1ea';
-import { webAudio, aacEncodable, encodeAac, elementVolume } from './aac.js?v=ef2bf1ea';
-import { toMidi } from './lib/midi.mjs?v=ef2bf1ea';
-import { tagOf, randomTag, melodyFromTag, melodyHash, songHash, songFromTag, decodeShare } from './lib/share.mjs?v=ef2bf1ea';
-import { STATIONS, MIX, stationName } from './lib/radio.mjs?v=ef2bf1ea';
-import { createRadio, radioLog, radioLogText, clearRadioLog } from './radio.js?v=ef2bf1ea';
+} from './lib/blueprint.mjs?v=90c38333';
+import { blockMelody, timeline, resolve } from './lib/arrange.mjs?v=90c38333';
+import { rng } from './lib/rng.mjs?v=90c38333';
+import { encodeWav } from './lib/wav.mjs?v=90c38333';
+import { webAudio, aacEncodable, encodeAac, elementVolume } from './aac.js?v=90c38333';
+import { toMidi } from './lib/midi.mjs?v=90c38333';
+import { tagOf, randomTag, melodyFromTag, melodyHash, songHash, songFromTag, decodeShare } from './lib/share.mjs?v=90c38333';
+import { STATIONS, MIX, stationName } from './lib/radio.mjs?v=90c38333';
+import { createRadio, radioLog, radioLogText, clearRadioLog } from './radio.js?v=90c38333';
 
 export const VERSION = '0.10.0';
 const BUILD = new URL(import.meta.url).searchParams.get('v'); // the deploy's commit, stamped by scripts/stamp.mjs
@@ -65,7 +65,7 @@ const state = {
 };
 
 // ─── rendering (worker) + playback ──────────────────────────────────────────
-const worker = new Worker(new URL('./worker.js?v=ef2bf1ea', import.meta.url), { type: 'module' });
+const worker = new Worker(new URL('./worker.js?v=90c38333', import.meta.url), { type: 'module' });
 let reqId = 0;
 const pending = new Map();
 worker.onmessage = (e) => { const p = pending.get(e.data.id); if (p) { pending.delete(e.data.id); e.data.ok ? p.resolve(e.data) : p.reject(new Error(e.data.error)); } };
@@ -441,7 +441,7 @@ function drawRoll(t = null) {
     roundRect(g, nx, ny + 1, nw, Math.max(4, rowH - 2), 3); g.fill();
   }
   g.shadowBlur = 0;
-  if (t != null) { g.fillStyle = '#ffd23f'; g.fillRect(x(Math.min(beats, now)), top, 2, bottom - top); }
+  if (t != null) { g.fillStyle = '#6fcf97'; g.fillRect(x(Math.min(beats, now)), top, 2, bottom - top); }
 }
 function roundRect(g, x, y, w, h, r) { g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r); g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath(); }
 
@@ -744,7 +744,7 @@ function renderRadio() {
   if ($('#r-tap').hidden === false) $('#r-tap').textContent = `▶ Tap anywhere to start ${stationName(st.station)} Radio`;
   if (state.view !== 'radio') return;
   const station = st.station ?? state.station;
-  document.documentElement.style.setProperty('--style', t ? STYLES[t.song.style].color : station && station !== MIX ? STYLES[station].color : '#ffd23f');
+  document.documentElement.style.setProperty('--style', t ? STYLES[t.song.style].color : station && station !== MIX ? STYLES[station].color : '#6fcf97');
   $('#stations').replaceChildren(...STATIONS.map((id) => h('button', {
     class: `station${id === MIX ? ' mix' : ''}`, type: 'button', 'aria-pressed': String(id === station),
     style: id === MIX ? {} : { '--c': STYLES[id].color },
@@ -815,7 +815,7 @@ function drawRadio() {
     roundRect(g, nx, y(n.midi) - (lead ? 3 : 1.5), nw, lead ? 6 : 3, lead ? 3 : 1.5); g.fill();
   }
   g.globalAlpha = 1; g.shadowBlur = 0;
-  g.fillStyle = '#ffd23f'; g.fillRect(x(now), 0, 2, H);
+  g.fillStyle = '#6fcf97'; g.fillRect(x(now), 0, 2, H);
 }
 
 $('#r-play').addEventListener('click', radioToggle);

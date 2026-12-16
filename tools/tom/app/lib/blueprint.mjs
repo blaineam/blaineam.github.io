@@ -8,10 +8,10 @@
 //
 // Auto modes build whole songs, finish partial ones, or re-roll one block,
 // always leaving locked blocks alone.
-import { rng, seedOf } from './rng.mjs?v=ef2bf1ea';
-import { STYLES } from './styles.mjs?v=ef2bf1ea';
-import { CONTOUR_NAMES } from './theory.mjs?v=ef2bf1ea';
-import { pickSounds } from './sounds.mjs?v=ef2bf1ea';
+import { rng, seedOf } from './rng.mjs?v=90c38333';
+import { STYLES } from './styles.mjs?v=90c38333';
+import { CONTOUR_NAMES } from './theory.mjs?v=90c38333';
+import { pickSounds } from './sounds.mjs?v=90c38333';
 
 export const LAYER_NAMES = ['pad', 'arp', 'bass', 'drums', 'lead', 'counter', 'bells', 'octaves', 'riser', 'crash', 'filter'];
 export const DRUM_LEVELS = ['none', 'light', 'half', 'full', 'build'];
@@ -20,11 +20,11 @@ export const FORMS = ['AABA', 'ABAB', 'AAAB', 'ABAC', 'ABCD'];
 export const BLOCK_TYPES = {
   intro:  { label: 'Intro',  color: '#5b8def', bars: 8,  energy: 0.2, layers: { pad: true, arp: true, drums: 'none', filter: 'rise' } },
   verse:  { label: 'Verse',  color: '#34c7a5', bars: 16, energy: 0.5, layers: { pad: true, arp: true, bass: true, drums: 'full', counter: true, crash: true } },
-  build:  { label: 'Build',  color: '#f5a524', bars: 4,  energy: 0.7, layers: { pad: true, bass: true, drums: 'build', riser: true } },
+  build:  { label: 'Build',  color: '#7ad0b0', bars: 4,  energy: 0.7, layers: { pad: true, bass: true, drums: 'build', riser: true } },
   chorus: { label: 'Chorus', color: '#f25f5c', bars: 16, energy: 0.9, layers: { pad: true, arp: true, bass: true, drums: 'full', lead: true, crash: true } },
   break:  { label: 'Break',  color: '#9b7bf2', bars: 8,  energy: 0.3, layers: { pad: true, arp: true, drums: 'half', bells: true, crash: true } },
   outro:  { label: 'Outro',  color: '#6c7a96', bars: 8,  energy: 0.3, layers: { pad: true, arp: true, bass: true, drums: 'light', filter: 'fall', crash: true } },
-  hit:    { label: 'Ending', color: '#ffd23f', bars: 0,  energy: 1.0, layers: {} },
+  hit:    { label: 'Ending', color: '#d6f5e4', bars: 0,  energy: 1.0, layers: {} },
 };
 export const BLOCK_ORDER = ['intro', 'verse', 'build', 'chorus', 'break', 'outro', 'hit'];
 
