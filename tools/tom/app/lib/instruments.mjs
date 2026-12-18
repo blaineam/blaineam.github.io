@@ -4,7 +4,7 @@
 import {
   SR, samples, midiHz, saw, square, sine, tri, noise, adsr, expdec,
   mul, scale, addInto, lowpass, highpass,
-} from './dsp.mjs?v=3da1d93c';
+} from './dsp.mjs?v=8a93b1df';
 
 // ─── Drums ──────────────────────────────────────────────────────────────────
 
