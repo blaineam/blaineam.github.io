@@ -8,10 +8,10 @@
 //
 // Auto modes build whole songs, finish partial ones, or re-roll one block,
 // always leaving locked blocks alone.
-import { rng, seedOf } from './rng.mjs?v=ff3153d4';
-import { STYLES } from './styles.mjs?v=ff3153d4';
-import { CONTOUR_NAMES } from './theory.mjs?v=ff3153d4';
-import { pickSounds } from './sounds.mjs?v=ff3153d4';
+import { rng, seedOf } from './rng.mjs?v=258d8668';
+import { STYLES } from './styles.mjs?v=258d8668';
+import { CONTOUR_NAMES } from './theory.mjs?v=258d8668';
+import { pickSounds } from './sounds.mjs?v=258d8668';
 
 export const LAYER_NAMES = ['pad', 'arp', 'bass', 'drums', 'lead', 'counter', 'bells', 'octaves', 'riser', 'crash', 'filter'];
 export const DRUM_LEVELS = ['none', 'light', 'half', 'full', 'build'];
