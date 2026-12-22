@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Windows apps - Blaine Miller</title>
+  <meta name="description" content="Every Windows app from Blaine Miller in one place: Microsoft Store pages and direct downloads for Windows 10 and 11.">
+  <link rel="canonical" href="https://wemiller.com/windows-apps/">
+  <meta property="og:title" content="Windows apps - Blaine Miller">
+  <meta property="og:description" content="Every Windows app from Blaine Miller in one place: Microsoft Store pages and direct downloads for Windows 10 and 11.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wemiller.com/windows-apps/">
+  <meta property="og:image" content="https://wemiller.com/apps/apps-by-blaine-miller.jpg?v=ff989512">
+  <link rel="stylesheet" href="/assets/shell.css?v=ce2cdfe7">
+  <script src="/assets/shell.js?v=469ca290" defer data-active="apps" data-footer="off"></script>
+  <style>
+    /* Windows apps page: layout only; colours, type and buttons come from /assets/shell.css. */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    .wm-head .wm-eyebrow { margin: 0 0 1em; max-width: none; font-size: .82rem; line-height: 1.4; color: var(--wm-faint); }
+    .beta-actions { margin-top: 1.7em; }
+    .beta-actions .wm-btn, .beta-cta { padding-block: .6em; text-align: center; min-height: 44px; }
+    .beta-section { margin-top: clamp(40px, 7vw, 80px); }
+    .beta-section > p { margin: .7em 0 0; max-width: 40rem; color: var(--wm-soft); }
+
+    .beta-steps { list-style: none; margin: clamp(20px, 3vw, 32px) 0 0; padding: 0; display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); }
+    .beta-step { display: flex; flex-direction: column; gap: 8px; padding: clamp(20px, 2.6vw, 28px); }
+    .beta-num { width: 44px; height: 44px; border-radius: 50%; background: var(--wm-surface-2); color: var(--wm-accent); display: flex; align-items: center; justify-content: center; font: 500 1.4rem/1 var(--wm-serif); border: 1px solid var(--wm-line); }
+    .beta-step h3 { margin: 0; font: 500 1.4rem/1.2 var(--wm-serif); letter-spacing: -.015em; color: var(--wm-ink); }
+    .beta-step p { margin: 0; color: var(--wm-soft); flex: 1; }
+    .beta-cta { align-self: flex-start; margin-top: 8px; }
+
+    .beta-apps { display: grid; gap: clamp(14px, 2vw, 22px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); margin-top: clamp(20px, 3vw, 32px); }
+    .beta-app { display: grid; grid-template-columns: 64px minmax(0, 1fr); column-gap: 18px; align-items: start; padding: clamp(16px, 2.2vw, 22px); }
+    .beta-app-icon { width: 64px; height: 64px; border-radius: 16px; overflow: hidden; grid-row: span 3; border: 1px solid var(--wm-line); }
+    .beta-app-icon img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .beta-app-name { font: 500 1.3rem/1.25 var(--wm-serif); letter-spacing: -.015em; color: var(--wm-ink); }
+    .beta-app-line { display: block; color: var(--wm-soft); margin-top: 2px; }
+    .beta-app-links { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin-top: 12px; }
+    .beta-more { color: var(--wm-accent); font-weight: 600; text-underline-offset: 3px; }
+
+    .beta-faq { margin-top: clamp(20px, 3vw, 32px); max-width: 44rem; display: grid; gap: 12px; }
+    .beta-faq details { padding: 14px 18px; }
+    .beta-faq summary { cursor: pointer; font-weight: 600; color: var(--wm-ink); min-height: 28px; }
+    .beta-faq details p { margin: .6em 0 0; color: var(--wm-soft); }
+    .wm-foot p { margin: 8px 0 0; }
+    /* Footer */
+    .footer-links,
+    .footer-social-links { display: flex; flex-wrap: wrap; justify-content: center; }
+    .footer-links { gap: 0 6px; }
+    .footer-link,
+    .social-icon-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 44px;
+      min-height: 44px;
+      padding: 0 8px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: color .2s;
+    }
+    .footer-link:hover,
+    .social-icon-link:hover { color: var(--wm-ink); }
+    .social-icon { width: 20px; height: 20px; display: block; }
+    .wm-foot p { margin: 8px 0 0; }
+
+    @media (max-width: 768px) {
+      .free-apps-grid { grid-template-columns: minmax(0, 1fr); }
+      .free-apps-grid > .free-app:last-child:nth-child(odd) { width: auto; justify-self: stretch; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .footer-link, .social-icon-link { transition: none; }
+      .wm-card:hover { transform: none; }
+    }
+  </style>
+<meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="wm">
+  <main style="display:contents">
+  <section>
+    <div class="wm-head">
+      <p class="wm-eyebrow">Windows 10 and 11</p>
+      <h1>Windows apps</h1>
+      <p>Everything available for Windows, in one place. Store apps update themselves; direct downloads come from each app's GitHub releases.</p>
+    </div>
+  </section>
+
+  <section class="beta-section wm-wrap">
+    <h2 class="wm-h2">From the Microsoft Store</h2>
+    <div class="beta-apps">
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/haven.webp" alt="Haven app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Haven</span>
+        <span class="beta-app-line">A private, encrypted social network for the people you love</span>
+        <span class="beta-app-links">
+          <a href="https://apps.microsoft.com/detail/9NKTFH1MF4LM" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Microsoft Store</a>
+          <a href="/apps/haven/" class="beta-more">About Haven</a>
+        </span>
+      </div>
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/blip.webp" alt="Blip app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Blip</span>
+        <span class="beta-app-line">System monitor in the notification area</span>
+        <span class="beta-app-links">
+          <a href="https://apps.microsoft.com/detail/9NQL1M5QNMPD" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Microsoft Store</a>
+          <a href="/apps/blip/" class="beta-more">About Blip</a>
+        </span>
+      </div>
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/glint.webp" alt="Glint app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Glint</span>
+        <span class="beta-app-line">Brightness and volume keys for external monitors</span>
+        <span class="beta-app-links">
+          <a href="https://apps.microsoft.com/detail/9P1FWJFH6063" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Microsoft Store</a>
+          <a href="/apps/glint/" class="beta-more">About Glint</a>
+        </span>
+      </div>
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/lightpost.webp" alt="Lightpost Helper app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Lightpost Helper</span>
+        <span class="beta-app-line">Puts your website online on your own domain</span>
+        <span class="beta-app-links">
+          <a href="https://apps.microsoft.com/detail/9PMPBWLH4X17" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Microsoft Store</a>
+          <a href="/tools/lightpost/" class="beta-more">About Lightpost Helper</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="beta-section wm-wrap">
+    <h2 class="wm-h2">Direct downloads</h2>
+    <p>These aren't code-signed yet, so Windows SmartScreen may ask. Choose More info, then Run anyway.</p>
+    <div class="beta-apps">
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/snapeye.webp" alt="SnapEye app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">SnapEye</span>
+        <span class="beta-app-line">Screenshots, screen recording and a live Studio</span>
+        <span class="beta-app-links">
+          <a href="https://github.com/blaineam/SnapEye/releases/download/v1.0.0/SnapEye-Setup-1.0.0.exe" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Installer</a>
+          <a href="https://github.com/blaineam/SnapEye/releases/download/v1.0.0/SnapEye-1.0.0-windows-arm64.zip" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">ARM64 zip</a>
+          <a href="/tools/snapeye/" class="beta-more">About SnapEye</a>
+        </span>
+      </div>
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/enter-space.webp" alt="Enter Space Light app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Enter Space Light</span>
+        <span class="beta-app-line">Your cloud storage as ordinary drives</span>
+        <span class="beta-app-links">
+          <a href="https://github.com/blaineam/Enter-Space/releases/download/v0.3.0/EnterSpaceLight-0.3.0-windows-amd64-setup.exe" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Installer (x64)</a>
+          <a href="https://github.com/blaineam/Enter-Space/releases/download/v0.3.0/EnterSpaceLight-0.3.0-windows-arm64-setup.exe" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Installer (ARM64)</a>
+          <a href="https://github.com/blaineam/Enter-Space" class="beta-more">About Enter Space Light</a>
+        </span>
+      </div>
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/shoutfetti.webp" alt="Shoutfetti app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Shoutfetti</span>
+        <span class="beta-app-line">A self-hosted marketing desk for one-person businesses</span>
+        <span class="beta-app-links">
+          <a href="https://github.com/blaineam/Shoutfetti/releases/download/v1.1.1/Shoutfetti_1.1.1_x64-setup.exe" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Installer (x64)</a>
+          <a href="/tools/shoutfetti/" class="beta-more">About Shoutfetti</a>
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="beta-section wm-wrap">
+    <h2 class="wm-h2">Preview</h2>
+    <p>A release candidate. Unzip it and run parlor.exe.</p>
+    <div class="beta-apps">
+      <div class="beta-app wm-card">
+        <span class="beta-app-icon"><img src="/projects/lg/parlor.webp" alt="Parlor app icon" width="64" height="64" loading="lazy"></span>
+        <span class="beta-app-name">Parlor</span>
+        <span class="beta-app-line">Retro games, together</span>
+        <span class="beta-app-links">
+          <a href="https://github.com/blaineam/Parlor/releases/download/desktop-v0.3.0-rc.3/Parlor-0.3.0-rc.3-windows-x64.zip" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Zip (x64)</a>
+          <a href="https://github.com/blaineam/Parlor/releases/download/desktop-v0.3.0-rc.3/Parlor-0.3.0-rc.3-windows-arm64.zip" class="beta-cta wm-btn wm-btn--line" target="_blank" rel="noopener">Zip (ARM64)</a>
+          <a href="/apps/parlor/download/" class="beta-more">About Parlor</a>
+        </span>
+      </div>
+    </div>
+    <p>On a phone? See the <a href="/android-repo/">Android apps</a>.</p>
+  </section>
+</main>
+  <footer class="wm-foot">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="/apps/" class="footer-link" data-i18n="apps.d9a368">Apps</a>
+        <a href="/apps/haven/" class="footer-link">Haven</a>
+        <a href="/apps/blip/" class="footer-link">Blip</a>
+        <a href="/apps/glint/" class="footer-link">Glint</a>
+        <a href="/apps/parlor/" class="footer-link">Parlor</a>
+        <a href="/privacy/" class="footer-link" data-i18n="privacy.cf0148">Privacy</a>
+        <a href="/support/" class="footer-link" data-i18n="support.f32d5a">Support</a>
+        <a href="/terms/" class="footer-link" data-i18n="terms.a55a27">Terms</a>
+        <a href="/" class="footer-link" data-i18n="portfolio.036b18">Portfolio</a>
+      </div>
+
+      <div class="footer-social-links">
+        <a href="https://x.com/apps_by_blaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+          </svg>
+        </a>
+        <a href="https://www.instagram.com/apps.by.blaine/" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+        </a>
+        <a href="https://www.youtube.com/@AppsByBlaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+        </a>
+      </div>
+
+      <p data-i18n-html="blaine-miller-all-rights.b327c2">
+        © <span id="year"></span> Blaine Miller. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
