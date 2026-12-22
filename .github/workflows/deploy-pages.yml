@@ -249,7 +249,7 @@ jobs:
        # to stack up at 3.7 GB+ after a day of frequent redeploys. Only the
        # latest artifact is ever served by Pages; older ones are dead weight.
       - name: Upload artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5
         with:
           path: .
           retention-days: 1
