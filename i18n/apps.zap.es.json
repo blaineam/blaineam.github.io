@@ -14,7 +14,7 @@
   "frequently-asked-questions.d790b4": "Preguntas frecuentes",
   "gamekit-security.9e6fc1": "<span class=\"badge-icon\">&#x1f3ae;</span> Seguridad de GameKit",
   "got-questions.8ecca3": "¿Tienes dudas?",
-  "no-tracking-no-ads.9ce4d2": "Sin seguimiento. Sin anuncios. Sin compras dentro de la app.",
+  "no-tracking-no-ads.ca6c13": "Sin seguimiento. Sin anuncios. Los packs de categorías y la suscripción Player Won, opcionales, son de pago.",
   "no-zap-ships-with.b21075": "No. Zap incluye un set completo de preguntas sin conexión, así que los modos En solitario y Pasa y juega funcionan en cualquier parte. Los duelos en línea y por iMessage necesitan conexión, y las preguntas nuevas se descargan en segundo plano cuando estás conectado.",
   "portfolio.036b18": "Portafolio",
   "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> Manifiesto de privacidad",
@@ -45,7 +45,7 @@
   "is-online-play-fair.034f92": "¿El juego en línea es justo?",
   "luck.1c295a": "Suerte",
   "nine-english-german-spanish.2d1223": "Nueve: inglés, alemán, español, francés, italiano, japonés, coreano, portugués de Brasil y chino simplificado. Las preguntas también están traducidas, en el mismo orden y con las mismas respuestas, para que los duelos entre idiomas sigan siendo justos.",
-  "nothing-zap-is-free.62ba3a": "Nada. Zap es gratis, sin anuncios, sin seguimiento y sin compras dentro de la app.",
+  "zap-is-free-to.19b956": "Zap es gratis, con nueve categorías, todos los modos y todas las clasificaciones, sin anuncios ni rastreo. Las otras 18 categorías están en cinco packs de pago opcionales, cada uno de compra única, y puedes elegir uno gratis. Una suscripción Player Won también es opcional y desbloquea todos los packs mientras esté activa. Los amigos a los que invitas siempre juegan gratis.",
   "race.6643dc": "Carrera",
   "the-category-picker-with.1218d6": "El selector de categorías, con el número de preguntas de cada una",
   "the-press-your-luck.69fdcb": "La cuadrícula de cartas con el bote de la ronda y el botón para asegurarlo",
@@ -54,5 +54,7 @@
   "trivia-meets-blackjack-win.a0093a": "La trivia se cruza con el blackjack. Gana la carrera de preguntas y voltea cartas para sumar puntos, pero si sacas un Zap, lo pierdes todo.",
   "what-does-it-cost.ed90bc": "¿Cuánto cuesta?",
   "what-languages-does-zap.fead2b": "¿Qué idiomas habla Zap?",
-  "pass-the-phone-across.647429": "Pásate el teléfono por el sofá, juega por turnos en iMessage, disputa partidas en directo o por turnos en Game Center, o envía un enlace y un amigo se une desde su navegador."
+  "pass-the-phone-across.647429": "Pásate el teléfono por el sofá, juega por turnos en iMessage, disputa partidas en directo o por turnos en Game Center, o envía un enlace y un amigo se une desde su navegador.",
+  "paid-features-help-fund.66dc7e": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Zap lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. La app gratuita sigue siendo gratuita.",
+  "nine-categories-are-free.5db630": "Nueve categorías son gratis. Las otras 18 vienen en cinco packs de pago opcionales de compra única, con uno gratis a elegir. Una suscripción Player Won también es opcional y desbloquea todos los packs mientras esté activa."
 }

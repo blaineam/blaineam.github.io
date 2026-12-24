@@ -23,9 +23,9 @@
   "yes-kern-is-on.6d0520": "Ja. Kern wird in der gesamten Europäischen Union verkauft, Frankreich eingeschlossen. Die App ist in allen App-Store-Ländern und -Regionen erhältlich, die Apple anbietet – außer auf dem chinesischen Festland und in Vietnam, wo Spiele eine lokale Vertriebslizenz brauchen, die ich nicht habe.",
   "kerning-is-the-typographer.0759ec": "Kerning ist die Kunst der Typografen, den Abstand zwischen Buchstabenpaaren so lange zu justieren, bis ein Wort perfekt sitzt — das obsessivste, unsichtbarste Detail der Schriftkunst. Ein Wortspiel namens Kern verspricht Sorgfalt auf Buchstabenebene. Und quetscht man r und n zu eng zusammen, liest sich „kerning“ als „keming“ — weshalb ein Wort mit r-n darin einen Erfolg genau dieses Namens freischaltet.",
   "no-accounts-no-analytics.268b6d": "Keine Konten. Keine Analytik. Keine Dritt-SDKs. Nichts verlässt dein Gerät außer den Punktzahlen, die du selbst einreichst.",
-  "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Keine Werbung, keine In-App-Käufe",
+  "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Keine Werbung",
   "no-reactivity-is-cosmetic.173b6d": "Nein — Reaktivität ist per Gesetz kosmetisch. Welten ändern das Licht, die Steine, die Musik und die Gesten, nie die Formel. Ein Wort, das zu einer Welt gehört, speist Erfolge und dein Welten-Journal, nicht deine Punktzahl.",
-  "no-to-both-kern.ebd1db": "Zweimal nein. Kern kostet einmal 4,99 $ — keine Werbung, keine Abos, keine In-App-Käufe, keine Datensammlung. Saisonwelten kommen als Teil des Spiels, nicht als Events oder Pässe.",
+  "no-ads-and-no.4b0a8b": "Keine Werbung, keine Datensammlung. Kern kostet einmal 4,99 $ und enthält alle Modi, Rätsel und Bestenlisten sowie die Welten Ozean, Sonnenuntergang und Wald. Die übrigen fünfzehn Welten gibt es in fünf optionalen kostenpflichtigen Paketen für je 1,99 $; eines wählst du gratis. Ein Player-Won-Abo ist ebenfalls optional und schaltet alle Pakete frei, solange es läuft. Wer Kern vor den Weltenpaketen gekauft hat, behält alle Welten.",
   "one-score-no-favorites.adb0d4": "Eine Wertung. Keine Lieblinge.",
   "one-seeded-puzzle-per.d0c0c7": "Ein geseedetes Puzzle pro Modus und Tag, abgeleitet aus dem Datum selbst — die ganze Welt spielt also dieselben Bretter, ganz ohne Server. Dein erster Abschluss je Modus geht in die Game-Center-Bestenlisten des Tages, und das freie Spiel bleibt daneben endlos.",
   "pick-a-place-not.91b441": "Wähle einen Ort, keine Palette",
@@ -52,7 +52,7 @@
   "every-puzzle-carries-a.d220ca": "Jedes Puzzle trägt ein berechnetes Par, und eine einzige Formel wertet jeden Modus, jede Welt und jedes Level. Das tägliche Kern gibt allen dieselben Bretter, gewertet im Game Center.",
   "every-puzzle-is-generated.dd05ad": "Jedes Puzzle wird mit einem vom Solver berechneten Par erzeugt. Das Par zu erreichen bringt 10.000 Punkte, und wer schneller fertig ist, bekommt bis zu 1.000 dazu – mit identischer Formel in allen drei Modi. Schwerere Bretter erlauben mehr Zeit, sodass weder Welt noch Level noch Modus die Bestenliste kippen kann.",
   "every-word-fits-the.914a0c": "Jedes Wort passt zur Welt",
-  "no-ads-ever-no.0b80f6": "Niemals Werbung. Keine Abos, keine Konten, kein Tracking – ein Preis, das ganze Spiel.",
+  "no-ads-ever-no.774a4e": "Niemals Werbung. Keine Konten, kein Tracking. Das Spiel kaufst du einmal; zusätzliche Weltenpakete sind optional und kostenpflichtig.",
   "spell-through-the-wheel.6df712": "Buchstabier dich durchs Rad",
   "the-home-screen-in.1855e8": "Der Startbildschirm in der Welt Mitternacht",
   "the-kern-home-screen.d8680d": "Der Kern-Startbildschirm mit Rad, Suche und Kette in der Welt Ozean",
@@ -63,5 +63,7 @@
   "overview.0efc2e": "Überblick",
   "see-all-questions.237fee": "Alle Fragen ansehen",
   "which-languages-can-i.2bff87": "In welchen Sprachen kann ich Kern spielen?",
-  "the-puzzles-are-in.d7b0b1": "Die Rätsel sind auf Englisch: Jedes Brett entsteht aus einer englischen Wortliste, und jedes Wort, das du legst, ist ein englisches Wort. Menüs, Tutorials und Hilfe gibt es in neun Sprachen – Englisch, vereinfachtes Chinesisch, Japanisch, Deutsch, Französisch, Spanisch, Koreanisch, brasilianisches Portugiesisch und Italienisch."
+  "the-puzzles-are-in.d7b0b1": "Die Rätsel sind auf Englisch: Jedes Brett entsteht aus einer englischen Wortliste, und jedes Wort, das du legst, ist ein englisches Wort. Menüs, Tutorials und Hilfe gibt es in neun Sprachen – Englisch, vereinfachtes Chinesisch, Japanisch, Deutsch, Französisch, Spanisch, Koreanisch, brasilianisches Portugiesisch und Italienisch.",
+  "paid-features-help-fund.e0db0e": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Kern wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Alles aus dem Grundspiel bleibt dir erhalten.",
+  "ocean-sunset-and-forest.7f9265": "Ozean, Sonnenuntergang und Wald gehören zum Spiel. Die übrigen fünfzehn Welten stecken in fünf optionalen kostenpflichtigen Paketen für je 1,99 $, eines davon wählst du gratis; ein Player-Won-Abo ist ebenfalls optional und schaltet alle frei, solange es läuft."
 }

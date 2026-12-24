@@ -246,7 +246,7 @@ New or changed English strings are reported by the build
 <!-- apps:end -->
 
 **Afterglow**, **Shepherd**, **Haven**, **Blip**, **Glint**, **Lathe**, **DeepSi**, **Zap!**,
-**Scripture Alone**, **Tom** and **Monkr** are free — no ads, no tracking, no subscriptions. Their
+**Scripture Alone**, **Tom** and **Monkr** are free to use — no ads, no tracking. A few offer optional paid extras. Their
 development is funded through [GitHub Sponsors](https://github.com/sponsors/blaineam),
 [Ko-fi](https://ko-fi.com/wemiller), and one-time tips; see the
 [Support](https://wemiller.com/support) page. [`apps/projects.json`](apps/projects.json) stays the

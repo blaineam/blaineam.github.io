@@ -13,15 +13,15 @@
   "got-questions.8ecca3": "Dúvidas?",
   "how-do-imessage-matches.eefa5e": "Como funcionam as partidas pelo iMessage?",
   "how-does-difficulty-work.63516a": "Como funciona a dificuldade?",
-  "iphone-and-ipad-universal.8a8058": "iPhone e iPad (universal — uma compra vale para os dois), além de um modo simplificado no Apple Watch. Desenvolvido e ajustado no iPhone 17 Pro Max.",
+  "iphone-and-ipad-one.f60bee": "iPhone e iPad (um único app universal), além de um modo simplificado no Apple Watch. Desenvolvido e ajustado no iPhone 17 Pro Max.",
   "is-this-the-same.7cd7e3": "Este é o mesmo Tri-Add de anos atrás?",
   "learn-by-doing.53e8e5": "Aprenda praticando",
   "light-additive-mixing-starts.3da1d7": "A mistura de luz (aditiva) parte do preto e soma em direção ao branco — luz vermelha + luz verde forma amarelo. A mistura de tinta (subtrativa) parte do branco e multiplica em direção ao preto — ciano + amarelo forma verde. O Tri-Add ensina as duas e depois alterna entre elas no meio do jogo.",
   "mix-match-invert.0f3dec": "Misture. Combine. Inverta.",
   "mix-two-match-one.628994": "Misture duas, acerte uma",
-  "no-tracking-no-ads.9ce4d2": "Sem rastreamento. Sem anúncios. Sem compras no app.",
+  "no-tracking-no-ads.17c219": "Sem rastreamento. Sem anúncios. Os pacotes e a assinatura Player Won, opcionais, são pagos.",
   "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sem rastreamento",
-  "no-tri-add-is.f4c2a1": "Não. O Tri-Add é uma compra única de US$ 4,99. Sem anúncios, sem rastreamento, sem compras dentro do app, sem assinaturas — todos os modos incluídos.",
+  "no-ads-and-no.48cfe0": "Sem anúncios nem rastreamento. Tri-Add é grátis para jogar, com todos os modos, o visual clássico e todos os recursos de acessibilidade. Os pacotes opcionais de visual e som e de desafios são pagos, US$ 1,99 cada em compra única, e você pode ficar com um de graça. Uma assinatura Player Won também é opcional e libera todos os pacotes enquanto estiver ativa.",
   "on-your-wrist.ea37d7": "No seu pulso",
   "open-the-tri-add.a03afa": "Abra o app Tri-Add para iMessage em uma conversa, escolha cooperativo ou versus e faça sua jogada. Envie a bolha; seu amigo toca nela, joga a rodada dele dentro do Mensagens e devolve. A partida inteira acontece na sua conversa.",
   "original-game-by-austin.1f7b90": "Jogo original de Austin Buck &amp; Blaine Miller · Nome por Crystal Buck · © <span id=\"year\"></span> Blaine Miller. Todos os direitos reservados.",
@@ -54,5 +54,6 @@
   "on-ipad-the-board.59fe5c": "No iPad, o tabuleiro se espalha e gira com você: retrato ou paisagem, tela cheia ou em uma janela.",
   "a-round-of-tri.6d5a7b": "Uma rodada de Tri-Add no iPad: a cor-alvo acima de três bolhas",
   "can-friends-join-without.3ea194": "Os amigos podem entrar sem instalar o Tri-Add?",
-  "yes-start-play-with.3f91de": "Sim. Inicie \"Jogar com amigos\" no menu e compartilhe o link ou o QR code. Seu amigo entra pelo navegador, sem instalar nada, e todos disputam as mesmas 10 rodadas com um placar ao vivo."
+  "yes-start-play-with.3f91de": "Sim. Inicie \"Jogar com amigos\" no menu e compartilhe o link ou o QR code. Seu amigo entra pelo navegador, sem instalar nada, e todos disputam as mesmas 10 rodadas com um placar ao vivo.",
+  "paid-features-help-fund.86eb01": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Tri-Add é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. O app gratuito continua gratuito."
 }

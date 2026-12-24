@@ -1,5 +1,4 @@
 {
-  "14-99-once-in.5d22fd": "美国区一次性 14.99 美元，所有更新均包含在内。",
   "_meta.description": "匹配你喜欢的影调，同时保留每一个滑块。曲线、色彩混合器、蒙版、裁剪与镜头校正、修瑕以及连拍筛选——全部在设备上完成，全部非破坏性，全部在“照片”App 内。",
   "_title": "Luma Editor - 匹配你风格的照片编辑器",
   "a-dim-brownish-night.119557": "一张灰暗偏褐的银河夜景照片，前景是一块岩石",
@@ -42,7 +41,7 @@
   "match.033520": "匹配",
   "nine-every-screen-and.115f6b": "九种。每一个界面以及 App Store 页面都提供英语、简体中文、日语、德语、法语、西班牙语、韩语、巴西葡萄牙语和意大利语版本，Luma 会跟随你设备所设置的语言。",
   "no-luma-edits-non.7d9ff4": "不会。Luma 通过照片图库进行非破坏性编辑：你的原始文件始终不会被改动，“复原”随时可用，编辑会通过 iCloud 照片同步，在 Luma 中重新打开一张照片时，每一个滑块都会恢复到你离开时的位置，而不是从渲染结果重新开始。",
-  "no-subscription.0596c8": "<span class=\"badge-icon\">🔁</span> 无订阅",
+  "no-subscription-required.70936a": "<span class=\"badge-icon\">🔁</span> 无需订阅",
   "nothing-retouched-by-hand.73bdf2": "未经任何手动修饰",
   "overview.0efc2e": "概览",
   "pick-a-few-photos.bd1306": "挑几张照片作为你的风格，然后一次冲洗整组照片。Luma 会为每张照片匹配最合适的风格。",
@@ -54,6 +53,7 @@
   "see-all-questions.237fee": "查看所有问题",
   "see-the-price.01e749": "查看价格",
   "show-luma-a-photograph.785bbb": "给 Luma 看一张你喜欢其风格的照片。它会用真正的调整把你的照片带到那里，而不是套个滤镜。",
+  "style-matching-and-the.8b57ae": "风格匹配和基础编辑器随 App 提供，每月最多编辑 10 张照片。可选的 App 内购买 Luma Pro 美国价格为每月 $4.99、每年 $29.99 或一次性 $79.99。",
   "support.f32d5a": "支持",
   "tap-a-blemish-it.097522": "点一下瑕疵，它就消失了。",
   "terms.a55a27": "条款",

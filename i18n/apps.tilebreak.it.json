@@ -18,7 +18,7 @@
   "how-do-you-match.dcdeb6": "Come si abbinano le tessere?",
   "match-combo-clear.dee858": "Abbina. Combo. Libera.",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> Niente pubblicità, niente SDK",
-  "no-to-both-tilebreak.6a1a5a": "No a entrambi. Tilebreak si acquista una volta sola. Non ci sono pubblicità, né acquisti in-app, né accessi obbligatori, né tracciamento. Game Center è facoltativo, per classifiche e sfide.",
+  "no-ads-and-no.7b2ca3": "Nessuna pubblicità e nessun tracciamento. Tilebreak si acquista una volta sola e include tutto il gioco base. I pacchetti di layout opzionali sono acquisti in-app a pagamento, ciascuno da comprare una volta: sei pacchetti a tema con tavolo e musica propri, oppure la Collezione completa. Puoi riscattare un pacchetto gratis. Nessun accesso obbligatorio; Game Center è facoltativo, per classifiche e sfide.",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> Nessun tracciamento",
   "pick-a-layout-pick.2cec53": "Scegli un layout. Scegli uno stile.",
   "plays-offline.1527d4": "<span class=\"badge-icon\">✈️</span> Funziona offline",
@@ -58,5 +58,7 @@
   "can-i-play-with.dab466": "Posso giocare con gli amici?",
   "yes-tap-play-with.c05e31": "Sì. Tocca «Gioca con gli amici» nella schermata iniziale e condividi il link o il codice QR. Gli amici entrano da iOS o da un browser. Ripulite insieme una tavola in Co-op, oppure sfidatevi su tavole identiche con una classifica in tempo reale. Le partite con gli amici non vengono registrate, quindi i tuoi punteggi restano tuoi.",
   "no-ads-no-analytics.6ed3da": "Nessuna pubblicità, nessuna analisi, nessun accesso obbligatorio. Le partite in solitaria funzionano in modalità aereo; solo «Gioca con gli amici» richiede una connessione.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.94bd17": "Le funzioni a pagamento aiutano a finanziare nuove funzioni e le correzioni di cui hanno bisogno le nuove versioni del sistema e dei dispositivi. Tilebreak è fatto da una sola persona, nel tempo libero, insieme ad altre 24+ app. Tutto ciò che c'è nel gioco base resta tuo.",
+  "optional-paid-packs-add.8a2c71": "I pacchetti opzionali a pagamento aggiungono altro: sei pacchetti a tema, ciascuno con sei nuove forme di tavoliere, un tema del tavolo e una musica propria, singolarmente o insieme nella Collezione completa. Puoi riscattare un pacchetto gratis."
 }

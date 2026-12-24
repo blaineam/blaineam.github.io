@@ -399,7 +399,7 @@
       "version": "1.6.2",
       "status": "live",
       "apple_watch": true,
-      "note": "Text-to-speech reader for any written content, with a standalone Apple Watch player that reads along through the built-in speaker and highlights each word. v1.4.4 live; v1.5.0 in review."
+      "note": "Text-to-speech reader for any written content, with a standalone Apple Watch player that reads along through the built-in speaker and highlights each word."
     },
     {
       "id": "deepsi",

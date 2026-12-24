@@ -13,15 +13,15 @@
   "got-questions.8ecca3": "궁금한 점이 있으신가요?",
   "how-do-imessage-matches.eefa5e": "iMessage 대전은 어떻게 진행되나요?",
   "how-does-difficulty-work.63516a": "난이도는 어떻게 올라가나요?",
-  "iphone-and-ipad-universal.8a8058": "iPhone과 iPad 지원(유니버설 — 한 번 구입으로 둘 다 이용), 여기에 Apple Watch용 간소화 모드까지. iPhone 17 Pro Max에서 만들고 다듬었습니다.",
+  "iphone-and-ipad-one.f60bee": "iPhone과 iPad 지원(하나의 유니버설 앱), 여기에 Apple Watch용 간소화 모드까지. iPhone 17 Pro Max에서 만들고 다듬었습니다.",
   "is-this-the-same.7cd7e3": "예전에 나왔던 그 Tri-Add와 같은 게임인가요?",
   "learn-by-doing.53e8e5": "직접 해보며 배우기",
   "light-additive-mixing-starts.3da1d7": "빛(가산) 혼합은 검은색에서 시작해 흰색을 향해 더해집니다 — 빨간 빛 + 초록 빛은 노란색이 되죠. 물감(감산) 혼합은 흰색에서 시작해 검은색을 향해 곱해집니다 — 사이안 + 노랑은 초록이 됩니다. Tri-Add는 두 가지를 모두 알려준 다음, 플레이 도중 둘 사이를 뒤집습니다.",
   "mix-match-invert.0f3dec": "섞고. 맞추고. 뒤집고.",
   "mix-two-match-one.628994": "둘을 섞어 하나를 맞추다",
-  "no-tracking-no-ads.9ce4d2": "추적 없음. 광고 없음. 인앱 구매 없음.",
+  "no-tracking-no-ads.17c219": "추적 없음. 광고 없음. 선택형 팩과 Player Won 구독은 유료입니다.",
   "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> 추적 없음",
-  "no-tri-add-is.f4c2a1": "아니요. Tri-Add는 $4.99 한 번만 결제하면 됩니다. 광고도, 추적도, 인앱 구입도, 구독도 없습니다 — 모든 모드가 포함되어 있습니다.",
+  "no-ads-and-no.48cfe0": "광고도 추적도 없습니다. Tri-Add는 무료로 즐길 수 있으며 모든 모드, 클래식 테마, 모든 손쉬운 사용 기능이 포함됩니다. 선택형 룩 &amp; 사운드 팩과 챌린지 팩은 유료로 각 $1.99이며 한 번만 구입하고, 팩 하나는 무료로 가질 수 있습니다. Player Won 구독도 선택 사항이며 구독하는 동안 모든 팩이 열립니다.",
   "on-your-wrist.ea37d7": "손목 위에서",
   "open-the-tri-add.a03afa": "대화 중에 Tri-Add iMessage 앱을 열고 협동이나 대결을 고른 뒤 자기 차례를 진행하세요. 버블을 보내면 친구가 탭해서 메시지 안에서 자기 라운드를 플레이하고 다시 보내옵니다. 대전은 처음부터 끝까지 대화창 안에서 이어집니다.",
   "original-game-by-austin.1f7b90": "원작 게임 Austin Buck &amp; Blaine Miller · 이름 Crystal Buck · © <span id=\"year\"></span> Blaine Miller. 모든 권리 보유.",
@@ -54,5 +54,6 @@
   "on-ipad-the-board.59fe5c": "iPad에서는 보드가 넓게 펼쳐지고 방향에 맞춰 회전해요. 세로든 가로든, 전체 화면이든 창이든.",
   "a-round-of-tri.6d5a7b": "iPad의 Tri-Add 한 라운드: 세 개의 버블 위에 있는 목표 색",
   "can-friends-join-without.3ea194": "Tri-Add를 설치하지 않은 친구도 참여할 수 있나요?",
-  "yes-start-play-with.3f91de": "네. 메뉴에서 '친구와 함께 플레이'를 시작하고 링크나 QR 코드를 공유하세요. 친구는 설치 없이 브라우저에서 참여하며, 모두가 실시간 점수판과 함께 같은 10라운드를 겨룹니다."
+  "yes-start-play-with.3f91de": "네. 메뉴에서 '친구와 함께 플레이'를 시작하고 링크나 QR 코드를 공유하세요. 친구는 설치 없이 브라우저에서 참여하며, 모두가 실시간 점수판과 함께 같은 10라운드를 겨룹니다.",
+  "paid-features-help-fund.86eb01": "유료 기능은 새로운 기능과 새로운 OS 및 기기 출시에 필요한 수정에 쓰입니다. Tri-Add는 한 사람이 24개 이상의 다른 앱과 함께 여가 시간에 만들고 있습니다. 무료 앱은 무료로 유지됩니다."
 }

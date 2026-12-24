@@ -67,7 +67,7 @@
   "mode-03.a69b02": "Modalità 03",
   "modes.79f5b2": "Modalità",
   "music-that-never-loops.54fc1a": "Musica che non va mai in loop",
-  "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Niente pubblicità, niente acquisti",
+  "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Niente pubblicità",
   "nov-15-nov-30.01c928": "15 – 30 nov",
   "ocean.76022a": "Oceano",
   "oct-15-nov-1.d09b28": "15 ott – 1 nov",
@@ -110,5 +110,7 @@
   "play-with-friends.24237e": "Gioca con gli amici",
   "host-a-lobby-from.e1d6ea": "Crea una lobby dal menu, condividi un link o un codice QR e sfida gli amici sullo stesso puzzle, su iPhone o nel browser di un telefono. Serve una connessione, e le gare sono gioco libero: la classifica giornaliera, le serie e i traguardi restano intatti.",
   "no-accounts-no-ads.e36414": "Nessun account, nessuna pubblicità, nessuna analisi, nessun SDK di terze parti. Puzzle, punteggio, mondi e musica sono calcolati in locale e il gioco funziona offline. Due cose possono lasciare il tuo dispositivo, e solo quando lo decidi tu: un punteggio di Game Center che pubblichi e, in una gara con gli amici, il tuo nome visualizzato e i punteggi della gara, inoltrati da un relay che non memorizza né registra nulla.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.e0db0e": "Le funzioni a pagamento aiutano a finanziare nuove funzioni e le correzioni di cui hanno bisogno le nuove versioni del sistema e dei dispositivi. Kern è fatto da una sola persona, nel tempo libero, insieme ad altre 24+ app. Tutto ciò che c'è nel gioco base resta tuo.",
+  "ocean-sunset-and-forest.7f9265": "Oceano, Tramonto e Foresta sono inclusi nel gioco. Gli altri quindici mondi sono in cinque pacchetti opzionali a pagamento da 1,99 $ ciascuno, con uno a scelta gratis; anche l'abbonamento Player Won è opzionale e li sblocca tutti finché è attivo."
 }

@@ -8,7 +8,6 @@
   "any-model-you-trust.0cdf50": "<b>믿을 수 있는 모델로.</b> 개인정보를 지키려면 기기 안에서 처리하고, 필요할 때는 더 강력한 비전 모델로 보내세요.",
   "apple-intelligence.be36d6": "Apple Intelligence",
   "apps.2d61f2": "← 앱",
-  "ari-works-the-same.ea48bb": "Ari는 iPhone, iPad, Mac에서 똑같이 작동하며, 한 번 구입하면 모든 기기에서 쓸 수 있습니다. 대화와 영상은 iCloud로 동기화됩니다. 두 기기가 같은 Wi-Fi 네트워크에 있으면 대화가 1초쯤 만에 다른 기기에 도착합니다.",
   "ask-anything-point-at.7655dd": "무엇이든 물어보세요. 무엇에든 카메라를 향하세요.",
   "ask-ari-generate-pictures.81db53": "Ari에게 물어보고, 이미지를 만들고, PDF를 읽고, 다양한 Shortcuts 카탈로그에서 작업을 보내 보세요.",
   "aws-bedrock-including-govcloud.7d8f75": "<b>GovCloud와 FIPS 엔드포인트를 포함한 AWS Bedrock</b>까지, 규정을 지켜야 하는 팀을 위해.",
@@ -110,5 +109,7 @@
   "soundboard.80f44f": "사운드보드",
   "spoken-back-to-you.a4fcf8": "<b>답변을 소리로 들려줍니다.</b> 답변을 자연스러운 목소리로 읽어 주고, 대화를 처음부터 끝까지 핸즈프리로 이어갈 수 있습니다. 본인의 ElevenLabs 키를 추가하면 대신 ElevenLabs 음성으로 들을 수 있습니다.",
   "suno-plays-in-suno.19d2ce": "<b>Suno 곡은 Suno의 플레이어에서 재생됩니다.</b> Suno는 다른 앱이 곡을 스트리밍하는 것을 허용하지 않으므로, Ari는 내장 플레이어를 보여 줍니다. Ari는 Suno 비밀번호를 볼 수 없습니다.",
-  "your-suno-library-syncs.9abf62": "Suno 라이브러리가 모든 기기의 Ari에 동기화됩니다. 곡을 플레이리스트로 정리해 순서대로 재생하고, 잠금 화면이나 제어 센터에서 곡을 넘길 수 있습니다."
+  "your-suno-library-syncs.9abf62": "Suno 라이브러리가 모든 기기의 Ari에 동기화됩니다. 곡을 플레이리스트로 정리해 순서대로 재생하고, 잠금 화면이나 제어 센터에서 곡을 넘길 수 있습니다.",
+  "ari-works-the-same.5e8504": "Ari는 iPhone, iPad, Mac에서 똑같이 작동하며 앱 하나로 모두 지원합니다. 대화와 영상은 iCloud로 동기화됩니다. 두 기기가 같은 Wi-Fi에 있으면 대화가 약 1초 만에 다른 기기에 도착합니다.",
+  "on-device-chat-with.44d306": "모델 3개까지 설치하는 온디바이스 채팅은 앱에 포함됩니다. 클라우드·자체 호스팅 모델, MCP 서버, Code Session, Remote Dispatch, Film Studio, Soundboard, 생성형 채우기, 프롬프트 템플릿, 생성 설정은 앱 내 구입인 Ari Pro의 기능입니다. <a href=\"../pricing/\">가격 보기</a>"
 }

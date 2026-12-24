@@ -18,7 +18,7 @@
   "how-do-you-match.dcdeb6": "Como as peças combinam?",
   "match-combo-clear.dee858": "Combine. Encadeie. Limpe.",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> Sem anúncios, sem SDKs",
-  "no-to-both-tilebreak.6a1a5a": "Não para os dois. Tilebreak é uma compra única. Não há anúncios, compras dentro do app, login obrigatório nem rastreamento. O Game Center é opcional, para placares e desafios.",
+  "no-ads-and-no.7b2ca3": "Sem anúncios e sem rastreamento. Tilebreak é uma compra única que inclui todo o jogo base. Os pacotes de layouts opcionais são compras pagas no app, cada uma feita uma só vez: seis pacotes temáticos com tema de mesa e música próprios, ou a Coleção completa. Você pode resgatar um pacote grátis. Não é preciso fazer login, e o Game Center é opcional, para placares e desafios.",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> Sem rastreamento",
   "pick-a-layout-pick.2cec53": "Escolha um layout. Escolha um estilo.",
   "plays-offline.1527d4": "<span class=\"badge-icon\">✈️</span> Funciona offline",
@@ -58,5 +58,7 @@
   "can-i-play-with.dab466": "Posso jogar com amigos?",
   "yes-tap-play-with.c05e31": "Sim. Toque em \"Jogar com amigos\" na tela inicial e compartilhe o link ou o QR code. Os amigos entram pelo iOS ou por um navegador. Limpem um tabuleiro juntos no modo cooperativo, ou disputem uma corrida em tabuleiros idênticos com um placar ao vivo. As partidas com amigos não são registradas, então suas pontuações continuam sendo só suas.",
   "no-ads-no-analytics.6ed3da": "Sem anúncios, sem análises, sem login obrigatório. Os jogos solo funcionam no modo avião; só \"Jogar com amigos\" precisa de conexão.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.94bd17": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Tilebreak é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. Tudo o que há no jogo base continua sendo seu.",
+  "optional-paid-packs-add.8a2c71": "Pacotes pagos opcionais trazem mais: seis pacotes temáticos, cada um com seis novos formatos de tabuleiro, um tema de mesa e música própria, avulsos ou juntos na Coleção completa. Você pode resgatar um pacote grátis."
 }

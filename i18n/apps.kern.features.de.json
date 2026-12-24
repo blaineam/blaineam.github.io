@@ -67,7 +67,7 @@
   "mode-03.a69b02": "Modus 03",
   "modes.79f5b2": "Modi",
   "music-that-never-loops.54fc1a": "Musik, die nie loopt",
-  "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Keine Werbung, keine In-App-Käufe",
+  "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Keine Werbung",
   "nov-15-nov-30.01c928": "15. – 30. Nov.",
   "ocean.76022a": "Ozean",
   "oct-15-nov-1.d09b28": "15. Okt. – 1. Nov.",
@@ -110,5 +110,7 @@
   "play-with-friends.24237e": "Mit Freunden spielen",
   "host-a-lobby-from.e1d6ea": "Eröffne im Menü eine Lobby, teile einen Link oder QR-Code und tritt mit Freunden auf iPhone oder im Browser eines Handys im selben Rätsel an. Dafür ist eine Verbindung nötig, und Rennen sind freies Spiel: Die tägliche Bestenliste, deine Serien und Erfolge bleiben unberührt.",
   "no-accounts-no-ads.e36414": "Keine Konten, keine Werbung, keine Analysen, keine SDKs von Drittanbietern. Rätsel, Wertung, Welten und Musik werden lokal berechnet, und das Spiel funktioniert offline. Zwei Dinge können dein Gerät verlassen, und nur, wenn du es willst: ein Game-Center-Ergebnis, das du postest, und bei einem Rennen mit Freunden dein Anzeigename und deine Rennergebnisse, weitergereicht von einem Relay, das nichts speichert oder protokolliert.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.e0db0e": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Kern wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Alles aus dem Grundspiel bleibt dir erhalten.",
+  "ocean-sunset-and-forest.7f9265": "Ozean, Sonnenuntergang und Wald gehören zum Spiel. Die übrigen fünfzehn Welten stecken in fünf optionalen kostenpflichtigen Paketen für je 1,99 $, eines davon wählst du gratis; ein Player-Won-Abo ist ebenfalls optional und schaltet alle frei, solange es läuft."
 }

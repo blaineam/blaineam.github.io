@@ -18,7 +18,7 @@
   "how-do-you-match.dcdeb6": "Comment associer les tuiles ?",
   "match-combo-clear.dee858": "Associez. Enchaînez. Videz.",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> Sans publicité, sans SDK",
-  "no-to-both-tilebreak.6a1a5a": "Ni l'un ni l'autre. Tilebreak s'achète une seule fois. Aucune publicité, aucun achat intégré, aucune inscription obligatoire et aucun suivi. Game Center est facultatif, pour les classements et les défis.",
+  "no-ads-and-no.7b2ca3": "Ni publicité ni suivi. Tilebreak s'achète une seule fois, avec tout le jeu de base. Des packs de dispositions facultatifs sont proposés en achats intégrés payants, chacun acheté une fois : six packs thématiques avec leur propre thème de table et leur musique, ou la Collection complète. Vous pouvez obtenir un pack gratuit. Aucune inscription obligatoire ; Game Center est facultatif, pour les classements et les défis.",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> Sans suivi",
   "pick-a-layout-pick.2cec53": "Choisissez une disposition. Choisissez un style.",
   "plays-offline.1527d4": "<span class=\"badge-icon\">✈️</span> Jouable hors ligne",
@@ -58,5 +58,7 @@
   "can-i-play-with.dab466": "Puis-je jouer avec des amis ?",
   "yes-tap-play-with.c05e31": "Oui. Touchez « Jouer entre amis » sur l'écran d'accueil et partagez le lien ou le code QR. Vos amis rejoignent la partie depuis iOS ou un navigateur. Videz un plateau ensemble en mode coopératif, ou lancez une course sur des plateaux identiques avec un classement en direct. Les parties entre amis ne sont pas enregistrées : vos scores restent les vôtres.",
   "no-ads-no-analytics.6ed3da": "Pas de publicité, pas d'analyse, pas de connexion obligatoire. Les parties en solo fonctionnent en mode avion ; seul « Jouer entre amis » nécessite une connexion.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.94bd17": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Tilebreak est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. Tout ce que contient le jeu de base reste à vous.",
+  "optional-paid-packs-add.8a2c71": "Des packs payants facultatifs en ajoutent : six packs thématiques, chacun avec six nouvelles formes de plateau, un thème de table et sa propre musique, à l'unité ou réunis dans la Collection complète. Vous pouvez obtenir un pack gratuit."
 }

@@ -18,7 +18,7 @@
   "how-do-you-match.dcdeb6": "¿Cómo se emparejan las fichas?",
   "match-combo-clear.dee858": "Empareja. Combina. Despeja.",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> Sin anuncios ni SDK",
-  "no-to-both-tilebreak.6a1a5a": "No a ambas cosas. Tilebreak es una compra única. No hay anuncios, ni compras dentro de la app, ni registro obligatorio, ni rastreo. Game Center es opcional para las clasificaciones y los retos.",
+  "no-ads-and-no.7b2ca3": "Sin anuncios ni rastreo. Tilebreak es una compra única que incluye todo el juego base. Los packs de tableros opcionales son compras dentro de la app de pago, cada una única: seis packs temáticos con su propio tema de mesa y música, o la Colección completa. Puedes conseguir un pack gratis. No hace falta registrarse, y Game Center es opcional para las clasificaciones y los retos.",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> Sin rastreo",
   "pick-a-layout-pick.2cec53": "Elige un tablero. Elige un estilo.",
   "plays-offline.1527d4": "<span class=\"badge-icon\">✈️</span> Funciona sin conexión",
@@ -58,5 +58,7 @@
   "can-i-play-with.dab466": "¿Puedo jugar con amigos?",
   "yes-tap-play-with.c05e31": "Sí. Toca «Jugar con amigos» en la pantalla de inicio y comparte el enlace o el código QR. Tus amigos se unen desde iOS o desde un navegador. Despejad un tablero juntos en cooperativo, o competid en tableros idénticos con un marcador en directo. Las partidas con amigos no se registran, así que tus puntuaciones siguen siendo tuyas.",
   "no-ads-no-analytics.6ed3da": "Sin anuncios, sin analíticas, sin inicio de sesión obligatorio. Las partidas en solitario funcionan en modo avión; solo «Jugar con amigos» necesita conexión.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.94bd17": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Tilebreak lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. Todo lo del juego base sigue siendo tuyo.",
+  "optional-paid-packs-add.8a2c71": "Los packs de pago opcionales añaden más: seis packs temáticos, cada uno con seis formas de tablero nuevas, un tema de mesa y música propia, por separado o juntos en la Colección completa. Puedes conseguir un pack gratis."
 }

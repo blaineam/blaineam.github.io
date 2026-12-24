@@ -18,7 +18,7 @@
   "how-do-you-match.dcdeb6": "牌要怎么配对？",
   "match-combo-clear.dee858": "配对。连击。清盘。",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> 无广告，无第三方 SDK",
-  "no-to-both-tilebreak.6a1a5a": "两者都没有。Tilebreak 是一次性买断。没有广告，没有应用内购买，无需登录，也不做任何追踪。Game Center 为可选启用，用于排行榜与挑战。",
+  "no-ads-and-no.7b2ca3": "没有广告，也不做追踪。Tilebreak 是一次性买断，包含完整的基础游戏。可选的布局包为付费内购，各买一次即可：六款主题包（各带专属桌面主题和音乐），或完整合集。你可以免费领取一个包。无需登录，Game Center 为可选启用，用于排行榜与挑战。",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> 无追踪",
   "pick-a-layout-pick.2cec53": "挑一种布局，选一种风格。",
   "plays-offline.1527d4": "<span class=\"badge-icon\">✈️</span> 离线畅玩",
@@ -58,5 +58,7 @@
   "can-i-play-with.dab466": "可以和朋友一起玩吗?",
   "yes-tap-play-with.c05e31": "可以。在主屏幕点按“与朋友一起玩”,并分享链接或二维码。朋友可通过 iOS 或浏览器加入。你们可以在合作模式中一起清空同一块棋盘,也可以在竞速模式中使用相同的棋盘,并查看实时计分板。与朋友的对局不会被记录,所以你的成绩仍然只属于你。",
   "no-ads-no-analytics.6ed3da": "没有广告,没有分析,无需登录。单人游戏可在飞行模式下进行,只有“与朋友一起玩”需要联网。",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.94bd17": "付费功能有助于资助新功能,以及新版系统和新设备所需的修复。Tilebreak 由一个人在业余时间制作,同时还维护着 24 多款其他应用。基础游戏里的内容依然归你所有。",
+  "optional-paid-packs-add.8a2c71": "可选的付费包带来更多内容：六款主题布局包，每款含六种新牌型、一套桌面主题和专属音乐，可单独购买，或以完整合集一次拥有。你可以免费领取一个包。"
 }

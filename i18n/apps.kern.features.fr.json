@@ -67,7 +67,7 @@
   "mode-03.a69b02": "Mode 03",
   "modes.79f5b2": "Modes",
   "music-that-never-loops.54fc1a": "Une musique qui ne boucle jamais",
-  "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Sans pub, sans achats intégrés",
+  "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Sans pub",
   "nov-15-nov-30.01c928": "15 – 30 nov.",
   "ocean.76022a": "Océan",
   "oct-15-nov-1.d09b28": "15 oct. – 1er nov.",
@@ -110,5 +110,7 @@
   "play-with-friends.24237e": "Jouer entre amis",
   "host-a-lobby-from.e1d6ea": "Créez un salon depuis le menu, partagez un lien ou un code QR et affrontez vos amis sur le même puzzle, sur iPhone ou dans le navigateur d'un téléphone. Une connexion est nécessaire, et les courses sont du jeu libre : le classement du jour, vos séries et vos succès ne changent pas.",
   "no-accounts-no-ads.e36414": "Pas de compte, pas de publicité, pas d'analyse, pas de SDK tiers. Les puzzles, le score, les mondes et la musique sont calculés localement, et le jeu fonctionne hors ligne. Deux choses peuvent quitter votre appareil, et seulement si vous le décidez : un score Game Center que vous publiez et, lors d'une course entre amis, votre nom d'affichage et vos scores de course, relayés par un serveur relais qui ne stocke ni n'enregistre rien.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.e0db0e": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Kern est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. Tout ce que contient le jeu de base reste à vous.",
+  "ocean-sunset-and-forest.7f9265": "Océan, Coucher de soleil et Forêt sont inclus dans le jeu. Les quinze autres mondes sont répartis en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert ; un abonnement Player Won, facultatif lui aussi, les débloque tous tant qu'il est actif."
 }

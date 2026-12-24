@@ -23,9 +23,9 @@
   "yes-kern-is-on.6d0520": "Oui. Kern est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple, sauf en Chine continentale et au Vietnam, où les jeux ont besoin d'une licence de distribution locale que je n'ai pas.",
   "kerning-is-the-typographer.0759ec": "Le crénage (« kerning ») est l'art du typographe : ajuster l'espace entre les paires de lettres jusqu'à ce qu'un mot soit parfaitement posé — le détail le plus obsessionnel et le plus invisible de la typographie. Un jeu de lettres nommé Kern promet un soin à l'échelle de la lettre. Et si l'on serre trop le r et le n, « kerning » se lit « keming » — c'est pourquoi jouer un mot contenant r-n débloque un succès de ce nom.",
   "no-accounts-no-analytics.268b6d": "Pas de compte. Pas d'analytique. Pas de SDK tiers. Rien ne quitte votre appareil, hormis les scores que vous choisissez de publier.",
-  "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Sans pub, sans achats intégrés",
+  "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Sans pub",
   "no-reactivity-is-cosmetic.173b6d": "Non — la réactivité est cosmétique par principe. Les mondes changent la lumière, les tuiles, la musique et les parades, jamais la formule. Trouver un mot qui appartient à un monde alimente les succès et votre journal par monde, pas votre score.",
-  "no-to-both-kern.ebd1db": "Non aux deux. Kern coûte 4,99 $ une fois — sans pub, sans abonnement, sans achat intégré, sans collecte de données. Les mondes saisonniers arrivent comme partie du jeu, pas comme des événements ou des pass.",
+  "no-ads-and-no.4b0a8b": "Ni publicité ni collecte de données. Kern coûte 4,99 $ une fois et comprend tous les modes, puzzles et classements, avec les mondes Océan, Coucher de soleil et Forêt. Les quinze autres mondes sont proposés en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert. Un abonnement Player Won est aussi facultatif et débloque tous les packs tant qu'il est actif. Ceux qui ont acheté Kern avant les packs de mondes gardent tous les mondes.",
   "one-score-no-favorites.adb0d4": "Un seul score. Aucun favoritisme.",
   "one-seeded-puzzle-per.d0c0c7": "Une grille par mode et par jour, dérivée de la date elle-même — le monde entier joue donc les mêmes plateaux sans aucun serveur. Votre première partie terminée par mode est publiée aux classements Game Center du jour, et le jeu libre reste illimité à côté.",
   "pick-a-place-not.91b441": "Choisissez un lieu, pas une palette",
@@ -52,7 +52,7 @@
   "every-puzzle-carries-a.d220ca": "Chaque grille porte un par calculé, et une seule formule note chaque mode, chaque monde et chaque niveau. Le Kern du jour donne à tous les mêmes grilles, classées sur Game Center.",
   "every-puzzle-is-generated.dd05ad": "Chaque grille est générée avec un par calculé par le solveur. Atteindre le par vaut 10 000 points, et finir plus vite rapporte jusqu'à 1 000 de plus, avec une formule identique dans les trois modes. Les grilles plus difficiles accordent plus de temps, si bien que ni le monde, ni le niveau, ni le mode ne peuvent fausser le classement.",
   "every-word-fits-the.914a0c": "Chaque mot appartient au monde",
-  "no-ads-ever-no.0b80f6": "Jamais de pub. Ni abonnement, ni compte, ni pistage — un seul prix, le jeu entier.",
+  "no-ads-ever-no.774a4e": "Jamais de pub. Ni compte ni pistage. Le jeu s'achète une fois ; les packs de mondes supplémentaires sont facultatifs et payants.",
   "spell-through-the-wheel.6df712": "Épelez à travers la roue",
   "the-home-screen-in.1855e8": "L'écran d'accueil dans le monde Minuit",
   "the-kern-home-screen.d8680d": "L'écran d'accueil de Kern, avec Roue, Recherche et Chaîne dans le monde Océan",
@@ -63,5 +63,7 @@
   "overview.0efc2e": "Aperçu",
   "see-all-questions.237fee": "Voir toutes les questions",
   "which-languages-can-i.2bff87": "Dans quelles langues puis-je jouer à Kern ?",
-  "the-puzzles-are-in.d7b0b1": "Les puzzles sont en anglais : chaque grille est construite à partir d'une liste de mots anglais, et chaque mot que vous jouez est un mot anglais. Les menus, tutoriels et l'aide sont disponibles en neuf langues : anglais, chinois simplifié, japonais, allemand, français, espagnol, coréen, portugais du Brésil et italien."
+  "the-puzzles-are-in.d7b0b1": "Les puzzles sont en anglais : chaque grille est construite à partir d'une liste de mots anglais, et chaque mot que vous jouez est un mot anglais. Les menus, tutoriels et l'aide sont disponibles en neuf langues : anglais, chinois simplifié, japonais, allemand, français, espagnol, coréen, portugais du Brésil et italien.",
+  "paid-features-help-fund.e0db0e": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Kern est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. Tout ce que contient le jeu de base reste à vous.",
+  "ocean-sunset-and-forest.7f9265": "Océan, Coucher de soleil et Forêt sont inclus dans le jeu. Les quinze autres mondes sont répartis en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert ; un abonnement Player Won, facultatif lui aussi, les débloque tous tant qu'il est actif."
 }

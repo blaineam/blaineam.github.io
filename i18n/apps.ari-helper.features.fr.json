@@ -8,7 +8,6 @@
   "any-model-you-trust.0cdf50": "<b>Le modèle de votre choix.</b> Gardez tout sur l'appareil pour préserver votre vie privée, ou faites appel à un modèle de vision plus puissant quand vous en avez besoin.",
   "apple-intelligence.be36d6": "Apple Intelligence",
   "apps.2d61f2": "← Applications",
-  "ari-works-the-same.ea48bb": "Ari fonctionne de la même façon sur iPhone, iPad et Mac, et un seul achat les couvre tous. Les conversations et les films se synchronisent via iCloud. Quand deux de vos appareils partagent un réseau Wi-Fi, une conversation atteint l'autre en une seconde environ.",
   "ask-anything-point-at.7655dd": "Demandez n'importe quoi. Pointez n'importe où.",
   "ask-ari-generate-pictures.81db53": "Interrogez Ari, générez des images, lisez des PDF et lancez des tâches depuis un catalogue complet de Shortcuts.",
   "aws-bedrock-including-govcloud.7d8f75": "<b>AWS Bedrock, y compris les points de terminaison GovCloud et FIPS,</b> pour les équipes soumises à des règles strictes.",
@@ -110,5 +109,7 @@
   "soundboard.80f44f": "Soundboard",
   "spoken-back-to-you.a4fcf8": "<b>Une réponse à voix haute.</b> Les réponses peuvent être lues avec une voix naturelle, et une conversation peut se dérouler mains libres du début à la fin. Ajoute ta propre clé ElevenLabs pour entendre ses voix à la place.",
   "suno-plays-in-suno.19d2ce": "<b>Suno joue dans le lecteur de Suno.</b> Suno n'autorise pas les autres apps à diffuser ses chansons ; Ari affiche donc son lecteur intégré. Ari ne voit jamais ton mot de passe Suno.",
-  "your-suno-library-syncs.9abf62": "Ta bibliothèque Suno se synchronise dans Ari sur tous tes appareils. Range les chansons dans des playlists, écoute-les dans l'ordre et passe à la suivante depuis l'écran verrouillé ou le Centre de contrôle."
+  "your-suno-library-syncs.9abf62": "Ta bibliothèque Suno se synchronise dans Ari sur tous tes appareils. Range les chansons dans des playlists, écoute-les dans l'ordre et passe à la suivante depuis l'écran verrouillé ou le Centre de contrôle.",
+  "ari-works-the-same.5e8504": "Ari fonctionne de la même façon sur iPhone, iPad et Mac, avec une seule app. Les conversations et les films se synchronisent via iCloud. Quand deux de vos appareils partagent un réseau Wi-Fi, une conversation arrive sur l’autre en une seconde environ.",
+  "on-device-chat-with.44d306": "Le chat sur l’appareil avec jusqu’à trois modèles installés est fourni avec l’app. Les modèles cloud et auto-hébergés, serveurs MCP, Code Sessions, Remote Dispatch, Film Studio, Soundboard, le remplissage génératif, les modèles de prompts et les réglages de génération font partie d’Ari Pro, un achat intégré. <a href=\"../pricing/\">Voir le prix</a>"
 }

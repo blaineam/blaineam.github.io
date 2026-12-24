@@ -23,9 +23,9 @@
   "yes-kern-is-on.6d0520": "Sim. Kern está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece, exceto a China continental e o Vietnã, onde jogos precisam de uma licença local de distribuição que eu não tenho.",
   "kerning-is-the-typographer.0759ec": "Kerning é o ofício do tipógrafo de ajustar o espaço entre pares de letras até a palavra assentar perfeita — o detalhe mais obsessivo e invisível da tipografia. Um jogo de palavras chamado Kern promete cuidado no nível da letra. E se você apertar demais o r e o n, \"kerning\" vira \"keming\" — e é por isso que jogar uma palavra com r-n rende uma conquista com esse nome.",
   "no-accounts-no-analytics.268b6d": "Sem contas. Sem analytics. Sem SDKs de terceiros. Nada sai do seu aparelho além das pontuações que você escolhe publicar.",
-  "no-ads-no-iap.ed9428": "<span class=\"badge-icon\">🚫</span> Sem anúncios nem compras",
+  "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Sem anúncios",
   "no-reactivity-is-cosmetic.173b6d": "Não — a reatividade é cosmética por princípio. Os mundos mudam a luz, as peças, a música e os floreios, nunca a fórmula. Encontrar uma palavra que pertence a um mundo alimenta conquistas e o seu diário por mundo, não a sua pontuação.",
-  "no-to-both-kern.ebd1db": "Não para os dois. Kern custa US$ 4,99 uma única vez — sem anúncios, sem assinaturas, sem compras no app, sem coleta de dados. Os mundos sazonais chegam como parte do jogo, não como eventos ou passes.",
+  "no-ads-and-no.4b0a8b": "Sem anúncios e sem coleta de dados. Kern custa US$ 4,99 uma única vez e inclui todos os modos, quebra-cabeças e placares, com os mundos Oceano, Pôr do sol e Floresta. Os outros quinze mundos vêm em cinco pacotes pagos opcionais de US$ 1,99 cada, e você pode escolher um grátis. Uma assinatura Player Won também é opcional e libera todos os pacotes enquanto estiver ativa. Quem comprou Kern antes dos pacotes de mundos mantém todos os mundos.",
   "one-score-no-favorites.adb0d4": "Uma pontuação. Sem favoritos.",
   "one-seeded-puzzle-per.d0c0c7": "Um quebra-cabeça por modo e por dia, derivado da própria data — assim o mundo inteiro joga os mesmos tabuleiros sem nenhum servidor. A sua primeira conclusão por modo entra nos rankings do Game Center daquele dia, e o jogo livre continua infinito ao lado.",
   "pick-a-place-not.91b441": "Escolha um lugar, não uma paleta",
@@ -52,7 +52,7 @@
   "every-puzzle-carries-a.d220ca": "Cada quebra-cabeça tem um par calculado, e uma única fórmula pontua todo modo, mundo e nível. O Kern diário dá a todos os mesmos tabuleiros, classificados no Game Center.",
   "every-puzzle-is-generated.dd05ad": "Cada quebra-cabeça é gerado com um par calculado pelo solucionador. Alcançar o par vale 10.000 pontos, e terminar mais rápido rende até 1.000 a mais, com a mesma fórmula nos três modos. Tabuleiros mais difíceis dão mais tempo, então nem o mundo, nem o nível, nem o modo podem desequilibrar a classificação.",
   "every-word-fits-the.914a0c": "Cada palavra combina com o mundo",
-  "no-ads-ever-no.0b80f6": "Nunca anúncios. Sem assinaturas, sem contas, sem rastreamento — um preço, o jogo inteiro.",
+  "no-ads-ever-no.774a4e": "Nunca anúncios. Sem contas, sem rastreamento. O jogo é pago uma vez; pacotes de mundos extras são opcionais e pagos.",
   "spell-through-the-wheel.6df712": "Soletre pela roda",
   "the-home-screen-in.1855e8": "A tela inicial no mundo Meia-noite",
   "the-kern-home-screen.d8680d": "A tela inicial do Kern, com Roda, Caça e Corrente no mundo Oceano",
@@ -63,5 +63,7 @@
   "overview.0efc2e": "Visão geral",
   "see-all-questions.237fee": "Ver todas as perguntas",
   "which-languages-can-i.2bff87": "Em quais idiomas posso jogar o Kern?",
-  "the-puzzles-are-in.d7b0b1": "Os quebra-cabeças são em inglês: cada tabuleiro é criado a partir de uma lista de palavras em inglês, e cada palavra que você joga é uma palavra em inglês. Menus, tutoriais e ajuda estão em nove idiomas: inglês, chinês simplificado, japonês, alemão, francês, espanhol, coreano, português do Brasil e italiano."
+  "the-puzzles-are-in.d7b0b1": "Os quebra-cabeças são em inglês: cada tabuleiro é criado a partir de uma lista de palavras em inglês, e cada palavra que você joga é uma palavra em inglês. Menus, tutoriais e ajuda estão em nove idiomas: inglês, chinês simplificado, japonês, alemão, francês, espanhol, coreano, português do Brasil e italiano.",
+  "paid-features-help-fund.e0db0e": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Kern é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. Tudo o que há no jogo base continua sendo seu.",
+  "ocean-sunset-and-forest.7f9265": "Oceano, Pôr do sol e Floresta vêm com o jogo. Os outros quinze mundos estão em cinco pacotes pagos opcionais de US$ 1,99 cada, com um grátis à sua escolha; uma assinatura Player Won também é opcional e libera todos enquanto estiver ativa."
 }

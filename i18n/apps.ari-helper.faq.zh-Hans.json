@@ -32,7 +32,6 @@
   "how-does-the-live.951b68": "实时相机是如何工作的？",
   "is-ari-helper-available.e70f87": "Ari Helper 在欧盟可以下载吗？",
   "is-my-data-private.ac57e0": "使用本地模型时，我的数据是私密的吗？",
-  "no-ari-helper-is.5ac3b6": "不需要。Ari Helper 一次购买即涵盖 iPhone、iPad、Mac 和 Apple Watch，也包含日后的更新。你用自己的 API 密钥连接的云服务商，会按用量直接向你计费。",
   "no-the-restoration-models.7e7645": "不会。修复模型会在你首次使用时从其公开托管源下载，之后便在你的设备上运行。唯一的例外是根据文字描述重绘，它会使用你指定的服务商，并遵循该服务商的隐私政策。",
   "on-device-models-run.0ff0d1": "<strong>端侧模型</strong> — 借助 Apple 的 MLX 框架，完全在你的设备上运行 AI 模型。提示词和回复绝不离开设备，无需任何外部依赖，隐私彻底无忧。",
   "open-look-at-something.89449e": "从麦克风旁的按钮、锁定屏幕、控制中心、操作按钮或 Siri 打开“看看这个”，对准镜头，用语音或文字提出问题。Ari 会把画面发送给你选定的模型，把答案标注在画面下方，还能读给你听，随后继续聆听你的下一个问题。开启“持续观察”，它便会随你移动一路跟看。若使用设备本地模型，一切都不会离开你的 iPhone。",
@@ -62,5 +61,6 @@
   "soundboard-is-where-ari.f6b284": "Soundboard 是 Ari 创作音乐的地方。描述一首歌,或自己写下歌词和风格,Ari 就会用你自己的 Suno 订阅或你自己的 ElevenLabs 密钥来制作。你可以把歌曲整理进播放列表、依次播放,并让它们在后台继续播放。它就在照片工作室和电影工作室旁边。",
   "what-is-soundboard.50d554": "什么是 Soundboard?",
   "yes-if-you-have.f4f701": "可以,只要你有 ElevenLabs 账户。在 Ari 中输入你自己的 API 密钥后,正在朗读的文本会用该密钥发送给 ElevenLabs,并消耗你的积分。添加密钥之前该功能是关闭的。Ari 自带的声音仍留在你的设备上。",
-  "yes-songs-are-made.eafbc8": "会。歌曲在你自己的 Suno 账户中制作并消耗其积分,Ari 在花费任何积分之前都会先询问。你在对话中让助手写一首歌时,它只会提出建议;在你点按“制作”之前不会生成任何内容。Ari 看不到你的 Suno 密码,也不抽成。"
+  "yes-songs-are-made.eafbc8": "会。歌曲在你自己的 Suno 账户中制作并消耗其积分,Ari 在花费任何积分之前都会先询问。你在对话中让助手写一首歌时,它只会提出建议;在你点按“制作”之前不会生成任何内容。Ari 看不到你的 Suno 密码,也不抽成。",
+  "no-on-device-chat.b3a5af": "不需要。设备端聊天随 App 提供。增加云端与服务器模型、Film Studio、Soundboard 等功能的 Ari Pro 是可选的：可按月或按年订阅，也可一次性购买终身版。用你自己的 API 密钥连接的云服务商会按用量直接向你收费。"
 }

@@ -8,7 +8,6 @@
   "any-model-you-trust.0cdf50": "<b>信頼できるモデルを、自由に。</b>プライバシーを守るためにデバイス内で処理することも、必要なときはより強力なビジョンモデルに送ることもできます。",
   "apple-intelligence.be36d6": "Apple Intelligence",
   "apps.2d61f2": "← アプリ",
-  "ari-works-the-same.ea48bb": "Ari は iPhone でも iPad でも Mac でも同じように使えて、1回の購入ですべてに対応します。会話と映像は iCloud で同期。2台のデバイスが同じ Wi-Fi ネットワークにあれば、会話はおよそ1秒でもう一方に届きます。",
   "ask-anything-point-at.7655dd": "何でも聞ける。何にでも向けられる。",
   "ask-ari-generate-pictures.81db53": "Ari に質問し、画像を生成し、PDF を読み込み、充実した Shortcuts カタログから作業を指示できます。",
   "aws-bedrock-including-govcloud.7d8f75": "<b>AWS Bedrock（GovCloud および FIPS エンドポイントを含む）</b>で、順守すべき規程があるチームにも。",
@@ -110,5 +109,7 @@
   "soundboard.80f44f": "サウンドボード",
   "spoken-back-to-you.a4fcf8": "<b>返信を声で聞けます。</b>返信は自然な声で読み上げでき、会話を最初から最後までハンズフリーで行うこともできます。ご自身のElevenLabsキーを追加すれば、その音声で聞くこともできます。",
   "suno-plays-in-suno.19d2ce": "<b>Sunoの曲はSunoのプレーヤーで再生されます。</b>Sunoは他のアプリが曲をストリーミングすることを認めていないため、Ariは埋め込みプレーヤーを表示します。AriがSunoのパスワードを見ることはありません。",
-  "your-suno-library-syncs.9abf62": "Sunoのライブラリは、すべての端末でAriに同期されます。曲をプレイリストに整理して順番に再生し、ロック画面やコントロールセンターから曲送りできます。"
+  "your-suno-library-syncs.9abf62": "Sunoのライブラリは、すべての端末でAriに同期されます。曲をプレイリストに整理して順番に再生し、ロック画面やコントロールセンターから曲送りできます。",
+  "ari-works-the-same.5e8504": "Ari は iPhone、iPad、Mac で同じように使え、1つのアプリがすべてに対応します。会話と映像は iCloud で同期します。2台のデバイスが同じ Wi-Fi にあれば、会話は約1秒でもう一方に届きます。",
+  "on-device-chat-with.44d306": "端末内チャットはアプリに含まれ、モデルは3つまでインストールできます。クラウドや自前サーバーのモデル、MCP サーバー、コードセッション、Remote Dispatch、Film Studio、Soundboard、生成塗りつぶし、プロンプトテンプレート、生成設定は App 内課金の Ari Pro の機能です。<a href=\"../pricing/\">料金を見る</a>"
 }

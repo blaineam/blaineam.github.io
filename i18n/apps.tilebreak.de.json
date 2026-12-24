@@ -18,7 +18,7 @@
   "how-do-you-match.dcdeb6": "Wie werden Steine gepaart?",
   "match-combo-clear.dee858": "Paaren. Kombinieren. Abräumen.",
   "no-ads-no-sdks.182f4a": "<span class=\"badge-icon\">🚫</span> Keine Werbung, keine SDKs",
-  "no-to-both-tilebreak.6a1a5a": "Beides nicht. Tilebreak ist ein einmaliger Kauf. Es gibt keine Werbung, keine In-App-Käufe, keine Anmeldepflicht und kein Tracking. Game Center ist optional — für Bestenlisten und Herausforderungen.",
+  "no-ads-and-no.7b2ca3": "Keine Werbung, kein Tracking. Tilebreak ist ein einmaliger Kauf mit dem kompletten Grundspiel. Optionale Layout-Pakete sind kostenpflichtige In-App-Käufe, die man je einmal kauft: sechs Themenpakete mit eigenem Tischdesign und eigener Musik oder die Komplettsammlung. Ein Paket kannst du dir gratis holen. Keine Anmeldung nötig; Game Center ist optional für Bestenlisten und Herausforderungen.",
   "no-tracking.a4906b": "<span class=\"badge-icon\">🔍</span> Kein Tracking",
   "pick-a-layout-pick.2cec53": "Layout wählen. Stil wählen.",
   "plays-offline.1527d4": "<span class=\"badge-icon\">✈️</span> Offline spielbar",
@@ -58,5 +58,7 @@
   "can-i-play-with.dab466": "Kann ich mit Freunden spielen?",
   "yes-tap-play-with.c05e31": "Ja. Tippe auf dem Startbildschirm auf „Mit Freunden spielen“ und teile den Link oder QR-Code. Freunde treten über iOS oder einen Browser bei. Räumt ein Brett gemeinsam im Koop-Modus ab oder tretet im Rennen auf identischen Brettern mit einer Live-Rangliste an. Spiele mit Freunden werden nicht aufgezeichnet, deine Ergebnisse bleiben also deine.",
   "no-ads-no-analytics.6ed3da": "Keine Werbung, keine Analysen, keine Pflicht zur Anmeldung. Einzelspiele laufen im Flugmodus; nur „Mit Freunden spielen“ braucht eine Verbindung.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "paid-features-help-fund.94bd17": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Tilebreak wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Alles aus dem Grundspiel bleibt dir erhalten.",
+  "optional-paid-packs-add.8a2c71": "Optionale kostenpflichtige Pakete bringen mehr: sechs Themen-Layout-Pakete, jedes mit sechs neuen Brettformen, einem Tischdesign und eigener Musik, einzeln oder zusammen als Komplettsammlung. Ein Paket kannst du dir gratis holen."
 }

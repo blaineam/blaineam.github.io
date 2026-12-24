@@ -14,7 +14,7 @@
   "frequently-asked-questions.d790b4": "常见问题解答",
   "gamekit-security.9e6fc1": "<span class=\"badge-icon\">&#x1f3ae;</span> GameKit 安全机制",
   "got-questions.8ecca3": "还有疑问？",
-  "no-tracking-no-ads.9ce4d2": "不追踪。无广告。无内购。",
+  "no-tracking-no-ads.ca6c13": "不追踪。无广告。可选的分类包和 Player Won 订阅为付费内容。",
   "no-zap-ships-with.b21075": "不需要。Zap 内置完整的离线题库，单人模式和 Pass N' Play 随时随地都能玩。在线对决和 iMessage 对决需要联网，联网时新题目也会在后台自动下载。",
   "portfolio.036b18": "作品集",
   "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> 隐私清单",
@@ -45,7 +45,7 @@
   "is-online-play-fair.034f92": "在线对战公平吗？",
   "luck.1c295a": "运气",
   "nine-english-german-spanish.2d1223": "九种：英语、德语、西班牙语、法语、意大利语、日语、韩语、巴西葡萄牙语和简体中文。题目也已翻译，顺序和答案完全一致，因此不同语言的玩家对决依然公平。",
-  "nothing-zap-is-free.62ba3a": "完全免费。Zap 没有广告、不做追踪，也没有任何 App 内购买项目。",
+  "zap-is-free-to.19b956": "Zap 可免费游玩：九个分类、全部模式和全部排行榜，没有广告，也不做追踪。另外 18 个分类收录在五个可选付费包中，各买一次即可，你还可以免费挑选一个包。Player Won 订阅同样是可选的，订阅期间解锁全部包。受你邀请的朋友始终免费加入。",
   "race.6643dc": "抢答",
   "the-category-picker-with.1218d6": "分类选择界面，显示每个分类的题目数量",
   "the-press-your-luck.69fdcb": "搏运气的牌阵，显示本回合积分和锁定按钮",
@@ -54,5 +54,7 @@
   "trivia-meets-blackjack-win.a0093a": "当问答遇上二十一点。先赢下抢答，再翻牌拿分，但抽到 Zap 就直接爆掉。",
   "what-does-it-cost.ed90bc": "价格是多少？",
   "what-languages-does-zap.fead2b": "Zap 支持哪些语言？",
-  "pass-the-phone-across.647429": "在沙发上传递手机轮流作答,在 iMessage 中轮流回合,在 Game Center 进行实时或回合制对战,或发送链接,让朋友直接用浏览器加入。"
+  "pass-the-phone-across.647429": "在沙发上传递手机轮流作答,在 iMessage 中轮流回合,在 Game Center 进行实时或回合制对战,或发送链接,让朋友直接用浏览器加入。",
+  "paid-features-help-fund.66dc7e": "付费功能有助于资助新功能,以及新版系统和新设备所需的修复。Zap 由一个人在业余时间制作,同时还维护着 24 多款其他应用。免费应用保持免费。",
+  "nine-categories-are-free.5db630": "九个分类免费。其余 18 个收录在五个可选付费包中，一次购买即可，并可免费任选一个包。Player Won 订阅同样是可选的，订阅期间解锁全部包。"
 }

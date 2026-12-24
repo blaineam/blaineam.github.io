@@ -8,7 +8,6 @@
   "any-model-you-trust.0cdf50": "<b>任你信赖的模型。</b>注重隐私就留在设备上运行，需要更强的识别能力时，再交给更强大的视觉模型。",
   "apple-intelligence.be36d6": "Apple Intelligence",
   "apps.2d61f2": "← App 列表",
-  "ari-works-the-same.ea48bb": "Ari 在 iPhone、iPad 和 Mac 上体验如一，一次购买即可全平台通用。对话与影片通过 iCloud 同步。当你的两台设备连入同一 Wi-Fi 网络时，一场对话约一秒便可传到另一台设备上。",
   "ask-anything-point-at.7655dd": "想问什么就问，想拍什么就拍。",
   "ask-ari-generate-pictures.81db53": "向 Ari 提问、生成图像、读取 PDF，并从完整的 Shortcuts 目录中调度任务。",
   "aws-bedrock-including-govcloud.7d8f75": "<b>AWS Bedrock，含 GovCloud 与 FIPS 端点，</b>为有合规要求的团队而设。",
@@ -110,5 +109,7 @@
   "soundboard.80f44f": "Soundboard",
   "spoken-back-to-you.a4fcf8": "<b>回复念给你听。</b>回复可以用自然的声音朗读,整个对话也可以从头到尾免提进行。添加你自己的 ElevenLabs 密钥,即可改用它的声音。",
   "suno-plays-in-suno.19d2ce": "<b>Suno 的歌曲在 Suno 自己的播放器中播放。</b>Suno 不允许其他应用流式播放它的歌曲,因此 Ari 显示其内嵌播放器。Ari 看不到你的 Suno 密码。",
-  "your-suno-library-syncs.9abf62": "你的 Suno 资料库会同步到每台设备上的 Ari。把歌曲整理进播放列表,按顺序播放,并可在锁屏或控制中心切歌。"
+  "your-suno-library-syncs.9abf62": "你的 Suno 资料库会同步到每台设备上的 Ari。把歌曲整理进播放列表,按顺序播放,并可在锁屏或控制中心切歌。",
+  "ari-works-the-same.5e8504": "Ari 在 iPhone、iPad 和 Mac 上用法一致，一个 App 全部覆盖。对话和影片通过 iCloud 同步。当你的两台设备处于同一 Wi-Fi 网络时，对话大约一秒即可传到另一台。",
+  "on-device-chat-with.44d306": "App 包含设备端聊天，最多安装三个模型。云端与自托管模型、MCP 服务器、代码会话、Remote Dispatch、Film Studio、Soundboard、生成式填充、提示词模板和生成参数设置属于 App 内购买的 Ari Pro。<a href=\"../pricing/\">查看价格</a>"
 }
