@@ -1,14 +1,14 @@
 // Site-wide settings, rendered with the same form builder as sections.
 
-import { describeLink } from '../../../engine/icons.js?v=e75c92c17c';
-import { MENU_FIELDS } from '../../../engine/schema.js?v=e75c92c17c';
-import { cleanUrl } from '../../../engine/safe.js?v=e75c92c17c';
-import { button, h } from '../dom.js?v=e75c92c17c';
-import { renderFields } from '../forms.js?v=e75c92c17c';
-import { advancedControls } from './extras.js?v=e75c92c17c';
-import { languageControls } from './languages.js?v=e75c92c17c';
-import { setPath } from '../store.js?v=e75c92c17c';
-import { updateNote, workflowLinks } from '../update-note.js?v=e75c92c17c';
+import { describeLink } from '../../../engine/icons.js?v=2fc9c65f16';
+import { MENU_FIELDS } from '../../../engine/schema.js?v=2fc9c65f16';
+import { cleanUrl } from '../../../engine/safe.js?v=2fc9c65f16';
+import { button, h } from '../dom.js?v=2fc9c65f16';
+import { renderFields } from '../forms.js?v=2fc9c65f16';
+import { advancedControls } from './extras.js?v=2fc9c65f16';
+import { languageControls } from './languages.js?v=2fc9c65f16';
+import { setPath } from '../store.js?v=2fc9c65f16';
+import { updateNote, workflowLinks } from '../update-note.js?v=2fc9c65f16';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const CURRENCIES = ['USD', 'CAD', 'GBP', 'EUR', 'AUD', 'NZD', 'CHF', 'SEK', 'NOK', 'DKK', 'JPY', 'MXN', 'BRL', 'INR', 'ZAR', 'SGD', 'HKD', 'PLN'];

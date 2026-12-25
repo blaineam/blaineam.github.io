@@ -13,11 +13,11 @@ import ja from './funnel-text/ja.json' with { type: 'json' };
 import ko from './funnel-text/ko.json' with { type: 'json' };
 import ptBR from './funnel-text/pt-BR.json' with { type: 'json' };
 import zhHans from './funnel-text/zh-Hans.json' with { type: 'json' };
-import { domainNote } from './domain-note.js?v=e75c92c17c';
-import { supportNote } from './support-note.js?v=e75c92c17c';
-import { HEAD_BITS, MARK, PAGE_CSS, assetUrl, escape, icon } from './shell.js?v=e75c92c17c';
+import { domainNote } from './domain-note.js?v=2fc9c65f16';
+import { supportNote } from './support-note.js?v=2fc9c65f16';
+import { HEAD_BITS, MARK, PAGE_CSS, assetUrl, escape, icon } from './shell.js?v=2fc9c65f16';
 export { assetUrl };
-import { termsLanguage } from './terms.js?v=e75c92c17c';
+import { termsLanguage } from './terms.js?v=2fc9c65f16';
 
 export const FUNNEL_TEXT = { en, de, es, fr, it, ja, ko, 'pt-BR': ptBR, 'zh-Hans': zhHans };
 export const FUNNEL_LOCALES = Object.keys(FUNNEL_TEXT);

@@ -1,26 +1,26 @@
 // site document -> HTML. Pure functions, shared by the editor preview and the
 // published build, which is what makes the editor truly WYSIWYG.
 
-import { artwork } from './art.js?v=e75c92c17c';
-import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=e75c92c17c';
-import { bulletsOf } from './resume-coach.js?v=e75c92c17c';
-import { parseAudio, parseVideo } from './embeds.js?v=e75c92c17c';
-import { describeLink, icon } from './icons.js?v=e75c92c17c';
-import { backgroundLayer } from './backdrops.js?v=e75c92c17c';
-import { layoutClasses } from './layouts.js?v=e75c92c17c';
-import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=e75c92c17c';
-import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=e75c92c17c';
-import { inline, markdown } from './markdown.js?v=e75c92c17c';
-import { alignments, parseTable } from './table.js?v=e75c92c17c';
-import { eventSections } from './render-events.js?v=e75c92c17c';
-import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=e75c92c17c';
-import { isRtl } from './languages.js?v=e75c92c17c';
-import { rtlCss } from './rtl.js?v=e75c92c17c';
-import { PLAY_TYPES, renderPlay } from './play.js?v=e75c92c17c';
-import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=e75c92c17c';
-import { publicBody, splitPaywall } from './paywall.js?v=e75c92c17c';
-import { siteText } from './site-text.js?v=e75c92c17c';
-import { buildPalette, resolveDesign } from './theme.js?v=e75c92c17c';
+import { artwork } from './art.js?v=2fc9c65f16';
+import { checkoutInfo, formatPrice, numericPrice } from './commerce.js?v=2fc9c65f16';
+import { bulletsOf } from './resume-coach.js?v=2fc9c65f16';
+import { parseAudio, parseVideo } from './embeds.js?v=2fc9c65f16';
+import { describeLink, icon } from './icons.js?v=2fc9c65f16';
+import { backgroundLayer } from './backdrops.js?v=2fc9c65f16';
+import { layoutClasses } from './layouts.js?v=2fc9c65f16';
+import { blankPageMenu, customDomains, hasPageMenu, pageView, postPages, postTags, productPages, usedMediaIds } from './model.js?v=2fc9c65f16';
+import { pageDescription, pageTitle, plainMarkdown, trimTo } from './seo.js?v=2fc9c65f16';
+import { inline, markdown } from './markdown.js?v=2fc9c65f16';
+import { alignments, parseTable } from './table.js?v=2fc9c65f16';
+import { eventSections } from './render-events.js?v=2fc9c65f16';
+import { cleanUrl, esc, isExternal, plainText, safeJson } from './safe.js?v=2fc9c65f16';
+import { isRtl } from './languages.js?v=2fc9c65f16';
+import { rtlCss } from './rtl.js?v=2fc9c65f16';
+import { PLAY_TYPES, renderPlay } from './play.js?v=2fc9c65f16';
+import { recipeData, renderRecipe, renderRecipeIndex, renderRecipeList } from './recipe.js?v=2fc9c65f16';
+import { publicBody, splitPaywall } from './paywall.js?v=2fc9c65f16';
+import { siteText } from './site-text.js?v=2fc9c65f16';
+import { buildPalette, resolveDesign } from './theme.js?v=2fc9c65f16';
 
 /**
  * @typedef {object} Context
