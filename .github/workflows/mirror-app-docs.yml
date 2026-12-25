@@ -228,6 +228,7 @@ jobs:
       # rsync with --delete keeps the mirror exactly in sync: if the app
       # repo renames/drops a file in docs/, the portfolio loses it too.
       # Filter rules:
+      #   * exclude *.md — planning and developer notes in an app's docs/ are not web pages.
       #   * exclude CNAME — the app's subdomain CNAME would hijack
       #     wemiller.com if copied up.
       #   * exclude appstore-screenshots/ and *.monkr — App Store source captures (~350 MB) that
@@ -248,7 +249,7 @@ jobs:
               --exclude='CNAME' \
               --exclude='.git' \
               --exclude='.github' \
-              --exclude='appstore-screenshots/' --exclude='*.monkr' \
+              --exclude='appstore-screenshots/' --exclude='*.monkr' --exclude='*.md' \
               "$src/docs/" "apps/$slug/"
           }
           sync_one blip  .mirror/blip
@@ -280,7 +281,7 @@ jobs:
           rsync -av --delete \
             --filter='P app/' --filter='P bridge/' --filter='P relay/' \
             --filter='P assets/icon.png' \
-            --exclude='CNAME' --exclude='.git' --exclude='.github' --exclude='_preview.html' \
+            --exclude='CNAME' --exclude='.git' --exclude='.github' --exclude='_preview.html' --exclude='*.md' \
             .mirror/haven/web/ apps/haven/
           cp .mirror/haven/relay/install.sh .mirror/haven/relay/install.ps1 apps/haven/relay/
 

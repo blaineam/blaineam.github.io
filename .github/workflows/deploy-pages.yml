@@ -237,9 +237,9 @@ jobs:
           echo "- Blade: ${sha:0:8} at /tools/blade/" >> "$GITHUB_STEP_SUMMARY"
 
       # upload-pages-artifact tars the whole checkout minus .git/.github, so drop what the site
-      # never serves (the poster generator's node_modules, ~17 MB).
+      # never serves (the poster generator's node_modules, ~17 MB, and internal planning notes).
       - name: Drop build-only files from the Pages payload
-        run: rm -rf scripts/node_modules
+        run: rm -rf scripts/node_modules docs apps/README.md
 
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6
