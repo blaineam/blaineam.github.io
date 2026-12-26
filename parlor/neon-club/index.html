@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neon Club for Parlor - Blaine Miller</title>
+  <meta name="description" content="Neon Club for Parlor on Windows, Linux and Android">
+  <meta name="robots" content="index,follow">
+  <link rel="canonical" href="https://wemiller.com/parlor/neon-club/">
+  <meta property="og:title" content="Neon Club for Parlor - Blaine Miller">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wemiller.com/parlor/neon-club/">
+  <meta property="og:image" content="https://wemiller.com/apps/apps-by-blaine-miller.jpg">
+  <link rel="stylesheet" href="/assets/shell.css">
+  <script src="/assets/shell.js" defer data-active="apps"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .wm-head .wm-eyebrow { margin: 0 0 1em; max-width: none; font-size: .82rem; line-height: 1.4; color: var(--wm-faint); }
+    .nc-wrap { width: min(100%, var(--wm-max)); margin: 0 auto; padding: 0 var(--wm-pad) clamp(48px, 8vw, 96px); }
+    .nc-wrap > * { max-width: 44rem; }
+    .nc-note { margin: 0 0 .8em; color: var(--wm-soft); max-width: 40rem; }
+    .nc-h { font: 500 1.35rem/1.25 var(--wm-serif); letter-spacing: -.015em; color: var(--wm-ink); margin: clamp(28px, 4vw, 40px) 0 .3em; }
+    .nc-hint { margin: 0 0 .9em; color: var(--wm-faint); font-size: .95rem; }
+    .nc-choices { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; }
+    .nc-choices.nc-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+    .nc-choice { display: block; cursor: pointer; }
+    .nc-choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .nc-choice .nc-box { display: block; min-height: 44px; padding: 14px 16px; border: 1px solid var(--wm-line); border-radius: 14px; background: var(--wm-surface); color: var(--wm-ink); transition: border-color .2s, background .2s; }
+    .nc-choice input:checked + .nc-box { border-color: var(--wm-accent); background: var(--wm-surface-2); box-shadow: 0 0 0 1px var(--wm-accent) inset; }
+    .nc-choice input:focus-visible + .nc-box { outline: 2px solid var(--wm-accent); outline-offset: 2px; }
+    .nc-name { display: block; font-weight: 600; }
+    .nc-price { display: block; margin-top: 2px; color: var(--wm-ink); }
+    .nc-desc { display: block; margin-top: 2px; color: var(--wm-faint); font-size: .92rem; }
+    .nc-go { margin-top: clamp(22px, 3vw, 32px); }
+    .nc-go .wm-btn { min-height: 48px; padding-inline: 1.6em; cursor: pointer; }
+    .nc-go .wm-btn[disabled] { opacity: .6; cursor: progress; }
+    .nc-fine { margin: 1em 0 0; color: var(--wm-faint); font-size: .92rem; max-width: 40rem; }
+    .nc-err { margin: 1em 0 0; color: var(--wm-ink); border-left: 3px solid var(--wm-accent); padding: .2em 0 .2em .8em; }
+    .nc-key { display: block; width: 100%; margin: .4em 0 .8em; padding: 14px 16px; border: 1px solid var(--wm-line); border-radius: 14px; background: var(--wm-surface); color: var(--wm-ink); font: .85rem/1.5 var(--wm-mono); overflow-wrap: anywhere; word-break: break-all; user-select: all; -webkit-user-select: all; }
+    .nc-steps { margin: .4em 0 0; padding-left: 1.3em; color: var(--wm-soft); }
+    .nc-steps li { margin: .4em 0; }
+    .nc-back { margin-top: 1.4em; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .nc-choice .nc-box { transition: none; } }
+  </style>
+  <script src="/i18n/i18n.js" defer data-page="parlor.neon-club" data-pos="bottom-right"></script>
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="wm">
+<main style="display:contents">
+<section>
+  <div class="wm-head">
+    <p class="wm-eyebrow" data-i18n="neon-club-for-parlor.3d94fe">Neon Club for Parlor on Windows, Linux and Android</p>
+    <h1>Neon Club</h1>
+    <p class="nc-note" data-i18n="paid-features-are-completely.b34729">Paid features are completely optional. Paying funds new features and the fixes each new device or operating system update requires. Parlor is made and kept up by one person, in spare time, alongside more than twenty-four other apps, and it does not earn enough to live on. If you find it useful, your support is appreciated. The free app stays free either way.</p>
+    <p class="nc-note" data-i18n="parlor-s-free-features.01789c">Parlor's free features stay free, and Scripture Alone stays free too. Nothing you already use is ever locked.</p>
+  </div>
+  <div class="nc-wrap">
+    <form id="nc-form" novalidate>
+      <h2 class="nc-h" data-i18n="your-device.664805">Your device</h2>
+      <p class="nc-hint" data-i18n="the-licence-key-is.a8d2da">The licence key is made for one kind of device. Pick the one you will use it on.</p>
+      <fieldset class="nc-choices nc-row">
+        <label class="nc-choice"><input type="radio" name="device" value="parlor-windows"><span class="nc-box"><span class="nc-name">Windows</span></span></label>
+        <label class="nc-choice"><input type="radio" name="device" value="parlor-linux"><span class="nc-box"><span class="nc-name">Linux</span></span></label>
+        <label class="nc-choice"><input type="radio" name="device" value="parlor-android"><span class="nc-box"><span class="nc-name">Android</span></span></label>
+      </fieldset>
+      <h2 class="nc-h" data-i18n="choose-a-plan.4550f6">Choose a plan</h2>
+      <fieldset class="nc-choices">
+        <label class="nc-choice"><input type="radio" name="plan" value="monthly"><span class="nc-box"><span class="nc-name" data-i18n="monthly.d31edb">Monthly</span><span class="nc-price" data-price="monthly"></span><span class="nc-desc" data-i18n="renews-every-month-until.01fd79">Renews every month until you cancel.</span></span></label>
+        <label class="nc-choice"><input type="radio" name="plan" value="yearly" checked><span class="nc-box"><span class="nc-name" data-i18n="yearly.7622eb">Yearly</span><span class="nc-price" data-price="yearly"></span><span class="nc-desc" data-i18n="renews-every-year-until.26c4f8">Renews every year until you cancel.</span></span></label>
+        <label class="nc-choice"><input type="radio" name="plan" value="lifetime"><span class="nc-box"><span class="nc-name" data-i18n="lifetime.8d33f3">Lifetime</span><span class="nc-price" data-price="lifetime"></span><span class="nc-desc" data-i18n="pay-once-and-keep.e43b60">Pay once and keep it. Never expires.</span></span></label>
+      </fieldset>
+      <div class="nc-go"><button type="submit" class="wm-btn" id="nc-go" data-i18n="continue-to-secure-checkout.63df1a">Continue to secure checkout</button></div>
+      <p class="nc-err" id="nc-err" role="alert" hidden></p>
+      <p class="nc-fine" data-i18n="payment-is-handled-by.38c952">Payment is handled by Stripe, so Parlor never sees your card. Your licence key appears on the next page.</p>
+      <p class="nc-fine" data-i18n="on-iphone-ipad-mac.447199">On iPhone, iPad, Mac and Apple TV, Neon Club is bought inside Parlor with your Apple Account instead.</p>
+    </form>
+  </div>
+</section>
+</main>
+<div id="msgs" hidden><span data-m="per_month" data-i18n="price-per-month.3423e9">{price} per month</span><span data-m="per_year" data-i18n="price-per-year.30676a">{price} per year</span><span data-m="once" data-i18n="price-paid-once.cc9cdd">{price}, paid once</span><span data-m="price_at_checkout" data-i18n="the-price-is-shown.2d2f2e">The price is shown at checkout.</span><span data-m="opening" data-i18n="opening-checkout.4b149e">Opening checkout…</span><span data-m="err_checkout" data-i18n="could-not-start-checkout.8f1306">Could not start checkout. Please try again in a moment.</span><span data-m="continue" data-i18n="continue-to-secure-checkout.63df1a">Continue to secure checkout</span></div>
+<script>
+(function () {
+"use strict";
+  var LIVE = 'https://licensed.wemiller.com', TEST = 'https://licensed-test.wemiller.com';
+  // ?worker=test points a local copy of this page at the test Worker; on the real site the address is fixed.
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var BASE = local && new URLSearchParams(location.search).get('worker') === 'test' ? TEST : LIVE;
+  function msg(n) { var e = document.querySelector('#msgs [data-m="' + n + '"]'); return e ? e.textContent : ''; }
+  function post(path, body) {
+    return fetch(BASE + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
+  }
+
+  var form = document.getElementById('nc-form'), go = document.getElementById('nc-go'), err = document.getElementById('nc-err');
+  var ua = navigator.userAgent || '', pick = /Android/i.test(ua) ? 'parlor-android' : /Windows/i.test(ua) ? 'parlor-windows' : /Linux|X11/i.test(ua) ? 'parlor-linux' : '';
+  if (pick) form.querySelector('input[name=device][value=' + pick + ']').checked = true;
+  // Prices come from the licensing service (mirrored from Stripe); nothing is hardcoded here.
+  fetch(BASE + '/v1/plans/neon-club', { cache: 'no-store' }).then(function (r) { return r.ok ? r.json() : Promise.reject(); }).then(function (j) {
+    (j.plans || []).forEach(function (p) {
+      var el = form.querySelector('[data-price="' + p.plan + '"]');
+      if (!el) return;
+      if (typeof p.price_cents === 'number' && p.currency) {
+        var amount; try { amount = new Intl.NumberFormat(document.documentElement.lang || undefined, { style: 'currency', currency: p.currency.toUpperCase() }).format(p.price_cents / 100); } catch (e) { amount = (p.price_cents / 100).toFixed(2) + ' ' + p.currency.toUpperCase(); }
+        el.textContent = msg(p.plan === 'monthly' ? 'per_month' : p.plan === 'yearly' ? 'per_year' : 'once').replace('{price}', amount);
+      }
+    });
+  }).catch(function () {});
+  function show(n) { err.textContent = msg(n); err.hidden = false; }
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    err.hidden = true;
+    var dev = form.querySelector('input[name=device]:checked'), plan = form.querySelector('input[name=plan]:checked');
+    if (!dev) { form.querySelector('input[name=device]').focus(); return; }
+    var app = dev.value, label = go.textContent;
+    go.disabled = true; go.textContent = msg('opening');
+    var base = location.origin + '/parlor/neon-club/';
+    post('/v1/checkout', { product: 'neon-club', plan: plan.value,
+      success_url: base + 'success/?app=' + encodeURIComponent(app) + '&session_id={CHECKOUT_SESSION_ID}', cancel_url: base + 'cancel/' })
+      .then(function (r) {
+        if (r.status === 200 && r.json && /^https:\/\/checkout\.stripe\.com\//.test(r.json.url || '')) { location.href = r.json.url; return; }
+        throw new Error('checkout');
+      }).catch(function () { go.disabled = false; go.textContent = label; show('err_checkout'); });
+  });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) { go.disabled = false; go.textContent = msg('continue'); } });
+
+})();
+</script>
+</body>
+</html>
