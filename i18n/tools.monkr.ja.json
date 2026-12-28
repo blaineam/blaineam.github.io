@@ -14,12 +14,12 @@
   "devices.df485c": "デバイス",
   "drop-in-a-screenshot.47f121": "スクリーンショットをドロップして、デバイスと背景を選べば、仕上がったモックアップをダウンロード。無料でオープンソース、そしてブラウザの外には出ません。",
   "free-and-open-source.768751": "無料・オープンソース",
-  "free-and-open-source.9c820d": "無料・オープンソース（MIT）",
+  "free-and-open-source.04d8f1": "無料・オープンソース（AGPL-3.0-or-later）",
   "frequently-asked-questions.d790b4": "よくある質問",
   "got-questions.8ecca3": "ご質問がありますか？",
   "in-your-browser-automatically.bd08f1": "ブラウザに自動で保存されます。.monkr ファイルを書き出せば、プロジェクトを保管したり、別のコンピュータへ移したりできます。",
   "is-monkr-really-free.b30839": "Monkr は本当に無料ですか？",
-  "mit-license.10a221": "<span class=\"badge-icon\">🔓</span> MIT ライセンス",
+  "agpl-3-0-license.79286e": "<span class=\"badge-icon\">🔓</span> AGPL-3.0 ライセンス",
   "mockups-that-move.8be9c1": "動くモックアップ",
   "monkr-device-mockups.96bfa4": "Monkr · デバイスモックアップ",
   "no-account.69db92": "<span class=\"badge-icon\">🙅</span> アカウント不要",
@@ -48,6 +48,6 @@
   "tools.0c1465": "← ツール",
   "where-are-my-projects.030238": "プロジェクトはどこに保存されますか？",
   "which-devices-are-included.f04c22": "どのデバイスが入っていますか？",
-  "yes-monkr-is-free.dd22bf": "はい。Monkr は MIT ライセンスの無料オープンソースで、透かしもアカウントも不要です。",
+  "yes-monkr-is-free.be7536": "はい。Monkr は AGPL-3.0-or-later ライセンスの無料オープンソースで、透かしもアカウントも不要です。",
   "your-screenshots-stay-yours.48be25": "スクリーンショットは、あなたのもの"
 }

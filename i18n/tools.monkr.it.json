@@ -14,12 +14,12 @@
   "devices.df485c": "Dispositivi",
   "drop-in-a-screenshot.47f121": "Trascina uno screenshot, scegli un dispositivo e uno sfondo e scarica un mockup rifinito. Gratuito, open source e non lascia mai il tuo browser.",
   "free-and-open-source.768751": "Gratuito e open source",
-  "free-and-open-source.9c820d": "Gratuito e open source (MIT)",
+  "free-and-open-source.04d8f1": "Gratuito e open source (AGPL-3.0-or-later)",
   "frequently-asked-questions.d790b4": "Domande frequenti",
   "got-questions.8ecca3": "Hai domande?",
   "in-your-browser-automatically.bd08f1": "Nel tuo browser, automaticamente. Esporta un file .monkr per tenere al sicuro un progetto o spostarlo su un altro computer.",
   "is-monkr-really-free.b30839": "Monkr è davvero gratuito?",
-  "mit-license.10a221": "<span class=\"badge-icon\">🔓</span> Licenza MIT",
+  "agpl-3-0-license.79286e": "<span class=\"badge-icon\">🔓</span> Licenza AGPL-3.0",
   "mockups-that-move.8be9c1": "Mockup che si muovono",
   "monkr-device-mockups.96bfa4": "Monkr · Mockup di dispositivi",
   "no-account.69db92": "<span class=\"badge-icon\">🙅</span> Nessun account",
@@ -48,6 +48,6 @@
   "tools.0c1465": "← Strumenti",
   "where-are-my-projects.030238": "Dove vengono salvati i miei progetti?",
   "which-devices-are-included.f04c22": "Quali dispositivi sono inclusi?",
-  "yes-monkr-is-free.dd22bf": "Sì. Monkr è gratuito e open source con licenza MIT, senza filigrane e senza account.",
+  "yes-monkr-is-free.be7536": "Sì. Monkr è gratuito e open source con licenza AGPL-3.0-or-later, senza filigrane e senza account.",
   "your-screenshots-stay-yours.48be25": "I tuoi screenshot restano tuoi"
 }

@@ -26,7 +26,7 @@
   "for-the-headset-experience.aaf298": "헤드셋 경험을 원한다면 필요합니다. 카메라 앞이 트인 Cardboard 방식의 뷰어라면 어떤 것이든 괜찮습니다. 뷰어가 없으면 폰 보기 모드에서 한쪽 눈 화면만 표시되며, 화면을 탭해 중앙 커서가 가리키는 항목을 선택할 수 있습니다.",
   "for-tracks-in-your.2d2c75": "내 보관함에 있는 트랙은 폰에서 직접 오디오를 분석합니다. Apple Music 곡은 <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>를 이용해 제목과 아티스트로 템포를 조회하며, 어떤 소스를 사용했는지 알려 줍니다. 둘 다 곡을 찾지 못하면 템포를 직접 설정하면 됩니다.",
   "fork-it-build-it.110ca5": "포크하고, 빌드하고, 바꿔 보세요. 소스, 뷰어 파일, 테스트 하네스가 모두 <a href=\"https://github.com/blaineam/Afterglow\" target=\"_blank\" rel=\"noopener noreferrer\">저장소</a>에 있습니다.",
-  "free-and-open-source.bef778": "무료 오픈 소스(Apache-2.0). iPhone 18 Pro Max를 위해 제작되었습니다.",
+  "free-and-open-source.142568": "무료 오픈 소스(AGPL-3.0-or-later). iPhone 18 Pro Max를 위해 제작되었습니다.",
   "frequently-asked-questions.d790b4": "자주 묻는 질문",
   "from-inside.45aa80": "안에서 본 모습",
   "games.398ed3": "게임",

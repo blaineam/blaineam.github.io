@@ -26,7 +26,7 @@
   "for-the-headset-experience.aaf298": "For the headset experience, yes, or any Cardboard-style viewer with an open front for the cameras. Without one, phone view shows a single eye and lets you tap the screen to select what the centre cursor is on.",
   "for-tracks-in-your.2d2c75": "For tracks in your own library it analyses the audio on the phone. For Apple Music songs it looks the tempo up by title and artist, using <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>, and tells you which source it used. If neither knows the song, you set the tempo yourself.",
   "fork-it-build-it.110ca5": "Fork it, build it, change it. The source, the viewer files and the test harness are all in <a href=\"https://github.com/blaineam/Afterglow\" target=\"_blank\" rel=\"noopener noreferrer\">the repository</a>.",
-  "free-and-open-source.bef778": "Free and open source (Apache-2.0). Built for the iPhone 18 Pro Max.",
+  "free-and-open-source.142568": "Free and open source (AGPL-3.0-or-later). Built for the iPhone 18 Pro Max.",
   "frequently-asked-questions.d790b4": "Frequently Asked Questions",
   "from-inside.45aa80": "From inside",
   "games.398ed3": "Games",

@@ -26,7 +26,7 @@
   "for-the-headset-experience.aaf298": "ヘッドセットとして使うなら必要です。カメラ用に前面が開いたCardboard型のビューアでも構いません。ビューアがない場合は、スマートフォン表示で片目分の映像を表示し、画面をタップすると中央のカーソルが指す項目を選択できます。",
   "for-tracks-in-your.2d2c75": "ライブラリ内の曲は、スマートフォン上でオーディオを解析します。Apple Musicの曲は、<a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>を使って曲名とアーティスト名からテンポを調べ、どちらの情報源を使ったかをお知らせします。どちらでも分からない曲は、ご自身でテンポを設定できます。",
   "fork-it-build-it.110ca5": "フォークして、ビルドして、自由に変更できます。ソースコード、ビューアのファイル、テストハーネスはすべて<a href=\"https://github.com/blaineam/Afterglow\" target=\"_blank\" rel=\"noopener noreferrer\">リポジトリ</a>にあります。",
-  "free-and-open-source.bef778": "無料のオープンソース(Apache-2.0)。iPhone 18 Pro Max向けに開発。",
+  "free-and-open-source.142568": "無料のオープンソース(AGPL-3.0-or-later)。iPhone 18 Pro Max向けに開発。",
   "frequently-asked-questions.d790b4": "よくある質問",
   "from-inside.45aa80": "内側からの眺め",
   "games.398ed3": "ゲーム",

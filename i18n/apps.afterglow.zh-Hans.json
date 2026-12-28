@@ -26,7 +26,7 @@
   "for-the-headset-experience.aaf298": "想要头显体验的话，是的；也可以使用任何前部开放、不遮挡摄像头的 Cardboard 式眼镜盒。如果没有，手机视图会显示单眼画面，轻点屏幕即可选中中央光标所指的内容。",
   "for-tracks-in-your.2d2c75": "对于你资料库中的曲目，它会在手机上直接分析音频。对于 Apple Music 歌曲，它会通过 <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a> 按歌名和艺人查询速度，并告诉你使用了哪个来源。如果两者都查不到，你可以自行设置速度。",
   "fork-it-build-it.110ca5": "尽管 Fork、构建、修改。源代码、头显外壳文件和测试工具都在<a href=\"https://github.com/blaineam/Afterglow\" target=\"_blank\" rel=\"noopener noreferrer\">代码仓库</a>中。",
-  "free-and-open-source.bef778": "免费且开源（Apache-2.0）。专为 iPhone 18 Pro Max 打造。",
+  "free-and-open-source.142568": "免费且开源（AGPL-3.0-or-later）。专为 iPhone 18 Pro Max 打造。",
   "frequently-asked-questions.d790b4": "常见问题解答",
   "from-inside.45aa80": "身临其境",
   "games.398ed3": "游戏",

@@ -14,12 +14,12 @@
   "devices.df485c": "Appareils",
   "drop-in-a-screenshot.47f121": "Dépose une capture, choisis un appareil et un arrière-plan, et télécharge une maquette soignée. Gratuit, open source, et rien ne quitte ton navigateur.",
   "free-and-open-source.768751": "Gratuit et open source",
-  "free-and-open-source.9c820d": "Gratuit et open source (MIT)",
+  "free-and-open-source.04d8f1": "Gratuit et open source (AGPL-3.0-or-later)",
   "frequently-asked-questions.d790b4": "Questions fréquentes",
   "got-questions.8ecca3": "Des questions ?",
   "in-your-browser-automatically.bd08f1": "Dans ton navigateur, automatiquement. Exporte un fichier .monkr pour mettre un projet à l'abri ou le passer sur un autre ordinateur.",
   "is-monkr-really-free.b30839": "Monkr est-il vraiment gratuit ?",
-  "mit-license.10a221": "<span class=\"badge-icon\">🔓</span> Licence MIT",
+  "agpl-3-0-license.79286e": "<span class=\"badge-icon\">🔓</span> Licence AGPL-3.0",
   "mockups-that-move.8be9c1": "Des maquettes qui bougent",
   "monkr-device-mockups.96bfa4": "Monkr · Maquettes d'appareils",
   "no-account.69db92": "<span class=\"badge-icon\">🙅</span> Aucun compte",
@@ -48,6 +48,6 @@
   "tools.0c1465": "← Outils",
   "where-are-my-projects.030238": "Où sont enregistrés mes projets ?",
   "which-devices-are-included.f04c22": "Quels appareils sont inclus ?",
-  "yes-monkr-is-free.dd22bf": "Oui. Monkr est gratuit et open source sous licence MIT, sans filigrane et sans compte.",
+  "yes-monkr-is-free.be7536": "Oui. Monkr est gratuit et open source sous licence AGPL-3.0-or-later, sans filigrane et sans compte.",
   "your-screenshots-stay-yours.48be25": "Tes captures restent à toi"
 }

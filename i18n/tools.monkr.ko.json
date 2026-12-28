@@ -14,12 +14,12 @@
   "devices.df485c": "기기",
   "drop-in-a-screenshot.47f121": "스크린샷을 끌어다 놓고, 기기와 배경을 고르면 완성된 목업을 내려받을 수 있습니다. 무료 오픈 소스이며, 브라우저 밖으로 나가지 않습니다.",
   "free-and-open-source.768751": "무료 오픈 소스",
-  "free-and-open-source.9c820d": "무료 오픈 소스 (MIT)",
+  "free-and-open-source.04d8f1": "무료 오픈 소스 (AGPL-3.0-or-later)",
   "frequently-asked-questions.d790b4": "자주 묻는 질문",
   "got-questions.8ecca3": "궁금한 점이 있으신가요?",
   "in-your-browser-automatically.bd08f1": "브라우저에 자동으로 저장됩니다. .monkr 파일로 내보내면 프로젝트를 안전하게 보관하거나 다른 컴퓨터로 옮길 수 있습니다.",
   "is-monkr-really-free.b30839": "Monkr는 정말 무료인가요?",
-  "mit-license.10a221": "<span class=\"badge-icon\">🔓</span> MIT 라이선스",
+  "agpl-3-0-license.79286e": "<span class=\"badge-icon\">🔓</span> AGPL-3.0 라이선스",
   "mockups-that-move.8be9c1": "움직이는 목업",
   "monkr-device-mockups.96bfa4": "Monkr · 기기 목업",
   "no-account.69db92": "<span class=\"badge-icon\">🙅</span> 계정 불필요",
@@ -48,6 +48,6 @@
   "tools.0c1465": "← 도구",
   "where-are-my-projects.030238": "프로젝트는 어디에 저장되나요?",
   "which-devices-are-included.f04c22": "어떤 기기가 들어 있나요?",
-  "yes-monkr-is-free.dd22bf": "네. Monkr는 MIT 라이선스의 무료 오픈 소스이며, 워터마크도 계정도 없습니다.",
+  "yes-monkr-is-free.be7536": "네. Monkr는 AGPL-3.0-or-later 라이선스의 무료 오픈 소스이며, 워터마크도 계정도 없습니다.",
   "your-screenshots-stay-yours.48be25": "스크린샷은 언제나 당신의 것"
 }

@@ -26,7 +26,7 @@
   "for-the-headset-experience.aaf298": "Pour l’expérience casque, oui, ou n’importe quel casque de type Cardboard dont l’avant laisse les caméras dégagées. Sans casque, la vue téléphone affiche un seul œil et vous touchez l’écran pour sélectionner ce que vise le curseur central.",
   "for-tracks-in-your.2d2c75": "Pour les morceaux de votre bibliothèque, l’analyse audio se fait sur le téléphone. Pour les titres Apple Music, le tempo est recherché par titre et artiste via <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>, et l’app vous indique la source utilisée. Si aucune ne connaît le morceau, vous réglez le tempo vous-même.",
   "fork-it-build-it.110ca5": "Forkez-le, compilez-le, modifiez-le. Le code source, les fichiers du casque et le banc de test se trouvent tous dans <a href=\"https://github.com/blaineam/Afterglow\" target=\"_blank\" rel=\"noopener noreferrer\">le dépôt</a>.",
-  "free-and-open-source.bef778": "Gratuit et open source (Apache-2.0). Conçu pour l’iPhone 18 Pro Max.",
+  "free-and-open-source.142568": "Gratuit et open source (AGPL-3.0-or-later). Conçu pour l’iPhone 18 Pro Max.",
   "frequently-asked-questions.d790b4": "Questions fréquentes",
   "from-inside.45aa80": "Vu de l’intérieur",
   "games.398ed3": "Jeux",

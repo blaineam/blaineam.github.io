@@ -26,7 +26,7 @@
   "for-the-headset-experience.aaf298": "Para a experiência de headset, sim, ou qualquer visor estilo Cardboard com a frente aberta para as câmeras. Sem visor, a visualização no celular mostra um único olho e permite tocar na tela para selecionar o que está sob o cursor central.",
   "for-tracks-in-your.2d2c75": "Para faixas da sua própria biblioteca, ele analisa o áudio no celular. Para músicas do Apple Music, ele busca o andamento pelo título e pelo artista, usando o <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>, e informa qual fonte usou. Se nenhuma das duas conhecer a música, você define o andamento manualmente.",
   "fork-it-build-it.110ca5": "Faça um fork, compile, modifique. O código-fonte, os arquivos do visor e o ambiente de testes estão todos <a href=\"https://github.com/blaineam/Afterglow\" target=\"_blank\" rel=\"noopener noreferrer\">no repositório</a>.",
-  "free-and-open-source.bef778": "Grátis e de código aberto (Apache-2.0). Feito para o iPhone 18 Pro Max.",
+  "free-and-open-source.142568": "Grátis e de código aberto (AGPL-3.0-or-later). Feito para o iPhone 18 Pro Max.",
   "frequently-asked-questions.d790b4": "Perguntas Frequentes",
   "from-inside.45aa80": "Visto de dentro",
   "games.398ed3": "Jogos",

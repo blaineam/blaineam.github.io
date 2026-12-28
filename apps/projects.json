@@ -102,7 +102,7 @@
       "version": "1.0.0",
       "status": "live",
       "price": "free",
-      "note": "A free, open-source (Apache-2.0) phone XR platform in native Swift and Metal, tuned for iPhone 18 Pro Max in a printable viewer: 6DoF head tracking with ARKit, stereo passthrough laid over LiDAR depth, hand tracking on the Neural Engine, a glass window interface, a WebKit browser with WebXR VR and AR including hit tests, spatial photos and video, 360 places, Apple Watch as a clicker, and twelve games."
+      "note": "A free, open-source (AGPL-3.0-or-later) phone XR platform in native Swift and Metal, tuned for iPhone 18 Pro Max in a printable viewer: 6DoF head tracking with ARKit, stereo passthrough laid over LiDAR depth, hand tracking on the Neural Engine, a glass window interface, a WebKit browser with WebXR VR and AR including hit tests, spatial photos and video, 360 places, Apple Watch as a clicker, and twelve games."
     },
     {
       "id": "shepherd",
@@ -134,7 +134,7 @@
       "version": "0.5.0",
       "status": "live",
       "price": "free",
-      "note": "A free, open-source (MIT) music machine that runs entirely in the browser, plus a CLI. Dial in a melody in seconds or snap a whole song together from blocks like Lego — every note generated from a seed, so the same seed always makes the same music, and it's all royalty-free. Exports WAV, MIDI and JSON; a share link's hashtag is the whole song. Scores Monkr's animated mockups with jingles that land on the end card."
+      "note": "A free, open-source (AGPL-3.0-or-later) music machine that runs entirely in the browser, plus a CLI. Dial in a melody in seconds or snap a whole song together from blocks like Lego — every note generated from a seed, so the same seed always makes the same music, and it's all royalty-free. Exports WAV, MIDI and JSON; a share link's hashtag is the whole song. Scores Monkr's animated mockups with jingles that land on the end card."
     },
     {
       "id": "scripture-alone",
@@ -147,7 +147,7 @@
       "icon_url": "/apps/scripture-alone/assets/images/icon.png",
       "status": "live",
       "price": "free",
-      "note": "A free, open-source (AGPL-3.0) Bible for iPhone, iPad, Mac (the iPad app on Apple silicon) and Apple Watch — the ASV offline from install and the BSB and KJV a one-time download away, all with full-text search and words of Christ in red; highlights, favorites and multi-passage notes (exported as PDF, Markdown or text); camera sermon notes with on-device text recognition; Listen with system voices or Mi Speaks Studio voices; Study mode with cross-references and Calvin, Gill and Jamieson-Fausset-Brown commentary; offline maps, a timeline and charts; verse images and share links that rebuild the card in the browser from the URL fragment; widgets; a standalone Watch app; Keepsake Bibles; and private iCloud sync. No ads, no trackers, no accounts. On the App Store and Google Play."
+      "note": "A free, open-source (AGPL-3.0) Bible for iPhone, iPad, Mac (the iPad app on Apple silicon) and Apple Watch — the NASB 2020 offline from install and the NASB 1995, ASV, BSB and KJV a one-time download away, all with full-text search and words of Christ in red; highlights, favorites and multi-passage notes (exported as PDF, Markdown or text); camera sermon notes with on-device text recognition; Listen with system voices or Mi Speaks Studio voices; Study mode with cross-references and Calvin, Gill and Jamieson-Fausset-Brown commentary; offline maps, a timeline and charts; verse images and share links that rebuild the card in the browser from the URL fragment; widgets; a standalone Watch app; Keepsake Bibles; and private iCloud sync. No ads, no trackers, no accounts. On the App Store and Google Play."
     },
     {
       "id": "lathe",
@@ -176,7 +176,7 @@
       "updated": "2026-09",
       "version": "1.1.0",
       "status": "live",
-      "note": "Word puzzles about handling letters with care — Wheel, Search, and Chain share one fair par-based score inside eighteen living worlds that react to the words you find. Generated music, Game Center daily leaderboards, fully offline. No ads, no IAP, no data collection."
+      "note": "Word puzzles about handling letters with care — Wheel, Search, and Chain share one fair par-based score inside eighteen living worlds that react to the words you find. Generated music, Game Center daily leaderboards, fully offline. No ads, no data collection; optional world packs."
     },
     {
       "id": "revela",
@@ -317,7 +317,7 @@
       "updated": "2026-09",
       "status": "live",
       "price": "free",
-      "note": "A free, open-source (MIT) device mockup generator that runs entirely in the browser — nothing is uploaded. Frames App Store screenshots and animates mockups into video, with a CLI that powers the App Store screenshot pipeline behind every app here."
+      "note": "A free, open-source (AGPL-3.0-or-later) device mockup generator that runs entirely in the browser — nothing is uploaded. Frames App Store screenshots and animates mockups into video, with a CLI that powers the App Store screenshot pipeline behind every app here."
     },
     {
       "id": "sami",

@@ -14,12 +14,12 @@
   "devices.df485c": "设备",
   "drop-in-a-screenshot.47f121": "拖入一张截图，选好设备和背景，就能下载一张精致的样机。免费、开源，而且始终不离开你的浏览器。",
   "free-and-open-source.768751": "免费开源",
-  "free-and-open-source.9c820d": "免费开源（MIT）",
+  "free-and-open-source.04d8f1": "免费开源（AGPL-3.0-or-later）",
   "frequently-asked-questions.d790b4": "常见问题解答",
   "got-questions.8ecca3": "还有疑问？",
   "in-your-browser-automatically.bd08f1": "自动保存在你的浏览器里。导出一个 .monkr 文件，就能妥善保存项目，或把它带到另一台电脑。",
   "is-monkr-really-free.b30839": "Monkr 真的免费吗？",
-  "mit-license.10a221": "<span class=\"badge-icon\">🔓</span> MIT 许可证",
+  "agpl-3-0-license.79286e": "<span class=\"badge-icon\">🔓</span> AGPL-3.0 许可证",
   "mockups-that-move.8be9c1": "会动的样机",
   "monkr-device-mockups.96bfa4": "Monkr · 设备样机",
   "no-account.69db92": "<span class=\"badge-icon\">🙅</span> 无需账户",
@@ -48,6 +48,6 @@
   "tools.0c1465": "← 工具",
   "where-are-my-projects.030238": "我的项目保存在哪里？",
   "which-devices-are-included.f04c22": "包含哪些设备？",
-  "yes-monkr-is-free.dd22bf": "是的。Monkr 在 MIT 许可证下免费开源，没有水印，也不需要账户。",
+  "yes-monkr-is-free.be7536": "是的。Monkr 在 AGPL-3.0-or-later 许可证下免费开源，没有水印，也不需要账户。",
   "your-screenshots-stay-yours.48be25": "你的截图始终属于你"
 }
