@@ -1,5 +1,5 @@
 {
-  "_meta.description": "DeepSiは、iPhoneやiPadのLiDARとTrueDepthセンサーを、光ではなく形をとらえるカメラに変えます。ナイトビジョン、12種類のカラーテーマ、深度写真とビデオ。ネットワーク通信なし、アカウント不要。",
+  "_meta.description": "DeepSiは、iPhoneやiPadの深度センサーを、光ではなく形をとらえるカメラに変えます。無料で使えて、任意の買い切り追加要素もあります。",
   "_title": "DeepSi - 光ではなく、深度を見る",
   "all-apps.429449": "すべてのアプリ",
   "all-media-captured-with.c17ca7": "DeepSiで撮影したメディアはすべて、「写真」App内の専用アルバムに自動保存されます。深度ならではのコンテンツを、簡単に見返し、整理し、共有できます。",
@@ -26,7 +26,6 @@
   "color.1d0c83": "カラー",
   "deepsi-on-ipad-showing.96c5f5": "iPadのDeepSi。暗闇の中の人物の形を映しています",
   "deepsi-turns-the-depth.70601b": "DeepSiは、iPhoneやiPadの深度センサーを、光ではなく形をとらえるカメラに変えます。",
-  "depth-photos-and-depth.8b0ee4": "深度写真と音声付きの深度ビデオを、「写真」ライブラリのDeepSiアルバムに保存します。",
   "does-it-work-with.e0bcff": "ショートカットやSiriで使えますか？",
   "download-on-the-app.a9096a": "App Storeからダウンロード",
   "ever-wondered-what-the.8656c0": "光ではなく深度が見えたら、世界はどんなふうに見えるでしょう？",
@@ -38,7 +37,6 @@
   "no-third-party-code.5b12ae": "<span class=\"badge-icon\">📦</span> サードパーティ製コードなし",
   "on-ipad-pro-too.8c3d6a": "iPad Proでも",
   "see-depth-not-light.cf87e2": "光ではなく、深度を見る。",
-  "swipe-left-or-right.aaf681": "左右にスワイプすると、12種類のカラーテーマを切り替えられます。テーマはライト／ダークモードの設定に合わせて変わり、選んだものはDeepSiが覚えています。",
   "swipe-to-recolor.dd257a": "スワイプで色を変える",
   "tap-for-a-photo.1a9fbe": "タップで写真。長押しでビデオ。",
   "the-deepsi-gallery-with.eac148": "さまざまな色の深度写真とビデオが並ぶDeepSiギャラリー",
@@ -46,9 +44,15 @@
   "the-same-depth-view.cae864": "同じ深度ビューをオレンジで表示",
   "the-same-scene-in.44cd84": "同じシーンをオレンジで",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> オフラインで動作",
-  "yes-make-video-from.687050": "はい。「フレームからビデオを作成」は画像のセットからビデオを作り、「最新の撮影を取得」は最近のDeepSiの写真やビデオをほかのアクションに渡します。カラーテーマの読み取りや変更もできます。設定なしで、Siriに最新のDeepSiの撮影を頼めます。",
   "your-captures-go-to.deb7a6": "撮影したものは「写真」ライブラリに保存され、それ以外のどこにも送られません。",
   "your-deepsi-album.2e02e7": "DeepSiアルバム",
   "overview.0efc2e": "概要",
-  "see-all-questions.237fee": "すべての質問を見る"
+  "see-all-questions.237fee": "すべての質問を見る",
+  "pricing.a0d9bb": "料金",
+  "swipe-left-or-right.dc3bac": "左右にスワイプして色を切り替えます。ブルー・グリーン・レッドは無料。DeepSi Proで9つのテーマが増え、任意の3つのパックでサーマル風のルック、2色のブレンド、好きな色が加わります。未購入のルックも購入前にライブ画面で試せます。",
+  "see-pricing.52a8d5": "料金を見る",
+  "depth-photos-are-free.d013ad": "深度写真は無料、音声付きの深度ビデオはDeepSi Proで撮影できます。どちらも写真ライブラリのDeepSiアルバムに保存され、ギャラリーでは日ごとにまとまり、全画面で見られます。",
+  "is-deepsi-free.074d5c": "DeepSiは無料ですか？",
+  "yes-to-download-and.acf22e": "はい、ダウンロードも利用も無料です。ライブ深度表示、深度写真、ギャラリー、ブルー・グリーン・レッドは無料です。DeepSi Proと3つのルックパックは任意の買い切りで、サブスクリプションはありません。",
+  "yes-get-latest-captures.4af1de": "はい。「最新のキャプチャを取得」で最近のDeepSiの写真やビデオをほかのアクションに渡せます。カラーテーマの読み取りと、無料テーマへの変更も可能です。DeepSi Proがあれば「フレームからビデオを作成」で画像をビデオにでき、どのテーマも設定できます。設定不要でSiriに最新のDeepSiキャプチャを頼めます。"
 }

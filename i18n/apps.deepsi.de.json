@@ -1,5 +1,5 @@
 {
-  "_meta.description": "DeepSi macht die LiDAR- und TrueDepth-Sensoren deines iPhone oder iPad zu einer Kamera, die Formen statt Licht festhält: Nachtsicht, zwölf Farbthemen, Tiefenfotos und -videos. Keine Netzwerkzugriffe, kein Konto.",
+  "_meta.description": "DeepSi macht die Tiefensensoren deines iPhone oder iPad zu einer Kamera, die Formen statt Licht festhält. Kostenlos nutzbar, mit optionalen Einmalkäufen.",
   "_title": "DeepSi – Tiefe sehen statt Licht",
   "all-apps.429449": "Alle Apps",
   "all-media-captured-with.c17ca7": "Alle mit DeepSi erstellten Medien werden automatisch in einem eigenen Album in deiner Fotos-App gesichert. So kannst du deine einzigartigen Tiefenaufnahmen mühelos aufrufen, organisieren und teilen.",
@@ -26,7 +26,6 @@
   "color.1d0c83": "Farbe",
   "deepsi-on-ipad-showing.96c5f5": "DeepSi auf dem iPad zeigt die Form einer Person im Dunkeln",
   "deepsi-turns-the-depth.70601b": "DeepSi macht die Tiefensensoren deines iPhone oder iPad zu einer Kamera, die Formen statt Licht festhält.",
-  "depth-photos-and-depth.8b0ee4": "Tiefenfotos und Tiefenvideos mit Ton, gesichert in einem DeepSi-Album deiner Fotomediathek.",
   "does-it-work-with.e0bcff": "Funktioniert es mit Kurzbefehlen und Siri?",
   "download-on-the-app.a9096a": "Laden im App Store",
   "ever-wondered-what-the.8656c0": "Hast du dich je gefragt, wie die Welt aussähe, wenn du Tiefe statt Licht sehen würdest?",
@@ -38,7 +37,6 @@
   "no-third-party-code.5b12ae": "<span class=\"badge-icon\">📦</span> Kein Code von Drittanbietern",
   "on-ipad-pro-too.8c3d6a": "Auch auf dem iPad Pro",
   "see-depth-not-light.cf87e2": "Tiefe sehen, nicht Licht.",
-  "swipe-left-or-right.aaf681": "Wische nach links oder rechts durch zwölf Farbthemen. Sie folgen deiner Einstellung für den hellen oder dunklen Modus, und DeepSi merkt sich deine Wahl.",
   "swipe-to-recolor.dd257a": "Wischen, um umzufärben",
   "tap-for-a-photo.1a9fbe": "Tippen für ein Foto. Halten für ein Video.",
   "the-deepsi-gallery-with.eac148": "Die DeepSi-Galerie mit Tiefenfotos und einem Video in mehreren Farben",
@@ -46,9 +44,15 @@
   "the-same-depth-view.cae864": "Dieselbe Tiefenansicht in Orange",
   "the-same-scene-in.44cd84": "Dieselbe Szene, in Orange",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Funktioniert offline",
-  "yes-make-video-from.687050": "Ja. „Video aus Einzelbildern erstellen“ macht aus einer Reihe von Bildern ein Video, „Neueste Aufnahmen abrufen“ gibt deine letzten DeepSi-Fotos und -Videos an andere Aktionen weiter, und du kannst das Farbthema lesen oder ändern. Frag Siri ohne Einrichtung nach deiner neuesten DeepSi-Aufnahme.",
   "your-captures-go-to.deb7a6": "Deine Aufnahmen landen in deiner Fotomediathek und nirgendwo sonst.",
   "your-deepsi-album.2e02e7": "Dein DeepSi-Album",
   "overview.0efc2e": "Überblick",
-  "see-all-questions.237fee": "Alle Fragen ansehen"
+  "see-all-questions.237fee": "Alle Fragen ansehen",
+  "pricing.a0d9bb": "Preise",
+  "swipe-left-or-right.dc3bac": "Wische nach links oder rechts, um die Farben zu wechseln. Blau, Grün und Rot sind kostenlos. DeepSi Pro bringt neun weitere Themen, und drei optionale Pakete bringen Looks im Wärmebild-Stil, Zweifarbverläufe und jede Farbe, die du magst. Jeden gesperrten Look kannst du vor dem Kauf live ausprobieren.",
+  "see-pricing.52a8d5": "Preise ansehen",
+  "depth-photos-are-free.d013ad": "Tiefenfotos sind kostenlos; Tiefenvideos mit Ton gehören zu DeepSi Pro. Beides landet im DeepSi-Album deiner Fotomediathek, und die Galerie sortiert nach Tagen, mit Vollbildansicht.",
+  "is-deepsi-free.074d5c": "Ist DeepSi kostenlos?",
+  "yes-to-download-and.acf22e": "Ja, Laden und Nutzen kosten nichts: Live-Tiefenansicht, Tiefenfotos, Galerie und die Farben Blau, Grün und Rot sind kostenlos. DeepSi Pro und drei Look-Pakete sind optionale Einmalkäufe, ohne Abo.",
+  "yes-get-latest-captures.4af1de": "Ja. „Neueste Aufnahmen abrufen“ übergibt deine letzten DeepSi-Fotos und -Videos an andere Aktionen, und du kannst das Farbthema auslesen oder ein kostenloses setzen. Mit DeepSi Pro macht „Video aus Einzelbildern erstellen“ aus Bildern ein Video, und du kannst jedes Thema setzen. Frag Siri ohne Einrichtung nach deiner neuesten DeepSi-Aufnahme."
 }

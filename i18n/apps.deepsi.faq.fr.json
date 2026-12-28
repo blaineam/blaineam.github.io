@@ -9,7 +9,6 @@
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. Tous droits réservés.",
   "can-i-customize-the.4e2870": "Puis-je personnaliser les thèmes de couleurs ?",
   "can-i-record-videos.0153cc": "Puis-je enregistrer des vidéos avec le son ?",
-  "deepsi-includes-multiple-built.cf8af1": "DeepSi intègre plusieurs thèmes de couleurs entre lesquels vous basculez d'un simple balayage, en temps réel. Chaque thème visualise les données de profondeur à sa manière, des dégradés d'inspiration thermique aux palettes les plus artistiques.",
   "deepsi-is-perfect-for.41c9b8": "DeepSi est parfait pour vos projets de photographie créative, la visualisation scientifique, les déplacements dans le noir, la compréhension du fonctionnement du LiDAR ou tout simplement pour découvrir votre environnement sous un angle fascinant. Artistes, enseignants et esprits curieux trouvent tous des usages inédits à la détection de profondeur.",
   "does-it-work-with.e0bcff": "Fonctionne-t-il avec Raccourcis et Siri ?",
   "download-on-the-app.a9096a": "Télécharger dans l’App Store",
@@ -29,6 +28,12 @@
   "what-devices-does-deepsi.ef9409": "Sur quels appareils DeepSi fonctionne-t-il ?",
   "where-are-my-photos.59433f": "Où mes photos et vidéos sont-elles enregistrées ?",
   "yes-deepsi-is-on.67af63": "Oui. DeepSi est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple.",
-  "yes-make-video-from.687050": "Oui. « Créer une vidéo à partir d’images » assemble une série d’images en vidéo, « Obtenir les dernières captures » transmet vos photos et vidéos DeepSi récentes à d’autres actions, et vous pouvez lire ou changer le thème de couleurs. Demandez à Siri votre dernière capture DeepSi, sans rien configurer.",
-  "yes-tap-and-hold.c8211b": "Oui ! Touchez et maintenez pour enregistrer des vidéos de profondeur avec le son. Vous pouvez ainsi créer des clips immersifs qui associent la visualisation unique de la profondeur à l'audio, pour une expérience sensorielle complète."
+  "pricing.a0d9bb": "Tarifs",
+  "is-deepsi-free.074d5c": "DeepSi est-il gratuit ?",
+  "yes-to-download-and.acf22e": "Oui, le téléchargement et l’usage sont gratuits : la vue en profondeur en direct, les photos de profondeur, la galerie et les couleurs Bleu, Vert et Rouge. DeepSi Pro et trois packs de styles sont des achats uniques facultatifs, sans abonnement.",
+  "i-had-deepsi-before.534ab0": "J’avais DeepSi avant l’arrivée de Pro. Est-ce que je garde tout ?",
+  "yes-if-you-had.f41765": "Oui. Si vous aviez DeepSi avant l’arrivée de Pro, DeepSi Pro vous est offert. Les trois packs de styles sont nouveaux et s’achètent séparément.",
+  "blue-green-and-red.ca0207": "Bleu, Vert et Rouge sont gratuits, et DeepSi Pro ajoute neuf thèmes. Trois packs facultatifs apportent Vision thermique (huit styles), Bicolore (huit duos et un mélangeur) et Teintes perso (toute couleur). Vision thermique colore la distance, pas la température.",
+  "yes-with-deepsi-pro.08576f": "Oui, avec DeepSi Pro. Maintenez le déclencheur pour filmer la profondeur avec le son. Les photos de profondeur sont gratuites.",
+  "yes-get-latest-captures.4af1de": "Oui. « Obtenir les dernières captures » transmet vos photos et vidéos DeepSi récentes à d’autres actions, et vous pouvez lire le thème de couleur ou en choisir un gratuit. Avec DeepSi Pro, « Créer une vidéo à partir d’images » assemble une vidéo et tous les thèmes sont disponibles. Demandez à Siri votre dernière capture DeepSi, sans configuration."
 }

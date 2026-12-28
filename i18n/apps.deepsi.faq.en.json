@@ -9,7 +9,6 @@
   "blaine-miller-all-rights.b327c2": "© <span id=\"year\"></span> Blaine Miller. All rights reserved.",
   "can-i-customize-the.4e2870": "Can I customize the color themes?",
   "can-i-record-videos.0153cc": "Can I record videos with sound?",
-  "deepsi-includes-multiple-built.cf8af1": "DeepSi includes multiple built-in color themes that you can swipe through in real-time. Each theme visualizes depth data differently, from thermal-inspired gradients to artistic color palettes.",
   "deepsi-is-perfect-for.41c9b8": "DeepSi is perfect for creative photography projects, scientific visualization, navigating in the dark, understanding how LiDAR works, or simply experiencing your environment from a fascinating new perspective. Artists, educators, and curious minds all find unique ways to use depth sensing.",
   "does-it-work-with.e0bcff": "Does it work with Shortcuts and Siri?",
   "download-on-the-app.a9096a": "Download on the App Store",
@@ -29,6 +28,12 @@
   "what-devices-does-deepsi.ef9409": "What devices does DeepSi work on?",
   "where-are-my-photos.59433f": "Where are my photos and videos saved?",
   "yes-deepsi-is-on.67af63": "Yes. DeepSi is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.",
-  "yes-make-video-from.687050": "Yes. Make Video from Frames turns a set of images into a video, Get Latest Captures hands your recent DeepSi photos and videos to other actions, and you can read or change the color theme. Ask Siri for your latest DeepSi capture with no setup.",
-  "yes-tap-and-hold.c8211b": "Yes! Tap and hold to record depth videos with audio. This lets you create immersive clips that combine the unique depth visualization with sound for a complete sensory experience."
+  "pricing.a0d9bb": "Pricing",
+  "is-deepsi-free.074d5c": "Is DeepSi free?",
+  "yes-to-download-and.acf22e": "Yes, to download and use: the live depth view, depth photos, the gallery and the Blue, Green and Red colors are free. DeepSi Pro and three look packs are optional one-time purchases, with no subscription.",
+  "i-had-deepsi-before.534ab0": "I had DeepSi before Pro arrived. Do I keep everything?",
+  "yes-if-you-had.f41765": "Yes. If you had DeepSi before Pro arrived, DeepSi Pro is yours for free. The three look packs are new, so they are bought separately.",
+  "blue-green-and-red.ca0207": "Blue, Green and Red are free, and DeepSi Pro adds nine more themes. Three optional packs add Heat Vision (eight looks), Dual Tone (eight pairs and a mixer for your own) and Custom Tints (any color). Heat Vision colors distance, not temperature.",
+  "yes-with-deepsi-pro.08576f": "Yes, with DeepSi Pro. Touch and hold the shutter to record depth video with audio. Depth photos are free.",
+  "yes-get-latest-captures.4af1de": "Yes. Get Latest Captures hands your recent DeepSi photos and videos to other actions, and you can read the color theme or set a free one. With DeepSi Pro, Make Video from Frames turns a set of images into a video, and you can set any theme. Ask Siri for your latest DeepSi capture with no setup."
 }

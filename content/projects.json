@@ -615,7 +615,7 @@
     "tagline": "See depth, not light",
     "icon": "deepsi.webp",
     "link": "/apps/deepsi/",
-    "description": "Ever wondered what it would be like if you saw depth instead of lights? This app lets you use your phone’s depth sensors as a camera to capture moments in unique ways or navigate in the dark with ease without illuminating the scene.",
+    "description": "Ever wondered what it would be like if you saw depth instead of lights? This app lets you use your phone’s depth sensors as a camera to capture moments in unique ways or navigate in the dark with ease without illuminating the scene. Free to use, with optional one-time extras.",
     "stack": [
       "swift",
       "swift UI",

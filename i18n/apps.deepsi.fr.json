@@ -1,5 +1,5 @@
 {
-  "_meta.description": "DeepSi transforme les capteurs LiDAR et TrueDepth de votre iPhone ou iPad en un appareil photo qui capture la forme plutôt que la lumière : vision nocturne, douze thèmes de couleurs, photos et vidéos de profondeur. Aucune connexion réseau, aucun compte.",
+  "_meta.description": "DeepSi transforme les capteurs de profondeur de votre iPhone ou iPad en un appareil photo qui capture les formes plutôt que la lumière. Gratuit, avec des achats uniques facultatifs.",
   "_title": "DeepSi - Voir la profondeur, pas la lumière",
   "all-apps.429449": "Toutes les apps",
   "all-media-captured-with.c17ca7": "Tous les médias capturés avec DeepSi sont automatiquement enregistrés dans un album dédié de votre app Photos. Il est ainsi très simple de retrouver, d'organiser et de partager vos contenus de profondeur uniques.",
@@ -26,7 +26,6 @@
   "color.1d0c83": "Couleur",
   "deepsi-on-ipad-showing.96c5f5": "DeepSi sur iPad, montrant la forme d’une personne dans le noir",
   "deepsi-turns-the-depth.70601b": "DeepSi transforme les capteurs de profondeur de votre iPhone ou iPad en un appareil photo qui capture la forme plutôt que la lumière.",
-  "depth-photos-and-depth.8b0ee4": "Des photos et des vidéos de profondeur avec le son, enregistrées dans un album DeepSi de votre photothèque.",
   "does-it-work-with.e0bcff": "Fonctionne-t-il avec Raccourcis et Siri ?",
   "download-on-the-app.a9096a": "Télécharger dans l’App Store",
   "ever-wondered-what-the.8656c0": "Vous êtes-vous déjà demandé à quoi ressemblerait le monde si vous voyiez la profondeur plutôt que la lumière ?",
@@ -38,7 +37,6 @@
   "no-third-party-code.5b12ae": "<span class=\"badge-icon\">📦</span> Aucun code tiers",
   "on-ipad-pro-too.8c3d6a": "Sur iPad Pro aussi",
   "see-depth-not-light.cf87e2": "Voir la profondeur, pas la lumière.",
-  "swipe-left-or-right.aaf681": "Balayez vers la gauche ou la droite pour parcourir douze thèmes de couleurs. Ils suivent votre réglage Mode clair ou sombre, et DeepSi se souvient de votre choix.",
   "swipe-to-recolor.dd257a": "Balayez pour changer de couleur",
   "tap-for-a-photo.1a9fbe": "Touchez pour une photo. Maintenez pour une vidéo.",
   "the-deepsi-gallery-with.eac148": "La galerie DeepSi avec des photos de profondeur et une vidéo en plusieurs couleurs",
@@ -46,9 +44,15 @@
   "the-same-depth-view.cae864": "La même vue de profondeur, recolorée en orange",
   "the-same-scene-in.44cd84": "La même scène, en orange",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Fonctionne hors ligne",
-  "yes-make-video-from.687050": "Oui. « Créer une vidéo à partir d’images » assemble une série d’images en vidéo, « Obtenir les dernières captures » transmet vos photos et vidéos DeepSi récentes à d’autres actions, et vous pouvez lire ou changer le thème de couleurs. Demandez à Siri votre dernière capture DeepSi, sans rien configurer.",
   "your-captures-go-to.deb7a6": "Vos captures vont dans votre photothèque, et nulle part ailleurs.",
   "your-deepsi-album.2e02e7": "Votre album DeepSi",
   "overview.0efc2e": "Aperçu",
-  "see-all-questions.237fee": "Voir toutes les questions"
+  "see-all-questions.237fee": "Voir toutes les questions",
+  "pricing.a0d9bb": "Tarifs",
+  "swipe-left-or-right.dc3bac": "Balayez à gauche ou à droite pour changer de couleurs. Bleu, Vert et Rouge sont gratuits. DeepSi Pro ajoute neuf thèmes, et trois packs facultatifs apportent des styles façon caméra thermique, des mélanges bicolores et la couleur de votre choix. Chaque style verrouillé s’essaie en direct avant l’achat.",
+  "see-pricing.52a8d5": "Voir les tarifs",
+  "depth-photos-are-free.d013ad": "Les photos de profondeur sont gratuites ; les vidéos de profondeur avec le son font partie de DeepSi Pro. Toutes sont enregistrées dans un album DeepSi de votre photothèque, et la galerie les regroupe par jour, avec une visionneuse plein écran.",
+  "is-deepsi-free.074d5c": "DeepSi est-il gratuit ?",
+  "yes-to-download-and.acf22e": "Oui, le téléchargement et l’usage sont gratuits : la vue en profondeur en direct, les photos de profondeur, la galerie et les couleurs Bleu, Vert et Rouge. DeepSi Pro et trois packs de styles sont des achats uniques facultatifs, sans abonnement.",
+  "yes-get-latest-captures.4af1de": "Oui. « Obtenir les dernières captures » transmet vos photos et vidéos DeepSi récentes à d’autres actions, et vous pouvez lire le thème de couleur ou en choisir un gratuit. Avec DeepSi Pro, « Créer une vidéo à partir d’images » assemble une vidéo et tous les thèmes sont disponibles. Demandez à Siri votre dernière capture DeepSi, sans configuration."
 }

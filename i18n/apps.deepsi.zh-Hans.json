@@ -1,5 +1,5 @@
 {
-  "_meta.description": "DeepSi 把 iPhone 或 iPad 上的 LiDAR 和原深感传感器变成一台相机，捕捉的是形状而不是光线：夜视、十二种配色主题、深度照片和视频。不联网，无需账户。",
+  "_meta.description": "DeepSi 把 iPhone 或 iPad 的深度传感器变成一台记录形状而非光线的相机。免费使用，另有可选的一次性购买内容。",
   "_title": "DeepSi - 看见深度，而非光线",
   "all-apps.429449": "全部 App",
   "all-media-captured-with.c17ca7": "使用 DeepSi 拍摄的所有内容都会自动保存到「照片」App 中的专属相册，让你轻松查看、整理并分享独一无二的深度作品。",
@@ -26,7 +26,6 @@
   "color.1d0c83": "色彩",
   "deepsi-on-ipad-showing.96c5f5": "iPad 上的 DeepSi，在黑暗中显示出一个人的轮廓",
   "deepsi-turns-the-depth.70601b": "DeepSi 把 iPhone 或 iPad 上的深度传感器变成一台相机，捕捉的是形状，而不是光线。",
-  "depth-photos-and-depth.8b0ee4": "带声音的深度照片和深度视频，全部存入“照片”图库中的 DeepSi 相簿。",
   "does-it-work-with.e0bcff": "它支持快捷指令和 Siri 吗？",
   "download-on-the-app.a9096a": "从 App Store 下载",
   "ever-wondered-what-the.8656c0": "有没有想过，如果你看见的是深度而不是光线，世界会是什么样子？",
@@ -38,7 +37,6 @@
   "no-third-party-code.5b12ae": "<span class=\"badge-icon\">📦</span> 无第三方代码",
   "on-ipad-pro-too.8c3d6a": "iPad Pro 上也可以",
   "see-depth-not-light.cf87e2": "看见深度，而非光线。",
-  "swipe-left-or-right.aaf681": "左右轻扫，即可在十二种配色主题间切换。主题会跟随你的浅色或深色模式设置，DeepSi 也会记住你的选择。",
   "swipe-to-recolor.dd257a": "轻扫换色",
   "tap-for-a-photo.1a9fbe": "轻点拍照，按住录像。",
   "the-deepsi-gallery-with.eac148": "DeepSi 图库，里面有多种颜色的深度照片和一段视频",
@@ -46,9 +44,15 @@
   "the-same-depth-view.cae864": "同一个深度画面，换成了橙色",
   "the-same-scene-in.44cd84": "同一场景，换成橙色",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> 可离线运行",
-  "yes-make-video-from.687050": "支持。“用帧制作视频”可把一组图片合成为视频，“获取最新拍摄”会把你最近的 DeepSi 照片和视频交给其他操作，你还可以读取或更改配色主题。无需任何设置，就能让 Siri 找出你最新的 DeepSi 拍摄。",
   "your-captures-go-to.deb7a6": "你的拍摄只会进入你的“照片”图库，不会去往别处。",
   "your-deepsi-album.2e02e7": "你的 DeepSi 相簿",
   "overview.0efc2e": "概览",
-  "see-all-questions.237fee": "查看全部问题"
+  "see-all-questions.237fee": "查看全部问题",
+  "pricing.a0d9bb": "定价",
+  "swipe-left-or-right.dc3bac": "左右滑动即可换色。蓝、绿、红免费。DeepSi Pro 增加九种主题，另有三个可选风格包，提供热成像风格、双色渐变和任意自选颜色。未解锁的风格都可以先在实时画面中试用。",
+  "see-pricing.52a8d5": "查看价格",
+  "depth-photos-are-free.d013ad": "深度照片免费；带声音的深度视频需要 DeepSi Pro。两者都保存到照片图库中的 DeepSi 相簿，图库按日期分组，并支持全屏查看。",
+  "is-deepsi-free.074d5c": "DeepSi 是免费的吗？",
+  "yes-to-download-and.acf22e": "是的，下载和使用都免费：实时深度画面、深度照片、图库以及蓝、绿、红三种颜色均免费。DeepSi Pro 和三个风格包是可选的一次性购买，无需订阅。",
+  "yes-get-latest-captures.4af1de": "支持。“获取最新拍摄”会把你最近的 DeepSi 照片和视频交给其他操作，你还可以读取颜色主题或设为免费主题。拥有 DeepSi Pro 后，“用帧制作视频”可将一组图片合成视频，并可设置任意主题。无需任何设置即可向 Siri 索取最新的 DeepSi 拍摄内容。"
 }

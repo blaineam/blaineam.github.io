@@ -1,5 +1,5 @@
 {
-  "_meta.description": "DeepSi turns the LiDAR and TrueDepth sensors in your iPhone or iPad into a camera that captures shape instead of light: night vision, twelve color themes, depth photos and videos. No network calls, no accounts.",
+  "_meta.description": "DeepSi turns your iPhone or iPad's depth sensors into a camera that captures shape, not light. Free, with optional extras.",
   "_title": "DeepSi - See Depth, Not Light",
   "a-live-depth-view.415f75": "A live depth view of a person, drawn in shades of blue",
   "all-apps.429449": "All Apps",
@@ -11,7 +11,6 @@
   "color.1d0c83": "Color",
   "deepsi-on-ipad-showing.96c5f5": "DeepSi on iPad, showing the shape of a person in the dark",
   "deepsi-turns-the-depth.70601b": "DeepSi turns the depth sensors in your iPhone or iPad into a camera that captures shape instead of light.",
-  "depth-photos-and-depth.8b0ee4": "Depth photos and depth videos with sound, saved to a DeepSi album in your Photos library.",
   "does-it-work-with.e0bcff": "Does it work with Shortcuts and Siri?",
   "download-on-app-store.cf50c2": "Download on App Store",
   "download-on-the-app.a9096a": "Download on the App Store",
@@ -36,7 +35,6 @@
   "see-all-questions.237fee": "See all questions",
   "see-depth-not-light.cf87e2": "See depth, not light.",
   "support.f32d5a": "Support",
-  "swipe-left-or-right.aaf681": "Swipe left or right to move through twelve color themes. They follow your Light or Dark Mode setting, and DeepSi remembers the one you picked.",
   "swipe-to-recolor.dd257a": "Swipe to recolor",
   "tap-for-a-photo.1a9fbe": "Tap for a photo. Hold for a video.",
   "terms.a55a27": "Terms",
@@ -48,7 +46,13 @@
   "where-are-my-photos.59433f": "Where are my photos and videos saved?",
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Works offline",
   "yes-deepsi-is-on.67af63": "Yes. DeepSi is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.",
-  "yes-make-video-from.687050": "Yes. Make Video from Frames turns a set of images into a video, Get Latest Captures hands your recent DeepSi photos and videos to other actions, and you can read or change the color theme. Ask Siri for your latest DeepSi capture with no setup.",
   "your-captures-go-to.deb7a6": "Your captures go to your Photos library and nowhere else.",
-  "your-deepsi-album.2e02e7": "Your DeepSi album"
+  "your-deepsi-album.2e02e7": "Your DeepSi album",
+  "pricing.a0d9bb": "Pricing",
+  "swipe-left-or-right.dc3bac": "Swipe left or right to change colors. Blue, Green and Red are free. DeepSi Pro adds nine more themes, and three optional packs add thermal-style looks, two-color blends and any color you like. Try any locked look live before you buy.",
+  "see-pricing.52a8d5": "See pricing",
+  "depth-photos-are-free.d013ad": "Depth photos are free; depth videos with sound come with DeepSi Pro. Both are saved to a DeepSi album in your Photos library, and the gallery groups them by day with a full-screen viewer.",
+  "is-deepsi-free.074d5c": "Is DeepSi free?",
+  "yes-to-download-and.acf22e": "Yes, to download and use: the live depth view, depth photos, the gallery and the Blue, Green and Red colors are free. DeepSi Pro and three look packs are optional one-time purchases, with no subscription.",
+  "yes-get-latest-captures.4af1de": "Yes. Get Latest Captures hands your recent DeepSi photos and videos to other actions, and you can read the color theme or set a free one. With DeepSi Pro, Make Video from Frames turns a set of images into a video, and you can set any theme. Ask Siri for your latest DeepSi capture with no setup."
 }
