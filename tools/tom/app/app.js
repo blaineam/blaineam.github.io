@@ -1,20 +1,20 @@
 // Tom — web music machine. Melody Machine, Lego-style Composer and Radio, all
 // driven by the same engine as the CLI (rendered in a Web Worker).
-import { STYLES, STYLE_IDS } from './lib/styles.mjs?v=cf67135a';
-import { SCALES, CONTOUR_NAMES, parseKey, noteName, spell, parseProgression, layoutChords, chordName } from './lib/theory.mjs?v=cf67135a';
-import { SOUNDS, SOUND_IDS, PALETTES, SLOTS, SLOT_NAMES } from './lib/sounds.mjs?v=cf67135a';
+import { STYLES, STYLE_IDS } from './lib/styles.mjs?v=9693230e';
+import { SCALES, CONTOUR_NAMES, parseKey, noteName, spell, parseProgression, layoutChords, chordName } from './lib/theory.mjs?v=9693230e';
+import { SOUNDS, SOUND_IDS, PALETTES, SLOTS, SLOT_NAMES } from './lib/sounds.mjs?v=9693230e';
 import {
   BLOCK_TYPES, BLOCK_ORDER, DRUM_LEVELS, FORMS, makeBlock, emptySong, autoSong, autoFill, autoBlock,
   melodySong, validate,
-} from './lib/blueprint.mjs?v=cf67135a';
-import { blockMelody, timeline, resolve } from './lib/arrange.mjs?v=cf67135a';
-import { rng } from './lib/rng.mjs?v=cf67135a';
-import { encodeWav } from './lib/wav.mjs?v=cf67135a';
-import { webAudio, aacEncodable, encodeAac, elementVolume } from './aac.js?v=cf67135a';
-import { toMidi } from './lib/midi.mjs?v=cf67135a';
-import { tagOf, randomTag, melodyFromTag, melodyHash, songHash, songFromTag, decodeShare } from './lib/share.mjs?v=cf67135a';
-import { STATIONS, MIX, stationName } from './lib/radio.mjs?v=cf67135a';
-import { createRadio, radioLog, radioLogText, clearRadioLog } from './radio.js?v=cf67135a';
+} from './lib/blueprint.mjs?v=9693230e';
+import { blockMelody, timeline, resolve } from './lib/arrange.mjs?v=9693230e';
+import { rng } from './lib/rng.mjs?v=9693230e';
+import { encodeWav } from './lib/wav.mjs?v=9693230e';
+import { webAudio, aacEncodable, encodeAac, elementVolume } from './aac.js?v=9693230e';
+import { toMidi } from './lib/midi.mjs?v=9693230e';
+import { tagOf, randomTag, melodyFromTag, melodyHash, songHash, songFromTag, decodeShare } from './lib/share.mjs?v=9693230e';
+import { STATIONS, MIX, stationName } from './lib/radio.mjs?v=9693230e';
+import { createRadio, radioLog, radioLogText, clearRadioLog } from './radio.js?v=9693230e';
 
 export const VERSION = '1.0.0';
 const BUILD = new URL(import.meta.url).searchParams.get('v'); // the deploy's commit, stamped by scripts/stamp.mjs
@@ -65,7 +65,7 @@ const state = {
 };
 
 // ─── rendering (worker) + playback ──────────────────────────────────────────
-const worker = new Worker(new URL('./worker.js?v=cf67135a', import.meta.url), { type: 'module' });
+const worker = new Worker(new URL('./worker.js?v=9693230e', import.meta.url), { type: 'module' });
 let reqId = 0;
 const pending = new Map();
 worker.onmessage = (e) => { const p = pending.get(e.data.id); if (p) { pending.delete(e.data.id); e.data.ok ? p.resolve(e.data) : p.reject(new Error(e.data.error)); } };
