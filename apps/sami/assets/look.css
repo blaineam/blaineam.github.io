@@ -1,0 +1,2 @@
+/* Sami: colours and type for the shared look (apps/_shared/sell.css), used by every Sami page. */
+:root { color-scheme: light; --s-bg: #f3fafe; --s-bg2: #ffffff; --s-ink: #06283c; --s-soft: #41637a; --s-line: rgba(20,20,60,.13); --s-hot: #0f8ad6; --s-hot2: #0f5fc0; --s-on-hot: #fff; --s-glow: #b8e6fa; --s-ok: #2fbf8f; --s-display: system-ui, -apple-system, "Segoe UI", sans-serif; --s-display-weight: 750; }

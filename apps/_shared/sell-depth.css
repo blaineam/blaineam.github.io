@@ -1,0 +1,21 @@
+/* Carries the new look (sell.css) onto features/, pricing/ and faq/.
+   Load last, after depth.css, the page's own <style> and the app's assets/look.css, which holds the --s-* tokens.
+   :root:root outranks the page's own light and dark blocks, so a depth page is always the colour of its landing page. */
+:root { --s-text: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+:root:root {
+  --bg-primary: var(--s-bg); --bg-secondary: var(--s-bg2); --bg-tertiary: var(--s-bg2); --bg-card: var(--s-bg2);
+  --text-primary: var(--s-ink); --text-secondary: var(--s-soft); --text-muted: var(--s-soft); --border-color: var(--s-line);
+  --primary-color: var(--s-ink); --glass-bg: color-mix(in srgb, var(--s-bg) 84%, transparent); --glass-border: var(--s-line);
+  --dp-accent: var(--s-ink); --dp-card: var(--s-bg2); --dp-paper: var(--s-bg); --dp-paper-2: var(--s-bg2);
+}
+body { background: radial-gradient(80% 620px at 62% 0, var(--s-glow), transparent 72%) no-repeat, var(--s-bg); color: var(--s-ink); font-family: var(--s-text); }
+.dp-header h1, .dp-section h2, .dp-closing h2, .dp-faq-group h2 { font-family: var(--s-display); font-weight: var(--s-display-weight, 700); letter-spacing: 0; color: var(--s-ink); background: none; -webkit-text-fill-color: currentColor; }
+.dp-eyebrow { letter-spacing: 0; text-transform: none; font-size: 1.05rem; color: var(--s-soft); }
+.nav-links .btn-buy, .dp-closing .btn-buy, .floating-appstore { background: linear-gradient(100deg, var(--s-hot), var(--s-hot2)) !important; color: var(--s-on-hot) !important; border: 0; box-shadow: 0 12px 34px color-mix(in srgb, var(--s-hot) 34%, transparent); }
+.dp-plan, .dp-card, .faq-item { background: var(--s-bg2); border: 1px solid var(--s-line); }
+.dp-plan.is-featured { border: 2.5px solid var(--s-hot); }
+.dp-plan-badge { background: linear-gradient(100deg, var(--s-hot), var(--s-hot2)) !important; color: var(--s-on-hot) !important; }
+.dp-price { font-family: var(--s-display); color: var(--s-ink); }
+.dp-closing { background: radial-gradient(70% 90% at 50% 100%, var(--s-glow), transparent 75%); }
+.footer { background: transparent; border-top: 1px solid var(--s-line); }
+.dp-compare th, .dp-compare td { background-color: var(--s-bg2); } .dp-compare .is-us { background-color: color-mix(in srgb, var(--s-hot) 16%, var(--s-bg2)); }

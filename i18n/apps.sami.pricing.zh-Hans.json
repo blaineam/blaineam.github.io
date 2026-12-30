@@ -1,5 +1,5 @@
 {
-  "10-a-month.b4ffdb": "每月 10 个",
+  "10-a-month.b4ffdb": "每月 10 张",
   "_meta.description": "Sami 在 iPhone、iPad 和 Mac 上免费使用，每月可处理 10 个项目。可选的 App 内购买 Sami Pro 可取消限制。",
   "_title": "价格 · Sami",
   "a-bigger-icloud-plan.985c73": "升级更大的 iCloud 套餐",
@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "提取画面与音轨、音频转换",
   "free-for-10-items.e50c7c": "每月 10 个项目免费；Pro 可选",
   "free-to-use-pro.97197a": "免费使用，Pro 可选。",
-  "free-with-limits-or.179602": "免费但有限制，或者需要订阅",
+  "free-with-limits-or.e1370a": "免费但有限制，或选择 Sami Pro",
   "free.75f527": "免费",
   "get-your-storage-back.b159b4": "找回你的存储空间。<em>一张照片都不用删。</em>",
   "got-questions.8ecca3": "还有疑问？",
@@ -40,7 +40,6 @@
   "optimize-up-to-10.c168a9": "每个自然月最多优化 10 个照片、视频或文件，支持并排预览。无需账户，没有广告。",
   "optimized-in-place-by.c6a76c": "按相簿、时间或类型就地优化",
   "overview.0efc2e": "概览",
-  "paid-features-are-completely.19a1e8": "付费功能完全是可选的。你的付费将用于开发新功能，以及适配每一款新设备和每次系统更新所需的修复。Sami 是一个人利用业余时间维护的 24 多款 App 之一，如果你觉得它有用，我们由衷感谢你的支持。",
   "pay-once-and-keep.951134": "一次付款，永久拥有 Pro，无需订阅。",
   "portfolio.036b18": "作品集",
   "pricing.a0d9bb": "定价",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "Sami 能在我所有的 Apple 设备上使用吗？",
   "yes-sami-is-a.8b5e74": "可以！Sami 是通用 App，在 iPhone、iPad 和 Mac 上功能完全一致。一次下载即可覆盖你的所有 Apple 设备。",
   "yes.5397e0": "是",
-  "your-photos-library.411c9c": "你的“照片”图库"
+  "your-photos-library.411c9c": "你的“照片”图库",
+  "paid-features-are-completely.3313d2": "付费功能完全自愿选择。我一个人做了 24 款以上的 App，这是其中之一。做 App 是我的业余爱好，不是全职工作。你的支持会用来开发新功能，以及在每次新设备和软件更新后做必要的修复。如果你觉得好用，欢迎支持；不付费，App 也照常可用。"
 }

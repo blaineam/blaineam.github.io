@@ -164,7 +164,12 @@ def check(target: str) -> int:
                           "(run scripts/i18n-tag.py, then patch the 8 translations)")
 
     # --- images --------------------------------------------------------------------------
-    hero = next((n for n in nodes if n.tag == "header" or "hero" in " ".join(classes(n))
+    # Pages in the new look (sell.css, docs §2a): the bar is a <header>, so the hero is .s-hero.
+    new_look = any(n.tag == "body" and "s" in classes(n) for n in nodes)
+    if "UNDECIDED" in src:
+        errors.append("holds an UNDECIDED note — settle it before this page goes live")
+    hero = next((n for n in nodes if "s-hero" in classes(n)), None) if new_look else \
+        next((n for n in nodes if n.tag == "header" or "hero" in " ".join(classes(n))
                  or "dp-header" in classes(n)), None)
     in_hero = set(id(n) for n in hero.walk()) if hero else set()
     manifests: dict[Path, dict] = {}
@@ -173,7 +178,7 @@ def check(target: str) -> int:
             continue
         a = n.attrs
         label = a.get("src", "?")[:60]
-        if n.inside(lambda x: x.tag in ("nav", "footer")):
+        if n.inside(lambda x: x.tag in ("nav", "footer") or classes(x) & {"s-dock", "s-nav"}):
             continue
         if not a.get("width") or not a.get("height"):
             errors.append(f"<img {label}> has no width/height (layout shift)")
@@ -224,7 +229,7 @@ def check(target: str) -> int:
     # --- the app's pages link to each other ----------------------------------------------
     if siblings and nav:
         hrefs = {n.attrs.get("href", "").rstrip("/").split("/")[-1] or ".."
-                 for n in nav.walk() if n.tag == "a"}
+                 for n in (nodes if new_look else nav.walk()) if n.tag == "a"}
         for other in siblings:
             if other != sub and other not in hrefs:
                 warns.append(f"nav doesn't link to {other}/ (the app's sub-nav lists every page)")
@@ -254,10 +259,11 @@ def check(target: str) -> int:
         stories = [c for c in main.children if c.tag == "section"]
         if len(stories) > 5:
             warns.append(f"{len(stories)} story sections in <main> (spec: 3–5)")
-    skip = lambda x: x.tag in ("nav", "footer") or "faq" in (x.attrs.get("class") or "") \
+    # The new look is built from cards and plan tiles; its limits are in docs §2a.
+    skip = lambda x: classes(x) & {"s-cards", "s-plans", "s-bundles", "s-note"} or x.tag in ("nav", "footer") or "faq" in (x.attrs.get("class") or "") \
         or x.attrs.get("id") in ("faq", "shared-verse")
     for n in nodes:
-        if n.tag == "p" and not n.inside(skip) and "faq" not in (n.attrs.get("class") or ""):
+        if n.tag == "p" and not n.inside(skip) and not skip(n) and "faq" not in (n.attrs.get("class") or ""):
             count = words(n.all_text())
             if count > 40:
                 warns.append(f"{count}-word paragraph: “{' '.join(n.all_text().split())[:70]}…”")
@@ -267,7 +273,7 @@ def check(target: str) -> int:
                 warns.append(f"<{n.tag}> with {len(items)} items — a bullet wall?")
         kids = [c for c in n.children if c.tag in ("div", "article", "li")]
         carded = [c for c in kids if any(g.tag in ("h3", "h4") for g in c.walk())]
-        if len(carded) >= 3 and not n.inside(skip) and n.tag != "#root":
+        if len(carded) >= 3 and not n.inside(skip) and not skip(n) and n.tag != "#root":
             warns.append(f"{len(carded)} sibling cards with headings in "
                          f"<{n.tag} class=\"{n.attrs.get('class', '')}\"> — a feature wall?")
     if slug not in WEBFONT_EXCEPTIONS and WEBFONT.search(src):

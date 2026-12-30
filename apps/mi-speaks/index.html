@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Mi Speaks — Neural voices that read anything aloud, on your iPhone</title>
-  <meta name="description" content="Mi Speaks reads articles, books and PDFs aloud in twenty-eight neural Studio Voices generated entirely on your iPhone.">
+  <meta name="description" content="Mi Speaks reads articles, books and PDFs aloud on your iPhone, word by word. Reading is free with no time limit; 28 natural Studio Voices are optional.">
   <meta property="og:title" content="Mi Speaks — Neural voices that read anything aloud, on your iPhone">
-  <meta property="og:description" content="Twenty-eight neural Studio Voices, generated on your iPhone. Nothing is uploaded. Hear them for yourself.">
+  <meta property="og:description" content="Mi Speaks reads articles, books and PDFs aloud on your iPhone, word by word. Reading is free with no time limit; 28 natural Studio Voices are optional.">
   <meta property="og:type" content="app">
   <meta property="og:url" content="https://wemiller.com/apps/mi-speaks/">
   <meta property="og:image" content="https://wemiller.com/apps/mi-speaks/assets/images/poster.jpg?v=52b21e7a">
@@ -29,392 +29,8 @@
     "author": { "@type": "Person", "name": "Blaine Miller" }
   }
   </script>
-  <link rel="stylesheet" href="../app-showcase.css?v=353680bd">
-  <style>
-    /* Mi Speaks — the icon's magenta, set on a night-plum ground like a stage
-       before the voice starts. Pink for the one thing to press and for the
-       word being spoken; clean paper between the dark bands. */
-    :root {
-      --app-primary: #ff69f0;
-      --app-secondary: #ff1ad9;
-      --app-accent: #ffa8ff;
-      --primary-color: #7A0F6E;    /* deep magenta: headlines on paper */
-      --secondary-color: #ff1ad9;
-      --ms-accent-ink: #B0128F;
-      --ms-hero: linear-gradient(170deg, #1C0622 0%, #2A0A33 45%, #4A0E4A 100%);
-      --ms-hero-glow: radial-gradient(ellipse 60% 45% at 50% 100%, rgba(255, 105, 240, 0.28) 0%, transparent 70%), radial-gradient(ellipse 45% 40% at 10% 10%, rgba(255, 26, 217, 0.16) 0%, transparent 70%);
-      --ms-hero-ink: #FFF3FC;
-      --ms-hero-em: #FFA8FF;
-      --ms-hero-kicker: rgba(255, 168, 255, 0.9);
-      --ms-btn: linear-gradient(180deg, #FF8AF4, #FF3FE0);
-      --ms-btn-ink: #2A0026;
-      --ms-glow: rgba(255, 26, 217, 0.30);
-      --ms-display: system-ui, -apple-system, "SF Pro Display", "Segoe UI", sans-serif;
-      --ms-paper: #FFFFFF;
-      --ms-paper-2: #FBF1FA;
-      --ms-rule: rgba(74, 14, 74, 0.12);
-      --ms-quiet: #6E5A6C;
-      --ms-body: #3A2A38;
-      --ms-shadow: drop-shadow(0 30px 40px rgba(74, 14, 74, 0.20)) drop-shadow(0 6px 10px rgba(74, 14, 74, 0.10));
-      --bg-primary: var(--ms-paper);
-      --bg-secondary: var(--ms-paper-2);
-      --text-primary: #1F0F1D;
-      --text-secondary: var(--ms-body);
-      --text-muted: var(--ms-quiet);
-      --glass-bg: rgba(255, 255, 255, 0.8);
-      --glass-border: rgba(74, 14, 74, 0.10);
-      --glass-shadow: none;
-      --ms-measure: 1120px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --primary-color: #FFA8FF;
-        --secondary-color: #FF69F0;
-        --ms-accent-ink: #FF8AF4;
-        --ms-paper: #140818;
-        --ms-paper-2: #1D0C22;
-        --ms-rule: rgba(255, 168, 255, 0.14);
-        --ms-quiet: #B69BB3;
-        --ms-body: #E6D7E4;
-        --ms-shadow: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.6)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.35));
-        --text-primary: #FBEFF9;
-        --glass-bg: rgba(20, 8, 24, 0.8);
-        --glass-border: rgba(255, 168, 255, 0.08);
-      }
-    }
-    .btn-buy { box-shadow: 0 4px 15px rgba(42, 10, 51, 0.30); }
-
-    /* ---- Hear it: five voices, one tap each ------------------------------ */
-    .ms-hear { max-width: 900px; margin: 0 auto; padding: clamp(4rem, 10vw, 7rem) 16px; text-align: center; scroll-margin-top: 60px; }
-    :lang(ja) .ms-hear .ms-display, :lang(zh) .ms-hear .ms-display, :lang(ko) .ms-hear .ms-display { font-size: clamp(1.7rem, 4.4vw, 3rem); }
-    .ms-hear .ms-display { margin-bottom: 2rem; }
-    .ms-voices { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem; }
-    .ms-voice {
-      display: inline-flex; align-items: center; gap: 0.5rem;
-      min-height: 44px; padding: 0.55rem 1.1rem 0.55rem 0.7rem;
-      border-radius: 999px; border: 1px solid var(--ms-rule);
-      background: var(--ms-paper-2); color: var(--text-primary);
-      font: 500 1rem/1.2 var(--ms-display); cursor: pointer;
-      transition: border-color .2s ease, background .2s ease;
-    }
-    .ms-voice:hover, .ms-voice:focus-visible { border-color: var(--ms-accent-ink); }
-    .ms-voice:focus-visible { outline: 3px solid var(--ms-accent-ink); outline-offset: 2px; }
-    .ms-voice-icon {
-      width: 28px; height: 28px; border-radius: 50%;
-      display: inline-grid; place-items: center;
-      background: var(--ms-btn); color: var(--ms-btn-ink); font-size: 0.72rem;
-    }
-    .ms-voice .ms-voice-accent { color: var(--ms-quiet); font-size: 0.85rem; }
-    .ms-voice.is-playing { border-color: var(--ms-accent-ink); }
-    .ms-faq-more { margin: 1.6rem 0 0; text-align: center; }
-    .ms-hear-note { margin: 1.4rem auto 0; max-width: 40ch; font-size: 0.92rem; color: var(--ms-quiet); }
-
-    body { background: var(--ms-paper); }
-    .nav-links .nav-link, .nav-links .btn-buy { white-space: nowrap; }
-    .floating-appstore { background: var(--ms-hero); box-shadow: 0 10px 30px var(--ms-glow); }
-
-    /* ---- Shared type ---------------------------------------------------- */
-    .ms-eyebrow {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--ms-accent-ink);
-      margin: 0 0 1rem;
-    }
-    .ms-eyebrow .ms-num {
-      font-family: var(--ms-display);
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      margin-right: 0.8em;
-      opacity: 0.85;
-    }
-    .ms-display {
-      font-family: var(--ms-display);
-      font-weight: 700;
-      background: none;
-      -webkit-text-fill-color: currentColor;
-      color: var(--primary-color);
-      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin: 0 0 1.4rem;
-      text-wrap: balance;
-    }
-    .ms-lede {
-      font-size: clamp(1.12rem, 1.9vw, 1.36rem);
-      line-height: 1.62;
-      color: var(--ms-body);
-      margin: 0 0 1.2rem;
-      text-wrap: pretty;
-    }
-    .ms-lede a, .faq-answer a { color: var(--ms-accent-ink); }
-
-    /* ---- Hero ----------------------------------------------------------- */
-    .ms-hero {
-      position: relative;
-      background: var(--ms-hero-glow), var(--ms-hero);
-      color: #fff;
-      text-align: center;
-      padding: calc(76px + clamp(3rem, 8vw, 6rem)) 16px 0;
-      overflow: hidden;
-    }
-    .ms-hero-icon {
-      width: 84px;
-      height: 84px;
-      display: block;
-      margin: 0 auto 1.4rem;
-      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
-    }
-    .ms-hero-kicker {
-      font-size: 0.82rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--ms-hero-kicker);
-      margin: 0 0 1.2rem;
-    }
-    .ms-hero h1 {
-      font-family: var(--ms-display);
-      font-weight: 700;
-      background: none;
-      -webkit-background-clip: border-box;
-      background-clip: border-box;
-      -webkit-text-fill-color: var(--ms-hero-ink);
-      color: var(--ms-hero-ink);
-      font-size: clamp(2.6rem, 8.4vw, 6.2rem);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      max-width: 13ch;
-      margin: 0 auto 1.6rem;
-      text-wrap: balance;
-    }
-    .ms-hero h1 em { font-style: normal; -webkit-text-fill-color: var(--ms-hero-em); color: var(--ms-hero-em); }
-    .ms-hero-standfirst {
-      font-size: clamp(1.08rem, 2vw, 1.34rem);
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 44ch;
-      margin: 0 auto 2.2rem;
-      text-wrap: pretty;
-    }
-    .ms-cta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-    .ms-cta .btn-buy {
-      background: var(--ms-btn);
-      color: var(--ms-btn-ink);
-      padding: 0.8rem 1.5rem;
-      min-height: 44px;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px var(--ms-glow);
-    }
-    .ms-hero-device {
-      margin: clamp(3rem, 7vw, 4.5rem) auto 0;
-      width: clamp(230px, 34vw, 380px);
-      height: clamp(250px, 36vw, 420px);
-      overflow: hidden;
-    }
-    .ms-hero-device img { display: block; width: 100%; height: auto; }
-
-    /* ---- Statement ------------------------------------------------------ */
-    .ms-statement {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: clamp(4rem, 10vw, 7.5rem) 16px;
-      text-align: center;
-    }
-    .ms-statement p {
-      font-family: var(--ms-display);
-      font-size: clamp(1.5rem, 3.6vw, 2.5rem);
-      line-height: 1.3;
-      color: var(--primary-color);
-      margin: 0;
-      text-wrap: balance;
-    }
-    .ms-ornament {
-      display: block;
-      width: 44px;
-      height: 4px;
-      margin: 0 auto 1.8rem;
-      border-radius: 4px;
-      background: var(--ms-btn);
-    }
-
-    /* ---- Stories -------------------------------------------------------- */
-    .ms-chapter {
-      max-width: var(--ms-measure);
-      margin: 0 auto;
-      padding: clamp(4rem, 9vw, 7rem) 16px;
-      border-top: 1px solid var(--ms-rule);
-      scroll-margin-top: 70px;
-    }
-    .ms-spread {
-      display: grid;
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: center;
-    }
-    .ms-copy { max-width: 34rem; }
-    @media (min-width: 900px) {
-      .ms-spread { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-      .ms-chapter.is-flipped .ms-copy { order: 2; }
-    }
-    .ms-figure { margin: 0 auto; width: min(72vw, 340px); text-align: center; }
-    .ms-figure.is-watch { width: min(56vw, 240px); }
-    .ms-figure img { display: block; width: 100%; height: auto; filter: var(--ms-shadow); }
-    .ms-figure figcaption {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: var(--ms-quiet);
-      margin-top: 1.1rem;
-    }
-    .ms-figure figcaption::before {
-      content: "";
-      display: block;
-      width: 18px;
-      height: 1px;
-      margin: 0 auto 0.6rem;
-      background: var(--ms-accent-ink);
-    }
-
-    /* Secondary routes: quiet text links under the one button. */
-    .ms-alt-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.7rem;
-      margin: 1.1rem 0 0;
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.6);
-    }
-    .ms-alt-links a { color: rgba(255, 255, 255, 0.88); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
-    .ms-alt-links a:hover { border-bottom-color: rgba(255, 255, 255, 0.8); }
-    .ms-closing .ms-alt-links { color: var(--ms-quiet); }
-    .ms-closing .ms-alt-links a { color: var(--ms-accent-ink); border-bottom-color: var(--ms-rule); }
-
-    /* ---- Trust beat ----------------------------------------------------- */
-    .ms-trust {
-      background: var(--ms-hero-glow), var(--ms-hero);
-      color: var(--ms-hero-ink);
-      padding: clamp(4.5rem, 10vw, 8rem) 16px;
-      scroll-margin-top: 60px;
-    }
-    .ms-trust-inner { max-width: var(--ms-measure); margin: 0 auto; }
-    .ms-trust .ms-eyebrow { color: var(--ms-hero-kicker); text-align: center; }
-    .ms-trust .ms-display {
-      color: var(--ms-hero-ink);
-      -webkit-text-fill-color: var(--ms-hero-ink);
-      text-align: center;
-      font-size: clamp(2.3rem, 6.4vw, 4.6rem);
-      max-width: 14ch;
-      margin: 0 auto 3rem;
-    }
-    .ms-trust .security-badges {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-      gap: 0;
-      max-width: none;
-      padding: 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .ms-trust .security-badge {
-      background: none;
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 0;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      color: var(--ms-hero-ink);
-      font-size: 1.08rem;
-      padding: 1.1rem 0.4rem;
-      justify-content: center;
-    }
-    .ms-trust .security-badge:hover { transform: none; }
-    .ms-trust .security-audit-note {
-      text-align: center;
-      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 38ch;
-      padding: 0;
-      margin: 2.6rem auto 0;
-    }
-    .ms-trust-link { text-align: center; margin: 1.4rem 0 0; }
-    .ms-trust-link a { color: var(--ms-hero-em); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
-    .ms-trust-link a::after { content: " →"; }
-    .ms-trust-link a:hover { border-bottom-color: var(--ms-hero-em); }
-
-    /* ---- FAQ: a ruled list ---------------------------------------------- */
-    .faq-section { max-width: 820px; padding: clamp(4rem, 9vw, 6rem) 16px; }
-    .faq-section .ms-eyebrow, .faq-section h2 { text-align: center; }
-    .faq-section h2 {
-      font-family: var(--ms-display);
-      font-weight: 700;
-      background: none;
-      -webkit-text-fill-color: currentColor;
-      color: var(--primary-color);
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      margin: 0 0 2.5rem;
-    }
-    .faq-item {
-      background: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: none;
-      border-top: 1px solid var(--ms-rule);
-      border-radius: 0;
-      margin: 0;
-    }
-    .faq-item:last-child { border-bottom: 1px solid var(--ms-rule); }
-    .faq-question { font-size: 1.1rem; font-weight: 600; padding: 1.25rem 0; gap: 1rem; }
-    .faq-question:hover { color: var(--ms-accent-ink); }
-    .faq-icon { font-size: 0.8rem; color: var(--ms-accent-ink); }
-    .faq-answer { padding: 0; }
-    .faq-item.active .faq-answer { padding: 0 0 1.4rem; }
-    .faq-answer p { font-size: 1rem; line-height: 1.68; color: var(--ms-body); }
-
-    /* ---- Closing -------------------------------------------------------- */
-    .ms-closing {
-      text-align: center;
-      padding: clamp(4.5rem, 10vw, 7rem) 16px;
-      background: var(--ms-paper-2);
-      border-top: 1px solid var(--ms-rule);
-    }
-    .ms-closing img { width: 96px; height: 96px; display: block; margin: 0 auto 1.6rem; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.25)); }
-    .ms-closing .ms-display { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 14ch; margin: 0 auto 2rem; }
-    .ms-closing .ms-display em { font-style: normal; color: var(--ms-accent-ink); -webkit-text-fill-color: var(--ms-accent-ink); }
-    .ms-closing .btn-buy { background: var(--ms-hero); color: #fff; padding: 0.8rem 1.5rem; min-height: 44px; border-radius: 999px; box-shadow: 0 10px 28px var(--ms-glow); }
-    .footer { margin-top: 0; }
-
-    /* ---- Reveal: only when motion is welcome ----------------------------- */
-    .ms-motion [data-reveal] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .ms-motion [data-reveal].is-in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .floating-appstore, .faq-item, .hero-text { animation: none; }
-    }
-
-    @media (max-width: 600px) {
-      .ms-hero-icon { width: 68px; height: 68px; }
-      .ms-cta { flex-direction: column; align-items: stretch; max-width: 22rem; margin: 0 auto; }
-      .ms-cta a { justify-content: center; }
-    }
-    /* Break CJK headlines at phrase boundaries, not mid-word, where supported. */
-    .ms-hero h1, .ms-display, .ms-statement p { word-break: auto-phrase; }
-    /* `ch` is the width of a Latin zero; a CJK glyph is two of them. Measure CJK in em. */
-    :lang(ja) .ms-hero h1, :lang(zh) .ms-hero h1, :lang(ko) .ms-hero h1 { max-width: 9em; }
-    /* Korean breaks inside words unless told to keep them whole. */
-    :lang(ko) .ms-hero h1, :lang(ko) .ms-display, :lang(ko) .ms-statement p, :lang(ko) .ms-lede { word-break: keep-all; }
-    :lang(ja) .ms-trust .ms-display, :lang(zh) .ms-trust .ms-display, :lang(ko) .ms-trust .ms-display,
-    :lang(ja) .ms-closing .ms-display, :lang(zh) .ms-closing .ms-display, :lang(ko) .ms-closing .ms-display { max-width: 10em; }
-    :lang(ja) .ms-hero-standfirst, :lang(zh) .ms-hero-standfirst, :lang(ko) .ms-hero-standfirst,
-    :lang(ja) .security-audit-note, :lang(zh) .security-audit-note, :lang(ko) .security-audit-note { max-width: 26em; }
-  </style>
+  <link rel="stylesheet" href="../_shared/sell.css?v=f55ff43f">
+  <link rel="stylesheet" href="assets/look.css?v=ed8d8d8c">
   <link rel="alternate" hreflang="x-default" href="https://wemiller.com/apps/mi-speaks/">
   <link rel="alternate" hreflang="en" href="https://wemiller.com/apps/mi-speaks/">
   <link rel="alternate" hreflang="zh-Hans" href="https://wemiller.com/apps/mi-speaks/?lang=zh-Hans">
@@ -425,323 +41,92 @@
   <link rel="alternate" hreflang="ko" href="https://wemiller.com/apps/mi-speaks/?lang=ko">
   <link rel="alternate" hreflang="pt-BR" href="https://wemiller.com/apps/mi-speaks/?lang=pt-BR">
   <link rel="alternate" hreflang="it" href="https://wemiller.com/apps/mi-speaks/?lang=it">
-  <script src="/i18n/i18n.js?v=3ef767c6" defer data-page="apps.mi-speaks" data-pos="bottom-left"></script>
+  <script src="/i18n/i18n.js?v=3ef767c6" defer data-page="apps.mi-speaks" data-anchor=".s-nav .s-wrap"></script>
 </head>
-<body>
-  <!-- Navigation -->
-  <nav class="app-nav">
-    <div class="nav-container">
-      <a href="../" class="nav-logo nav-brand" title="← Apps" aria-label="← Apps"
-         data-i18n-attr="title:apps.2d61f2;aria-label:apps.2d61f2">
-        <span class="nav-brand-back" aria-hidden="true">←</span>
-        <img class="nav-brand-icon" src="assets/images/icon.png?v=4598cf6b" alt="" width="60" height="60">
-        <span class="nav-brand-name">Mi Speaks</span>
-      </a>
-      <button class="mobile-menu-toggle">☰</button>
-      <ul class="nav-links">
-        <li><a href="./" class="nav-link" aria-current="page" data-i18n="overview.0efc2e">Overview</a></li>
-        <li><a href="features/" class="nav-link" data-i18n="features.fc338f">Features</a></li>
-        <li><a href="pricing/" class="nav-link" data-i18n="pricing.a0d9bb">Pricing</a></li>
-        <li><a href="faq/" class="nav-link" data-i18n="faq.03688b">FAQ</a></li>
-        <li><a href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" class="btn-buy">App Store</a></li>
-      </ul>
+<body class="s">
+  <header class="s-nav"><div class="s-wrap">
+    <a class="s-brand" href="../" aria-label="Mi Speaks. Back to all apps" data-i18n-attr="aria-label:mi-speaks-back-to.25536f"><img src="assets/images/icon.png?v=4598cf6b" alt="" width="1024" height="1024">Mi Speaks</a>
+    <nav aria-label="Mi Speaks"><a href="#what" data-i18n="what-it-does.ca032b">What it does</a><a href="#prices" data-i18n="prices.3f6ef3">Prices</a><a href="#faq" data-i18n="questions.9a1fc1">Questions</a></nav>
+    <a class="s-btn" href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="get-it-free.71023d">Get it free</a>
+  </div></header>
+
+  <!-- First screen: what it is, that it's free, and something to try -->
+  <section class="s-hero" id="try"><div class="s-wrap">
+    <div class="s-say">
+      <h1 data-i18n="a-voice-you-will.5a8718">A voice you will actually want to listen to.</h1>
+      <p data-i18n="mi-speaks-reads-articles.62d9c1">Mi Speaks reads articles, books and PDFs aloud, lighting up every word. Press play and hear for yourself.</p>
+      <a class="s-btn" data-first-cta href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
+      <p class="s-free" data-i18n="free-reading-aloud-any.c81a4e">Free: reading aloud, any length, with no time limit.</p>
     </div>
-  </nav>
-
-  <!-- Hero: the promise, one download button, and a book being read on its own page. -->
-  <header class="ms-hero">
-    <img class="ms-hero-icon" src="assets/images/icon.png?v=4598cf6b" alt="Mi Speaks App Icon" width="1024" height="1024">
-    <p class="ms-hero-kicker">Mi Speaks</p>
-    <h1 data-i18n="a-voice-you-will.2a89c7">A voice you will actually want to listen to</h1>
-    <p class="ms-hero-standfirst" data-i18n="mi-speaks-reads-articles.d6e43e">Mi Speaks reads articles, books and PDFs aloud, word by word, entirely on your iPhone.</p>
-    <div class="ms-cta">
-      <a href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" class="btn-buy" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
+    <div class="ms" data-voices>
+      <div class="ms-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="ms-list"><button type="button" data-voice="assets/audio/af_heart.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Heart</b><span data-i18n="american.ee70dc">American</span></button><button type="button" data-voice="assets/audio/af_bella.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Bella</b><span data-i18n="american.ee70dc">American</span></button><button type="button" data-voice="assets/audio/am_michael.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Michael</b><span data-i18n="american.ee70dc">American</span></button><button type="button" data-voice="assets/audio/bf_emma.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>Emma</b><span data-i18n="british.e0f542">British</span></button><button type="button" data-voice="assets/audio/bm_george.m4a" aria-pressed="false"><i aria-hidden="true"></i><b>George</b><span data-i18n="british.e0f542">British</span></button></div>
+      <p data-i18n="five-of-the-twenty.d87fdb">Five of the twenty-eight Studio Voices, reading the same lines, recorded straight off a phone.</p>
     </div>
-    <p class="ms-alt-links">
-      <a href="#hear-it" data-i18n="hear-a-voice-first.af2287">Hear a voice first</a>
-    </p>
-    <div class="ms-hero-device">
-      <img src="assets/screens/en/03-page-800.webp?v=bb6adbdf"
-           srcset="assets/screens/en/03-page-400.webp?v=7ca381ef 400w, assets/screens/en/03-page-800.webp?v=bb6adbdf 800w"
-           sizes="(max-width: 676px) 230px, (max-width: 1117px) 34vw, 380px" width="800" height="1655" fetchpriority="high" data-i18n-src
-           alt="A book read on its own PDF page, the spoken word highlighted" data-i18n-attr="alt:a-book-read-on.f97529">
+  </div></section>
+
+  <section class="s-band" id="what"><div class="s-wrap">
+    <div class="s-head"><h2 data-i18n="let-your-eyes-rest.a3dd95">Let your eyes rest</h2><p data-i18n="walk-cook-or-commute.ffaf82">Walk, cook or commute, and still finish the chapter.</p></div>
+    <div class="s-cards is-row">
+        <article class="s-card"><div class="s-pic" style="--a:#ff6fd8;--b:#a020e0"><img class="s-phone" src="assets/screens/en/03-page-800.webp?v=bb6adbdf" srcset="assets/screens/en/03-page-400.webp?v=7ca381ef 400w, assets/screens/en/03-page-800.webp?v=bb6adbdf 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="A book read on its own PDF page, the spoken word highlighted" data-i18n-attr="alt:a-book-read-on.f97529"></div><div><h3 data-i18n="follow-along.d43a7c">Follow along</h3><p data-i18n="the-word-being-spoken.2c82ce">The word being spoken lights up, right on the page.</p></div></article>
+        <article class="s-card"><div class="s-pic" style="--a:#ff8a9a;--b:#d82aa8"><img class="s-phone" src="assets/screens/en/01-editor-800.webp?v=0b58a7a9" srcset="assets/screens/en/01-editor-400.webp?v=107c38d5 400w, assets/screens/en/01-editor-800.webp?v=0b58a7a9 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="Text ready to be read aloud, with import tools above and the player below" data-i18n-attr="alt:text-ready-to-be.8934ad"></div><div><h3 data-i18n="read-anything.658f59">Read anything</h3><p data-i18n="paste-it-share-it.1592d4">Paste it, share it from another app, or photograph a page.</p></div></article>
+        <article class="s-card"><div class="s-pic" style="--a:#a86aff;--b:#5a35d8"><img class="s-phone" src="assets/screens/en/04-chapters-800.webp?v=8f6ab8a3" srcset="assets/screens/en/04-chapters-400.webp?v=c4e65f29 400w, assets/screens/en/04-chapters-800.webp?v=8f6ab8a3 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="A book&#x27;s chapter headings, found from the page layout" data-i18n-attr="alt:a-book-s-chapter.c305c4"></div><div><h3 data-i18n="jump-to-a-chapter.af712a">Jump to a chapter</h3><p data-i18n="it-finds-the-headings.f75ac4">It finds the headings, even when the book has no contents page.</p></div></article>
+        <article class="s-card"><div class="s-pic" style="--a:#ff5fb0;--b:#7a2ad8"><img class="s-phone" src="assets/screens/en/01-player-440.webp?v=6494fad0" srcset="assets/screens/en/01-player-220.webp?v=921ef885 220w, assets/screens/en/01-player-440.webp?v=6494fad0 440w" sizes="(max-width: 620px) 58vw, 220px" width="440" height="716" loading="lazy" decoding="async" data-i18n-src alt="Mi Speaks reading on Apple Watch, the spoken word highlighted" data-i18n-attr="alt:mi-speaks-reading-on.d8e697"></div><div><h3 data-i18n="keep-going-on-your.833d56">Keep going on your wrist</h3><p data-i18n="your-place-follows-you.8e1834">Your place follows you to Apple Watch.</p></div></article>
     </div>
-  </header>
+    <p class="s-more"><a href="features/" data-i18n="see-everything-it-does.d1ac91">See everything it does</a></p>
+  </div></section>
 
-  <!-- Floating App Store button -->
-  <a href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" class="floating-appstore">
-    <span class="floating-appstore-icon"></span>
-    <span data-i18n="download-on-app-store.cf50c2">Download on App Store</span>
-  </a>
-
-  <!-- Hearing it is the pitch: five voices, one tap each. -->
-  <section class="ms-hear" id="hear-it">
-    <p class="ms-eyebrow" data-i18n="studio-voices.378ad1">Studio Voices</p>
-    <h2 class="ms-display" data-i18n="hear-it-for-yourself.5398d7">Hear it for yourself</h2>
-    <div class="ms-voices">
-      <button type="button" class="ms-voice" data-src="assets/audio/af_heart.m4a"><span class="ms-voice-icon" aria-hidden="true">▶</span><strong data-i18n="heart.2a3733">Heart</strong><span class="ms-voice-accent" data-i18n="american.ee70dc">American</span></button>
-      <button type="button" class="ms-voice" data-src="assets/audio/af_bella.m4a"><span class="ms-voice-icon" aria-hidden="true">▶</span><strong data-i18n="bella.d9cef0">Bella</strong><span class="ms-voice-accent" data-i18n="american.ee70dc">American</span></button>
-      <button type="button" class="ms-voice" data-src="assets/audio/am_michael.m4a"><span class="ms-voice-icon" aria-hidden="true">▶</span><strong data-i18n="michael.f8c38b">Michael</strong><span class="ms-voice-accent" data-i18n="american.ee70dc">American</span></button>
-      <button type="button" class="ms-voice" data-src="assets/audio/bf_emma.m4a"><span class="ms-voice-icon" aria-hidden="true">▶</span><strong data-i18n="emma.409ae7">Emma</strong><span class="ms-voice-accent" data-i18n="british.e0f542">British</span></button>
-      <button type="button" class="ms-voice" data-src="assets/audio/bm_george.m4a"><span class="ms-voice-icon" aria-hidden="true">▶</span><strong data-i18n="george.9e8c55">George</strong><span class="ms-voice-accent" data-i18n="british.e0f542">British</span></button>
+  <section class="s-band s-tight"><div class="s-wrap">
+    <div class="s-big" style="--a:#ee2bc6;--b:#6a1fd0">
+      <div><h2 data-i18n="twenty-eight-voices-that.6a7af9">Twenty-eight voices that sound human</h2><p data-i18n="american-and-british-made.03c74a">American and British, made on your iPhone, so they work in airplane mode and your text goes nowhere. Lock the screen and keep listening.</p><p class="s-free" data-i18n="studio-voices-come-with.8df186">Studio Voices come with Premium.</p></div>
+      <figure><img src="assets/screens/en/02-voices-800.webp?v=a3e3c8c1" srcset="assets/screens/en/02-voices-400.webp?v=313e74ee 400w, assets/screens/en/02-voices-800.webp?v=a3e3c8c1 800w" sizes="330px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="The voice picker, listing the Studio Voices" data-i18n-attr="alt:the-voice-picker-listing.b66301"></figure>
     </div>
-    <p class="ms-hear-note" data-i18n="five-of-them-same.82d47a">Five of them, same passage, straight off a phone. Press play.</p>
-  </section>
+  </div></section>
 
-  <!-- Four stories: one idea, one headline, two sentences at most, one device. -->
-  <main id="features">
-    <section class="ms-chapter" id="voices">
-      <div class="ms-spread">
-        <div class="ms-copy" data-reveal>
-          <p class="ms-eyebrow"><span class="ms-num">01</span><span data-i18n="studio-voices.378ad1">Studio Voices</span></p>
-          <h2 class="ms-display" data-i18n="twenty-eight-voices-that.6a7af9">Twenty-eight voices that sound human</h2>
-          <p class="ms-lede" data-i18n="american-and-british-neural.1cf4d1">American and British neural voices, generated on your iPhone and at home in airplane mode. Studio Voices come with Premium, an in-app purchase.</p>
-          <a class="learn-more" href="features/#voices" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="ms-figure" data-reveal>
-          <img src="assets/screens/en/02-voices-800.webp?v=a3e3c8c1"
-               srcset="assets/screens/en/02-voices-400.webp?v=313e74ee 400w, assets/screens/en/02-voices-800.webp?v=a3e3c8c1 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="The voice picker, listing the Studio Voices" data-i18n-attr="alt:the-voice-picker-listing.b66301">
-        </figure>
-      </div>
-    </section>
-
-    <section class="ms-chapter is-flipped" id="read-along">
-      <div class="ms-spread">
-        <div class="ms-copy" data-reveal>
-          <p class="ms-eyebrow"><span class="ms-num">02</span><span data-i18n="read-along.cd3a58">Read along</span></p>
-          <h2 class="ms-display" data-i18n="every-word-lit-as.0a8b0b">Every word, lit as it's spoken</h2>
-          <p class="ms-lede" data-i18n="paste-text-share-from.f6d439">Paste text, share from any app or photograph a page. Reading is free, any length, with no time limit.</p>
-          <a class="learn-more" href="features/#reading" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="ms-figure" data-reveal>
-          <img src="assets/screens/en/01-editor-800.webp?v=0b58a7a9"
-               srcset="assets/screens/en/01-editor-400.webp?v=107c38d5 400w, assets/screens/en/01-editor-800.webp?v=0b58a7a9 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="Text ready to be read aloud, with import tools above and the player below" data-i18n-attr="alt:text-ready-to-be.8934ad">
-        </figure>
-      </div>
-    </section>
-
-    <section class="ms-chapter" id="chapters">
-      <div class="ms-spread">
-        <div class="ms-copy" data-reveal>
-          <p class="ms-eyebrow"><span class="ms-num">03</span><span data-i18n="books.4a7fdd">Books</span></p>
-          <h2 class="ms-display" data-i18n="jump-to-any-chapter.6b7753">Jump to any chapter</h2>
-          <p class="ms-lede" data-i18n="mi-speaks-reads-a.2ea59c">Mi Speaks reads a PDF's own table of contents, or finds the headings from the page layout. Skip chapters right from the lock screen.</p>
-          <a class="learn-more" href="features/#reading" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="ms-figure" data-reveal>
-          <img src="assets/screens/en/04-chapters-800.webp?v=8f6ab8a3"
-               srcset="assets/screens/en/04-chapters-400.webp?v=c4e65f29 400w, assets/screens/en/04-chapters-800.webp?v=8f6ab8a3 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="A book's chapter headings, found from the page layout" data-i18n-attr="alt:a-book-s-chapter.c305c4">
-        </figure>
-      </div>
-    </section>
-
-    <section class="ms-chapter is-flipped" id="watch">
-      <div class="ms-spread">
-        <div class="ms-copy" data-reveal>
-          <p class="ms-eyebrow"><span class="ms-num">04</span><span>Apple Watch</span></p>
-          <h2 class="ms-display" data-i18n="keep-listening-on-your.815f95">Keep listening on your wrist</h2>
-          <p class="ms-lede" data-i18n="your-place-follows-you.aa3b11">Your place follows you to Apple Watch. With Premium, an in-app purchase, documents prepared on iPhone play there in the same Studio voice.</p>
-          <a class="learn-more" href="features/#listening" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="ms-figure is-watch" data-reveal>
-          <img src="assets/screens/en/01-player-440.webp?v=6494fad0"
-               srcset="assets/screens/en/01-player-220.webp?v=921ef885 220w, assets/screens/en/01-player-440.webp?v=6494fad0 440w"
-               sizes="(max-width: 428px) 56vw, 240px" width="440" height="716" loading="lazy" decoding="async" data-i18n-src
-               alt="Mi Speaks reading on Apple Watch, the spoken word highlighted" data-i18n-attr="alt:mi-speaks-reading-on.d8e697">
-        </figure>
-      </div>
-    </section>
-  </main>
-
-  <!-- Trust: one beat — private, offline, and what's free. -->
-  <section class="ms-trust" id="privacy">
-    <div class="ms-trust-inner" data-reveal>
-      <p class="ms-eyebrow" data-i18n="security-privacy.67a15f">Security &amp; Privacy</p>
-      <h2 class="ms-display" data-i18n="nothing-leaves-your-device.a74da2">Nothing leaves your device</h2>
-      <div class="security-badges">
-        <div class="security-badge" data-i18n-html="works-offline.372393"><span class="badge-icon">✈️</span> Works offline</div>
-        <div class="security-badge" data-i18n-html="no-account.cbf191"><span class="badge-icon">👤</span> No account</div>
-        <div class="security-badge" data-i18n-html="nothing-uploaded.441401"><span class="badge-icon">🔒</span> Nothing uploaded</div>
-        <div class="security-badge" data-i18n-html="free-to-read-any.217fbd"><span class="badge-icon">📖</span> Free to read, any length</div>
-      </div>
-      <p class="security-audit-note" data-i18n="the-only-exception-is.130c77">The only exception is one you choose: ElevenLabs voices (Premium, with your own key) send the text being read to ElevenLabs, and only after you turn them on.</p>
-      <p class="security-audit-note" data-i18n="reading-is-free-with.7ecc27">Reading is free with no time limit. Premium is an optional in-app purchase, with a 7-day free trial on the yearly plan.</p>
-      <a class="learn-more" href="pricing/" data-i18n="see-plans-and-prices.760c12">See plans and prices</a>
+  <section class="s-band" id="prices"><div class="s-wrap">
+    <div class="s-head"><h2 data-i18n="reading-is-free-premium.f41d46">Reading is free. Premium makes it beautiful.</h2><p data-i18n="subscribe-or-buy-it.fae959">Subscribe, or buy it once. Your family can share it.</p></div>
+    <div class="s-plans" style="--n:4">
+        <article class="s-plan"><b data-i18n="free.75f527">Free</b><p class="s-price">$0</p><p data-i18n="any-text-any-length.ecf7b2">Any text, any length, every system voice, and three saved speeches.</p></article>
+        <article class="s-plan"><b data-i18n="premium-monthly.d5d68d">Premium, monthly</b><p class="s-price">$4.99 <small data-i18n="a-month.1f6df7">a month</small></p><p data-i18n="studio-voices-an-unlimited.caf9bc">Studio Voices, an unlimited library, audio export and Turbo speeds.</p></article>
+        <article class="s-plan is-best"><span class="s-tag" data-i18n="best-value.8173c2">Best value</span><b data-i18n="premium-yearly.55f6a3">Premium, yearly</b><p class="s-price">$39.99 <small data-i18n="a-year.fbe0b3">a year</small></p><p data-i18n="the-same-for-about.23e9ac">The same, for about $3.33 a month. New subscribers get 7 days free.</p></article>
+        <article class="s-plan"><b data-i18n="premium-for-good.b7c968">Premium, for good</b><p class="s-price">$99.99 <small data-i18n="once.186383">once</small></p><p data-i18n="pay-once-no-subscription.9df076">Pay once. No subscription.</p></article>
     </div>
-  </section>
+    <div class="s-buy"><a class="s-btn" href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="start-listening-free.a856a3">Start listening free</a>
+      <p class="s-fine" data-i18n="us-prices-the-app.aee106">US prices. The App Store shows yours.</p></div>
+    <p class="s-more"><a href="pricing/" data-i18n="compare-the-plans.43d631">Compare the plans</a></p>
+  </div></section>
 
-  <!-- FAQ: short, folded, and the EU note last. -->
-  <section id="faq" class="faq-section">
-    <p class="ms-eyebrow" data-i18n="got-questions.8ecca3">Got Questions?</p>
-    <h2 data-i18n="frequently-asked-questions.d790b4">Frequently Asked Questions</h2>
-
-    <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="what-can-i-listen.482923">What can I listen to with Mi Speaks?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="mi-speaks-can-read.079199">
-          Mi Speaks can read any written content including text you type, content from other apps, text extracted from images, and PDF files. Perfect for articles, documents, emails, books, and more.
-        </p>
-      </div>
+  <section class="s-band s-tight"><div class="s-wrap">
+    <div class="s-head"><h2 data-i18n="or-unlock-several-apps.75c884">Or unlock several apps at once</h2><p data-i18n="one-plan-and-mi.1c1486">One plan, and Mi Speaks comes fully unlocked with the rest.</p></div>
+    <div class="s-bundles" style="--n:2">
+        <article class="s-card"><div class="s-wall" style="--a:#2f7bff;--b:#1b2a8f;--w:5" aria-hidden="true"><div><img src="../_shared/icons/sm/mi-speaks.webp?v=6eae9e53" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/luma-editor.webp?v=12867565" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/sami.webp?v=48fcc21b" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/ari-helper.webp?v=a6cef5f3" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/keystone.webp?v=9ee921a3" alt="" width="132" height="132" loading="lazy"></div></div><div><h3>Miller Suite</h3><p data-i18n="mi-speaks-sami-luma.5f2134">Mi Speaks, Sami, Luma Editor, Ari Helper and KeyStone, fully unlocked.</p><p><b data-i18n="9-99-a-month.69a89e">$9.99 a month or $79.99 a year</b></p></div></article>
+        <article class="s-card"><div class="s-wall" style="--a:#ff6a3d;--b:#9b1fc4;--w:5" aria-hidden="true"><div><img src="../_shared/icons/sm/zap.webp?v=1bd92d81" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/sami.webp?v=48fcc21b" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/kern.webp?v=fe50a35c" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/luma-editor.webp?v=12867565" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/parlor.webp?v=c3cae342" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/tri-add.webp?v=d3324899" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/keystone.webp?v=9ee921a3" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/pinline.webp?v=38f7938e" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/mi-speaks.webp?v=6eae9e53" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/ridgeshot.webp?v=cf75c98b" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/ari-helper.webp?v=a6cef5f3" alt="" width="132" height="132" loading="lazy"></div></div><div><h3>Ultimate</h3><p data-i18n="everything-in-miller-suite.b314f8">Everything in Miller Suite and Player Won.</p><p><b data-i18n="17-99-a-month.e8eccb">$17.99 a month or $149.99 a year</b></p></div></article>
     </div>
+    <p class="s-fine s-note" data-i18n="paid-features-are-completely.3313d2">Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way.</p>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="what-are-the-premium.81fc3f">What are the premium features?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="premium-adds-the-twenty.b0b852">Premium adds the twenty-eight neural Studio Voices, an unlimited library of saved speeches synced across your devices via iCloud Drive, audio export to a file, Turbo playback speeds, and the option to use your own ElevenLabs voices with your own API key. It is sold monthly ($4.99), yearly ($39.99), or as a one-time lifetime purchase ($99.99). Free is not time-limited and has no length limit: any text, any system voice, three saved speeches.</p>
-      </div>
-    </div>
+  <section class="s-band s-tight" id="faq"><div class="s-wrap s-faq">
+    <div class="s-head"><h2 data-i18n="before-you-download.5b09e9">Before you download</h2></div>
+    <details><summary data-i18n="what-can-i-listen.482923">What can I listen to with Mi Speaks?</summary><p data-i18n="mi-speaks-can-read.079199">Mi Speaks can read any written content including text you type, content from other apps, text extracted from images, and PDF files. Perfect for articles, documents, emails, books, and more.</p></details>
+    <details><summary data-i18n="what-are-studio-voices.a8efa6">What are Studio Voices, and why is there a download?</summary><p data-i18n="studio-voices-are-neural.3f3a44">Studio Voices are neural voices: instead of stitching together recorded fragments, an eighty-two-million-parameter model generates the waveform from the text, which is why the phrasing and breath sound human. The model and its voice packs are about 325 MB, downloaded once over Wi-Fi and then kept on the device. Nothing is sent anywhere afterwards — or during, beyond fetching the files themselves.</p></details>
+    <details><summary data-i18n="does-it-keep-reading.ff50dd">Does it keep reading with the screen locked?</summary><p data-i18n="yes-tap-prepare-full.918c5a">Yes. Tap Prepare Full Document and every sentence is rendered up front, so a Studio Voice reads to the end with the screen locked, in another app or on a flight. Anything not yet prepared is read in your system voice, so the reading never stops.</p></details>
+    <details><summary data-i18n="is-my-text-ever.1114b8">Is my text ever uploaded?</summary><p data-i18n="not-by-default-every.af576e">Not by default. Every Studio and system voice runs on your device, and Mi Speaks has no account to sign in to. The one exception is optional: if you add your own ElevenLabs API key (Premium) and allow it, the text being read is sent to ElevenLabs while one of its voices reads, and it uses your ElevenLabs credits. If you turn on Premium's library sync, your saved speeches travel through your own iCloud Drive — Apple's, not mine. I never see them.</p></details>
+    <details><summary data-i18n="is-mi-speaks-available.cc6f02">Is Mi Speaks available in the European Union?</summary><p data-i18n="yes-mi-speaks-is.888a80">Yes. Mi Speaks is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.</p></details>
+    <p class="s-more"><a href="faq/" data-i18n="see-all-questions.237fee">See all questions</a></p>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="what-are-studio-voices.a8efa6">What are Studio Voices, and why is there a download?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="studio-voices-are-neural.3f3a44">Studio Voices are neural voices: instead of stitching together recorded fragments, an eighty-two-million-parameter model generates the waveform from the text, which is why the phrasing and breath sound human. The model and its voice packs are about 325 MB, downloaded once over Wi-Fi and then kept on the device. Nothing is sent anywhere afterwards — or during, beyond fetching the files themselves.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="does-it-keep-reading.ff50dd">Does it keep reading with the screen locked?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="yes-tap-prepare-full.918c5a">Yes. Tap Prepare Full Document and every sentence is rendered up front, so a Studio Voice reads to the end with the screen locked, in another app or on a flight. Anything not yet prepared is read in your system voice, so the reading never stops.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="is-my-text-ever.1114b8">Is my text ever uploaded?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="not-by-default-every.af576e">Not by default. Every Studio and system voice runs on your device, and Mi Speaks has no account to sign in to. The one exception is optional: if you add your own ElevenLabs API key (Premium) and allow it, the text being read is sent to ElevenLabs while one of its voices reads, and it uses your ElevenLabs credits. If you turn on Premium's library sync, your saved speeches travel through your own iCloud Drive — Apple's, not mine. I never see them.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="is-mi-speaks-available.cc6f02">Is Mi Speaks available in the European Union?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="yes-mi-speaks-is.888a80">Yes. Mi Speaks is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.</p>
-      </div>
-    </div>
-    </div>
-    <p class="ms-faq-more"><a class="learn-more" href="faq/" data-i18n="see-all-questions.237fee">See all questions</a></p>
-  </section>
-
-  <!-- Closing: the promise again, and the one button. -->
-  <section class="ms-closing">
+  <section class="s-band s-last" data-last-cta><div class="s-wrap">
     <img src="assets/images/icon.png?v=4598cf6b" alt="" width="1024" height="1024" loading="lazy">
-    <h2 class="ms-display" data-i18n="a-voice-you-will.2a89c7">A voice you will actually want to listen to</h2>
-    <div class="ms-cta">
-      <a href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" class="btn-buy" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
-    </div>
-  </section>
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-links">
-        <a href="../" class="footer-link" data-i18n="all-apps.429449">All Apps</a>
-        <a href="../pinline/" class="footer-link">Pinline</a>
-        <a href="../enter-space/" class="footer-link">Enter Space</a>
-        <a href="../blip/" class="footer-link">Blip</a>
-        <a href="../ari-helper/" class="footer-link">Ari Helper</a>
-        <a href="../sami/" class="footer-link">Sami</a>
-        <a href="../tilebreak/" class="footer-link">Tilebreak</a>
-        <a href="../embr/" class="footer-link">Embr</a>
-        <a href="../deepsi/" class="footer-link">DeepSi</a>
-        <a href="../luma-editor/" class="footer-link">Luma Editor</a>
-        <a href="../wise-flyer/" class="footer-link">Wise Flyer</a>
-        <a href="../glint/" class="footer-link">Glint</a>
-        <a href="../parlor/" class="footer-link">Parlor</a>
-        <a href="../keystone/" class="footer-link">KeyStone</a>
-        <a href="/privacy/" class="footer-link" data-i18n="privacy.cf0148">Privacy</a>
-        <a href="/terms/" class="footer-link" data-i18n="terms.a55a27">Terms</a>
-        <a href="/support/" class="footer-link" data-i18n="support.f32d5a">Support</a>
-        <a href="/" class="footer-link" data-i18n="portfolio.036b18">Portfolio</a>
-      </div>
+    <h2 data-i18n="a-voice-you-will.5a8718">A voice you will actually want to listen to.</h2>
+    <a class="s-btn" href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
+    <p class="s-free" data-i18n="free-for-iphone-ipad.529ca6">Free for iPhone, iPad and Apple Watch</p>
+  </div></section>
 
-      <!-- Social Media Links -->
-      <div class="footer-social-links">
-        <a href="https://x.com/apps_by_blaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
-        <a href="https://www.instagram.com/apps.by.blaine/" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </a>
-        <a href="https://www.youtube.com/@AppsByBlaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </a>
-      </div>
+  <footer class="s-foot"><div class="s-wrap"><p>© 2026 Blaine Miller <a href="../" data-i18n="all-apps.6f3347">All apps</a><a href="/privacy/" data-i18n="privacy.cf0148">Privacy</a><a href="/terms/" data-i18n="terms.a55a27">Terms</a><a href="/support/" data-i18n="support.f32d5a">Support</a></p></div></footer>
 
-      <p style="color: var(--text-muted); margin-top: var(--spacing-md);" data-i18n-html="blaine-miller-all-rights.b327c2">
-        © <span id="year"></span> Blaine Miller. All rights reserved.
-      </p>
-    </div>
-  </footer>
+  <div class="s-dock"><img src="../_shared/icons/sm/mi-speaks.webp?v=6eae9e53" alt="" width="132" height="132"><p><b>Mi Speaks</b><span data-i18n="free-on-the-app.e9c4f3">Free on the App Store</span></p><a class="s-btn" href="https://apps.apple.com/us/app/mi-speaks/id6451395651?pt=118981620&ct=wm-mi-speaks&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="get.bfffd7">Get</a></div>
 
-  <script src="../app-showcase.js?v=bec2b426"></script>
-  <script>
-    // A quiet reveal as each story arrives — only when motion is welcome, and
-    // only once JavaScript is known to be running, so nothing can stay hidden.
-    (function () {
-      if (!('IntersectionObserver' in window)) return;
-      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-      document.documentElement.classList.add('ms-motion');
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-    })();
-  </script>
-  <script>
-    // One voice at a time: a tap plays that sample, a second tap stops it.
-    (function () {
-      var audio = null, current = null;
-      function reset() { if (current) { current.classList.remove('is-playing'); current.querySelector('.ms-voice-icon').textContent = '▶'; } current = null; }
-      document.querySelectorAll('.ms-voice').forEach(function (btn) {
-        btn.setAttribute('aria-pressed', 'false');
-        btn.addEventListener('click', function () {
-          var same = current === btn;
-          if (audio) { audio.pause(); }
-          if (current) current.setAttribute('aria-pressed', 'false');
-          reset();
-          if (same) return;
-          audio = new Audio(btn.dataset.src);
-          audio.addEventListener('ended', function () { if (current === btn) { btn.setAttribute('aria-pressed', 'false'); reset(); } });
-          audio.play();
-          current = btn;
-          btn.classList.add('is-playing');
-          btn.setAttribute('aria-pressed', 'true');
-          btn.querySelector('.ms-voice-icon').textContent = '❚❚';
-        });
-      });
-    })();
-  </script>
+  <script src="../_shared/sell.js?v=50c0a512" defer></script>
+  <script src="assets/try.js?v=0b3d2f1d" defer></script>
 </body>
 </html>

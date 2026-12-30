@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "Frame and soundtrack extraction, audio conversion",
   "free-for-10-items.e50c7c": "Free for 10 items a month; Pro is optional",
   "free-to-use-pro.97197a": "Free to use. Pro is optional.",
-  "free-with-limits-or.179602": "Free with limits, or a subscription",
+  "free-with-limits-or.e1370a": "Free with limits, or Sami Pro",
   "free.75f527": "Free",
   "get-your-storage-back.b159b4": "Get your storage back. <em>Keep every photo.</em>",
   "got-questions.8ecca3": "Got Questions?",
@@ -40,7 +40,6 @@
   "optimize-up-to-10.c168a9": "Optimize up to 10 photos, videos or files each calendar month, with side-by-side preview. No account, no ads.",
   "optimized-in-place-by.c6a76c": "Optimized in place, by album, age or type",
   "overview.0efc2e": "Overview",
-  "paid-features-are-completely.19a1e8": "Paid features are completely optional. Paying funds new features and the fixes each new device and OS update needs. Sami is one person maintaining 24+ apps in spare time, and if you find it useful, your support is appreciated.",
   "pay-once-and-keep.951134": "Pay once and keep Pro. No subscription.",
   "portfolio.036b18": "Portfolio",
   "pricing.a0d9bb": "Pricing",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "Will Sami work on all my Apple devices?",
   "yes-sami-is-a.8b5e74": "Yes! Sami is a universal app that works on iPhone, iPad, and Mac with full feature parity. One download covers all your Apple devices.",
   "yes.5397e0": "Yes",
-  "your-photos-library.411c9c": "Your Photos library"
+  "your-photos-library.411c9c": "Your Photos library",
+  "paid-features-are-completely.3313d2": "Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way."
 }

@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "Einzelbilder und Tonspuren extrahieren, Audio umwandeln",
   "free-for-10-items.e50c7c": "Kostenlos für 10 Elemente im Monat; Pro optional",
   "free-to-use-pro.97197a": "Kostenlos nutzbar. Pro ist optional.",
-  "free-with-limits-or.179602": "Gratis mit Limits – oder ein Abo",
+  "free-with-limits-or.e1370a": "Gratis mit Limits, oder Sami Pro",
   "free.75f527": "Kostenlos",
   "get-your-storage-back.b159b4": "Hol dir deinen Speicher zurück. <em>Behalte jedes Foto.</em>",
   "got-questions.8ecca3": "Noch Fragen?",
@@ -40,7 +40,6 @@
   "optimize-up-to-10.c168a9": "Bis zu 10 Fotos, Videos oder Dateien pro Kalendermonat optimieren, mit Vorschau im direkten Vergleich. Kein Konto, keine Werbung.",
   "optimized-in-place-by.c6a76c": "Optimiert an Ort und Stelle – nach Album, Alter oder Typ",
   "overview.0efc2e": "Überblick",
-  "paid-features-are-completely.19a1e8": "Bezahlfunktionen sind völlig optional. Mit deinem Kauf finanzierst du neue Funktionen und die Anpassungen, die jedes neue Gerät und jedes OS-Update erfordert. Sami wird von einer einzelnen Person in der Freizeit gepflegt, die über 24 Apps betreut. Wenn du es nützlich findest, freue ich mich über deine Unterstützung.",
   "pay-once-and-keep.951134": "Einmal zahlen und Pro behalten. Kein Abo.",
   "portfolio.036b18": "Portfolio",
   "pricing.a0d9bb": "Preise",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "Funktioniert Sami auf allen meinen Apple-Geräten?",
   "yes-sami-is-a.8b5e74": "Ja! Sami ist eine universelle App mit vollem Funktionsumfang auf iPhone, iPad und Mac. Ein Download gilt für alle deine Apple-Geräte.",
   "yes.5397e0": "Ja",
-  "your-photos-library.411c9c": "Deine Fotomediathek"
+  "your-photos-library.411c9c": "Deine Fotomediathek",
+  "paid-features-are-completely.3313d2": "Bezahlfunktionen sind völlig optional. Diese App ist eine von mehr als 24, die eine einzige Person als Hobbyprojekt macht, nicht als Vollzeitjob. Deine Unterstützung finanziert neue Funktionen und die Korrekturen, die jedes neue Gerät und jedes Software-Update erfordert. Wenn du die App nützlich findest, freue ich mich darüber, und sie funktioniert so oder so weiter."
 }

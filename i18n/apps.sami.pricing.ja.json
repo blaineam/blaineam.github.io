@@ -1,5 +1,5 @@
 {
-  "10-a-month.b4ffdb": "毎月10件",
+  "10-a-month.b4ffdb": "毎月10枚",
   "_meta.description": "Sami は iPhone、iPad、Mac で無料で使え、毎月 10 項目まで処理できます。任意のアプリ内購入 Sami Pro で上限がなくなります。",
   "_title": "料金 · Sami",
   "a-bigger-icloud-plan.985c73": "iCloudの容量プランを増やす",
@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "フレームと音声の抽出、オーディオ変換",
   "free-for-10-items.e50c7c": "月10件まで無料。Pro は任意",
   "free-to-use-pro.97197a": "無料で使えます。Pro は任意です。",
-  "free-with-limits-or.179602": "制限つきの無料か、サブスクリプション",
+  "free-with-limits-or.e1370a": "制限つきの無料、またはSami Pro",
   "free.75f527": "無料",
   "get-your-storage-back.b159b4": "ストレージを取り戻そう。<em>写真は1枚も手放さずに。</em>",
   "got-questions.8ecca3": "ご質問がありますか？",
@@ -35,12 +35,11 @@
   "no.816c52": "いいえ",
   "not-applicable.67c4d0": "該当なし",
   "nothing-gets-smaller.295b23": "ファイルは小さくならない",
-  "once.186383": "一度だけ",
+  "once.186383": "買い切り",
   "online-compressors.23ff45": "オンライン圧縮サービス",
   "optimize-up-to-10.c168a9": "暦月ごとに写真・動画・ファイルを10件まで最適化。並べて比較するプレビュー付き。アカウント不要、広告なし。",
   "optimized-in-place-by.c6a76c": "アルバム・撮影時期・種類ごとに、その場で最適化",
   "overview.0efc2e": "概要",
-  "paid-features-are-completely.19a1e8": "有料機能はあくまで任意です。お支払いは、新機能や、新しいデバイスやOSのアップデートのたびに必要になる修正の費用になります。Samiは、ひとりで24以上のアプリを空き時間に開発・運営しているもののひとつです。お役に立てたなら、応援していただけるとうれしいです。",
   "pay-once-and-keep.951134": "一度の支払いで Pro がずっと使えます。サブスクリプションではありません。",
   "portfolio.036b18": "ポートフォリオ",
   "pricing.a0d9bb": "料金",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "Sami は手持ちのすべての Apple デバイスで使えますか？",
   "yes-sami-is-a.8b5e74": "はい。Sami は iPhone、iPad、Mac で同じ機能が使えるユニバーサルアプリです。1つのダウンロードで、お使いのすべての Apple デバイスに対応します。",
   "yes.5397e0": "はい",
-  "your-photos-library.411c9c": "あなたの写真ライブラリ"
+  "your-photos-library.411c9c": "あなたの写真ライブラリ",
+  "paid-features-are-completely.3313d2": "有料機能は、あくまで任意です。このアプリは、1人の開発者が本業ではなく趣味で作っている24以上のアプリのひとつです。いただいた応援は、新機能の開発と、新しいデバイスやソフトウェアアップデートのたびに必要になる修正に充てられます。役に立つと感じたら応援していただけるとうれしいです。どちらでも、アプリはそのまま使えます。"
 }

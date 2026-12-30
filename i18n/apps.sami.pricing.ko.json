@@ -1,5 +1,5 @@
 {
-  "10-a-month.b4ffdb": "매달 10개",
+  "10-a-month.b4ffdb": "매달 10장",
   "_meta.description": "Sami는 iPhone, iPad, Mac에서 무료이며 매달 10개 항목까지 처리할 수 있습니다. 선택 사항인 앱 내 구입 Sami Pro로 한도가 없어집니다.",
   "_title": "가격 · Sami",
   "a-bigger-icloud-plan.985c73": "더 큰 iCloud 요금제",
@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "프레임·사운드트랙 추출, 오디오 변환",
   "free-for-10-items.e50c7c": "매달 10개까지 무료, Pro는 선택",
   "free-to-use-pro.97197a": "무료로 사용하고, Pro는 선택입니다.",
-  "free-with-limits-or.179602": "제한이 있는 무료, 아니면 구독",
+  "free-with-limits-or.e1370a": "제한이 있는 무료, 또는 Sami Pro",
   "free.75f527": "무료",
   "get-your-storage-back.b159b4": "저장 공간을 되찾으세요. <em>사진은 하나도 잃지 않고.</em>",
   "got-questions.8ecca3": "궁금한 점이 있으신가요?",
@@ -35,12 +35,11 @@
   "no.816c52": "아니요",
   "not-applicable.67c4d0": "해당 없음",
   "nothing-gets-smaller.295b23": "줄어드는 건 하나도 없음",
-  "once.186383": "한 번",
+  "once.186383": "1회",
   "online-compressors.23ff45": "온라인 압축 서비스",
   "optimize-up-to-10.c168a9": "달력 기준 매달 사진, 비디오, 파일을 10개까지 최적화하고 나란히 비교해 볼 수 있습니다. 계정도 광고도 없습니다.",
   "optimized-in-place-by.c6a76c": "앨범·기간·유형별로 제자리에서 최적화",
   "overview.0efc2e": "개요",
-  "paid-features-are-completely.19a1e8": "유료 기능은 전적으로 선택 사항입니다. 결제하신 금액은 새로운 기능과, 새 기기 및 OS 업데이트마다 필요한 수정에 쓰입니다. Sami은(는) 한 사람이 여가 시간에 24개 이상의 앱을 관리하며 만들고 있으며, 유용하다고 느끼셨다면 응원해 주시면 감사하겠습니다.",
   "pay-once-and-keep.951134": "한 번 결제하면 Pro를 계속 사용할 수 있습니다. 구독이 아닙니다.",
   "portfolio.036b18": "포트폴리오",
   "pricing.a0d9bb": "요금제",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "Sami를 모든 Apple 기기에서 사용할 수 있나요?",
   "yes-sami-is-a.8b5e74": "네! Sami는 iPhone, iPad, Mac에서 동일한 기능을 제공하는 유니버설 앱입니다. 한 번 내려받으면 모든 Apple 기기에서 사용할 수 있습니다.",
   "yes.5397e0": "예",
-  "your-photos-library.411c9c": "내 사진 보관함"
+  "your-photos-library.411c9c": "내 사진 보관함",
+  "paid-features-are-completely.3313d2": "유료 기능은 전적으로 선택 사항이에요. 이 앱은 한 사람이 본업이 아닌 취미로 만드는 24개가 넘는 앱 중 하나예요. 보내 주시는 후원은 새 기능을 만들고, 새 기기와 소프트웨어 업데이트가 나올 때마다 필요한 수정을 하는 데 쓰여요. 유용하게 쓰고 계신다면 후원에 감사드리고, 후원하지 않으셔도 앱은 그대로 작동해요."
 }

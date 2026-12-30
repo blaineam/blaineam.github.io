@@ -13,6 +13,7 @@
   "comprehensive-security-audit-complet.9f66b8": "Audit di sicurezza completo effettuato ad aprile 2026",
   "download-on-the-app.a9096a": "Scarica su App Store",
   "every-speed-plus-turbo.35be35": "Ogni velocità, più Turbo",
+  "every-studio-and-system.e9396c": "Ogni voce Studio e di sistema funziona in locale. Il tuo testo non viene caricato, non viene inviato a un server per essere letto e non richiede mai un account — il che significa anche che Mi Speaks funziona allo stesso modo in modalità aereo e con il Wi-Fi. L'unica eccezione è facoltativa: le voci ElevenLabs (Premium, con la tua chiave API) inviano a ElevenLabs il testo letto, e solo quando lo consenti.",
   "everything-mi-speaks-does.b2e17f": "Tutto ciò che fa Mi Speaks",
   "export-to-an-audio.3357da": "Esporta in un file audio",
   "faq.03688b": "FAQ",
@@ -29,6 +30,7 @@
   "keep-as-many-documents.3efa4a": "Conserva tutti i documenti che vuoi, ognuno con il punto segnato, sincronizzati tra iPhone, iPad e Apple Watch tramite il tuo iCloud Drive.",
   "keep-listening-in-another.a95c5b": "Continua ad ascoltare in un'altra app o a schermo bloccato, con riproduzione, pausa e salto dalla schermata di blocco. Se un passaggio non è ancora pronto per una Studio Voice, la lettura prosegue con la tua voce di sistema: non si interrompe mai all'improvviso.",
   "listen-anywhere.166f00": "Ascolta ovunque",
+  "mi-speaks-collects-nothing.799621": "Mi Speaks non raccoglie nulla e non traccia nulla. Il tuo testo lascia il dispositivo solo se attivi le voci ElevenLabs.",
   "mi-speaks-reads-a.209fd0": "Mi Speaks legge l'indice del PDF stesso e, quando un libro non ne ha uno, individua i titoli dall'impaginazione. Un'importazione di quattrocento pagine diventa un elenco in cui puoi muoverti, e i tasti di salto della schermata di blocco passano da un capitolo all'altro.",
   "mix-two-studio-voices.15370a": "Mescola due Studio Voices in una voce nuova che non somiglia a nessuna delle due.",
   "nothing-leaves-your-device.a74da2": "Niente esce dal tuo dispositivo",
@@ -51,13 +53,11 @@
   "support.f32d5a": "Sostieni",
   "terms.a55a27": "Termini",
   "transform-any-written-content.0d5682": "Trasforma qualsiasi contenuto scritto in una voce dal suono naturale. Importa il testo da immagini, PDF e pagine web, oppure scrivilo direttamente nell'app. Mi Speaks rende tutti i tuoi contenuti accessibili tramite l'audio.",
+  "twenty-eight-neural-studio.6f14ab": "Ventotto voci neurali Studio, più tutte le voci di sistema già presenti sul tuo dispositivo — compresi i download Enhanced e Premium di Apple e la tua Voce personale. Mi Speaks ti dice qual è quale, così non ti viene mai assegnata di default la peggiore. Premium può anche leggere con le tue voci ElevenLabs, con la tua chiave.",
   "twenty-eight-neural-voices.899e23": "Ventotto voci neurali, americane e britanniche, prodotte sul tuo iPhone da un modello da ottantadue milioni di parametri. Respirano, costruiscono il fraseggio e smettono di sembrare un telefono che ti legge qualcosa. Incluse in Premium, con un download una tantum.",
   "twenty-eight-neural-voices.eb2f6a": "Ventotto voci neurali, generate interamente sul tuo iPhone. Nulla viene caricato e funzionano in modalità aereo.",
   "voices-reading-along-listening.eb0337": "Voci, lettura guidata, ascolto ovunque e privacy, tutto in un posto. Le funzioni Premium sono indicate come acquisti in-app.",
   "your-book-on-its.3a3c23": "Il tuo libro, sulla sua pagina",
   "your-library-everywhere.5992da": "La tua libreria, ovunque",
-  "zero-data-collection.939efa": "Zero raccolta di dati",
-  "every-studio-and-system.e9396c": "Ogni voce Studio e di sistema funziona in locale. Il tuo testo non viene caricato, non viene inviato a un server per essere letto e non richiede mai un account — il che significa anche che Mi Speaks funziona allo stesso modo in modalità aereo e con il Wi-Fi. L'unica eccezione è facoltativa: le voci ElevenLabs (Premium, con la tua chiave API) inviano a ElevenLabs il testo letto, e solo quando lo consenti.",
-  "mi-speaks-collects-nothing.799621": "Mi Speaks non raccoglie nulla e non traccia nulla. Il tuo testo lascia il dispositivo solo se attivi le voci ElevenLabs.",
-  "twenty-eight-neural-studio.6f14ab": "Ventotto voci neurali Studio, più tutte le voci di sistema già presenti sul tuo dispositivo — compresi i download Enhanced e Premium di Apple e la tua Voce personale. Mi Speaks ti dice qual è quale, così non ti viene mai assegnata di default la peggiore. Premium può anche leggere con le tue voci ElevenLabs, con la tua chiave."
+  "zero-data-collection.939efa": "Zero raccolta di dati"
 }

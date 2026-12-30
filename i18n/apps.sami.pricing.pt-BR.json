@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "Extração de quadros e trilhas, conversão de áudio",
   "free-for-10-items.e50c7c": "Grátis para 10 itens por mês; Pro opcional",
   "free-to-use-pro.97197a": "Grátis para usar. O Pro é opcional.",
-  "free-with-limits-or.179602": "Grátis com limites, ou uma assinatura",
+  "free-with-limits-or.e1370a": "Grátis com limites, ou o Sami Pro",
   "free.75f527": "Grátis",
   "get-your-storage-back.b159b4": "Recupere seu armazenamento. <em>Guarde todas as fotos.</em>",
   "got-questions.8ecca3": "Dúvidas?",
@@ -35,12 +35,11 @@
   "no.816c52": "Não",
   "not-applicable.67c4d0": "Não se aplica",
   "nothing-gets-smaller.295b23": "Nada fica menor",
-  "once.186383": "uma única vez",
+  "once.186383": "uma vez",
   "online-compressors.23ff45": "Compressores online",
   "optimize-up-to-10.c168a9": "Otimize até 10 fotos, vídeos ou arquivos por mês, com pré-visualização lado a lado. Sem conta, sem anúncios.",
   "optimized-in-place-by.c6a76c": "Otimizado no lugar, por álbum, idade ou tipo",
   "overview.0efc2e": "Visão geral",
-  "paid-features-are-completely.19a1e8": "Os recursos pagos são totalmente opcionais. O pagamento financia novos recursos e as correções que cada novo dispositivo e cada atualização do sistema exigem. O Sami é mantido por uma só pessoa, que cuida de mais de 24 apps no tempo livre, e, se ele for útil para você, o seu apoio é bem-vindo.",
   "pay-once-and-keep.951134": "Pague uma vez e fique com o Pro. Sem assinatura.",
   "portfolio.036b18": "Portfólio",
   "pricing.a0d9bb": "Preços",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "O Sami funciona em todos os meus dispositivos Apple?",
   "yes-sami-is-a.8b5e74": "Sim! O Sami é um app universal com os mesmos recursos no iPhone, iPad e Mac. Um único download vale para todos os seus aparelhos Apple.",
   "yes.5397e0": "Sim",
-  "your-photos-library.411c9c": "Sua biblioteca do Fotos"
+  "your-photos-library.411c9c": "Sua biblioteca do Fotos",
+  "paid-features-are-completely.3313d2": "Os recursos pagos são totalmente opcionais. Este é um dos mais de 24 apps que uma só pessoa faz por hobby, não como trabalho em tempo integral. Seu apoio financia novos recursos e as correções que cada novo dispositivo e atualização de software exigem. Se o app for útil para você, seu apoio é bem-vindo, e ele continua funcionando de qualquer forma."
 }

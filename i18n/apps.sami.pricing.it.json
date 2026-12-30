@@ -25,7 +25,7 @@
   "frame-and-soundtrack-extraction.e6d40d": "Estrazione di fotogrammi e tracce audio, conversione audio",
   "free-for-10-items.e50c7c": "Gratis per 10 elementi al mese; Pro facoltativo",
   "free-to-use-pro.97197a": "Gratis da usare. Pro è facoltativo.",
-  "free-with-limits-or.179602": "Gratis con limiti, oppure in abbonamento",
+  "free-with-limits-or.e1370a": "Gratis con limiti, oppure Sami Pro",
   "free.75f527": "Gratis",
   "get-your-storage-back.b159b4": "Recupera il tuo spazio. <em>Conserva ogni foto.</em>",
   "got-questions.8ecca3": "Hai domande?",
@@ -35,12 +35,11 @@
   "no.816c52": "No",
   "not-applicable.67c4d0": "Non applicabile",
   "nothing-gets-smaller.295b23": "Niente diventa più piccolo",
-  "once.186383": "una volta",
+  "once.186383": "una tantum",
   "online-compressors.23ff45": "Compressori online",
   "optimize-up-to-10.c168a9": "Ottimizza fino a 10 foto, video o file al mese, con anteprima affiancata. Niente account, niente pubblicità.",
   "optimized-in-place-by.c6a76c": "Ottimizzati sul posto, per album, età o tipo",
   "overview.0efc2e": "Panoramica",
-  "paid-features-are-completely.19a1e8": "Le funzioni a pagamento sono del tutto facoltative. Il tuo contributo finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento del sistema richiedono. Sami è curata da una sola persona che gestisce più di 24 app nel tempo libero, e se la trovi utile il tuo sostegno è molto apprezzato.",
   "pay-once-and-keep.951134": "Paghi una volta e tieni Pro. Senza abbonamento.",
   "portfolio.036b18": "Portfolio",
   "pricing.a0d9bb": "Prezzi",
@@ -75,5 +74,6 @@
   "will-sami-work-on.7a6955": "Sami funzionerà su tutti i miei dispositivi Apple?",
   "yes-sami-is-a.8b5e74": "Sì! Sami è un’app universale con le stesse funzioni su iPhone, iPad e Mac. Un solo download per tutti i tuoi dispositivi Apple.",
   "yes.5397e0": "Sì",
-  "your-photos-library.411c9c": "La tua libreria Foto"
+  "your-photos-library.411c9c": "La tua libreria Foto",
+  "paid-features-are-completely.3313d2": "Le funzioni a pagamento sono del tutto facoltative. Questa è una delle oltre 24 app che una sola persona crea per hobby, non come lavoro a tempo pieno. Il tuo sostegno finanzia nuove funzioni e le correzioni che ogni nuovo dispositivo e aggiornamento software richiede. Se la trovi utile, è molto apprezzato, e l’app continua a funzionare in ogni caso."
 }

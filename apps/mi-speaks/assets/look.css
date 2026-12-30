@@ -1,0 +1,13 @@
+/* Mi Speaks: colours and type for the shared look (apps/_shared/sell.css), used by every Mi Speaks page. */
+:root { color-scheme: light; --s-bg: #fff6fd; --s-bg2: #ffffff; --s-ink: #2b0730; --s-soft: #6f4675; --s-line: rgba(120,20,130,.15); --s-hot: #e31cc0; --s-hot2: #9a1fe0; --s-on-hot: #fff; --s-glow: #ffc6f4; --s-ok: #2fbf8f; --s-display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif; --s-display-weight: 800; }
+
+.ms { width: 100%; max-width: 500px; margin-inline: auto; display: grid; gap: 1.2rem; padding: clamp(1.2rem, 3vw, 2rem); border-radius: 34px; background: linear-gradient(150deg, #ff4fd0, #8a22e0 72%); box-shadow: 0 34px 70px rgba(150,20,190,.32); color: #fff; }
+.ms > p { color: rgba(255,255,255,.92); text-align: center; }
+.ms-wave { height: 96px; display: flex; align-items: center; justify-content: center; gap: 5px; } .ms-wave i { width: 6px; height: 14%; border-radius: 6px; background: #fff; opacity: .9; }
+.ms-wave i:nth-child(3n) { height: 34%; } .ms-wave i:nth-child(4n+1) { height: 56%; } .ms-wave i:nth-child(7n+2) { height: 82%; } .ms-wave i:nth-child(5n) { height: 24%; }
+.ms.is-on .ms-wave i { animation: ms-talk .7s ease-in-out infinite alternate; } .ms.is-on .ms-wave i:nth-child(2n) { animation-duration: .52s; animation-delay: -.3s; } .ms.is-on .ms-wave i:nth-child(3n+1) { animation-duration: .9s; animation-delay: -.5s; }
+@keyframes ms-talk { from { transform: scaleY(.35); } to { transform: scaleY(1.45); } }
+.ms-list { display: grid; gap: .55rem; } .ms-list button { display: flex; align-items: center; gap: .8rem; min-height: 56px; padding: .45rem 1.1rem .45rem .5rem; border: 0; border-radius: 999px; background: rgba(255,255,255,.17); color: #fff; font: 500 1.05rem/1.2 var(--s-text); cursor: pointer; } .ms-list button span { margin-left: auto; opacity: .92; }
+.ms-list button[aria-pressed="true"] { background: #fff; color: #4a0a5c; }
+.ms-list i { width: 42px; height: 42px; border-radius: 50%; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%23c018c8'/%3E%3C/svg%3E") center/70% no-repeat; } .ms-list [aria-pressed="true"] i { background: #c018c8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M8 7h3v10H8zM13 7h3v10h-3z' fill='%23fff'/%3E%3C/svg%3E") center/64% no-repeat; }
+.s-pic img[src*="01-player"] { width: 62% !important; top: 8% !important; }

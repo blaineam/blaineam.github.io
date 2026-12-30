@@ -4,397 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sami — Media Optimizer for iPhone, iPad and Mac</title>
-  <meta name="description" content="Get your storage back and keep every photo. Sami shrinks the photos, videos and PDFs you already have, on your own device — and converts.">
+  <meta name="description" content="Get your storage back without losing a photo. Sami shrinks photos, videos and PDFs on your own iPhone, iPad and Mac. Free for 10 items a month.">
   <meta property="og:title" content="Sami — Media Optimizer for iPhone, iPad and Mac">
-  <meta property="og:description" content="Get your storage back and keep every photo. Sami shrinks the photos, videos and PDFs you already have, on your own device. Free to download for iPhone, iPad and Mac; Pro is optional.">
+  <meta property="og:description" content="Get your storage back without losing a photo. Sami shrinks photos, videos and PDFs on your own iPhone, iPad and Mac. Free for 10 items a month.">
   <meta property="og:type" content="app">
   <meta property="og:url" content="https://wemiller.com/apps/sami/">
   <meta property="og:image" content="https://wemiller.com/apps/sami/assets/images/poster.jpg?v=744b062c">
   <meta name="apple-itunes-app" content="app-id=6758907995">
   <meta name="theme-color" content="#07193a">
-  <link rel="stylesheet" href="../app-showcase.css?v=353680bd">
-  <style>
-    /* Sami — the icon's water: a deep navy ocean, cyan light moving through it,
-       and the shark's green for the one thing to press. The page is set on
-       clean paper between two ocean bands, stories instead of a feature wall. */
-    :root {
-      --app-primary: #22b36a;
-      --app-secondary: #0f6fb8;
-      --app-accent: #45d9e8;
-      --primary-color: #0B4F7A;    /* deep sea blue: headlines on paper */
-      --secondary-color: #0f6fb8;
-      --sm-accent-ink: #0B7A5A;    /* the shark's green, deepened for paper */
-      --sm-hero: linear-gradient(180deg, #07193a 0%, #0a2550 55%, #040d1f 100%);
-      --sm-hero-glow: radial-gradient(ellipse 70% 45% at 85% 0%, rgba(69, 217, 232, 0.20) 0%, transparent 65%), radial-gradient(ellipse 60% 50% at 0% 100%, rgba(15, 111, 184, 0.35) 0%, transparent 70%);
-      --sm-hero-ink: #EEF7FB;
-      --sm-hero-em: #6FE0EC;
-      --sm-hero-kicker: rgba(111, 224, 236, 0.9);
-      --sm-btn: linear-gradient(180deg, #37cf82, #22b36a);
-      --sm-btn-ink: #04210F;
-      --sm-glow: rgba(34, 179, 106, 0.30);
-      --sm-display: ui-rounded, "SF Pro Rounded", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --sm-paper: #FFFFFF;
-      --sm-paper-2: #EEF6F8;
-      --sm-rule: rgba(7, 25, 58, 0.12);
-      --sm-quiet: #52657A;
-      --sm-body: #26374A;
-      --sm-shadow: drop-shadow(0 30px 40px rgba(7, 25, 58, 0.22)) drop-shadow(0 6px 10px rgba(7, 25, 58, 0.10));
-      --bg-primary: var(--sm-paper);
-      --bg-secondary: var(--sm-paper-2);
-      --text-primary: #0A1A2E;
-      --text-secondary: var(--sm-body);
-      --text-muted: var(--sm-quiet);
-      --glass-bg: rgba(255, 255, 255, 0.8);
-      --glass-border: rgba(7, 25, 58, 0.10);
-      --glass-shadow: none;
-      --sm-measure: 1120px;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --primary-color: #8FE3F0;
-        --secondary-color: #6FB8E8;
-        --sm-accent-ink: #5FDDA0;
-        --sm-paper: #06132A;
-        --sm-paper-2: #0B1D38;
-        --sm-rule: rgba(143, 227, 240, 0.14);
-        --sm-quiet: #93A9C0;
-        --sm-body: #D3E1EE;
-        --sm-shadow: drop-shadow(0 30px 44px rgba(0, 0, 0, 0.55)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.30));
-        --text-primary: #EEF7FB;
-        --glass-bg: rgba(6, 19, 42, 0.8);
-        --glass-border: rgba(143, 227, 240, 0.08);
-      }
-    }
-    .btn-buy { box-shadow: 0 4px 15px rgba(7, 25, 58, 0.30); }
-
-    body { background: var(--sm-paper); }
-    .nav-links .nav-link, .nav-links .btn-buy { white-space: nowrap; }
-    .floating-appstore { background: var(--sm-hero); box-shadow: 0 10px 30px var(--sm-glow); }
-
-    /* ---- Shared type ---------------------------------------------------- */
-    .sm-eyebrow {
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.2em;
-      text-transform: uppercase;
-      color: var(--sm-accent-ink);
-      margin: 0 0 1rem;
-    }
-    .sm-eyebrow .sm-num {
-      font-family: var(--sm-display);
-      font-weight: 400;
-      letter-spacing: 0.08em;
-      margin-right: 0.8em;
-      opacity: 0.85;
-    }
-    .sm-display {
-      font-family: var(--sm-display);
-      font-weight: 700;
-      background: none;
-      -webkit-text-fill-color: currentColor;
-      color: var(--primary-color);
-      font-size: clamp(2.1rem, 5.2vw, 3.6rem);
-      line-height: 1.06;
-      letter-spacing: -0.02em;
-      margin: 0 0 1.4rem;
-      text-wrap: balance;
-    }
-    .sm-lede {
-      font-size: clamp(1.12rem, 1.9vw, 1.36rem);
-      line-height: 1.62;
-      color: var(--sm-body);
-      margin: 0 0 1.2rem;
-      text-wrap: pretty;
-    }
-    .sm-lede a, .faq-answer a { color: var(--sm-accent-ink); }
-
-    /* ---- Hero ----------------------------------------------------------- */
-    .sm-hero {
-      position: relative;
-      background: var(--sm-hero-glow), var(--sm-hero);
-      color: #fff;
-      text-align: center;
-      padding: calc(76px + clamp(3rem, 8vw, 6rem)) 16px 0;
-      overflow: hidden;
-    }
-    .sm-hero-icon {
-      width: 84px;
-      height: 84px;
-      display: block;
-      margin: 0 auto 1.4rem;
-      filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
-    }
-    .sm-hero-kicker {
-      font-size: 0.82rem;
-      letter-spacing: 0.26em;
-      text-transform: uppercase;
-      color: var(--sm-hero-kicker);
-      margin: 0 0 1.2rem;
-    }
-    .sm-hero h1 {
-      font-family: var(--sm-display);
-      font-weight: 700;
-      background: none;
-      -webkit-background-clip: border-box;
-      background-clip: border-box;
-      -webkit-text-fill-color: var(--sm-hero-ink);
-      color: var(--sm-hero-ink);
-      font-size: clamp(2.6rem, 8.4vw, 6.2rem);
-      line-height: 1.02;
-      letter-spacing: -0.025em;
-      max-width: 13ch;
-      margin: 0 auto 1.6rem;
-      text-wrap: balance;
-    }
-    .sm-hero h1 em { font-style: normal; -webkit-text-fill-color: var(--sm-hero-em); color: var(--sm-hero-em); }
-    .sm-hero-standfirst {
-      font-size: clamp(1.08rem, 2vw, 1.34rem);
-      line-height: 1.6;
-      color: rgba(255, 255, 255, 0.84);
-      max-width: 44ch;
-      margin: 0 auto 2.2rem;
-      text-wrap: pretty;
-    }
-    .sm-cta {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-    }
-    .sm-cta .btn-buy {
-      background: var(--sm-btn);
-      color: var(--sm-btn-ink);
-      padding: 0.8rem 1.5rem;
-      min-height: 44px;
-      border-radius: 999px;
-      box-shadow: 0 10px 28px var(--sm-glow);
-    }
-    .sm-hero-device {
-      margin: clamp(3rem, 7vw, 4.5rem) auto 0;
-      width: clamp(230px, 34vw, 380px);
-      height: clamp(250px, 36vw, 420px);
-      overflow: hidden;
-    }
-    .sm-hero-device img { display: block; width: 100%; height: auto; }
-
-    /* ---- Statement ------------------------------------------------------ */
-    .sm-statement {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: clamp(4rem, 10vw, 7.5rem) 16px;
-      text-align: center;
-    }
-    .sm-statement p {
-      font-family: var(--sm-display);
-      font-size: clamp(1.5rem, 3.6vw, 2.5rem);
-      line-height: 1.3;
-      color: var(--primary-color);
-      margin: 0;
-      text-wrap: balance;
-    }
-    .sm-ornament {
-      display: block;
-      width: 44px;
-      height: 4px;
-      margin: 0 auto 1.8rem;
-      border-radius: 4px;
-      background: var(--sm-btn);
-    }
-
-    /* ---- Stories -------------------------------------------------------- */
-    .sm-chapter {
-      max-width: var(--sm-measure);
-      margin: 0 auto;
-      padding: clamp(4rem, 9vw, 7rem) 16px;
-      border-top: 1px solid var(--sm-rule);
-      scroll-margin-top: 70px;
-    }
-    .sm-spread {
-      display: grid;
-      gap: clamp(2.5rem, 6vw, 5rem);
-      align-items: center;
-    }
-    .sm-copy { max-width: 34rem; }
-    @media (min-width: 900px) {
-      .sm-spread { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
-      .sm-chapter.is-flipped .sm-copy { order: 2; }
-    }
-    .sm-figure { margin: 0 auto; width: min(72vw, 340px); text-align: center; }
-    /* The one comparison: Sami against an upload website, compact enough for 390px. */
-    .sm-figure.is-compare { width: 100%; max-width: 34rem; text-align: left; }
-    .sm-vs { width: 100%; border-collapse: collapse; font-size: 0.95rem; line-height: 1.4; }
-    .sm-vs th, .sm-vs td { padding: 0.75rem 0.6rem; vertical-align: top; text-align: left; border-top: 1px solid var(--sm-rule); }
-    .sm-vs thead th, .sm-vs thead td { border-top: 0; font-size: 0.76rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--sm-quiet); }
-    .sm-vs thead th.us { color: var(--primary-color); }
-    .sm-vs tbody th { font-weight: 600; color: var(--sm-body); width: 32%; }
-    .sm-vs td { color: var(--sm-quiet); }
-    .sm-vs td.us { color: var(--primary-color); font-weight: 600; }
-    @media (max-width: 599px) {
-      /* The row label becomes a small heading over its two answers. */
-      .sm-vs tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: 1rem; }
-      .sm-vs thead td { display: none; }
-      .sm-vs tbody th { grid-column: 1 / -1; width: auto; padding-bottom: 0.2rem; font-size: 0.82rem; color: var(--sm-quiet); }
-      .sm-vs tbody td { border-top: 0; padding-top: 0.2rem; }
-      .sm-vs th, .sm-vs td { padding-inline: 0; }
-    }
-    .sm-figure.is-watch { width: min(56vw, 240px); }
-    .sm-figure img { display: block; width: 100%; height: auto; filter: var(--sm-shadow); }
-    .sm-figure figcaption {
-      font-size: 0.88rem;
-      line-height: 1.45;
-      color: var(--sm-quiet);
-      margin-top: 1.1rem;
-    }
-    .sm-figure figcaption::before {
-      content: "";
-      display: block;
-      width: 18px;
-      height: 1px;
-      margin: 0 auto 0.6rem;
-      background: var(--sm-accent-ink);
-    }
-
-    /* Secondary routes: quiet text links under the one button. */
-    .sm-alt-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.7rem;
-      margin: 1.1rem 0 0;
-      font-size: 0.95rem;
-      color: rgba(255, 255, 255, 0.6);
-    }
-    .sm-alt-links a { color: rgba(255, 255, 255, 0.88); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
-    .sm-alt-links a:hover { border-bottom-color: rgba(255, 255, 255, 0.8); }
-    .sm-closing .sm-alt-links { color: var(--sm-quiet); }
-    .sm-closing .sm-alt-links a { color: var(--sm-accent-ink); border-bottom-color: var(--sm-rule); }
-
-    /* ---- Trust beat ----------------------------------------------------- */
-    .sm-trust {
-      background: var(--sm-hero-glow), var(--sm-hero);
-      color: var(--sm-hero-ink);
-      padding: clamp(4.5rem, 10vw, 8rem) 16px;
-      scroll-margin-top: 60px;
-    }
-    .sm-trust-inner { max-width: var(--sm-measure); margin: 0 auto; }
-    .sm-trust .sm-eyebrow { color: var(--sm-hero-kicker); text-align: center; }
-    .sm-trust .sm-display {
-      color: var(--sm-hero-ink);
-      -webkit-text-fill-color: var(--sm-hero-ink);
-      text-align: center;
-      font-size: clamp(2.3rem, 6.4vw, 4.6rem);
-      max-width: 14ch;
-      margin: 0 auto 3rem;
-    }
-    .sm-trust .security-badges {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-      gap: 0;
-      max-width: none;
-      padding: 0;
-      border-top: 1px solid rgba(255, 255, 255, 0.2);
-    }
-    .sm-trust .security-badge {
-      background: none;
-      border: none;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 0;
-      box-shadow: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      color: var(--sm-hero-ink);
-      font-size: 1.08rem;
-      padding: 1.1rem 0.4rem;
-      justify-content: center;
-    }
-    .sm-trust .security-badge:hover { transform: none; }
-    .sm-trust .security-audit-note {
-      text-align: center;
-      font-size: clamp(1.1rem, 2.2vw, 1.3rem);
-      color: rgba(255, 255, 255, 0.9);
-      max-width: 38ch;
-      padding: 0;
-      margin: 2.6rem auto 0;
-    }
-    .sm-trust-link { text-align: center; margin: 1.4rem 0 0; }
-    .sm-trust-link a { color: var(--sm-hero-em); text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, 0.35); }
-    .sm-trust-link a::after { content: " →"; }
-    .sm-trust-link a:hover { border-bottom-color: var(--sm-hero-em); }
-
-    /* ---- FAQ: a ruled list ---------------------------------------------- */
-    .faq-section { max-width: 820px; padding: clamp(4rem, 9vw, 6rem) 16px; }
-    .faq-section .sm-eyebrow, .faq-section h2 { text-align: center; }
-    .faq-section h2 {
-      font-family: var(--sm-display);
-      font-weight: 700;
-      background: none;
-      -webkit-text-fill-color: currentColor;
-      color: var(--primary-color);
-      font-size: clamp(1.9rem, 4vw, 2.8rem);
-      margin: 0 0 2.5rem;
-    }
-    .faq-item {
-      background: none;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      border: none;
-      border-top: 1px solid var(--sm-rule);
-      border-radius: 0;
-      margin: 0;
-    }
-    .faq-item:last-child { border-bottom: 1px solid var(--sm-rule); }
-    .faq-question { font-size: 1.1rem; font-weight: 600; padding: 1.25rem 0; gap: 1rem; }
-    .faq-question:hover { color: var(--sm-accent-ink); }
-    .faq-icon { font-size: 0.8rem; color: var(--sm-accent-ink); }
-    .faq-answer { padding: 0; }
-    .faq-item.active .faq-answer { padding: 0 0 1.4rem; }
-    .faq-answer p { font-size: 1rem; line-height: 1.68; color: var(--sm-body); }
-
-    /* ---- Closing -------------------------------------------------------- */
-    .sm-closing {
-      text-align: center;
-      padding: clamp(4.5rem, 10vw, 7rem) 16px;
-      background: var(--sm-paper-2);
-      border-top: 1px solid var(--sm-rule);
-    }
-    .sm-closing img { width: 96px; height: 96px; display: block; margin: 0 auto 1.6rem; filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.25)); }
-    .sm-closing .sm-display { font-size: clamp(2rem, 5vw, 3.4rem); max-width: 14ch; margin: 0 auto 2rem; }
-    .sm-closing .sm-display em { font-style: normal; color: var(--sm-accent-ink); -webkit-text-fill-color: var(--sm-accent-ink); }
-    .sm-closing .btn-buy { background: var(--sm-hero); color: #fff; padding: 0.8rem 1.5rem; min-height: 44px; border-radius: 999px; box-shadow: 0 10px 28px var(--sm-glow); }
-    .footer { margin-top: 0; }
-
-    /* ---- Reveal: only when motion is welcome ----------------------------- */
-    .sm-motion [data-reveal] {
-      opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-    }
-    .sm-motion [data-reveal].is-in { opacity: 1; transform: none; }
-    @media (prefers-reduced-motion: reduce) {
-      .floating-appstore, .faq-item, .hero-text { animation: none; }
-    }
-
-    @media (max-width: 600px) {
-      .sm-hero-icon { width: 68px; height: 68px; }
-      .sm-cta { flex-direction: column; align-items: stretch; max-width: 22rem; margin: 0 auto; }
-      .sm-cta a { justify-content: center; }
-    }
-    /* Break CJK headlines at phrase boundaries, not mid-word, where supported. */
-    .sm-hero h1, .sm-display, .sm-statement p { word-break: auto-phrase; }
-    /* `ch` is the width of a Latin zero; a CJK glyph is two of them. Measure CJK in em. */
-    :lang(ja) .sm-hero h1, :lang(zh) .sm-hero h1, :lang(ko) .sm-hero h1 { max-width: 9em; }
-    /* Korean breaks inside words unless told to keep them whole. */
-    :lang(ko) .sm-hero h1, :lang(ko) .sm-display, :lang(ko) .sm-statement p, :lang(ko) .sm-lede { word-break: keep-all; }
-    :lang(ja) .sm-trust .sm-display, :lang(zh) .sm-trust .sm-display, :lang(ko) .sm-trust .sm-display,
-    :lang(ja) .sm-closing .sm-display, :lang(zh) .sm-closing .sm-display, :lang(ko) .sm-closing .sm-display { max-width: 10em; }
-    :lang(ja) .sm-hero-standfirst, :lang(zh) .sm-hero-standfirst, :lang(ko) .sm-hero-standfirst,
-    :lang(ja) .security-audit-note, :lang(zh) .security-audit-note, :lang(ko) .security-audit-note { max-width: 26em; }
-    /* ---- Into the depth pages ------------------------------------------ */
-    .sm-trust-more { margin: 1.2rem 0 0; text-align: center; }
-    .sm-trust .learn-more { color: var(--sm-hero-em); }
-    .faq-more { margin: 1.6rem auto 0; max-width: 800px; text-align: center; }
-    .sm-copy .learn-more { color: var(--sm-accent-ink); }
-  </style>
+  <link rel="stylesheet" href="../_shared/sell.css?v=f55ff43f">
+  <link rel="stylesheet" href="assets/look.css?v=c8c7af8c">
   <link rel="alternate" hreflang="x-default" href="https://wemiller.com/apps/sami/">
   <link rel="alternate" hreflang="en" href="https://wemiller.com/apps/sami/">
   <link rel="alternate" hreflang="zh-Hans" href="https://wemiller.com/apps/sami/?lang=zh-Hans">
@@ -405,343 +24,95 @@
   <link rel="alternate" hreflang="ko" href="https://wemiller.com/apps/sami/?lang=ko">
   <link rel="alternate" hreflang="pt-BR" href="https://wemiller.com/apps/sami/?lang=pt-BR">
   <link rel="alternate" hreflang="it" href="https://wemiller.com/apps/sami/?lang=it">
-  <script src="/i18n/i18n.js?v=3ef767c6" defer data-page="apps.sami" data-pos="bottom-left"></script>
+  <script src="/i18n/i18n.js?v=3ef767c6" defer data-page="apps.sami" data-anchor=".s-nav .s-wrap"></script>
 <link rel="canonical" href="https://wemiller.com/apps/sami/">
 <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
-  <!-- Navigation -->
-  <nav class="app-nav">
-    <div class="nav-container">
-      <a href="../" class="nav-logo nav-brand" title="← Apps" aria-label="← Apps"
-         data-i18n-attr="title:apps.2d61f2;aria-label:apps.2d61f2">
-        <span class="nav-brand-back" aria-hidden="true">←</span>
-        <img class="nav-brand-icon" src="assets/images/icon.png?v=debdcdb0" alt="" width="60" height="60">
-        <span class="nav-brand-name">Sami</span>
-      </a>
-      <button class="mobile-menu-toggle">☰</button>
-      <ul class="nav-links">
-        <li><a href="./" class="nav-link" aria-current="page" data-i18n="overview.0efc2e">Overview</a></li>
-        <li><a href="features/" class="nav-link" data-i18n="features.fc338f">Features</a></li>
-        <li><a href="pricing/" class="nav-link" data-i18n="pricing.a0d9bb">Pricing</a></li>
-        <li><a href="faq/" class="nav-link" data-i18n="faq.03688b">FAQ</a></li>
-        <li><a href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" class="btn-buy">App Store</a></li>
-      </ul>
+<body class="s">
+  <header class="s-nav"><div class="s-wrap">
+    <a class="s-brand" href="../" aria-label="Sami. Back to all apps" data-i18n-attr="aria-label:sami-back-to-all.3983fb"><img src="assets/images/icon.png?v=debdcdb0" alt="" width="1024" height="1024">Sami</a>
+    <nav aria-label="Sami"><a href="#what" data-i18n="what-it-does.ca032b">What it does</a><a href="#prices" data-i18n="prices.3f6ef3">Prices</a><a href="#faq" data-i18n="questions.9a1fc1">Questions</a></nav>
+    <a class="s-btn" href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="get-it-free.71023d">Get it free</a>
+  </div></header>
+
+  <!-- First screen: what it is, that it's free, and something to try -->
+  <section class="s-hero s-pickhero" data-pick style="--a:#8fd4f7;--b:#c3f0ea" id="try"><div class="s-wrap">
+    <div class="s-say">
+      <h1 data-i18n="get-your-storage-back.8092dc">Get your storage back. Keep every photo.</h1>
+      <p data-i18n="sami-makes-your-photos.7a3712">Sami makes your photos, videos and PDFs smaller, and shows you the difference before you keep anything.</p>
+      <a class="s-btn" data-first-cta href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
+      <p class="s-free" data-i18n="free-10-items-every.ba5d69">Free: 10 items every month, on iPhone, iPad and Mac. No account, no ads.</p>
     </div>
-  </nav>
-
-  <!-- Hero: the promise, one download button, and the app rising out of the water. -->
-  <header class="sm-hero">
-    <img class="sm-hero-icon" src="assets/images/icon.png?v=debdcdb0" alt="Sami App Icon" width="1024" height="1024">
-    <p class="sm-hero-kicker">Sami</p>
-    <h1 data-i18n-html="get-your-storage-back.b159b4">Get your storage back. <em>Keep every photo.</em></h1>
-    <p class="sm-hero-standfirst" data-i18n="sami-shrinks-the-photos.9e5cce">Sami shrinks the photos, videos and PDFs you already have, on your own iPhone, iPad and Mac.</p>
-    <div class="sm-cta">
-      <a href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" class="btn-buy" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
-    </div>
-    <div class="sm-hero-device">
-      <img src="assets/screens/en/01-tasks-800.webp?v=e4577120"
-           srcset="assets/screens/en/01-tasks-400.webp?v=bd6489c9 400w, assets/screens/en/01-tasks-800.webp?v=e4577120 800w"
-           sizes="(max-width: 676px) 230px, (max-width: 1117px) 34vw, 380px" width="800" height="1655" fetchpriority="high" data-i18n-src
-           alt="Sami's main screen: the tools, and optimization tasks with the space each one saved" data-i18n-attr="alt:sami-s-main-screen.02267b">
-    </div>
-  </header>
-
-  <!-- Floating App Store button -->
-  <a href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" class="floating-appstore">
-    <span class="floating-appstore-icon"></span>
-    <span data-i18n="download-on-app-store.cf50c2">Download on App Store</span>
-  </a>
-
-  <section class="sm-statement">
-    <span class="sm-ornament" aria-hidden="true"></span>
-    <p data-i18n="nobody-sets-out-to.1bb0ac">Nobody sets out to fill a phone. It happens a few seconds of 4K at a time.</p>
-  </section>
-
-  <!-- Five stories: one idea, one headline, two sentences at most, one device. -->
-  <main id="features">
-    <section class="sm-chapter" id="preview">
-      <div class="sm-spread">
-        <div class="sm-copy" data-reveal>
-          <p class="sm-eyebrow"><span class="sm-num">01</span><span data-i18n="preview.f1fbb2">Preview</span></p>
-          <h2 class="sm-display" data-i18n="see-it-before-you.4ed02f">See it before you keep it</h2>
-          <p class="sm-lede" data-i18n="point-a-task-at.739d74">Point a task at your Photos library, an album or any folder, even on a NAS. Slide between the original and the optimized copy — nothing changes until you say so.</p>
-          <a class="learn-more" href="features/#how" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="sm-figure" data-reveal>
-          <img src="assets/screens/en/03-compare-800.webp?v=2586211e"
-               srcset="assets/screens/en/03-compare-400.webp?v=a6d7f955 400w, assets/screens/en/03-compare-800.webp?v=2586211e 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="An original photo and its optimized copy on either side of a slider, with the sizes below" data-i18n-attr="alt:an-original-photo-and.b41187">
-          <figcaption data-i18n="original-and-optimized-side.b5d8d6">Original and optimized, side by side</figcaption>
-        </figure>
+    <div class="s-stage">
+      <div class="s-panes" aria-live="polite">
+        <div class="s-pane" data-pane><img src="assets/screens/en/03-compare-800.webp?v=2586211e" srcset="assets/screens/en/03-compare-400.webp?v=a6d7f955 400w, assets/screens/en/03-compare-800.webp?v=2586211e 800w" sizes="(max-width: 620px) 66vw, 300px" width="800" height="1655" fetchpriority="high" decoding="async" data-i18n-src alt="An original photo and its optimized copy on either side of a slider, with the sizes below" data-i18n-attr="alt:an-original-photo-and.b41187"><p data-i18n="a-real-one-15.5a2da6">A real one: 15.8 MB became 1.3 MB. Slide between them and look for the difference.</p></div>
+        <div class="s-pane" data-pane hidden><img src="assets/screens/en/04-convert-800.webp?v=a25b59b0" srcset="assets/screens/en/04-convert-400.webp?v=cb7b5905 400w, assets/screens/en/04-convert-800.webp?v=a25b59b0 800w" sizes="(max-width: 620px) 66vw, 300px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="Quality settings with the Visually Lossless switch and an image quality slider" data-i18n-attr="alt:quality-settings-with-the.806cba"><p data-i18n="tick-visually-lossless-and.894574">Tick Visually Lossless and Sami finds the smallest size that still looks the same.</p></div>
+        <div class="s-pane" data-pane hidden><img src="assets/screens/en/01-tasks-800.webp?v=e4577120" srcset="assets/screens/en/01-tasks-400.webp?v=bd6489c9 400w, assets/screens/en/01-tasks-800.webp?v=e4577120 800w" sizes="(max-width: 620px) 66vw, 300px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="Sami&#x27;s main screen: the tools, and optimization tasks with the space each one saved" data-i18n-attr="alt:sami-s-main-screen.02267b"><p data-i18n="point-it-at-an.2351a2">Point it at an album or a folder, and see what each run saved.</p></div>
+        <div class="s-pane" data-pane hidden><img src="assets/screens/en/05-tags-800.webp?v=606615b4" srcset="assets/screens/en/05-tags-400.webp?v=d0a31fa2 400w, assets/screens/en/05-tags-800.webp?v=606615b4 800w" sizes="(max-width: 620px) 66vw, 300px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="The tag editor showing the episodes of a series, each with its artwork" data-i18n-attr="alt:the-tag-editor-showing.85c42c"><p data-i18n="give-your-films-and.b349b8">Give your films and shows their artwork and chapters.</p></div>
       </div>
-    </section>
-
-    <section class="sm-chapter is-flipped" id="lossless">
-      <div class="sm-spread">
-        <div class="sm-copy" data-reveal>
-          <p class="sm-eyebrow"><span class="sm-num">02</span><span data-i18n="visually-lossless.5ec750">Visually lossless</span></p>
-          <h2 class="sm-display" data-i18n="smaller-and-it-looks.3d8b11">Smaller, and it looks the same</h2>
-          <p class="sm-lede" data-i18n="tick-one-box-and.d3a408">Tick one box and Sami tries several qualities on each photo and video, keeping the smallest that still looks like the original. If none does, the original stays.</p>
-          <a class="learn-more" href="features/#new" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="sm-figure" data-reveal>
-          <img src="assets/screens/en/04-convert-800.webp?v=a25b59b0"
-               srcset="assets/screens/en/04-convert-400.webp?v=cb7b5905 400w, assets/screens/en/04-convert-800.webp?v=a25b59b0 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="Quality settings with the Visually Lossless switch and an image quality slider" data-i18n-attr="alt:quality-settings-with-the.806cba">
-        </figure>
-      </div>
-    </section>
-
-    <section class="sm-chapter" id="toolbox">
-      <div class="sm-spread">
-        <div class="sm-copy" data-reveal>
-          <p class="sm-eyebrow"><span class="sm-num">03</span><span data-i18n="toolbox.692107">Toolbox</span></p>
-          <h2 class="sm-display" data-i18n="more-than-an-optimizer.b735b6">More than an optimizer.</h2>
-          <p class="sm-lede" data-i18n="convert-and-combine-files.a9001f">Convert and combine files, tag films and shows with artwork and chapters, take Live Photos apart, and record Flash movies at up to 4K.</p>
-          <a class="learn-more" href="features/#new" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="sm-figure" data-reveal>
-          <img src="assets/screens/en/05-tags-800.webp?v=606615b4"
-               srcset="assets/screens/en/05-tags-400.webp?v=d0a31fa2 400w, assets/screens/en/05-tags-800.webp?v=606615b4 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="The tag editor showing the episodes of a series, each with its artwork" data-i18n-attr="alt:the-tag-editor-showing.85c42c">
-          <figcaption data-i18n="the-tag-editor.9a9d16">The tag editor</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sm-chapter is-flipped" id="automation">
-      <div class="sm-spread">
-        <div class="sm-copy" data-reveal>
-          <p class="sm-eyebrow"><span class="sm-num">04</span><span data-i18n="automation.a15fde">Automation</span></p>
-          <h2 class="sm-display" data-i18n="then-it-runs-itself.e2c63a">Then it runs itself</h2>
-          <p class="sm-lede" data-i18n="schedule-a-task-daily.1a6c16">Schedule a task daily, weekly or monthly, or run it from Shortcuts and Siri. It can back up every original to a drive or NAS, check each copy, and put any original back later.</p>
-          <a class="learn-more" href="features/#all" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="sm-figure" data-reveal>
-          <img src="assets/screens/en/06-automation-800.webp?v=bbccaa1d"
-               srcset="assets/screens/en/06-automation-400.webp?v=17cb9ce1 400w, assets/screens/en/06-automation-800.webp?v=bbccaa1d 800w"
-               sizes="(max-width: 472px) 72vw, 340px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src
-               alt="A task's safety and automation settings: backups, automation and notifications" data-i18n-attr="alt:a-task-s-safety.0d5472">
-        </figure>
-      </div>
-    </section>
-    <section class="sm-chapter" id="compare">
-      <div class="sm-spread">
-        <div class="sm-copy" data-reveal>
-          <p class="sm-eyebrow"><span class="sm-num">05</span><span data-i18n="the-alternatives.72760c">The alternatives</span></p>
-          <h2 class="sm-display" data-i18n="why-not-use-a.6c2b09">Why not use a website, or buy more iCloud?</h2>
-          <p class="sm-lede" data-i18n="online-compressors-upload-your.6b28ca">Online compressors upload your media to someone else's server. A bigger iCloud plan keeps every file at full size, and bills you every month.</p>
-          <a class="learn-more" href="pricing/#compare" data-i18n="learn-more.824d76">Learn more</a>
-        </div>
-        <figure class="sm-figure is-compare" data-reveal>
-          <table class="sm-vs">
-            <thead>
-              <tr><td></td><th scope="col" class="us">Sami</th><th scope="col" data-i18n="online-compressors.23ff45">Online compressors</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="row" data-i18n="where-your-media-goes.1fdf89">Where your media goes</th><td class="us" data-i18n="stays-on-your-device.2bc02f">Stays on your device</td><td data-i18n="uploaded-to-someone-else.df51a7">Uploaded to someone else's server</td></tr>
-              <tr><th scope="row" data-i18n="your-photos-library.411c9c">Your Photos library</th><td class="us" data-i18n="optimized-in-place-by.c6a76c">Optimized in place, by album, age or type</td><td data-i18n="export-upload-download-re.b3102e">Export, upload, download, re-import</td></tr>
-              <tr><th scope="row" data-i18n="thousands-of-files.d8ef12">Thousands of files</th><td class="us" data-i18n="batches-schedules-and-shortcuts.94c0a1">Batches, schedules and Shortcuts</td><td data-i18n="a-few-at-a.3e4fd5">A few at a time, often with limits</td></tr>
-              <tr><th scope="row" data-i18n="what-it-costs.59bd1f">What it costs</th><td class="us" data-i18n="free-for-10-items.e50c7c">Free for 10 items a month; Pro is optional</td><td data-i18n="free-with-limits-or.179602">Free with limits, or a subscription</td></tr>
-            </tbody>
-          </table>
-        </figure>
-      </div>
-    </section>
-  </main>
-
-  <!-- Trust: one beat — the price model and where the work happens. -->
-  <section class="sm-trust" id="pricing">
-    <div class="sm-trust-inner" data-reveal>
-      <p class="sm-eyebrow" data-i18n="pricing.a0d9bb">Pricing</p>
-      <h2 class="sm-display" data-i18n="free-to-use-pro.97197a">Free to use. Pro is optional.</h2>
-      <div class="security-badges">
-        <div class="security-badge" data-i18n-html="iphone-ipad-and-mac.7f395b"><span class="badge-icon">📱</span> iPhone, iPad and Mac</div>
-        <div class="security-badge" data-i18n-html="no-subscription-required.70936a"><span class="badge-icon">🔁</span> No subscription required</div>
-        <div class="security-badge" data-i18n-html="processed-on-your-device.f164a5"><span class="badge-icon">🔒</span> Processed on your device</div>
-        <div class="security-badge" data-i18n-html="no-account-no-ads.014cc6"><span class="badge-icon">👤</span> No account, no ads</div>
-      </div>
-      <p class="security-audit-note" data-i18n="free-to-download-with.00074a">Free to download, with 10 items a month. Sami Pro, an optional in-app purchase, adds unlimited optimizing and the power tools: $4.99 a month, $29.99 a year or $79.99 once in the US.</p>
-      <p class="sm-trust-more"><a class="learn-more" href="pricing/" data-i18n="see-the-price.01e749">See the price</a></p>
-      <p class="sm-trust-link"><a href="../lathe/" data-i18n="built-on-lathe-the.38bd93">Built on Lathe, the open-source media engine</a></p>
-    </div>
-  </section>
-
-  <!-- FAQ: short, folded, and the EU note last. -->
-  <section id="faq" class="faq-section">
-    <p class="sm-eyebrow" data-i18n="got-questions.8ecca3">Got Questions?</p>
-    <h2 data-i18n="frequently-asked-questions.d790b4">Frequently Asked Questions</h2>
-
-    <div class="faq-list">
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="what-types-of-media.42b195">What types of media can Sami optimize?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="photos-raw-jpeg-png.d4d913">Photos (RAW, JPEG, PNG, WebP), videos (MP4, MOV and more) and PDFs, from your Photos library or any folder. Stills can come out as HEIC, JPEG, AVIF or WebP, and videos as HEVC, H.264 or AV1. Sami 2.0 also converts audio, animations and comic archives.</p>
+      <div class="s-chips" role="group" aria-label="See how it works" data-i18n-attr="aria-label:see-how-it-works.f7b38f">
+        <button type="button" data-show="0" data-a="#8fd4f7" data-b="#c3f0ea" aria-pressed="true" style="--c1:#8fd4f7;--c2:#c3f0ea"><i aria-hidden="true"></i><span data-i18n="compare.8d105c">Compare</span></button>
+        <button type="button" data-show="1" data-a="#a9d8ff" data-b="#d3dcff" aria-pressed="false" style="--c1:#a9d8ff;--c2:#d3dcff"><i aria-hidden="true"></i><span data-i18n="quality.a60f2c">Quality</span></button>
+        <button type="button" data-show="2" data-a="#9cc8f5" data-b="#c9e9ff" aria-pressed="false" style="--c1:#9cc8f5;--c2:#c9e9ff"><i aria-hidden="true"></i><span data-i18n="tasks.090ec5">Tasks</span></button>
+        <button type="button" data-show="3" data-a="#ffd9c4" data-b="#cfe6ff" aria-pressed="false" style="--c1:#ffd9c4;--c2:#cfe6ff"><i aria-hidden="true"></i><span data-i18n="tags.848eed">Tags</span></button>
       </div>
     </div>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="is-the-compression-lossy.c912bd">Is the compression lossy? Will I lose quality?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="yes-sami-uses-lossy.64f3d5">
-          Yes, Sami uses lossy compression to achieve significant space savings. There will be some quality loss, but the
-          side-by-side preview feature lets you evaluate the quality trade-off before committing. You have full control over
-          compression levels to balance quality vs. file size based on your needs.
-        </p>
-      </div>
+  <section class="s-band" id="what"><div class="s-wrap">
+    <div class="s-head"><h2 data-i18n="smaller-files-same-memories.3c1165">Smaller files, same memories</h2><p data-i18n="a-few-seconds-of.4ccd64">A few seconds of 4K at a time is how a phone fills up.</p></div>
+    <div class="s-cards is-row">
+        <article class="s-card"><div class="s-pic" style="--a:#25a8e8;--b:#1f5fd0"><img class="s-phone" src="assets/screens/en/03-compare-800.webp?v=2586211e" srcset="assets/screens/en/03-compare-400.webp?v=a6d7f955 400w, assets/screens/en/03-compare-800.webp?v=2586211e 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="An original photo and its optimized copy on either side of a slider, with the sizes below" data-i18n-attr="alt:an-original-photo-and.b41187"></div><div><h3 data-i18n="see-it-before-you.4ed02f">See it before you keep it</h3><p data-i18n="slide-between-the-original.cd5517">Slide between the original and the copy. Nothing changes until you say so.</p></div></article>
+        <article class="s-card"><div class="s-pic" style="--a:#4a7bff;--b:#3a35c8"><img class="s-phone" src="assets/screens/en/06-automation-800.webp?v=bbccaa1d" srcset="assets/screens/en/06-automation-400.webp?v=17cb9ce1 400w, assets/screens/en/06-automation-800.webp?v=bbccaa1d 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="A task&#x27;s safety and automation settings: backups, automation and notifications" data-i18n-attr="alt:a-task-s-safety.0d5472"></div><div><h3 data-i18n="then-it-runs-itself.e2c63a">Then it runs itself</h3><p data-i18n="every-day-week-or.2c1927">Every day, week or month, and it can back up each original first.</p></div></article>
+        <article class="s-card"><div class="s-pic" style="--a:#ff8a6a;--b:#d0408a"><img class="s-phone" src="assets/screens/en/05-tags-800.webp?v=606615b4" srcset="assets/screens/en/05-tags-400.webp?v=d0a31fa2 400w, assets/screens/en/05-tags-800.webp?v=606615b4 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="The tag editor showing the episodes of a series, each with its artwork" data-i18n-attr="alt:the-tag-editor-showing.85c42c"></div><div><h3 data-i18n="more-than-an-optimizer.409290">More than an optimizer</h3><p data-i18n="convert-files-tag-shows.b7b97b">Convert files, tag shows, take Live Photos apart.</p></div></article>
+        <article class="s-card"><div class="s-pic" style="--a:#12b5c9;--b:#1f6fd8"><img class="s-phone" src="assets/screens/en/01-tasks-800.webp?v=e4577120" srcset="assets/screens/en/01-tasks-400.webp?v=bd6489c9 400w, assets/screens/en/01-tasks-800.webp?v=e4577120 800w" sizes="(max-width: 620px) 58vw, 220px" width="800" height="1655" loading="lazy" decoding="async" data-i18n-src alt="Sami&#x27;s main screen: the tools, and optimization tasks with the space each one saved" data-i18n-attr="alt:sami-s-main-screen.02267b"></div><div><h3 data-i18n="nothing-is-uploaded.94ba3f">Nothing is uploaded</h3><p data-i18n="it-all-happens-on.d4a69c">It all happens on your own device.</p></div></article>
     </div>
+    <p class="s-more"><a href="features/" data-i18n="see-everything-it-does.d1ac91">See everything it does</a></p>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="how-much-storage-space.412ce8">How much storage space can I save?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="savings-vary-based-on.f59b53">
-          Savings vary based on your media and chosen quality settings, but typically range from 30-70% for photos and
-          videos. Sami provides estimated savings before you optimize, so you know exactly what to expect. PDFs can often
-          be reduced by 50% or more depending on their content.
-        </p>
-      </div>
+  <section class="s-band" id="prices"><div class="s-wrap">
+    <div class="s-head"><h2 data-i18n="10-a-month-free.2d6baa">10 a month, free. No limit with Pro.</h2><p data-i18n="subscribe-or-buy-it.6fa34d">Subscribe, or buy it once.</p></div>
+    <div class="s-plans" style="--n:4">
+        <article class="s-plan"><b data-i18n="free.75f527">Free</b><p class="s-price">$0</p><p data-i18n="10-photos-videos-or.370eda">10 photos, videos or files a month, with side-by-side compare.</p></article>
+        <article class="s-plan"><b data-i18n="pro-monthly.39dd5d">Pro, monthly</b><p class="s-price">$4.99 <small data-i18n="a-month.1f6df7">a month</small></p><p data-i18n="no-limit-schedules-and.beb6a2">No limit, schedules, and the full toolbox.</p></article>
+        <article class="s-plan is-best"><span class="s-tag" data-i18n="best-value.8173c2">Best value</span><b data-i18n="pro-yearly.ce98fe">Pro, yearly</b><p class="s-price">$29.99 <small data-i18n="a-year.fbe0b3">a year</small></p><p data-i18n="the-same-for-about.11d0ee">The same, for about $2.50 a month. New subscribers get 7 days free.</p></article>
+        <article class="s-plan"><b data-i18n="pro-for-good.f0fe66">Pro, for good</b><p class="s-price">$79.99 <small data-i18n="once.186383">once</small></p><p data-i18n="pay-once-works-with.661f9b">Pay once. Works with Family Sharing.</p></article>
     </div>
+    <div class="s-buy"><a class="s-btn" href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="shrink-your-first-10.d3c58d">Shrink your first 10</a>
+      <p class="s-fine" data-i18n="us-prices-the-app.c7614e">US prices. The App Store shows yours. Bought Sami before Pro arrived? You keep every feature.</p></div>
+    <p class="s-more"><a href="pricing/" data-i18n="compare-the-plans.43d631">Compare the plans</a></p>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="does-sami-keep-backups.280071">Does Sami keep backups of original files?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="yes-if-you-turn.90cc3b">
-          Yes, if you turn on Create Backup in a task. Sami copies every original as it's stored — including RAW files, Live Photo videos and edits — to the folder, drive or network share you choose, and checks each copy against the original before replacing anything. Browse Backups puts any original back in Photos with its date, place and albums.
-        </p>
-      </div>
+  <section class="s-band s-tight"><div class="s-wrap">
+    <div class="s-head"><h2 data-i18n="or-unlock-several-apps.75c884">Or unlock several apps at once</h2><p data-i18n="one-plan-and-sami.6f4299">One plan, and Sami comes fully unlocked with the rest.</p></div>
+    <div class="s-bundles" style="--n:2">
+        <article class="s-card"><div class="s-wall" style="--a:#2f7bff;--b:#1b2a8f;--w:5" aria-hidden="true"><div><img src="../_shared/icons/sm/mi-speaks.webp?v=6eae9e53" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/luma-editor.webp?v=12867565" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/sami.webp?v=48fcc21b" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/ari-helper.webp?v=a6cef5f3" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/keystone.webp?v=9ee921a3" alt="" width="132" height="132" loading="lazy"></div></div><div><h3>Miller Suite</h3><p data-i18n="sami-luma-editor-ari.de7bcd">Sami, Luma Editor, Ari Helper, Mi Speaks and KeyStone, fully unlocked.</p><p><b data-i18n="9-99-a-month.69a89e">$9.99 a month or $79.99 a year</b></p></div></article>
+        <article class="s-card"><div class="s-wall" style="--a:#ff6a3d;--b:#9b1fc4;--w:5" aria-hidden="true"><div><img src="../_shared/icons/sm/zap.webp?v=1bd92d81" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/sami.webp?v=48fcc21b" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/kern.webp?v=fe50a35c" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/luma-editor.webp?v=12867565" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/parlor.webp?v=c3cae342" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/tri-add.webp?v=d3324899" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/keystone.webp?v=9ee921a3" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/pinline.webp?v=38f7938e" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/mi-speaks.webp?v=6eae9e53" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/ridgeshot.webp?v=cf75c98b" alt="" width="132" height="132" loading="lazy"><img src="../_shared/icons/sm/ari-helper.webp?v=a6cef5f3" alt="" width="132" height="132" loading="lazy"></div></div><div><h3>Ultimate</h3><p data-i18n="everything-in-miller-suite.b314f8">Everything in Miller Suite and Player Won.</p><p><b data-i18n="17-99-a-month.e8eccb">$17.99 a month or $149.99 a year</b></p></div></article>
     </div>
+    <p class="s-fine s-note" data-i18n="paid-features-are-completely.3313d2">Paid features are completely optional. This is one of more than 24 apps that one person makes as a hobby project, not as a full-time job. Your support funds new features and the fixes each new device and software update requires. If you find it useful, it is appreciated, and the app keeps working either way.</p>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="can-sami-confirm-the.0a6082">Can Sami confirm the Mac's delete prompt for me?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n-html="on-a-mac-yes.002d95">On a Mac, yes, with the optional <a href="delete-helper.dmg">Sami Delete Helper</a>. When you delete originals from the Deletion Queue, macOS asks you to allow it. The helper confirms that one prompt, only for a deletion Sami has just asked for, and only once you turn it on in Settings. Deleted items stay in Recently Deleted for 30 days.</p>
-      </div>
-    </div>
+  <section class="s-band s-tight" id="faq"><div class="s-wrap s-faq">
+    <div class="s-head"><h2 data-i18n="before-you-download.5b09e9">Before you download</h2></div>
+    <details><summary data-i18n="is-the-compression-lossy.c912bd">Is the compression lossy? Will I lose quality?</summary><p data-i18n="yes-sami-uses-lossy.64f3d5">Yes, Sami uses lossy compression to achieve significant space savings. There will be some quality loss, but the side-by-side preview feature lets you evaluate the quality trade-off before committing. You have full control over compression levels to balance quality vs. file size based on your needs.</p></details>
+    <details><summary data-i18n="how-much-storage-space.412ce8">How much storage space can I save?</summary><p data-i18n="savings-vary-based-on.f59b53">Savings vary based on your media and chosen quality settings, but typically range from 30-70% for photos and videos. Sami provides estimated savings before you optimize, so you know exactly what to expect. PDFs can often be reduced by 50% or more depending on their content.</p></details>
+    <details><summary data-i18n="does-sami-keep-backups.280071">Does Sami keep backups of original files?</summary><p data-i18n="yes-if-you-turn.90cc3b">Yes, if you turn on Create Backup in a task. Sami copies every original as it's stored — including RAW files, Live Photo videos and edits — to the folder, drive or network share you choose, and checks each copy against the original before replacing anything. Browse Backups puts any original back in Photos with its date, place and albums.</p></details>
+    <details><summary data-i18n="will-sami-work-on.7a6955">Will Sami work on all my Apple devices?</summary><p data-i18n="yes-sami-is-a.8b5e74">Yes! Sami is a universal app that works on iPhone, iPad, and Mac with full feature parity. One download covers all your Apple devices.</p></details>
+    <details><summary data-i18n="is-sami-available-in.c07415">Is Sami available in the European Union?</summary><p data-i18n="yes-sami-is-on.f8c9a8">Yes. Sami is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.</p></details>
+    <p class="s-more"><a href="faq/" data-i18n="see-all-questions.237fee">See all questions</a></p>
+  </div></section>
 
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="will-sami-work-on.7a6955">Will Sami work on all my Apple devices?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="yes-sami-is-a.8b5e74">Yes! Sami is a universal app that works on iPhone, iPad, and Mac with full feature parity. One download covers all your Apple devices.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="which-languages-does-sami.df31d5">Which languages does Sami speak?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="nine-every-screen-the.a1fc01">Nine. Every screen, the 2.0 tools included, is in English, Simplified Chinese, Japanese, German, French, Spanish, Korean, Brazilian Portuguese and Italian, and Apple's Files and Shortcuts apps go by the names you see on your home screen.</p>
-      </div>
-    </div>
-
-    <div class="faq-item">
-      <button class="faq-question">
-        <span data-i18n="is-sami-available-in.c07415">Is Sami available in the European Union?</span>
-        <span class="faq-icon">▼</span>
-      </button>
-      <div class="faq-answer">
-        <p data-i18n="yes-sami-is-on.f8c9a8">Yes. Sami is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.</p>
-      </div>
-    </div>
-    </div>
-    <p class="faq-more"><a class="learn-more" href="faq/" data-i18n="see-all-questions.237fee">See all questions</a></p>
-  </section>
-
-  <!-- Closing: the promise again, and the one button. -->
-  <section class="sm-closing">
+  <section class="s-band s-last" data-last-cta><div class="s-wrap">
     <img src="assets/images/icon.png?v=debdcdb0" alt="" width="1024" height="1024" loading="lazy">
-    <h2 class="sm-display" data-i18n-html="get-your-storage-back.b159b4">Get your storage back. <em>Keep every photo.</em></h2>
-    <div class="sm-cta">
-      <a href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" class="btn-buy" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
-    </div>
-  </section>
-  <footer class="footer">
-    <div class="footer-content">
-      <div class="footer-links">
-        <a href="../" class="footer-link" data-i18n="all-apps.429449">All Apps</a>
-        <a href="../pinline/" class="footer-link">Pinline</a>
-        <a href="../enter-space/" class="footer-link">Enter Space</a>
-        <a href="../blip/" class="footer-link">Blip</a>
-        <a href="../ari-helper/" class="footer-link">Ari Helper</a>
-        <a href="../tilebreak/" class="footer-link">Tilebreak</a>
-        <a href="../mi-speaks/" class="footer-link">Mi Speaks</a>
-        <a href="../embr/" class="footer-link">Embr</a>
-        <a href="../deepsi/" class="footer-link">DeepSi</a>
-        <a href="../luma-editor/" class="footer-link">Luma Editor</a>
-        <a href="../wise-flyer/" class="footer-link">Wise Flyer</a>
-        <a href="../glint/" class="footer-link">Glint</a>
-        <a href="../parlor/" class="footer-link">Parlor</a>
-        <a href="../keystone/" class="footer-link">KeyStone</a>
-        <a href="../lathe/" class="footer-link">Lathe</a>
-        <a href="/privacy/" class="footer-link" data-i18n="privacy.cf0148">Privacy</a>
-        <a href="/terms/" class="footer-link" data-i18n="terms.a55a27">Terms</a>
-        <a href="/support/" class="footer-link" data-i18n="support.f32d5a">Support</a>
-        <a href="/" class="footer-link" data-i18n="portfolio.036b18">Portfolio</a>
-      </div>
+    <h2 data-i18n="get-your-storage-back.8092dc">Get your storage back. Keep every photo.</h2>
+    <a class="s-btn" href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="download-on-the-app.a9096a">Download on the App Store</a>
+    <p class="s-free" data-i18n="free-for-iphone-ipad.f8f7bd">Free for iPhone, iPad and Mac</p>
+  </div></section>
 
-      <!-- Social Media Links -->
-      <div class="footer-social-links">
-        <a href="https://x.com/apps_by_blaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-          </svg>
-        </a>
-        <a href="https://www.instagram.com/apps.by.blaine/" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
-          </svg>
-        </a>
-        <a href="https://www.youtube.com/@AppsByBlaine" class="social-icon-link" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-          <svg class="social-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
-          </svg>
-        </a>
-      </div>
+  <footer class="s-foot"><div class="s-wrap"><p data-i18n-html="built-on-lathe-the.f09294">Built on <a href="../lathe/">Lathe</a>, the open-source media engine.</p><p>© 2026 Blaine Miller <a href="../" data-i18n="all-apps.6f3347">All apps</a><a href="/privacy/" data-i18n="privacy.cf0148">Privacy</a><a href="/terms/" data-i18n="terms.a55a27">Terms</a><a href="/support/" data-i18n="support.f32d5a">Support</a></p></div></footer>
 
-      <p style="color: var(--text-muted); margin-top: var(--spacing-md);" data-i18n-html="blaine-miller-all-rights.b327c2">
-        © <span id="year"></span> Blaine Miller. All rights reserved.
-      </p>
-    </div>
-  </footer>
+  <div class="s-dock"><img src="../_shared/icons/sm/sami.webp?v=48fcc21b" alt="" width="132" height="132"><p><b>Sami</b><span data-i18n="free-on-the-app.e9c4f3">Free on the App Store</span></p><a class="s-btn" href="https://apps.apple.com/us/app/sami-media-optimizer/id6758907995?pt=118981620&ct=wm-sami&mt=8" target="_blank" rel="noopener noreferrer" data-i18n="get.bfffd7">Get</a></div>
 
-  <script src="../app-showcase.js?v=bec2b426"></script>
-  <script>
-    // A quiet reveal as each story arrives — only when motion is welcome, and
-    // only once JavaScript is known to be running, so nothing can stay hidden.
-    (function () {
-      if (!('IntersectionObserver' in window)) return;
-      if (!window.matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
-      document.documentElement.classList.add('sm-motion');
-      const io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      document.querySelectorAll('[data-reveal]').forEach(function (el) { io.observe(el); });
-    })();
-  </script>
+  <script src="../_shared/sell.js?v=50c0a512" defer></script>
 </body>
 </html>
