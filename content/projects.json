@@ -29,7 +29,7 @@
     "tagline": "Free screenshots and recording, plus a live Studio with an optional plan",
     "icon": "snapeye.webp",
     "link": "/tools/snapeye/",
-    "description": "Free, open-source screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, which is also included in Miller Suite and Miller Ultimate. The source stays open under AGPL-3.0-or-later. Capture sends nothing to us, and there are no ads and no analytics. In development and not yet released.",
+    "description": "Free, open-source screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, which is also included in Miller Suite and Miller Ultimate. The source stays open under AGPL-3.0-or-later. Capture sends nothing to us, and there are no ads and no analytics. An early build is out for Windows, Linux and Android.",
     "stack": [
       "rust",
       "tauri",

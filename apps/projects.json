@@ -40,9 +40,9 @@
       "icon_url": "/apps/_shared/icons/snapeye.png",
       "released": "2026-12",
       "updated": "2026-12",
-      "status": "in development",
+      "status": "live",
       "price": "free",
-      "note": "Free, open-source (AGPL-3.0-or-later) screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, also included in Miller Suite and Miller Ultimate. Capture sends nothing to us; no ads or analytics. Not yet released."
+      "note": "Free, open-source (AGPL-3.0-or-later) screenshots, screen recording and a live-production Studio for Windows, Linux, macOS, iPhone, iPad, Android and the browser. Capture and trying Studio are free; recording from Studio and going live need an optional SnapEye Studio plan, also included in Miller Suite and Miller Ultimate. Capture sends nothing to us; no ads or analytics. An early build is out for Windows, Linux and Android."
     },
     {
       "id": "lightpost",
