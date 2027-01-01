@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Neon Club licence key - Blaine Miller</title>
+  <meta name="description" content="Neon Club for Parlor on Windows, Linux and Android">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="https://wemiller.com/parlor/neon-club/success/">
+  <meta property="og:title" content="Your Neon Club licence key - Blaine Miller">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://wemiller.com/parlor/neon-club/success/">
+  <meta property="og:image" content="https://wemiller.com/apps/apps-by-blaine-miller.jpg">
+  <link rel="stylesheet" href="/assets/shell.css">
+  <script src="/assets/shell.js" defer data-active="apps"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    .wm-head .wm-eyebrow { margin: 0 0 1em; max-width: none; font-size: .82rem; line-height: 1.4; color: var(--wm-faint); }
+    .nc-wrap { width: min(100%, var(--wm-max)); margin: 0 auto; padding: 0 var(--wm-pad) clamp(48px, 8vw, 96px); }
+    .nc-wrap > * { max-width: 44rem; }
+    .nc-note { margin: 0 0 .8em; color: var(--wm-soft); max-width: 40rem; }
+    .nc-h { font: 500 1.35rem/1.25 var(--wm-serif); letter-spacing: -.015em; color: var(--wm-ink); margin: clamp(28px, 4vw, 40px) 0 .3em; }
+    .nc-hint { margin: 0 0 .9em; color: var(--wm-faint); font-size: .95rem; }
+    .nc-choices { display: grid; gap: 10px; border: 0; padding: 0; margin: 0; }
+    .nc-choices.nc-row { grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); }
+    .nc-choice { display: block; cursor: pointer; }
+    .nc-choice input { position: absolute; opacity: 0; pointer-events: none; }
+    .nc-choice .nc-box { display: block; min-height: 44px; padding: 14px 16px; border: 1px solid var(--wm-line); border-radius: 14px; background: var(--wm-surface); color: var(--wm-ink); transition: border-color .2s, background .2s; }
+    .nc-choice input:checked + .nc-box { border-color: var(--wm-accent); background: var(--wm-surface-2); box-shadow: 0 0 0 1px var(--wm-accent) inset; }
+    .nc-choice input:focus-visible + .nc-box { outline: 2px solid var(--wm-accent); outline-offset: 2px; }
+    .nc-name { display: block; font-weight: 600; }
+    .nc-price { display: block; margin-top: 2px; color: var(--wm-ink); }
+    .nc-desc { display: block; margin-top: 2px; color: var(--wm-faint); font-size: .92rem; }
+    .nc-go { margin-top: clamp(22px, 3vw, 32px); }
+    .nc-go .wm-btn { min-height: 48px; padding-inline: 1.6em; cursor: pointer; }
+    .nc-go .wm-btn[disabled] { opacity: .6; cursor: progress; }
+    .nc-fine { margin: 1em 0 0; color: var(--wm-faint); font-size: .92rem; max-width: 40rem; }
+    .nc-err { margin: 1em 0 0; color: var(--wm-ink); border-left: 3px solid var(--wm-accent); padding: .2em 0 .2em .8em; }
+    .nc-key { display: block; width: 100%; margin: .4em 0 .8em; padding: 14px 16px; border: 1px solid var(--wm-line); border-radius: 14px; background: var(--wm-surface); color: var(--wm-ink); font: .85rem/1.5 var(--wm-mono); overflow-wrap: anywhere; word-break: break-all; user-select: all; -webkit-user-select: all; }
+    .nc-steps { margin: .4em 0 0; padding-left: 1.3em; color: var(--wm-soft); }
+    .nc-steps li { margin: .4em 0; }
+    .nc-back { margin-top: 1.4em; }
+    [hidden] { display: none !important; }
+    @media (prefers-reduced-motion: reduce) { .nc-choice .nc-box { transition: none; } }
+  </style>
+  <script src="/i18n/i18n.js" defer data-page="parlor.neon-club.success" data-pos="bottom-right"></script>
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="wm">
+<main style="display:contents">
+<section>
+  <div class="wm-head">
+    <h1 data-i18n="thank-you-for-supporting.58ba3a">Thank you for supporting Parlor</h1>
+    <p class="nc-note" id="nc-status" role="status" aria-live="polite" data-i18n="getting-your-licence-key.d9b387">Getting your licence key…</p>
+  </div>
+  <div class="nc-wrap">
+    <div id="nc-done" hidden>
+      <h2 class="nc-h" data-i18n="your-licence-key.b3310a">Your licence key</h2>
+      <code class="nc-key" id="nc-key" tabindex="0"></code>
+      <button type="button" class="wm-btn" id="nc-copy" data-i18n="copy-key.dab716">Copy key</button>
+      <h2 class="nc-h" data-i18n="how-to-use-it.e13e18">How to use it</h2>
+      <ol class="nc-steps"><li data-i18n="open-parlor-on-the.bd3a05">Open Parlor on the device you chose, then go to Settings and find Neon Club.</li><li data-i18n="choose-enter-licence-key.f5f68e">Choose Enter licence key and paste the key you just copied.</li></ol>
+      <p class="nc-fine" data-i18n="a-monthly-or-yearly.1b7298">A monthly or yearly key lasts two weeks at a time. While your subscription is active, press Refresh in the same place to renew it. A lifetime key never needs refreshing.</p>
+      <p class="nc-fine" data-i18n="save-the-key-somewhere.a55dfe">Save the key somewhere safe.</p>
+    </div>
+    <p class="nc-err" id="nc-err" role="alert" hidden></p>
+    <p class="nc-fine" data-i18n="paid-features-are-completely.b34729">Paid features are completely optional. Paying funds new features and the fixes each new device or operating system update requires. Parlor is made and kept up by one person, in spare time, alongside more than twenty-four other apps, and it does not earn enough to live on. If you find it useful, your support is appreciated. The free app stays free either way.</p>
+    <p class="nc-fine" data-i18n="parlor-s-free-features.01789c">Parlor's free features stay free, and Scripture Alone stays free too. Nothing you already use is ever locked.</p>
+  </div>
+</section>
+</main>
+<div id="msgs" hidden><span data-m="getting" data-i18n="getting-your-licence-key.d9b387">Getting your licence key…</span><span data-m="pending" data-i18n="your-payment-is-still.3d2aba">Your payment is still being confirmed. This page checks again every few seconds.</span><span data-m="copy" data-i18n="copy-key.dab716">Copy key</span><span data-m="copied" data-i18n="copied.8e3df4">Copied</span><span data-m="err_claim" data-i18n="we-could-not-get.017026">We could not get your key just now. Your payment is safe. Reload this page to try again.</span><span data-m="err_link" data-i18n="this-page-is-missing.414b19">This page is missing its purchase details. Start again from the plans page.</span></div>
+<script>
+(function () {
+"use strict";
+  var LIVE = 'https://licensed.wemiller.com', TEST = 'https://licensed-test.wemiller.com';
+  // ?worker=test points a local copy of this page at the test Worker; on the real site the address is fixed.
+  var local = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+  var BASE = local && new URLSearchParams(location.search).get('worker') === 'test' ? TEST : LIVE;
+  function msg(n) { var e = document.querySelector('#msgs [data-m="' + n + '"]'); return e ? e.textContent : ''; }
+  function post(path, body) {
+    return fetch(BASE + path, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body), cache: 'no-store' })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, json: j }; }); });
+  }
+
+  var q = new URLSearchParams(location.search), sid = q.get('session_id') || '', app = q.get('app') || '';
+  var status = document.getElementById('nc-status'), done = document.getElementById('nc-done'), err = document.getElementById('nc-err'), keyEl = document.getElementById('nc-key'), copy = document.getElementById('nc-copy');
+  // The key stays on this page only: it is never put in the address bar, storage or a cookie.
+  history.replaceState(null, '', location.pathname);
+  function fail(n) { status.hidden = true; err.textContent = msg(n); err.hidden = false; }
+  var tries = 0;
+  function claim() {
+    post('/v1/claim', { session_id: sid, app: app }).then(function (r) {
+      if (r.status === 200 && r.json && r.json.licence) {
+        keyEl.textContent = r.json.licence; status.hidden = true; err.hidden = true; done.hidden = false; return;
+      }
+      if (r.status === 202 || (r.json && r.json.status === 'pending')) {
+        status.textContent = msg('pending'); status.hidden = false;
+        if (++tries < 60) setTimeout(claim, 4000); else fail('err_claim');
+        return;
+      }
+      fail('err_claim');
+    }).catch(function () { if (++tries < 5) setTimeout(claim, 4000); else fail('err_claim'); });
+  }
+  if (!/^cs_[A-Za-z0-9_]{8,200}$/.test(sid) || !/^parlor-(windows|linux|android)$/.test(app)) fail('err_link'); else claim();
+  copy.addEventListener('click', function () {
+    var text = keyEl.textContent, ok = function () { copy.textContent = msg('copied'); setTimeout(function () { copy.textContent = copy.getAttribute('data-label') || document.querySelector('#msgs [data-m="copy"]').textContent; }, 2500); };
+    copy.setAttribute('data-label', document.querySelector('#msgs [data-m="copy"]').textContent);
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(ok, select); else select();
+    function select() { var r = document.createRange(); r.selectNodeContents(keyEl); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); ok(); } catch (e) {} }
+  });
+
+})();
+</script>
+</body>
+</html>
