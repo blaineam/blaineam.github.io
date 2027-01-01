@@ -77,5 +77,6 @@
   "yes-if-you-turn.90cc3b": "Sim, se você ativar “Criar backup” em uma tarefa. O Sami copia cada original do jeito que está armazenado — incluindo arquivos RAW, vídeos de Live Photos e edições — para a pasta, o drive ou o compartilhamento de rede que você escolher, e confere cada cópia com o original antes de substituir qualquer coisa. “Explorar Backups” devolve qualquer original ao Fotos com a data, o local e os álbuns.",
   "yes-sami-is-a.8b5e74": "Sim! O Sami é um app universal com os mesmos recursos no iPhone, iPad e Mac. Um único download vale para todos os seus aparelhos Apple.",
   "yes-sami-is-on.f8c9a8": "Sim. Sami está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece.",
-  "yes-sami-uses-lossy.64f3d5": "Sim, o Sami usa compressão com perdas para obter uma economia de espaço significativa. Há alguma perda de qualidade, mas a visualização lado a lado permite avaliar esse equilíbrio antes de confirmar. Você tem controle total sobre os níveis de compressão para equilibrar qualidade e tamanho de arquivo conforme a sua necessidade."
+  "yes-sami-uses-lossy.64f3d5": "Sim, o Sami usa compressão com perdas para obter uma economia de espaço significativa. Há alguma perda de qualidade, mas a visualização lado a lado permite avaliar esse equilíbrio antes de confirmar. Você tem controle total sobre os níveis de compressão para equilibrar qualidade e tamanho de arquivo conforme a sua necessidade.",
+  "your-files-are-never.1b6253": "Seus arquivos nunca são enviados"
 }

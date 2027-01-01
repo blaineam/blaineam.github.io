@@ -56,5 +56,8 @@
   "voices-reading-along-listening.eb0337": "Les voix, la lecture suivie, l’écoute partout et la confidentialité, au même endroit. Les fonctions Premium sont signalées comme achats intégrés.",
   "your-book-on-its.3a3c23": "Votre livre, sur sa propre page",
   "your-library-everywhere.5992da": "Votre bibliothèque, partout",
-  "zero-data-collection.939efa": "Aucune collecte de données"
+  "zero-data-collection.939efa": "Aucune collecte de données",
+  "every-studio-and-system.fe163b": "Toutes les voix Studio et système fonctionnent en local. Votre texte n’est pas envoyé à un serveur pour être lu et n’exige jamais de compte — ce qui signifie aussi que Mi Speaks fonctionne de la même façon en mode avion qu’en Wi-Fi. La seule exception est facultative : les voix ElevenLabs (Premium, avec votre propre clé d’API) envoient le texte lu à ElevenLabs, et seulement une fois que vous l’autorisez.",
+  "mi-speaks-collects-nothing.9542c1": "Mi Speaks ne collecte rien et ne suit rien. Les textes que vous enregistrez se synchronisent via votre propre iCloud, et du texte n’est envoyé à ElevenLabs que si vous activez ses voix.",
+  "your-reading-stays-yours.7c08c5": "Vos lectures restent les vôtres"
 }

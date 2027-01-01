@@ -108,5 +108,8 @@
   "suno-plays-in-suno.19d2ce": "<b>Suno 的歌曲在 Suno 自己的播放器中播放。</b>Suno 不允许其他应用流式播放它的歌曲,因此 Ari 显示其内嵌播放器。Ari 看不到你的 Suno 密码。",
   "your-suno-library-syncs.9abf62": "你的 Suno 资料库会同步到每台设备上的 Ari。把歌曲整理进播放列表,按顺序播放,并可在锁屏或控制中心切歌。",
   "ari-works-the-same.5e8504": "Ari 在 iPhone、iPad 和 Mac 上用法一致，一个 App 全部覆盖。对话和影片通过 iCloud 同步。当你的两台设备处于同一 Wi-Fi 网络时，对话大约一秒即可传到另一台。",
-  "on-device-chat-with.44d306": "App 包含设备端聊天，最多安装三个模型。云端与自托管模型、MCP 服务器、代码会话、Remote Dispatch、Film Studio、Soundboard、生成式填充、提示词模板和生成参数设置属于 App 内购买的 Ari Pro。<a href=\"../pricing/\">查看价格</a>"
+  "on-device-chat-with.44d306": "App 包含设备端聊天，最多安装三个模型。云端与自托管模型、MCP 服务器、代码会话、Remote Dispatch、Film Studio、Soundboard、生成式填充、提示词模板和生成参数设置属于 App 内购买的 Ari Pro。<a href=\"../pricing/\">查看价格</a>",
+  "most-ai-apps-choose.9fcfc2": "大多数 AI 应用替你选好模型、留存你的对话，再按月收费。Ari 恰恰相反。它运行你挑选的模型——可以在你的 iPhone 上，可以在你桌下的 Mac 上，也可以来自任何你持有密钥的服务商——而你说的话保存在你的设备上和你自己的 iCloud 中。",
+  "private-by-default-on.8b3499": "<b>默认保护隐私。</b>设备端模型借助 MLX 在 Apple 芯片上运行，无需联网。任何外部服务都看不到你的提示词。",
+  "so-you-can-ask.95223d": "于是，你可以在腕上问一道菜谱，用 iPhone 把长文档发给 Claude，让 Mac 通宵完成繁重的处理——再把镜头对准一株叫不出名字的植物，或是修整周末拍下的照片。"
 }

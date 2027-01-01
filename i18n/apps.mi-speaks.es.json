@@ -72,5 +72,7 @@
   "what-it-does.ca032b": "Qué hace",
   "yes-mi-speaks-is.888a80": "Sí. Mi Speaks se vende en toda la Unión Europea, Francia incluida. Está disponible en todos los países y regiones del App Store que ofrece Apple.",
   "yes-tap-prepare-full.918c5a": "Sí. Toca Preparar documento completo y cada frase se genera de antemano, así que una voz Studio lee hasta el final con la pantalla bloqueada, en otra app o en un avión. Lo que aún no esté listo se lee con la voz de tu sistema, para que la lectura nunca se detenga.",
-  "your-place-follows-you.8e1834": "Tu punto de lectura te acompaña al Apple Watch."
+  "your-place-follows-you.8e1834": "Tu punto de lectura te acompaña al Apple Watch.",
+  "american-and-british-made.f9525b": "Americanas y británicas, creadas en tu iPhone, así que funcionan en modo avión y nunca envían tu texto a ninguna parte. Bloquea la pantalla y sigue escuchando.",
+  "not-to-me-every.8c54d1": "A mí, no. Todas las voces Studio y del sistema funcionan en tu dispositivo, y Mi Speaks no tiene cuenta donde iniciar sesión. Los textos que guardas se sincronizan a través de tu propio iCloud siempre que tengas la sesión iniciada, así que están en todos tus dispositivos; esa es la nube de Apple, no la mía, y yo nunca los veo. Si añades tu propia clave de API de ElevenLabs (Premium) y lo permites, el texto que se lee se envía a ElevenLabs mientras lee una de sus voces y usa tus créditos de ElevenLabs."
 }

@@ -120,5 +120,6 @@
   "webp-and-avif-images.06b7e4": "WebP 和 AVIF 图片，静态或动态皆可；AV1 视频，直接在你的设备上编码，文件体积最小；以及 MP3 音频。",
   "who-it-s-for.380adc": "适合谁",
   "why-choose-sami.bded64": "为什么选择 Sami",
-  "works-with-dataless-files.d8877e": "支持来自 iCloud 云盘、Dropbox、Box 及其他“文件提供程序”扩展的无数据占位文件。Sami 会在读取前将项目下载到本地，并可在成功运行后清除本地缓存。"
+  "works-with-dataless-files.d8877e": "支持来自 iCloud 云盘、Dropbox、Box 及其他“文件提供程序”扩展的无数据占位文件。Sami 会在读取前将项目下载到本地，并可在成功运行后清除本地缓存。",
+  "titles-artists-artwork-tv.761fc8": "为视频和音乐添加标题、艺人、封面、剧集与影片信息、章节和字幕。用你自己的 TMDb 密钥在线查询影片和剧集的详细信息。MP4、M4V、MOV 和 M4A 文件的标签会在几秒内原地写入，影片本身不受影响；在 Mac 上，可以打开整个文件夹，从一个文件复制标签并粘贴到其余文件，还能按标题重命名文件。"
 }

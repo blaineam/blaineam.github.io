@@ -537,5 +537,8 @@
   "xr.no": "Nicht jetzt",
   "xr.offer": "Dieser Browser kann das Portfolio in VR zeigen.",
   "tl.keystone.date": "Dezember 2026",
-  "tl.keystone.desc": "Eine schnelle, private Tastatur für iPhone und iPad, die sich wie die Original-Tastatur anfühlt und Wischtippen, eine herunterwischbare Zahlenreihe, Zwischenablage-Verlauf, Emoji-Suche und Schreibwerkzeuge auf dem Gerät ergänzt. Tippen und Lernen bleiben auf deinem Gerät. Kostenlos nutzbar; die optionalen Extras finanzieren neue Funktionen und die Korrekturen für jedes neue iOS."
+  "tl.keystone.desc": "Eine schnelle, private Tastatur für iPhone und iPad, die sich wie die Original-Tastatur anfühlt und Wischtippen, eine herunterwischbare Zahlenreihe, Zwischenablage-Verlauf, Emoji-Suche und Schreibwerkzeuge auf dem Gerät ergänzt. Tippen und Lernen bleiben auf deinem Gerät. Kostenlos nutzbar; die optionalen Extras finanzieren neue Funktionen und die Korrekturen für jedes neue iOS.",
+  "hook.years": "Ein soziales Netzwerk für die Menschen, die ich liebe, bei dem niemand zusieht: Das ist <a href=\"apps/haven/\">Haven</a>. Cloud-Speicher, der sich anfühlt, als läge er auf meinem Gerät: Das ist <a href=\"apps/enter-space/\">Enter Space</a>. Nach über 14 Jahren wird die Liste immer länger.",
+  "soft.p": "Ein privates soziales Peer-to-Peer-Netzwerk, Handy-VR, ein Wächter fürs Heimnetz und zwanzig weitere.",
+  "tl.haven.desc": "Ein privates, Peer-to-Peer-basiertes, Ende-zu-Ende-verschlüsseltes, post-quantensicheres soziales Netzwerk für die Menschen, die Sie lieben. Kein Firmenserver, auf dem Ihre Beiträge liegen, kein Tracking, keine Werbung, kein Algorithmus; niemand (nicht einmal ich) kann Ihre Nachrichten lesen oder Ihre Schlüssel verwahren. Beiträge, Storys, Direktnachrichten, Sprachanrufe und Offline-Sharing per Bluetooth-/Wi-Fi-Mesh, direkt von Gerät zu Gerät oder über ein Relay, das sie nicht lesen kann. Auch für Mac und im Web."
 }

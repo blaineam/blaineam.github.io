@@ -48,5 +48,6 @@
   "why-does-keystone-ask.23a93e": "Perché KeyStone chiede l’Accesso completo?",
   "why-is-there-a.89d670": "Perché c’è un’opzione a pagamento?",
   "yes-typing-swipe-typing.834df7": "Sì. Scrittura, digitazione con scorrimento, correzione automatica, suggerimenti, ricerca emoji, riga dei numeri e gesti funzionano tutti senza Accesso completo. Serve solo per il feedback aptico, la ricerca GIF e la cronologia degli appunti.",
-  "yes-under-agpl-3.a051d5": "Sì, con licenza AGPL-3.0-or-later, su github.com/blaineam/KeyStone-Keyboard."
+  "yes-under-agpl-3.a051d5": "Sì, con licenza AGPL-3.0-or-later, su github.com/blaineam/KeyStone-Keyboard.",
+  "the-search-words-you.422223": "Le parole di ricerca che scrivi nel campo GIF o la categoria che tocchi, inviate direttamente dal tuo telefono a KLIPY, e solo dopo che hai attivato la funzione. KLIPY vede anche il tuo indirizzo IP, come qualsiasi sito web. Toccando una GIF la copi, così puoi incollarla dove vuoi."
 }

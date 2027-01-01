@@ -120,5 +120,6 @@
   "webp-and-avif-images.06b7e4": "WebP- und AVIF-Bilder, statisch oder animiert; AV1-Video, direkt auf deinem Gerät kodiert für kleinstmögliche Dateien; und MP3-Audio.",
   "who-it-s-for.380adc": "Für wen es gedacht ist",
   "why-choose-sami.bded64": "Warum Sami?",
-  "works-with-dataless-files.d8877e": "Funktioniert mit datenlosen Dateien aus iCloud Drive, Dropbox, Box und anderen File-Provider-Erweiterungen. Sami lädt Objekte vor dem Lesen herunter und kann den lokalen Cache nach einem erfolgreichen Durchlauf wieder freigeben."
+  "works-with-dataless-files.d8877e": "Funktioniert mit datenlosen Dateien aus iCloud Drive, Dropbox, Box und anderen File-Provider-Erweiterungen. Sami lädt Objekte vor dem Lesen herunter und kann den lokalen Cache nach einem erfolgreichen Durchlauf wieder freigeben.",
+  "titles-artists-artwork-tv.761fc8": "Titel, Interpreten, Cover, Serien- und Filmdetails, Kapitel und Untertitel für Video und Musik. Film- und Seriendetails schlägst du online mit deinem eigenen TMDb-Schlüssel nach. Tags in MP4-, M4V-, MOV- und M4A-Dateien werden in Sekunden direkt in die Datei geschrieben, der Film selbst bleibt unangetastet; auf dem Mac öffnest du einen ganzen Ordner, kopierst die Tags einer Datei auf alle übrigen und benennst Dateien nach ihrem Titel um."
 }

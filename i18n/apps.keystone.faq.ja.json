@@ -48,5 +48,6 @@
   "why-does-keystone-ask.23a93e": "KeyStoneがフルアクセスを求めるのはなぜですか？",
   "why-is-there-a.89d670": "有料の選択肢があるのはなぜですか？",
   "yes-typing-swipe-typing.834df7": "はい。入力、スワイプ入力、自動修正、候補表示、絵文字検索、数字行、ジェスチャは、フルアクセスなしですべて使えます。フルアクセスが必要なのは、触覚フィードバック、GIF検索、クリップボード履歴のときだけです。",
-  "yes-under-agpl-3.a051d5": "はい、AGPL-3.0-or-laterのもとで、github.com/blaineam/KeyStone-Keyboardに公開されています。"
+  "yes-under-agpl-3.a051d5": "はい、AGPL-3.0-or-laterのもとで、github.com/blaineam/KeyStone-Keyboardに公開されています。",
+  "the-search-words-you.422223": "GIFの入力欄に入力した検索語、またはタップしたカテゴリが、お使いのスマートフォンからKLIPYへ直接送信されます。送信されるのは、あなたが有効にしたあとだけです。どのウェブサイトでもそうであるように、KLIPYにはIPアドレスも伝わります。GIFをタップするとコピーされ、好きな場所に貼り付けられます。"
 }

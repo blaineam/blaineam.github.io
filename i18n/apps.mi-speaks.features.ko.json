@@ -56,5 +56,8 @@
   "voices-reading-along-listening.eb0337": "음성, 따라 읽기, 어디서나 듣기, 개인정보 보호를 한곳에 모았습니다. Premium 기능에는 앱 내 구입이라고 표시해 두었습니다.",
   "your-book-on-its.3a3c23": "당신의 책을, 원래 페이지 그대로",
   "your-library-everywhere.5992da": "어디서나 내 보관함",
-  "zero-data-collection.939efa": "데이터 수집 전혀 없음"
+  "zero-data-collection.939efa": "데이터 수집 전혀 없음",
+  "every-studio-and-system.fe163b": "모든 스튜디오 음성과 시스템 음성은 기기 안에서 실행됩니다. 텍스트는 읽기 위해 서버로 전송되지 않으며 계정도 필요 없습니다 — 그래서 Mi Speaks는 비행기 모드에서도 Wi-Fi와 똑같이 작동합니다. 유일한 예외는 선택 사항입니다. ElevenLabs 음성(프리미엄, 본인의 API 키 사용)은 읽는 텍스트를 ElevenLabs로 보내며, 허용한 뒤에만 그렇게 합니다.",
+  "mi-speaks-collects-nothing.9542c1": "Mi Speaks는 아무것도 수집하거나 추적하지 않습니다. 저장한 텍스트는 본인의 iCloud를 통해 동기화되며, 텍스트가 ElevenLabs로 전송되는 것은 ElevenLabs 음성을 켠 경우뿐입니다.",
+  "your-reading-stays-yours.7c08c5": "읽는 내용은 계속 여러분의 것입니다"
 }

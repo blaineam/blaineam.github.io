@@ -114,5 +114,7 @@
   "every-emoji-and-gifs.7c2e91": "Escolha entre todos os emojis, adicione seus próprios emojis para todo o círculo usar ou envie um GIF direto do teclado. Os GIFs tocam por alguns segundos e depois param até você tocar neles, então o feed continua tranquilo.",
   "custom-emoji-how.7c2e92": "Os emojis personalizados são eventos selados do círculo, então todos os membros têm o mesmo conjunto; cada imagem é conferida pelo hash antes de aparecer. O Haven não usa nenhum serviço de GIF e nunca baixa um link colado. Quem opera um relay também pode publicar um pacote de emojis assinado, que os membros desse relay podem ler.",
   "how-haven-makes-videos.6c98c8": "Como o Haven reduz os vídeos sem estragá-los",
-  "video-quality.baf4d0": "Qualidade de vídeo"
+  "video-quality.baf4d0": "Qualidade de vídeo",
+  "discovery-uses-signed-records.1b530f": "A descoberta usa registros assinados, indexados pela sua chave pública, que a number0, criadora do iroh, mantém em um diretório público. Assim, um link para você continua funcionando sem um servidor meu. O resultado é um app gratuito, com <b>nenhum custo mensal de operação, nunca</b>.",
+  "custom-emoji-are-sealed.2b0e88": "Os emojis personalizados são eventos selados do círculo, então todos os membros têm o mesmo conjunto; cada imagem é conferida pelo hash antes de aparecer. A busca de GIFs da KLIPY é opcional e fica desativada até você permitir. Com exceção dos links de GIF da própria KLIPY, e mesmo esses só depois que você os permitir, o Haven nunca acessa um link colado. Quem opera um relay também pode publicar um pacote de emojis assinado, que os membros desse relay podem ler."
 }

@@ -202,5 +202,6 @@
   "zadara.08ddf9": "Zadara",
   "zata.8418cf": "Zata",
   "zero-services-zero-z3.91ab31": "Zero Services (ZERO-Z3)",
-  "zoho-workdrive.5b01dc": "Zoho WorkDrive"
+  "zoho-workdrive.5b01dc": "Zoho WorkDrive",
+  "while-enter-space-can.f73a3d": "Enter Space는 100개가 넘는 클라우드 저장소 제공업체에 연결할 수 있지만, 앱은 전적으로 사용자의 기기에서 실행됩니다. 파일은 사용자의 기기와 직접 설정한 제공업체 사이에서 바로 오가며, Enter Space는 사용자를 모니터링하거나 추적하지 않습니다. 유일한 예외는 사용자가 만드는 파일 요청 링크입니다. 작은 릴레이가 두 기기가 서로를 찾도록 해 주며, 기기끼리 직접 연결할 수 없으면 파일이 암호화된 상태로 릴레이 서버를 거칠 수 있습니다. 저는 사용자가 앱을 어떻게 사용하는지, 무엇을 저장하는지 전혀 알 수 없습니다."
 }

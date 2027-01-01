@@ -64,5 +64,6 @@
   "the-puzzles-are-in.d7b0b1": "Os quebra-cabeças são em inglês: cada tabuleiro é criado a partir de uma lista de palavras em inglês, e cada palavra que você joga é uma palavra em inglês. Menus, tutoriais e ajuda estão em nove idiomas: inglês, chinês simplificado, japonês, alemão, francês, espanhol, coreano, português do Brasil e italiano.",
   "paid-features-help-fund.e0db0e": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Kern é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. Tudo o que há no jogo base continua sendo seu.",
   "ocean-sunset-and-forest.7f9265": "Oceano, Pôr do sol e Floresta vêm com o jogo. Os outros quinze mundos estão em cinco pacotes pagos opcionais de US$ 1,99 cada, com um grátis à sua escolha; uma assinatura Player Won também é opcional e libera todos enquanto estiver ativa.",
-  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sem rastreamento"
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sem rastreamento",
+  "no-accounts-no-analytics.23f59d": "Sem contas. Sem análises. Sem SDKs de terceiros. Suas pontuações vão para o Game Center se você estiver conectado a ele. Quando você disputa uma corrida com amigos, o nome que você digita e suas pontuações da corrida passam por um pequeno relay que não armazena nem registra nada. Seu pacote gratuito, ou um plano, se você comprar um, fica lembrado no seu próprio iCloud."
 }

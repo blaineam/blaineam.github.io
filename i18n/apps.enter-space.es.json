@@ -61,5 +61,6 @@
   "what-is-the-serve.ac87c7": "¿Qué es la función Serve?",
   "which-cloud-storage-providers.8aad23": "¿Qué proveedores de almacenamiento en la nube son compatibles?",
   "yes-enter-space-is.1dfac2": "Sí. Enter Space se vende en toda la Unión Europea, Francia incluida. Está disponible en todos los países y regiones del App Store que ofrece Apple.",
-  "your-files-didn-t.703734": "Tus archivos no querían acabar dispersos."
+  "your-files-didn-t.703734": "Tus archivos no querían acabar dispersos.",
+  "while-enter-space-can.f73a3d": "Aunque Enter Space puede conectarse a más de 100 proveedores de almacenamiento en la nube, la app funciona íntegramente en tu dispositivo. Tus archivos van directamente entre tu dispositivo y los proveedores que configures, y Enter Space no te supervisa ni te rastrea. La única excepción es un enlace de solicitud de archivos que crees tú: un pequeño relé pone en contacto los dos dispositivos y, si no pueden conectarse directamente, el archivo puede pasar, cifrado, por un servidor de retransmisión. No tengo ninguna información sobre cómo usas la app ni sobre lo que guardas."
 }

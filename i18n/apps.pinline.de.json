@@ -51,5 +51,8 @@
   "optional.0c6c41": "Optional",
   "pinline-is-free-to.0b31fa": "Pinline ist kostenlos herunterladbar, und alles, was du bisher konntest, bleibt kostenlos. Optionale Pakete bringen Bogenausführungen, Federfarben und kuratierte Reviere (Distance Ladder, Crosswind Course, Nightfall und 3D Trail). Sie sind kostenpflichtig, einmalig und völlig optional, und ein Paket wählst du gratis. Ein Player-Won-Abo ist ebenfalls optional und schaltet alle Pakete frei, solange du es abonniert hast.",
   "packs-help-fund-new.7effe9": "Pakete helfen, neue Funktionen und die Korrekturen zu finanzieren, die jedes neue iPhone, iPad und jede neue iOS-Version braucht. Pinline ist eine von 24+ Apps, die eine Person in ihrer Freizeit pflegt. Wenn dir die App gefällt, freut sich der Entwickler über Unterstützung. Wenn nicht, geht dir nichts verloren. Die kostenlose App bleibt in jedem Fall kostenlos.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "no-accounts-no-telemetry.9f8b3e": "Keine Konten. Keine Telemetrie.",
+  "no-ads-no-tracking.82bff3": "Keine Werbung, kein Tracking, keine Telemetrie. Game Center vermittelt Online-Matches. Ein Match per Einladungslink läuft über ein kleines Relay, das nichts speichert. Optionale Pakete gibt es als kostenpflichtige In-App-Käufe.",
+  "yes-pass-and-play.2db01a": "Ja – der Modus „Duell am Gerät“ funktioniert komplett offline. Zwei Schützen, ein Gerät, keine Anmeldung. Matches über Game Center, per Einladungslink und in iMessage brauchen natürlich eine Verbindung, um die Züge zu übertragen, aber alles im Spiel selbst läuft lokal."
 }

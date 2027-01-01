@@ -56,5 +56,8 @@
   "optional-packs.f7ad8e": "Packs opcionales",
   "optional-paid-packs-add.d5de5e": "Los packs de pago opcionales añaden culatas de rifle, colores de trazadora y campos seleccionados. Son compras únicas, nunca obligatorias, y el juego con el que empiezas sigue igual. Puedes elegir un pack gratis, y una suscripción Player Won también es opcional.",
   "packs.db8668": "Packs",
-  "paid-features-help-fund.41258d": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Ridgeshot lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. La app gratuita sigue siendo gratuita."
+  "paid-features-help-fund.41258d": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Ridgeshot lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. La app gratuita sigue siendo gratuita.",
+  "no-accounts-no-telemetry.9f8b3e": "Sin cuentas. Sin telemetría.",
+  "no-ads-no-tracking.fb6dd7": "Sin anuncios, sin rastreo, sin telemetría. Game Center transmite las partidas en línea. Una partida por enlace de invitación pasa por un pequeño relé que no almacena nada. Existen packs de pago opcionales (consulta las preguntas frecuentes); la app se juega por completo sin ellos.",
+  "yes-pass-and-play.8ae644": "Sí: el modo por turnos en un mismo dispositivo funciona totalmente sin conexión. Dos tiradores, un dispositivo, sin iniciar sesión. Las partidas por Game Center, por enlace de invitación y por iMessage necesitan conexión para transmitir los turnos, pero toda la simulación —balística, viento, animales, meteorología— se ejecuta en el dispositivo."
 }

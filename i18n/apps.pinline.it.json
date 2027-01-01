@@ -51,5 +51,8 @@
   "optional.0c6c41": "Opzionale",
   "pinline-is-free-to.0b31fa": "Pinline si scarica gratis, e tutto ciò che potevi già fare resta gratuito. I pacchetti opzionali aggiungono finiture dell'arco, colori delle alette e percorsi selezionati (Distance Ladder, Crosswind Course, Nightfall e 3D Trail). Sono a pagamento, una tantum e del tutto opzionali, e puoi scegliere un pacchetto gratis. Anche un abbonamento Player Won è opzionale e sblocca tutti i pacchetti finché resti abbonato.",
   "packs-help-fund-new.7effe9": "I pacchetti aiutano a finanziare nuove funzioni e le correzioni di cui ha bisogno ogni nuovo iPhone, iPad e versione di iOS. Pinline è una delle oltre 24 app mantenute da una sola persona nel tempo libero. Se ti piace, il tuo sostegno è apprezzato. Se no, non perdi nulla. L'app gratuita resta gratuita in ogni caso.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "no-accounts-no-telemetry.9f8b3e": "Nessun account. Nessuna telemetria.",
+  "no-ads-no-tracking.82bff3": "Nessuna pubblicità, nessun tracciamento, nessuna telemetria. Game Center inoltra le partite online. Una partita tramite link di invito passa attraverso un piccolo relay che non memorizza nulla. I pacchetti opzionali sono disponibili come acquisti in-app a pagamento.",
+  "yes-pass-and-play.2db01a": "Sì: la modalità Pass-and-play è completamente offline. Due tiratori, un dispositivo, nessun accesso richiesto. Le partite su Game Center, tramite link di invito e su iMessage hanno ovviamente bisogno di una connessione per trasmettere i turni, ma tutto il gioco gira in locale."
 }

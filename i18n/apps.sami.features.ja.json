@@ -120,5 +120,6 @@
   "webp-and-avif-images.06b7e4": "静止画もアニメーションも扱える WebP と AVIF 画像。デバイス上でエンコードしてファイルサイズを最小限に抑える AV1 動画。そして MP3 オーディオ。",
   "who-it-s-for.380adc": "こんな方に",
   "why-choose-sami.bded64": "Sami を選ぶ理由",
-  "works-with-dataless-files.d8877e": "iCloud Drive、Dropbox、Box をはじめとする File Provider 拡張機能の、実体を持たない（dataless）ファイルにも対応。Sami は読み込み前にファイルを実体化し、実行が成功した後はローカルキャッシュを解放できます。"
+  "works-with-dataless-files.d8877e": "iCloud Drive、Dropbox、Box をはじめとする File Provider 拡張機能の、実体を持たない（dataless）ファイルにも対応。Sami は読み込み前にファイルを実体化し、実行が成功した後はローカルキャッシュを解放できます。",
+  "titles-artists-artwork-tv.761fc8": "動画と音楽のタイトル、アーティスト、アートワーク、テレビ番組や映画の情報、チャプター、字幕。映画や番組の詳細は、ご自身の TMDb キーを使ってオンラインで検索できます。MP4、M4V、MOV、M4A ファイルのタグは数秒でその場に書き込まれ、映像そのものには手を触れません。Mac ではフォルダをまるごと開き、1 つのファイルからタグをコピーして残りのファイルにペーストしたり、ファイル名をタイトルに合わせて変更したりできます。"
 }

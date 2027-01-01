@@ -59,5 +59,6 @@
   "yes-ari-helper-adds.f988c0": "Ja. Ari Helper fügt den Bildern, die es erzeugt, eine unsichtbare Markierung hinzu – im Bild selbst, nicht in Metadaten, die ein erneutes Speichern entfernen würde – und sie übersteht gewöhnliche Kompression. <a href=\"watermark/\">Prüfen Sie ein Bild hier</a>: Es läuft in Ihrem Browser, nichts wird hochgeladen.",
   "yes-ari-helper-is.0f9dc6": "Ja. Ari Helper wird in der gesamten Europäischen Union verkauft, Frankreich eingeschlossen. Die App ist in allen App-Store-Ländern und -Regionen erhältlich, die Apple anbietet – außer auf dem chinesischen Festland, wo eigene Regeln für Apps mit KI-generierten Inhalten gelten.",
   "you-decide-who-hears.6b0110": "Du entscheidest, wer was hört.",
-  "your-ai-should-work.a97097": "Deine KI sollte für dich arbeiten – nicht umgekehrt."
+  "your-ai-should-work.a97097": "Deine KI sollte für dich arbeiten – nicht umgekehrt.",
+  "no-the-restoration-models.754010": "Nein. Die Restaurierungsmodelle werden bei der ersten Nutzung von ihren öffentlichen Quellen geladen und laufen danach auf deinem Gerät. Die Ausnahmen sind das Neumalen anhand einer Beschreibung und Filmaufnahmen mit einem Cloud-Modell: Beides läuft über den Anbieter deiner Wahl und unterliegt dessen Datenschutzrichtlinie."
 }

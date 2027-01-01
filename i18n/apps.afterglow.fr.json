@@ -88,5 +88,8 @@
   "your-library-in-three.d68d14": "Votre bibliothèque, en trois dimensions",
   "your-photos-and-videos.ebe17d": "Vos photos et vidéos en 3D. Des panoramas et des photos à 360° tout autour de vous. Un navigateur WebXR à portée de main. Des jeux dans votre propre pièce. Le tout sur l'iPhone que vous avez en poche et avec une visionneuse que vous imprimez.",
   "your-room.eb4f68": "Votre pièce",
-  "yours-and-open.cd7310": "À vous, et ouvert"
+  "yours-and-open.cd7310": "À vous, et ouvert",
+  "afterglow-runs-on-the.b7a313": "Afterglow fonctionne sur le téléphone. Il ne téléverse jamais vos photos, votre pièce ni vos mains. L’app est entièrement open source : vous pouvez lire exactement ce qu’elle fait.",
+  "for-tracks-in-your.4a0203": "Pour les morceaux de votre bibliothèque, l’analyse audio se fait sur le téléphone. Pour les titres Apple Music, le tempo est recherché par titre via <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>, et l’app vous indique la source utilisée. Si aucune ne connaît le morceau, vous réglez le tempo vous-même.",
+  "there-are-no-accounts.b21480": "Il n’y a ni compte, ni statistiques d’utilisation. Le réseau sert aux pages que vous consultez, à une recherche web lorsque vous tapez des mots au lieu d’une adresse, et à la recherche du tempo d’un morceau que vous écoutez ; à partir de la version 1.1.0, l’app récupère aussi sa liste d’expériences web une fois par jour. Une page web n’accède à la position de vos mains que si vous l’autorisez, site par site."
 }

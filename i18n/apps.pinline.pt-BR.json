@@ -51,5 +51,8 @@
   "optional.0c6c41": "Opcional",
   "pinline-is-free-to.0b31fa": "O Pinline é grátis para baixar, e tudo o que você já podia fazer continua grátis. Pacotes opcionais adicionam acabamentos de arco, cores de penas e campos selecionados (Distance Ladder, Crosswind Course, Nightfall e 3D Trail). São pagos, de compra única e totalmente opcionais, e você pode escolher um pacote de graça. Uma assinatura Player Won também é opcional e desbloqueia todos os pacotes enquanto você for assinante.",
   "packs-help-fund-new.7effe9": "Os pacotes ajudam a financiar novos recursos e as correções de que cada novo iPhone, iPad e versão do iOS precisa. O Pinline é um de mais de 24 apps mantidos por uma só pessoa no tempo livre. Se você gosta, o apoio é bem-vindo. Se não, você não perde nada. O app gratuito continua gratuito de qualquer forma.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "no-accounts-no-telemetry.9f8b3e": "Sem contas. Sem telemetria.",
+  "no-ads-no-tracking.82bff3": "Sem anúncios, sem rastreamento, sem telemetria. O Game Center repassa as partidas online. Uma partida por link de convite passa por um pequeno relay que não armazena nada. Pacotes opcionais estão disponíveis como compras pagas dentro do app.",
+  "yes-pass-and-play.2db01a": "Sim — o modo passa-e-joga funciona totalmente offline. Dois arqueiros, um dispositivo, sem login. As partidas pelo Game Center, por link de convite e por iMessage precisam de conexão para transmitir os turnos, claro, mas tudo dentro do jogo roda localmente."
 }

@@ -56,5 +56,6 @@
   "typing-autocorrect-and-suggestions.e734c5": "입력, 자동 수정, 추천 단어는 기기에서 처리됩니다. 입력한 내용은 기기 밖으로 나가지 않습니다.",
   "typing.5614fd": "입력",
   "undo-redo-and-delete.aab285": "실행 취소, 다시 실행, 단어 단위 삭제",
-  "use-the-writing-tools.c93a4c": "지원되는 기기에서는 iOS에 내장된 글쓰기 도구를 키보드에서 바로 사용할 수 있습니다."
+  "use-the-writing-tools.c93a4c": "지원되는 기기에서는 iOS에 내장된 글쓰기 도구를 키보드에서 바로 사용할 수 있습니다.",
+  "gif-search-is-off.2d31bb": "GIF 검색은 직접 켜기 전까지 꺼져 있습니다. 켜면 GIF 입력란에 입력한 검색어나 탭한 카테고리가 내 휴대폰에서 KLIPY로 바로 전송되며, KLIPY는 IP 주소도 볼 수 있습니다. GIF를 탭하면 복사되어 붙여넣을 수 있습니다."
 }

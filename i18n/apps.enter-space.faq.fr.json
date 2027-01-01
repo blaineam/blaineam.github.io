@@ -202,5 +202,6 @@
   "zadara.08ddf9": "Zadara",
   "zata.8418cf": "Zata",
   "zero-services-zero-z3.91ab31": "Zero Services (ZERO-Z3)",
-  "zoho-workdrive.5b01dc": "Zoho WorkDrive"
+  "zoho-workdrive.5b01dc": "Zoho WorkDrive",
+  "while-enter-space-can.f73a3d": "Bien qu’Enter Space puisse se connecter à plus de 100 services de stockage cloud, l’app fonctionne entièrement sur votre appareil. Vos fichiers circulent directement entre votre appareil et les services que vous configurez, et Enter Space ne vous surveille pas et ne vous suit pas. La seule exception est un lien de demande de fichiers que vous créez : un petit relais met les deux appareils en relation et, s’ils ne peuvent pas se connecter directement, le fichier peut passer, chiffré, par un serveur relais. Je n’ai aucune visibilité sur votre utilisation de l’app ni sur ce que vous stockez."
 }

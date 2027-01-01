@@ -56,5 +56,8 @@
   "voices-reading-along-listening.eb0337": "语音、跟读、随处收听和隐私，尽在一处。Premium 功能已标注为 App 内购买。",
   "your-book-on-its.3a3c23": "你的书，还在它自己的那一页上",
   "your-library-everywhere.5992da": "你的资料库，随处可用",
-  "zero-data-collection.939efa": "零数据收集"
+  "zero-data-collection.939efa": "零数据收集",
+  "every-studio-and-system.fe163b": "所有 Studio 声音和系统声音都在本地运行。你的文本不会发送到服务器去朗读，也从不需要账户——这也意味着 Mi Speaks 在飞行模式下和在 Wi-Fi 下的表现一样。唯一的例外是可选的：ElevenLabs 声音（高级版，使用你自己的 API 密钥）会把正在朗读的文本发送给 ElevenLabs，而且只有在你允许之后才会这样做。",
+  "mi-speaks-collects-nothing.9542c1": "Mi Speaks 不收集任何数据，也不进行任何跟踪。你保存的文本通过你自己的 iCloud 同步，只有在你开启 ElevenLabs 声音时，文本才会发送给 ElevenLabs。",
+  "your-reading-stays-yours.7c08c5": "你读的内容，始终属于你"
 }

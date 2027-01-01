@@ -56,5 +56,6 @@
   "typing-autocorrect-and-suggestions.e734c5": "La saisie, la correction automatique et les suggestions se font sur votre appareil. Ce que vous tapez ne le quitte jamais.",
   "typing.5614fd": "Saisie",
   "undo-redo-and-delete.aab285": "Annuler, rétablir et supprimer par mot",
-  "use-the-writing-tools.c93a4c": "Utilisez les outils d’écriture intégrés à iOS depuis le clavier, sur les appareils compatibles."
+  "use-the-writing-tools.c93a4c": "Utilisez les outils d’écriture intégrés à iOS depuis le clavier, sur les appareils compatibles.",
+  "gif-search-is-off.2d31bb": "La recherche de GIF est désactivée tant que vous ne l’activez pas. Une fois activée, elle envoie les mots de recherche saisis dans le champ GIF ou la catégorie que vous touchez, directement de votre téléphone à KLIPY, qui voit aussi votre adresse IP. Toucher un GIF le copie pour que vous puissiez le coller."
 }

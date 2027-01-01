@@ -64,5 +64,6 @@
   "the-puzzles-are-in.d7b0b1": "I puzzle sono in inglese: ogni griglia nasce da un elenco di parole inglesi, e ogni parola che giochi è una parola inglese. Menu, tutorial e guida sono disponibili in nove lingue: inglese, cinese semplificato, giapponese, tedesco, francese, spagnolo, coreano, portoghese brasiliano e italiano.",
   "paid-features-help-fund.e0db0e": "Le funzioni a pagamento aiutano a finanziare nuove funzioni e le correzioni di cui hanno bisogno le nuove versioni del sistema e dei dispositivi. Kern è fatto da una sola persona, nel tempo libero, insieme ad altre 24+ app. Tutto ciò che c'è nel gioco base resta tuo.",
   "ocean-sunset-and-forest.7f9265": "Oceano, Tramonto e Foresta sono inclusi nel gioco. Gli altri quindici mondi sono in cinque pacchetti opzionali a pagamento da 1,99 $ ciascuno, con uno a scelta gratis; anche l'abbonamento Player Won è opzionale e li sblocca tutti finché è attivo.",
-  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Nessun tracciamento"
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Nessun tracciamento",
+  "no-accounts-no-analytics.23f59d": "Niente account. Niente analytics. Niente SDK di terze parti. I tuoi punteggi vanno a Game Center se hai effettuato l'accesso. Quando gareggi con gli amici, il nome che scrivi e i tuoi punteggi della gara passano attraverso un piccolo relay che non memorizza né registra nulla. Il tuo pacchetto gratuito, o un piano se lo acquisti, viene ricordato nel tuo iCloud."
 }

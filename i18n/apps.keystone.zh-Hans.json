@@ -55,5 +55,7 @@
   "what-is-free-and.0270ee": "哪些功能免费，KeyStone Pro 又包含什么？",
   "when-can-i-get.195c05": "在哪里可以获取？",
   "yes-under-agpl-3.2c3ec6": "是的，采用 AGPL-3.0-or-later 许可。完整源代码位于 GitHub：github.com/blaineam/KeyStone-Keyboard。",
-  "download-on-the-app.a9096a": "从 App Store 下载"
+  "download-on-the-app.a9096a": "从 App Store 下载",
+  "gif-search-is-off.ee9712": "GIF 搜索在你主动开启之前保持关闭。开启后，它会把你在 GIF 搜索框中输入的文字或你轻点的类别，直接从你的手机发送给 KLIPY，KLIPY 也会看到你的 IP 地址。轻点 GIF 即可复制，然后粘贴。属于可选 App 内购买项目。",
+  "the-search-words-you.cb32fa": "你在 GIF 搜索框中输入的搜索词或你轻点的类别，会直接从你的手机发送给 KLIPY，而且仅在你主动开启之后才会发送。与任何网站一样，KLIPY 也会看到你的 IP 地址。轻点 GIF 会将其复制，方便你粘贴。你输入的其他任何内容都不会被发送到任何地方。"
 }

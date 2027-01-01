@@ -55,5 +55,7 @@
   "what-is-free-and.0270ee": "無料の機能と、KeyStone Proの違いは何ですか？",
   "when-can-i-get.195c05": "どこで入手できますか？",
   "yes-under-agpl-3.2c3ec6": "はい、AGPL-3.0-or-laterのもとで公開されています。ソースコードの全体は、GitHubのgithub.com/blaineam/KeyStone-Keyboardにあります。",
-  "download-on-the-app.a9096a": "App Storeからダウンロード"
+  "download-on-the-app.a9096a": "App Storeからダウンロード",
+  "gif-search-is-off.ee9712": "GIF検索は、あなたが有効にするまでオフです。有効にすると、GIFの入力欄に入力した言葉、またはタップしたカテゴリが、お使いのスマートフォンからKLIPYへ直接送信され、KLIPYにはIPアドレスも伝わります。GIFをタップしてコピーし、貼り付けて使います。任意のApp内課金です。",
+  "the-search-words-you.cb32fa": "GIFの入力欄に入力した検索語、またはタップしたカテゴリが、お使いのスマートフォンからKLIPYへ直接送信されます。送信されるのは、あなたが有効にしたあとだけです。どのウェブサイトでもそうであるように、KLIPYにはIPアドレスも伝わります。GIFをタップするとコピーされ、貼り付けて使えます。それ以外の入力内容がどこかへ送信されることはありません。"
 }

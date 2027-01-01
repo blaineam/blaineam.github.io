@@ -56,5 +56,8 @@
   "voices-reading-along-listening.eb0337": "声、読みながら追う機能、どこでも聴ける仕組み、プライバシーをひとまとめに。Premium の機能には App 内課金と記しています。",
   "your-book-on-its.3a3c23": "あなたの本に、専用のページを",
   "your-library-everywhere.5992da": "ライブラリをどこでも",
-  "zero-data-collection.939efa": "データ収集は一切なし"
+  "zero-data-collection.939efa": "データ収集は一切なし",
+  "every-studio-and-system.fe163b": "すべてのスタジオボイスとシステムボイスは端末上で動作します。テキストが読み上げのためにサーバーへ送られることはなく、アカウントも不要です。つまり、機内モードでもWi-Fiと同じように動作します。唯一の例外は任意のものです。ElevenLabsの音声（プレミアム、ご自身のAPIキーを使用）は、読み上げるテキストをElevenLabsに送信しますが、許可した場合のみです。",
+  "mi-speaks-collects-nothing.9542c1": "Mi Speaksは何も収集せず、何も追跡しません。保存したテキストはあなた自身のiCloudを通じて同期され、テキストがElevenLabsに送られるのは、ElevenLabsの音声をオンにした場合だけです。",
+  "your-reading-stays-yours.7c08c5": "あなたが読むものは、あなただけのもの"
 }

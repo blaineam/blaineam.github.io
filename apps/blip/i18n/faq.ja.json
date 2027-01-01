@@ -48,5 +48,6 @@
   "yes-brew-install-cask.489576": "はい。<code>brew install --cask blaineam/tap/blip</code> で Mac アプリの無料版がインストールされます（Pro やライセンスキーはなく、Pro は App Store 版にあります）。App Store 版をお使いの場合は、<code>brew install --cask blaineam/tap/blip-helper</code> で無料の Blip Helper をインストールできます。",
   "yes-open-settings-from.0f7be7": "はい。ポップオーバーの歯車から設定を開き、表示する項目を選べます。CPU、メモリ、ディスク、GPU、ネットワークのドットを、ラベルの有無、横並びか縦積みのレイアウト、好きな色で。",
   "the-basic-monitor-is.69ed4f": "基本のモニタは無料です。CPU、メモリ、GPU、ネットワーク、内蔵ディスク、バッテリー、温度、上位プロセスの各パネル、Blip Bench、ウィジェット、1日2回のインターネット速度テストが、広告もトラッキングもなしで使えます。Blip Pro は残りの機能を解放する任意の買い切りです。Mac の直接ダウンロード版と Homebrew cask は無料版のみで、Pro は App Store 版にあります。Blip はオープンソースなので、チェックなしでビルドすることも誰でもでき、私たちはそれを止めようとはしません。",
-  "your-devices-vitals-at.cb380c": "デバイスの状態を、ひと目で。"
+  "your-devices-vitals-at.cb380c": "デバイスの状態を、ひと目で。",
+  "yes-blip-is-open.244e5e": "はい。Blip はオープンソースで、Mac 版のリリースはすべて Apple の公証を受けています。解析もクラッシュレポーターもなく、測定値はあなたのデバイスにとどまります。App Store と Google Play 以外で配布しているバージョンは、起動時に無効化されたライセンスキーの一覧を確認しますが、そのリクエストにあなたに関する情報は含まれません。"
 }

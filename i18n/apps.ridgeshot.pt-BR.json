@@ -56,5 +56,8 @@
   "optional-packs.f7ad8e": "Pacotes opcionais",
   "optional-paid-packs-add.d5de5e": "Pacotes pagos opcionais adicionam coronhas de rifle, cores de traçante e campos selecionados. São compras únicas, nunca obrigatórias, e o jogo com que você começa continua o mesmo. Você pode escolher um pacote de graça, e uma assinatura Player Won também é opcional.",
   "packs.db8668": "Pacotes",
-  "paid-features-help-fund.41258d": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Ridgeshot é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. O app gratuito continua gratuito."
+  "paid-features-help-fund.41258d": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Ridgeshot é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. O app gratuito continua gratuito.",
+  "no-accounts-no-telemetry.9f8b3e": "Sem contas. Sem telemetria.",
+  "no-ads-no-tracking.fb6dd7": "Sem anúncios, sem rastreamento, sem telemetria. O Game Center repassa as partidas online. Uma partida por link de convite passa por um pequeno relay que não armazena nada. Existem pacotes pagos opcionais (veja as perguntas frequentes); o app é totalmente jogável sem eles.",
+  "yes-pass-and-play.8ae644": "Sim — o modo passa-e-joga funciona totalmente offline. Dois atiradores, um só aparelho, sem login. As partidas pelo Game Center, por link de convite e por iMessage precisam de conexão para transmitir os turnos, mas toda a simulação — balística, vento, animais, clima — roda no próprio aparelho."
 }

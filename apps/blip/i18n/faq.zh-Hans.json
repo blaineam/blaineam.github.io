@@ -48,5 +48,6 @@
   "yes-brew-install-cask.489576": "可以：<code>brew install --cask blaineam/tap/blip</code> 会安装 Mac App 的免费版（没有 Pro 和许可证密钥；Pro 在 App Store 版本中）。使用的是 App Store 版本？<code>brew install --cask blaineam/tap/blip-helper</code> 会安装免费的 Blip Helper。",
   "yes-open-settings-from.0f7be7": "可以。从弹出面板中的齿轮打开“设置”，选择要显示的项目：CPU、内存、磁盘、GPU 和网络指示点，可带或不带标签，横排或堆叠布局，颜色也随你喜欢。",
   "the-basic-monitor-is.69ed4f": "基本监视器免费：CPU、内存、GPU、网络、内置磁盘、电池、温度和进程排行的全部面板，Blip Bench，小组件，以及每天 2 次互联网速度测试，没有广告，也不做追踪。Blip Pro 是可选的一次性购买，可解锁其余功能。Mac 直接下载版和 Homebrew cask 只有免费版；Pro 在 App Store 版本中。Blip 是开源的，任何人都可以去掉检查自行构建，我们也不会阻止。",
-  "your-devices-vitals-at.cb380c": "设备的运行状态，一目了然。"
+  "your-devices-vitals-at.cb380c": "设备的运行状态，一目了然。",
+  "yes-blip-is-open.244e5e": "安全。Blip 是开源的，每个 Mac 版本都经过 Apple 公证。没有分析，也没有崩溃报告工具，你的读数保留在你的设备上。App Store 和 Google Play 以外的版本会在启动时检查一份已撤销的许可证密钥列表；该请求不包含任何关于你的信息。"
 }

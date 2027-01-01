@@ -61,5 +61,6 @@
   "what-is-the-serve.ac87c7": "Qu'est-ce que la fonctionnalité Serve ?",
   "which-cloud-storage-providers.8aad23": "Quels services de stockage cloud sont pris en charge ?",
   "yes-enter-space-is.1dfac2": "Oui. Enter Space est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple.",
-  "your-files-didn-t.703734": "Vos fichiers n'ont jamais voulu s'éparpiller."
+  "your-files-didn-t.703734": "Vos fichiers n'ont jamais voulu s'éparpiller.",
+  "while-enter-space-can.f73a3d": "Bien qu’Enter Space puisse se connecter à plus de 100 services de stockage cloud, l’app fonctionne entièrement sur votre appareil. Vos fichiers circulent directement entre votre appareil et les services que vous configurez, et Enter Space ne vous surveille pas et ne vous suit pas. La seule exception est un lien de demande de fichiers que vous créez : un petit relais met les deux appareils en relation et, s’ils ne peuvent pas se connecter directement, le fichier peut passer, chiffré, par un serveur relais. Je n’ai aucune visibilité sur votre utilisation de l’app ni sur ce que vous stockez."
 }

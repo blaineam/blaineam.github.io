@@ -59,5 +59,6 @@
   "yes-ari-helper-adds.f988c0": "Sim. O Ari Helper adiciona uma marca invisível às imagens que gera, na própria imagem e não em metadados que um novo salvamento apagaria, e ela resiste à compressão comum. <a href=\"watermark/\">Verifique uma imagem aqui</a> — roda no seu navegador e nada é enviado.",
   "yes-ari-helper-is.0f9dc6": "Sim. Ari Helper está à venda em toda a União Europeia, França inclusive. Está disponível em todos os países e regiões da App Store que a Apple oferece, exceto a China continental, que tem regras próprias para apps que geram conteúdo com IA.",
   "you-decide-who-hears.6b0110": "Você decide quem ouve o quê.",
-  "your-ai-should-work.a97097": "Sua IA deve trabalhar para você, e não o contrário."
+  "your-ai-should-work.a97097": "Sua IA deve trabalhar para você, e não o contrário.",
+  "no-the-restoration-models.754010": "Não. Os modelos de restauração são baixados de seus repositórios públicos na primeira vez que você os usa e depois rodam no seu dispositivo. As exceções são a repintura a partir de uma descrição e as tomadas de filme feitas com um modelo na nuvem, que usam o provedor escolhido por você e seguem a política de privacidade desse provedor."
 }

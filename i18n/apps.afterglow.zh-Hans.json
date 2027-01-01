@@ -88,5 +88,8 @@
   "your-library-in-three.d68d14": "你的媒体库，立体呈现",
   "your-photos-and-videos.ebe17d": "以 3D 观看你的照片和视频。全景照片和 360 度照片环绕身边。双手可以直接触及的 WebXR 浏览器。在你自己的房间里玩游戏。这一切，只需口袋里的 iPhone 和一副自己打印的观看器。",
   "your-room.eb4f68": "你的房间",
-  "yours-and-open.cd7310": "属于你，也向所有人开放"
+  "yours-and-open.cd7310": "属于你，也向所有人开放",
+  "afterglow-runs-on-the.b7a313": "Afterglow 在手机上运行。它绝不会上传你的照片、房间或双手的数据。整个 App 都是开源的，它做了什么，你可以逐行查看。",
+  "for-tracks-in-your.4a0203": "对于你资料库中的曲目，它会在手机上直接分析音频。对于 Apple Music 歌曲，它会通过 <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a> 按歌名查询速度，并告诉你使用了哪个来源。如果两者都查不到，你可以自行设置速度。",
+  "there-are-no-accounts.b21480": "没有账户，也没有数据分析。网络仅用于你浏览的网页、你输入文字而非网址时的网页搜索，以及对你所播放歌曲的节拍查询；从 1.1.0 版起，App 还会每天获取一次网页体验列表。网页只有在你逐站授权后，才能获取你的手部位置。"
 }

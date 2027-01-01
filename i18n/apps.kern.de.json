@@ -64,5 +64,6 @@
   "the-puzzles-are-in.d7b0b1": "Die Rätsel sind auf Englisch: Jedes Brett entsteht aus einer englischen Wortliste, und jedes Wort, das du legst, ist ein englisches Wort. Menüs, Tutorials und Hilfe gibt es in neun Sprachen – Englisch, vereinfachtes Chinesisch, Japanisch, Deutsch, Französisch, Spanisch, Koreanisch, brasilianisches Portugiesisch und Italienisch.",
   "paid-features-help-fund.e0db0e": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Kern wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Alles aus dem Grundspiel bleibt dir erhalten.",
   "ocean-sunset-and-forest.7f9265": "Ozean, Sonnenuntergang und Wald gehören zum Spiel. Die übrigen fünfzehn Welten stecken in fünf optionalen kostenpflichtigen Paketen für je 1,99 $, eines davon wählst du gratis; ein Player-Won-Abo ist ebenfalls optional und schaltet alle frei, solange es läuft.",
-  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Kein Tracking"
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Kein Tracking",
+  "no-accounts-no-analytics.23f59d": "Keine Konten. Keine Analysen. Keine SDKs von Drittanbietern. Deine Ergebnisse gehen an Game Center, wenn du angemeldet bist. Wenn du gegen Freunde antrittst, laufen der Name, den du eingibst, und deine Rennergebnisse über ein kleines Relay, das nichts speichert oder protokolliert. Dein kostenloses Paket oder ein Tarif, falls du einen kaufst, wird in deiner eigenen iCloud gemerkt."
 }

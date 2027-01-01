@@ -108,5 +108,8 @@
   "suno-plays-in-suno.19d2ce": "<b>Suno 곡은 Suno의 플레이어에서 재생됩니다.</b> Suno는 다른 앱이 곡을 스트리밍하는 것을 허용하지 않으므로, Ari는 내장 플레이어를 보여 줍니다. Ari는 Suno 비밀번호를 볼 수 없습니다.",
   "your-suno-library-syncs.9abf62": "Suno 라이브러리가 모든 기기의 Ari에 동기화됩니다. 곡을 플레이리스트로 정리해 순서대로 재생하고, 잠금 화면이나 제어 센터에서 곡을 넘길 수 있습니다.",
   "ari-works-the-same.5e8504": "Ari는 iPhone, iPad, Mac에서 똑같이 작동하며 앱 하나로 모두 지원합니다. 대화와 영상은 iCloud로 동기화됩니다. 두 기기가 같은 Wi-Fi에 있으면 대화가 약 1초 만에 다른 기기에 도착합니다.",
-  "on-device-chat-with.44d306": "모델 3개까지 설치하는 온디바이스 채팅은 앱에 포함됩니다. 클라우드·자체 호스팅 모델, MCP 서버, Code Session, Remote Dispatch, Film Studio, Soundboard, 생성형 채우기, 프롬프트 템플릿, 생성 설정은 앱 내 구입인 Ari Pro의 기능입니다. <a href=\"../pricing/\">가격 보기</a>"
+  "on-device-chat-with.44d306": "모델 3개까지 설치하는 온디바이스 채팅은 앱에 포함됩니다. 클라우드·자체 호스팅 모델, MCP 서버, Code Session, Remote Dispatch, Film Studio, Soundboard, 생성형 채우기, 프롬프트 템플릿, 생성 설정은 앱 내 구입인 Ari Pro의 기능입니다. <a href=\"../pricing/\">가격 보기</a>",
+  "most-ai-apps-choose.9fcfc2": "대부분의 AI 앱은 모델을 대신 정하고, 대화를 보관하고, 매달 요금을 청구합니다. Ari는 정반대입니다. 여러분이 고른 모델 — iPhone에서 도는 모델, 책상 밑 Mac에서 도는 모델, 또는 키를 가진 어떤 제공업체의 모델이든 — 을 실행하고, 여러분이 말한 내용은 여러분의 기기와 본인의 iCloud에 남겨 둡니다.",
+  "private-by-default-on.8b3499": "<b>기본이 프라이버시.</b> 온디바이스 모델은 MLX로 Apple Silicon에서 실행되며 네트워크가 필요 없습니다. 어떤 외부 서비스도 프롬프트를 보지 않습니다.",
+  "so-you-can-ask.95223d": "손목에서 레시피를 묻고, iPhone에서 긴 문서를 Claude에 보내고, 무거운 작업은 Mac이 밤새 끝내 두게 하세요 — 그리고 이름 모를 식물에 카메라를 향하거나 주말에 찍은 사진을 정리해 보세요."
 }

@@ -79,5 +79,6 @@
   "pin-it-open.k2a003": "固定打开",
   "pin-blip-s-menu.k2b004": "固定 Blip 的菜单，让它在你工作时保持显示，或拖出成为独立的浮动窗口。任何详细信息面板也能固定，成为可随处摆放的实时窗口。想在菜单内查看详细信息？把悬停面板切换为点按即展开的分区。",
   "keep-mac-awake.k3a005": "<span class=\"sc-chip-dot\"></span>保持 Mac 唤醒",
-  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>允许 Mac 睡眠"
+  "let-mac-sleep.k3b006": "<span class=\"sc-chip-dot\"></span>允许 Mac 睡眠",
+  "no-telemetry-no-tracking.f9a9df": "没有遥测，没有跟踪，也没有分析。路由追踪的位置来自你设备上的可选数据库。在电脑上，Blip 还会 ping 1.1.1.1 或你选择的地址，以显示网络连接的延迟；App Store 和 Google Play 以外的版本会在启动时检查一份已撤销的许可证密钥列表。"
 }

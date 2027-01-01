@@ -56,5 +56,6 @@
   "typing-autocorrect-and-suggestions.e734c5": "输入、自动修正和输入建议都在你的设备上完成。你输入的内容不会离开设备。",
   "typing.5614fd": "输入",
   "undo-redo-and-delete.aab285": "撤销、重做和按词删除",
-  "use-the-writing-tools.c93a4c": "在支持的设备上，可直接从键盘使用 iOS 内置的书写工具。"
+  "use-the-writing-tools.c93a4c": "在支持的设备上，可直接从键盘使用 iOS 内置的书写工具。",
+  "gif-search-is-off.2d31bb": "GIF 搜索在你主动开启之前保持关闭。开启后，它会把你在 GIF 搜索框中输入的搜索词或你轻点的类别，直接从你的手机发送给 KLIPY，KLIPY 也会看到你的 IP 地址。轻点 GIF 即可将其复制，方便你粘贴。"
 }

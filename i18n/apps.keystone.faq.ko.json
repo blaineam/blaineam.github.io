@@ -48,5 +48,6 @@
   "why-does-keystone-ask.23a93e": "KeyStone은 왜 전체 접근 허용을 요청하나요?",
   "why-is-there-a.89d670": "왜 유료 옵션이 있나요?",
   "yes-typing-swipe-typing.834df7": "네. 입력, 스와이프 입력, 자동 수정, 추천 단어, 이모티콘 검색, 숫자 행, 제스처는 모두 전체 접근 허용 없이 작동합니다. 햅틱, GIF 검색, 클립보드 기록에만 필요합니다.",
-  "yes-under-agpl-3.a051d5": "네, AGPL-3.0-or-later 라이선스로 github.com/blaineam/KeyStone-Keyboard에 공개되어 있습니다."
+  "yes-under-agpl-3.a051d5": "네, AGPL-3.0-or-later 라이선스로 github.com/blaineam/KeyStone-Keyboard에 공개되어 있습니다.",
+  "the-search-words-you.422223": "GIF 입력란에 입력한 검색어나 탭한 카테고리가, 직접 켠 이후에 한해 내 휴대폰에서 KLIPY로 바로 전송됩니다. 다른 웹사이트와 마찬가지로 KLIPY는 IP 주소도 볼 수 있습니다. GIF를 탭하면 복사되어 원하는 곳에 붙여넣을 수 있습니다."
 }

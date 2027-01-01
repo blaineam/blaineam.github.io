@@ -56,5 +56,8 @@
   "optional-packs.f7ad8e": "Optionale Pakete",
   "optional-paid-packs-add.d5de5e": "Optionale kostenpflichtige Pakete bringen Gewehrschäfte, Leuchtspurfarben und kuratierte Reviere. Sie sind Einmalkäufe, nie erforderlich, und das Spiel, mit dem du startest, bleibt gleich. Ein Paket wählst du gratis, und ein Player-Won-Abo ist ebenfalls optional.",
   "packs.db8668": "Pakete",
-  "paid-features-help-fund.41258d": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Ridgeshot wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Die kostenlose App bleibt kostenlos."
+  "paid-features-help-fund.41258d": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Ridgeshot wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Die kostenlose App bleibt kostenlos.",
+  "no-accounts-no-telemetry.9f8b3e": "Keine Konten. Keine Telemetrie.",
+  "no-ads-no-tracking.fb6dd7": "Keine Werbung, kein Tracking, keine Telemetrie. Game Center vermittelt Online-Matches. Ein Match per Einladungslink läuft über ein kleines Relay, das nichts speichert. Es gibt optionale kostenpflichtige Pakete (siehe FAQ); die App lässt sich auch ohne sie voll spielen.",
+  "yes-pass-and-play.8ae644": "Ja – abwechselnd an einem Gerät zu spielen funktioniert komplett offline. Zwei Schützen, ein Gerät, keine Anmeldung. Matches über Game Center, per Einladungslink und in iMessage brauchen eine Verbindung, um die Züge zu übertragen, aber die gesamte Simulation – Ballistik, Wind, Tiere, Wetter – läuft auf dem Gerät."
 }

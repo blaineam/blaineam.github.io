@@ -51,5 +51,6 @@
   "works-offline.42667a": "<span class=\"badge-icon\">📴</span> 오프라인 동작",
   "yes-a-radio-start.6cb191": "네. 라디오 시작 링크는 방송국을 열고 재생합니다. 단축어의 'URL 열기' 동작에 넣고 Siri에게 부탁하세요. iOS에서는 웹 페이지가 소리를 내기 전에 한 번 탭해야 합니다.",
   "yes-everything-renders-in.b80924": "네. 모든 것이 브라우저에서 렌더링됩니다. 한 번 방문하면 Tom은 오프라인에서도 동작하고, iPhone이나 iPad에서는 홈 화면에 추가할 수 있습니다.",
-  "yes-tom-writes-every.aed212": "네. Tom은 샘플 없이 시드에서 모든 음을 직접 쓰기 때문에, 만든 음악은 로열티 없이 자유롭게 쓸 수 있습니다."
+  "yes-tom-writes-every.aed212": "네. Tom은 샘플 없이 시드에서 모든 음을 직접 쓰기 때문에, 만든 음악은 로열티 없이 자유롭게 쓸 수 있습니다.",
+  "your-songs-stay-on.4c0da1": "노래는 기기에 남습니다"
 }

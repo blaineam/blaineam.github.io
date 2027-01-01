@@ -51,5 +51,8 @@
   "optional.0c6c41": "Facultatif",
   "pinline-is-free-to.0b31fa": "Pinline se télécharge gratuitement, et tout ce que vous pouviez déjà faire reste gratuit. Des packs facultatifs ajoutent des finitions d'arc, des couleurs d'empennage et des parcours sélectionnés (Distance Ladder, Crosswind Course, Nightfall et 3D Trail). Ils sont payants, à achat unique et entièrement facultatifs, et vous choisissez un pack gratuit. Un abonnement Player Won est aussi facultatif et débloque tous les packs tant que vous êtes abonné.",
   "packs-help-fund-new.7effe9": "Les packs aident à financer de nouvelles fonctions et les correctifs dont chaque nouvel iPhone, iPad et version d'iOS a besoin. Pinline est l'une des 24+ apps entretenues par une seule personne sur son temps libre. Si vous l'appréciez, votre soutien est bienvenu. Sinon, vous ne perdez rien. L'app gratuite reste gratuite dans tous les cas.",
-  "keystone.2d17e1": "KeyStone"
+  "keystone.2d17e1": "KeyStone",
+  "no-accounts-no-telemetry.9f8b3e": "Aucun compte. Aucune télémétrie.",
+  "no-ads-no-tracking.82bff3": "Pas de publicité, pas de suivi, pas de télémétrie. Game Center relaie les parties en ligne. Une partie par lien d’invitation passe par un petit relais qui ne stocke rien. Des packs facultatifs sont proposés en achats intégrés payants.",
+  "yes-pass-and-play.2db01a": "Oui — le mode Chacun son tour fonctionne entièrement hors ligne. Deux archers, un appareil, aucune connexion à un compte. Les matchs Game Center, par lien d’invitation et iMessage ont bien sûr besoin d’une connexion pour transmettre les tours, mais tout le jeu tourne en local."
 }

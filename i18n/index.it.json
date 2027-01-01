@@ -537,5 +537,8 @@
   "xr.no": "Non ora",
   "xr.offer": "Questo browser può mostrare il portfolio in VR.",
   "tl.keystone.date": "Dicembre 2026",
-  "tl.keystone.desc": "Una tastiera veloce e privata per iPhone e iPad che sembra quella di serie e aggiunge scrittura a scorrimento, una riga di numeri da scorrere, cronologia degli appunti, ricerca emoji e strumenti di scrittura sul dispositivo. Scrittura e apprendimento restano sul tuo dispositivo. Gratuita; gli extra facoltativi finanziano nuove funzioni e le correzioni per ogni nuovo iOS."
+  "tl.keystone.desc": "Una tastiera veloce e privata per iPhone e iPad che sembra quella di serie e aggiunge scrittura a scorrimento, una riga di numeri da scorrere, cronologia degli appunti, ricerca emoji e strumenti di scrittura sul dispositivo. Scrittura e apprendimento restano sul tuo dispositivo. Gratuita; gli extra facoltativi finanziano nuove funzioni e le correzioni per ogni nuovo iOS.",
+  "hook.years": "Un social network per le persone che amo, dove nessuno guarda: questo è <a href=\"apps/haven/\">Haven</a>. Uno spazio cloud che sembra stare sul mio dispositivo: questo è <a href=\"apps/enter-space/\">Enter Space</a>. Dopo oltre 14 anni, la lista continua a crescere.",
+  "soft.p": "Un social network privato e peer-to-peer, la VR su telefono, un guardiano per la rete di casa e altre venti.",
+  "tl.haven.desc": "Un social network privato, peer-to-peer, cifrato end-to-end e post-quantistico per le persone a cui tieni. Nessun server aziendale che conservi i tuoi post, niente tracciamento, niente pubblicità, niente algoritmo: nessuno (nemmeno io) può leggere i tuoi messaggi o custodire le tue chiavi. Post, storie, messaggi diretti, chiamate vocali e condivisione in rete mesh offline via Bluetooth/Wi-Fi, direttamente tra dispositivi o attraverso un relay che non può leggerli. Disponibile anche su Mac e sul web."
 }

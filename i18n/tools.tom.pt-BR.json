@@ -51,5 +51,6 @@
   "works-offline.42667a": "<span class=\"badge-icon\">📴</span> Funciona offline",
   "yes-a-radio-start.6cb191": "Sim. Um link de início de rádio abre uma estação e começa a tocar. Coloque-o na ação “Abrir URLs” de um atalho e peça à Siri; o iOS precisa de um toque antes que uma página web possa tocar som.",
   "yes-everything-renders-in.b80924": "Sim. Tudo é renderizado no seu navegador. Depois da primeira visita, o Tom funciona offline, e no iPhone ou iPad você pode adicioná-lo à Tela de Início.",
-  "yes-tom-writes-every.aed212": "Sim. O Tom escreve cada nota sozinho a partir de uma semente, sem samples, então o que você cria é seu para usar, livre de royalties."
+  "yes-tom-writes-every.aed212": "Sim. O Tom escreve cada nota sozinho a partir de uma semente, sem samples, então o que você cria é seu para usar, livre de royalties.",
+  "your-songs-stay-on.4c0da1": "Suas músicas ficam no seu dispositivo"
 }

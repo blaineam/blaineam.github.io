@@ -55,5 +55,7 @@
   "what-is-free-and.0270ee": "O que é gratuito e o que é o KeyStone Pro?",
   "when-can-i-get.195c05": "Onde posso ter o app?",
   "yes-under-agpl-3.2c3ec6": "Sim, sob a AGPL-3.0-or-later. O código-fonte completo está no GitHub, em github.com/blaineam/KeyStone-Keyboard.",
-  "download-on-the-app.a9096a": "Baixar na App Store"
+  "download-on-the-app.a9096a": "Baixar na App Store",
+  "gif-search-is-off.ee9712": "A busca de GIFs fica desativada até você ativá-la. Depois disso, ela envia as palavras que você digita no campo de GIFs, ou a categoria em que você toca, direto do seu celular para a KLIPY, que também vê seu endereço IP. Toque em um GIF para copiá-lo e depois cole. Uma compra opcional dentro do app.",
+  "the-search-words-you.cb32fa": "As palavras de busca que você digita no campo de GIFs ou a categoria em que você toca, direto do seu celular para a KLIPY, e somente depois de você ativar o recurso. A KLIPY também vê seu endereço IP, como qualquer site. Tocar em um GIF o copia para você colar. Nada mais do que você digita é enviado a lugar nenhum."
 }

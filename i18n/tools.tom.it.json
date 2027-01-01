@@ -51,5 +51,6 @@
   "works-offline.42667a": "<span class=\"badge-icon\">📴</span> Funziona offline",
   "yes-a-radio-start.6cb191": "Sì. Un link di avvio radio apre una stazione e la fa partire. Mettilo nell'azione «Apri URL» di un comando rapido e chiedilo a Siri; iOS richiede un tocco prima che una pagina web possa riprodurre audio.",
   "yes-everything-renders-in.b80924": "Sì. Tutto viene generato nel browser. Dopo la prima visita Tom funziona offline, e su iPhone o iPad puoi aggiungerlo alla schermata Home.",
-  "yes-tom-writes-every.aed212": "Sì. Tom scrive ogni nota da sé partendo da un seme, senza campioni, quindi ciò che crei è tuo da usare, senza diritti d'autore."
+  "yes-tom-writes-every.aed212": "Sì. Tom scrive ogni nota da sé partendo da un seme, senza campioni, quindi ciò che crei è tuo da usare, senza diritti d'autore.",
+  "your-songs-stay-on.4c0da1": "I tuoi brani restano sul tuo dispositivo"
 }

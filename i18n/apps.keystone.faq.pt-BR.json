@@ -48,5 +48,6 @@
   "why-does-keystone-ask.23a93e": "Por que o KeyStone pede o Acesso Total?",
   "why-is-there-a.89d670": "Por que existe uma opção paga?",
   "yes-typing-swipe-typing.834df7": "Sim. A digitação, a digitação por deslize, a correção automática, as sugestões, a busca de emojis, a linha de números e os gestos funcionam sem o Acesso Total. Ele só é necessário para o retorno tátil, a busca de GIFs e o histórico da área de transferência.",
-  "yes-under-agpl-3.a051d5": "Sim, sob a AGPL-3.0-or-later, em github.com/blaineam/KeyStone-Keyboard."
+  "yes-under-agpl-3.a051d5": "Sim, sob a AGPL-3.0-or-later, em github.com/blaineam/KeyStone-Keyboard.",
+  "the-search-words-you.422223": "As palavras de busca que você digita no campo de GIFs ou a categoria em que você toca, enviadas direto do seu celular para a KLIPY, e somente depois de você ativar o recurso. A KLIPY também vê seu endereço IP, como qualquer site. Tocar em um GIF o copia para você colar onde quiser."
 }

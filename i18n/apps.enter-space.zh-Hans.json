@@ -61,5 +61,6 @@
   "what-is-the-serve.ac87c7": "Serve 功能是什么？",
   "which-cloud-storage-providers.8aad23": "支持哪些云存储服务商？",
   "yes-enter-space-is.1dfac2": "是的。Enter Space 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。",
-  "your-files-didn-t.703734": "你的文件并非有意四散各处。"
+  "your-files-didn-t.703734": "你的文件并非有意四散各处。",
+  "while-enter-space-can.f73a3d": "Enter Space 虽然能连接 100 多家云存储服务商，但整个应用完全在你的设备上运行。你的文件直接在你的设备与你设置的服务商之间传输，Enter Space 不会监控或追踪你。唯一的例外是你创建的文件请求链接：一个小型中继会让两台设备相互建立联系；如果它们无法直接连接，文件可能会以加密形式经由中继服务器传输。我无从得知你如何使用这款应用，也不知道你存放了什么。"
 }

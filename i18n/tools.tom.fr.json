@@ -51,5 +51,6 @@
   "works-offline.42667a": "<span class=\"badge-icon\">📴</span> Fonctionne hors ligne",
   "yes-a-radio-start.6cb191": "Oui. Un lien de démarrage radio ouvre une station et la lance. Mets-le dans l'action « Ouvrir les URL » d'un raccourci et demande à Siri ; iOS demande un toucher avant qu'une page web puisse jouer du son.",
   "yes-everything-renders-in.b80924": "Oui. Tout est rendu dans ton navigateur. Après ta première visite, Tom fonctionne hors ligne, et sur iPhone ou iPad tu peux l'ajouter à ton écran d'accueil.",
-  "yes-tom-writes-every.aed212": "Oui. Tom écrit chaque note lui-même à partir d'une graine, sans aucun échantillon : ce que tu crées est à toi, libre de droits."
+  "yes-tom-writes-every.aed212": "Oui. Tom écrit chaque note lui-même à partir d'une graine, sans aucun échantillon : ce que tu crées est à toi, libre de droits.",
+  "your-songs-stay-on.4c0da1": "Tes chansons restent sur ton appareil"
 }

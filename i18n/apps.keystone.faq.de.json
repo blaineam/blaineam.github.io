@@ -48,5 +48,6 @@
   "why-does-keystone-ask.23a93e": "Warum fragt KeyStone nach Vollzugriff?",
   "why-is-there-a.89d670": "Warum gibt es eine Bezahloption?",
   "yes-typing-swipe-typing.834df7": "Ja. Tippen, Wischtippen, Autokorrektur, Vorschläge, Emoji-Suche, die Zahlenreihe und die Gesten funktionieren alle ohne Vollzugriff. Er wird nur für Haptik, GIF-Suche und den Zwischenablageverlauf benötigt.",
-  "yes-under-agpl-3.a051d5": "Ja, unter AGPL-3.0-or-later, auf github.com/blaineam/KeyStone-Keyboard."
+  "yes-under-agpl-3.a051d5": "Ja, unter AGPL-3.0-or-later, auf github.com/blaineam/KeyStone-Keyboard.",
+  "the-search-words-you.422223": "Die Suchwörter, die du im GIF-Feld eingibst, oder die Kategorie, die du antippst, direkt von deinem Smartphone an KLIPY gesendet, und erst nach deiner Zustimmung. KLIPY sieht auch deine IP-Adresse, wie jede Website. Ein Tipp auf ein GIF kopiert es, damit du es dort einfügen kannst, wo du es möchtest."
 }

@@ -537,5 +537,8 @@
   "xr.no": "Agora não",
   "xr.offer": "Este navegador pode mostrar o portfólio em VR.",
   "tl.keystone.date": "Dezembro de 2026",
-  "tl.keystone.desc": "Um teclado rápido e privado para iPhone e iPad que parece o original e acrescenta digitação por deslize, uma linha de números que se mostra deslizando, histórico da área de transferência, busca de emojis e ferramentas de escrita no aparelho. Digitar e aprender ficam no seu aparelho. Gratuito; os extras opcionais financiam novos recursos e as correções de cada novo iOS."
+  "tl.keystone.desc": "Um teclado rápido e privado para iPhone e iPad que parece o original e acrescenta digitação por deslize, uma linha de números que se mostra deslizando, histórico da área de transferência, busca de emojis e ferramentas de escrita no aparelho. Digitar e aprender ficam no seu aparelho. Gratuito; os extras opcionais financiam novos recursos e as correções de cada novo iOS.",
+  "hook.years": "Uma rede social para as pessoas que eu amo, sem ninguém olhando: esse é o <a href=\"apps/haven/\">Haven</a>. Armazenamento na nuvem que parece estar no meu aparelho: esse é o <a href=\"apps/enter-space/\">Enter Space</a>. Depois de mais de 14 anos, a lista só cresce.",
+  "soft.p": "Uma rede social privada e ponto a ponto, VR no celular, um guardião para a rede doméstica e mais vinte.",
+  "tl.haven.desc": "Uma rede social privada, ponto a ponto, com criptografia de ponta a ponta e pós-quântica, feita para as pessoas que você ama. Sem servidor de empresa guardando suas publicações, sem rastreamento, sem anúncios, sem algoritmo; ninguém (nem mesmo eu) pode ler suas mensagens ou guardar suas chaves. Publicações, stories, mensagens diretas, chamadas de voz e compartilhamento offline em malha por Bluetooth/Wi-Fi, direto entre dispositivos ou por um relay que não consegue lê-los. Também no Mac e na web."
 }

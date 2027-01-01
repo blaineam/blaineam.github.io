@@ -120,5 +120,6 @@
   "webp-and-avif-images.06b7e4": "Imágenes WebP y AVIF, fijas o animadas; vídeo AV1, codificado en tu propio dispositivo para obtener los archivos más pequeños; y audio MP3.",
   "who-it-s-for.380adc": "Para quién es",
   "why-choose-sami.bded64": "Por qué elegir Sami",
-  "works-with-dataless-files.d8877e": "Funciona con archivos sin datos locales de iCloud Drive, Dropbox, Box y otras extensiones de File Provider. Sami materializa los elementos antes de leerlos y puede vaciar la caché local tras una ejecución correcta."
+  "works-with-dataless-files.d8877e": "Funciona con archivos sin datos locales de iCloud Drive, Dropbox, Box y otras extensiones de File Provider. Sami materializa los elementos antes de leerlos y puede vaciar la caché local tras una ejecución correcta.",
+  "titles-artists-artwork-tv.761fc8": "Títulos, artistas, carátulas, datos de series y películas, capítulos y subtítulos para vídeo y música. Busca en línea los datos de películas y series con tu propia clave de TMDb. Las etiquetas de los archivos MP4, M4V, MOV y M4A se escriben directamente en el archivo en cuestión de segundos, sin tocar la película; en un Mac, abre una carpeta completa, copia las etiquetas de un archivo y pégalas en el resto, y renombra los archivos con sus títulos."
 }

@@ -88,5 +88,8 @@
   "your-library-in-three.d68d14": "Sua biblioteca, em três dimensões",
   "your-photos-and-videos.ebe17d": "Suas fotos e vídeos em 3D. Panoramas e fotos 360 ao seu redor. Um navegador WebXR que suas mãos podem alcançar. Jogos no seu próprio ambiente. Tudo no iPhone que está no seu bolso e em um visor que você mesmo imprime.",
   "your-room.eb4f68": "Seu ambiente",
-  "yours-and-open.cd7310": "Seu, e aberto"
+  "yours-and-open.cd7310": "Seu, e aberto",
+  "afterglow-runs-on-the.b7a313": "O Afterglow roda no celular. Ele nunca envia suas fotos, seu ambiente nem suas mãos. O app inteiro é de código aberto, então você pode ler exatamente o que ele faz.",
+  "for-tracks-in-your.4a0203": "Para faixas da sua própria biblioteca, ele analisa o áudio no celular. Para músicas do Apple Music, ele busca o andamento pelo título, usando o <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>, e informa qual fonte usou. Se nenhuma das duas conhecer a música, você define o andamento manualmente.",
+  "there-are-no-accounts.b21480": "Não há contas nem análises de uso. A rede é usada para as páginas que você visita, para uma busca na web quando você digita palavras em vez de um endereço e para consultar o andamento de uma música que você toca; a partir da versão 1.1.0, o app também baixa sua lista de experiências da web uma vez por dia. Uma página da web só recebe a posição das suas mãos se você permitir, site por site."
 }

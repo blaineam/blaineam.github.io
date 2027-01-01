@@ -114,5 +114,7 @@
   "every-emoji-and-gifs.7c2e91": "Scegli tra tutte le emoji, aggiungi le tue emoji personalizzate che tutta la cerchia può usare o invia una GIF direttamente dalla tastiera. Le GIF si animano per qualche secondo e poi si fermano finché non le tocchi, così il feed resta tranquillo.",
   "custom-emoji-how.7c2e92": "Le emoji personalizzate sono eventi sigillati della cerchia, quindi tutti i membri hanno lo stesso set; ogni immagine viene verificata con il suo hash prima di essere mostrata. Haven non usa alcun servizio di GIF e non scarica mai un link incollato. Chi gestisce un relay può anche pubblicare un pacchetto di emoji firmato, leggibile dai membri di quel relay.",
   "how-haven-makes-videos.6c98c8": "Come Haven rimpicciolisce i video senza rovinarli",
-  "video-quality.baf4d0": "Qualità video"
+  "video-quality.baf4d0": "Qualità video",
+  "discovery-uses-signed-records.1b530f": "La scoperta usa record firmati, indicizzati con la tua chiave pubblica, che number0, i creatori di iroh, tengono in una directory pubblica. Così un link verso di te continua a funzionare senza un mio server. Il risultato è un'app gratuita con <b>nessun costo mensile di gestione, mai</b>.",
+  "custom-emoji-are-sealed.2b0e88": "Le emoji personalizzate sono eventi sigillati della cerchia, quindi tutti i membri hanno lo stesso set; ogni immagine viene verificata con il suo hash prima di essere mostrata. La ricerca GIF di KLIPY è facoltativa e disattivata finché non la consenti. A parte i link alle GIF di KLIPY, e solo dopo che li hai consentiti, Haven non scarica mai un link incollato. Chi gestisce un relay può anche pubblicare un pacchetto di emoji firmato, leggibile dai membri di quel relay."
 }

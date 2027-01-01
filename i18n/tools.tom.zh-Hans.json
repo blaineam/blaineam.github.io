@@ -51,5 +51,6 @@
   "works-offline.42667a": "<span class=\"badge-icon\">📴</span> 离线可用",
   "yes-a-radio-start.6cb191": "能。电台启动链接会打开一个电台并开始播放。把它放进快捷指令的“打开 URL”操作里，然后让 Siri 运行；iOS 需要先轻点一下，网页才能播放声音。",
   "yes-everything-renders-in.b80924": "可以。一切都在你的浏览器中渲染。首次访问后 Tom 就能离线使用，在 iPhone 或 iPad 上还可以把它添加到主屏幕。",
-  "yes-tom-writes-every.aed212": "可以。每个音符都由 Tom 用种子亲自写成，不含任何采样，所以你做出的音乐归你使用，免版税。"
+  "yes-tom-writes-every.aed212": "可以。每个音符都由 Tom 用种子亲自写成，不含任何采样，所以你做出的音乐归你使用，免版税。",
+  "your-songs-stay-on.4c0da1": "你的歌曲保留在你的设备上"
 }

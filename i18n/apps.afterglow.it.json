@@ -88,5 +88,8 @@
   "your-library-in-three.d68d14": "La tua libreria, in tre dimensioni",
   "your-photos-and-videos.ebe17d": "Le tue foto e i tuoi video in 3D. Panorami e foto a 360° tutt'intorno a te. Un browser WebXR in cui puoi entrare con le mani. Giochi nella tua stanza. Tutto sull'iPhone che hai in tasca e con un visore che ti stampi da solo.",
   "your-room.eb4f68": "La tua stanza",
-  "yours-and-open.cd7310": "Tuo, e aperto"
+  "yours-and-open.cd7310": "Tuo, e aperto",
+  "afterglow-runs-on-the.b7a313": "Afterglow funziona sul telefono. Non carica mai online le tue foto, la tua stanza o le tue mani. L'intera app è open source, quindi puoi leggere esattamente cosa fa.",
+  "for-tracks-in-your.4a0203": "Per i brani della tua libreria analizza l'audio sul telefono. Per i brani di Apple Music cerca il tempo in base al titolo, usando <a href=\"https://audiometa.io\" target=\"_blank\" rel=\"noopener\">audiometa.io</a>, e ti indica quale fonte ha usato. Se nessuna delle due conosce il brano, imposti tu il tempo.",
+  "there-are-no-accounts.b21480": "Niente account e niente analisi dei dati. La rete viene usata per le pagine che visiti, per una ricerca sul web quando scrivi parole invece di un indirizzo e per la ricerca del tempo di un brano che riproduci; dalla versione 1.1.0, l'app scarica anche il suo elenco di esperienze web una volta al giorno. Una pagina web riceve la posizione delle tue mani solo se lo consenti, sito per sito."
 }

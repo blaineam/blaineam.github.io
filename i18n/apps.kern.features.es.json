@@ -110,5 +110,6 @@
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.e0db0e": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Kern lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. Todo lo del juego base sigue siendo tuyo.",
   "ocean-sunset-and-forest.7f9265": "Océano, Atardecer y Bosque vienen con el juego. Los otros quince mundos están en cinco packs de pago opcionales a 1,99 $ cada uno, con uno gratis a elegir; una suscripción Player Won también es opcional y los desbloquea todos mientras esté activa.",
-  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sin seguimiento"
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sin seguimiento",
+  "no-accounts-no-ads.610653": "Sin cuentas, sin anuncios, sin analíticas, sin SDK de terceros. Los puzles, la puntuación, los mundos y la música se calculan en local, y el juego funciona sin conexión. Tus puntuaciones van a Game Center si has iniciado sesión. Cuando compites con amigos, el nombre que escribes y tus puntuaciones de la carrera pasan por un pequeño relé que no almacena ni registra nada. Tu pack gratuito, o un plan si lo compras, se recuerda en tu propio iCloud."
 }

@@ -202,5 +202,6 @@
   "zadara.08ddf9": "Zadara",
   "zata.8418cf": "Zata",
   "zero-services-zero-z3.91ab31": "Zero Services (ZERO-Z3)",
-  "zoho-workdrive.5b01dc": "Zoho WorkDrive"
+  "zoho-workdrive.5b01dc": "Zoho WorkDrive",
+  "while-enter-space-can.f73a3d": "Enter Space 虽然能连接 100 多家云存储服务商，但整个应用完全在你的设备上运行。你的文件直接在你的设备与你设置的服务商之间传输，Enter Space 不会监控或追踪你。唯一的例外是你创建的文件请求链接：一个小型中继会让两台设备相互建立联系；如果它们无法直接连接，文件可能会以加密形式经由中继服务器传输。我无从得知你如何使用这款应用，也不知道你存放了什么。"
 }

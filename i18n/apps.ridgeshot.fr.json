@@ -56,5 +56,8 @@
   "optional-packs.f7ad8e": "Packs facultatifs",
   "optional-paid-packs-add.d5de5e": "Des packs payants facultatifs ajoutent des crosses, des couleurs de traceur et des parcours sélectionnés. Ce sont des achats uniques, jamais obligatoires, et le jeu de départ reste le même. Vous choisissez un pack gratuit, et un abonnement Player Won est aussi facultatif.",
   "packs.db8668": "Packs",
-  "paid-features-help-fund.41258d": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Ridgeshot est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. L'app gratuite reste gratuite."
+  "paid-features-help-fund.41258d": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Ridgeshot est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. L'app gratuite reste gratuite.",
+  "no-accounts-no-telemetry.9f8b3e": "Aucun compte. Aucune télémétrie.",
+  "no-ads-no-tracking.fb6dd7": "Pas de publicité, pas de suivi, pas de télémétrie. Game Center relaie les parties en ligne. Une partie par lien d’invitation passe par un petit relais qui ne stocke rien. Des packs payants facultatifs existent (voir la FAQ) ; l’app se joue pleinement sans eux.",
+  "yes-pass-and-play.8ae644": "Oui — le mode à tour de rôle fonctionne entièrement hors ligne. Deux tireurs, un seul appareil, aucune connexion à un compte. Les parties Game Center, par lien d’invitation et iMessage nécessitent une connexion pour transmettre les tours, mais toute la simulation — balistique, vent, animaux, météo — s’exécute sur l’appareil."
 }
