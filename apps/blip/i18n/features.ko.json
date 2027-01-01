@@ -50,6 +50,7 @@
   "mit.89690a": "AGPL",
   "network-tools-with-a.p3a005": "🗺 지도가 있는 네트워크 도구",
   "network.53ebc5": "네트워크",
+  "no-telemetry-no-tracking.dc76f0": "원격 측정도, 추적도, 분석도, 서버도 없습니다. 트레이스라우트 위치는 내 기기의 선택형 데이터베이스에서 가져오고, Blip이 여는 연결은 내가 시작한 것뿐입니다.",
   "now-on-iphone-ipad.h2a933": "이제 iPhone과 iPad에서도",
   "one-app-across-mac.ce6ca1": "Mac, iPhone, iPad에서 쓰는 무료 앱. 상세 화면으로 이어지는 라이브 기기 카드, Neural Engine 채점이 있는 Blip Bench, 등급이 있는 속도 테스트, Ping, 디스크 속도 테스트, 위젯. 오프라인 홉 지도가 있는 트레이스라우트와 단축어는 선택 사항인 Blip Pro입니다.",
   "open-traceroute-map.58a1f3": "<span class=\"sc-chip-dot\"></span>Traceroute 지도 열기",

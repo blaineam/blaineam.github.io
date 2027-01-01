@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b0b10" />
 <title>Relays — Haven</title>
-<meta name="description" content="What a Haven relay is, why you'd want one, and how to set one up — from a single install command to self-hosting on a Raspberry Pi, VPS." />
+<meta name="description" content="What a Haven relay is, why you'd want one, and how to set one up — from a single install command to self-hosting on a Raspberry Pi, VPS, or Docker. A relay holds your circle's encrypted messages for offline friends and can never read them." />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Haven" />
 <meta property="og:image" content="https://wemiller.com/apps/haven/assets/og-image.jpg?v=ed2ec16b" />
@@ -385,7 +385,6 @@ cargo build --release -p haven-relay --target x86_64-pc-windows-gnu</code></pre>
             <li><span class="mk">+</span> A random <b>message id</b> and hop count, used only to prevent loops and replays</li>
             <li><span class="mk">+</span> That a connection or upload happened, and the <b>IP</b> that made it (briefly, to move bytes)</li>
             <li><span class="mk">+</span> The opaque <b>byte size</b> of a sealed frame or blob</li>
-            <li><span class="mk">+</span> The random ids of who sent a sealed item and who it is for, the circle's random id, which two ids share a private conversation, and when</li>
           </ul>
         </div>
         <div class="col cant">
@@ -393,7 +392,7 @@ cargo build --release -p haven-relay --target x86_64-pc-windows-gnu</code></pre>
           <ul>
             <li><span class="mk">×</span> The <b>content</b> of any post, comment, message, or media — all sealed end-to-end</li>
             <li><span class="mk">×</span> Any <b>content key</b> or circle secret — relay links carry zero keys, by design</li>
-            <li><span class="mk">×</span> What a sealed blob holds, or the name of anyone in a circle</li>
+            <li><span class="mk">×</span> Which sealed blob is which post, or who's in a circle by name</li>
             <li><span class="mk">×</span> Anything that would let it <b>impersonate a member</b> or read history</li>
           </ul>
         </div>
