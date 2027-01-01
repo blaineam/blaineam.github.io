@@ -39,11 +39,6 @@
     .legal-content a { color: var(--wm-accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--wm-accent) 40%, transparent); text-underline-offset: 3px; }
     .legal-content a:hover { text-decoration-color: currentColor; }
 
-    /* "Important notice": a card with a blue left accent */
-    .notice-box { margin: 0 0 2.4em; padding: clamp(18px, 3vw, 28px); border-left: 3px solid var(--wm-accent); border-radius: 14px; }
-    .notice-box h2 { margin: 0 0 .7em; font-size: 1.15rem; }
-    .notice-box > :last-child { margin-bottom: 0; }
-
     /* Page footer: the site's app links, in the shell footer's style */
     .legal-foot .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 4px; }
     .legal-foot .footer-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; text-decoration: none; }
@@ -88,186 +83,94 @@
 
   <!-- Content -->
   <div class="legal-content" role="main">
-    <p data-i18n-html="site-legal.p.intro">This policy covers the apps and website published by Blaine Miller. Haven, Enter Space and SightQuick each have their own section below: <a href="#haven">Haven</a>, <a href="#enterspace">Enter Space</a> and <a href="#sightquick">SightQuick</a>. So do purchases made outside the app stores: <a href="#buying">Buying outside the app stores</a>. The section <a href="#other">Everything else</a> covers this website and any other app. Where an app has its own section, that section applies to that app.</p>
+<h2 data-i18n="privacy-short.short-h">The short version</h2>
+<p data-i18n="privacy-short.short-1">My apps have no ads, no analytics and no tracking, and I don't sell data. Apart from what this page names, what you do in an app stays on your devices, in your own iCloud or phone backup, or goes where you send it.</p>
+<p data-i18n="privacy-short.short-2">Some features connect to outside services, which see your IP address, as any website does. A company that gets more than that is named below and handles it under its own privacy policy.</p>
+<p data-i18n="privacy-short.short-3">Many apps sync through your own iCloud, and your phone's backup can include what an app saves. I can't see either. That holds for everyone in these three:</p>
+<ul>
+  <li data-i18n-html="privacy-short.short-4"><strong>Ari Helper:</strong> your conversations, also with on-device models.</li>
+  <li data-i18n-html="privacy-short.short-5"><strong>Mi Speaks:</strong> the texts you save, and your place in them.</li>
+  <li data-i18n-html="privacy-short.short-6"><strong>Scripture Alone on Android:</strong> notes and highlights are in Google's backup, unless you turn that off in Android's settings.</li>
+</ul>
 
 <section id="haven">
-  <h1 data-i18n="haven-privacy.title">Haven: Privacy</h1>
-  <p data-i18n="haven-privacy.lead">This section describes what the Haven app stores and sends. Where it differs from the general text elsewhere on this page, this section applies to Haven. Haven has no accounts, no advertising, and no analytics. The developer keeps only what this section names: push registrations, abuse reports and, if you buy Haven Plus outside the app stores, a purchase record.</p>
-  <h2 data-i18n="haven-privacy.local-h">Kept only on your device</h2>
-  <p data-i18n="haven-privacy.local-p">Your identity key, your profile, your circles, posts, messages, photos, videos, and your settings are stored on your own devices. Your content is end-to-end encrypted before it leaves your device, and the developer holds no keys to decrypt it. Haven does not use advertising identifiers, analytics or crash-reporting services, or third-party tracking.</p>
-  <h2 data-i18n="haven-privacy.relay-h">Relays</h2>
-  <p data-i18n="haven-privacy.relay-p">To deliver content when people are not online together, encrypted data can pass through or rest on relays. Relays are run by you, by members of your circles, or by others, and Haven's relay software is built not to log. A relay holds only encrypted data. Whoever runs it can see what is needed to carry that data: the connecting IP address, which their hosting provider may also see, the random IDs of the sender and of the people an item is for, the ID of the circle, which two IDs share a private conversation, and when and how much is sent. They cannot see names or content. The developer does not operate any central service that stores your content.</p>
-  <h2 data-i18n="haven-privacy.push-h">Push notifications</h2>
-  <p data-i18n="haven-privacy.push-p">If you turn on notifications, the developer's serverless push worker stores an anonymous identity key together with your device's push token, so it can ring your device. It forwards only encrypted, content-free payloads. The token is shared with the push platform that delivers the notification: Apple, Google, or, for browsers, the browser vendor's push service. Those platforms handle it under their own privacy policies. On iPhone, iPad, Mac and Android, turning notifications off, in your device's system settings or in Haven's push wake-up setting on Android, removes the registration from the push worker the next time Haven opens (at once if it is open), and erasing your identity in Haven removes it too if the device is online at that moment. A registration is also removed when a token stops working, and anything that could not be removed expires by itself after 120 days without Haven opening on that device. A browser's registration ends when its push service reports it gone, and expires after 30 days unless the browser renews it.</p>
-  <h2 data-i18n="haven-privacy.ledger-h">The abuse ledger</h2>
-  <p data-i18n="haven-privacy.ledger-p">When you report someone, the push worker adds one anonymous row to a moderation ledger: the reported identity key, the category, and the time. It stores no content, no name, and no information about who reported. Your report is signed so it cannot be forged, and the signature is checked and discarded, not stored. Rows are kept for up to 90 days and then deleted. They are used only to audit and investigate abuse, and may be given to authorities where the law requires. Blocking is never sent anywhere.</p>
-  <h2 data-i18n="haven-privacy.backup-h">Device backups</h2>
-  <p data-i18n="haven-privacy.backup-p">On Android, nothing of Haven's keys, content, or settings is included in a device backup. On Apple devices, decrypted media and settings are always excluded, and Haven's encrypted app state is included in a device or iCloud backup only if you turned on identity recovery, and can then be opened only with a key kept in your device's keychain. Without that, it is excluded. Moving to a new phone uses Haven's own encrypted transfer.</p>
-  <h2 data-i18n="haven-privacy.plus-h">Buying Haven Plus</h2>
-  <p data-i18n-html="haven-privacy.plus-p">In the App Store, Apple handles the purchase. On Windows, Linux, and Android from outside Google Play, it works as described in <a href="#buying">Buying outside the app stores</a>. Haven then sends the plan or your code, a random number made for that copy of the app, and a label such as "Haven Windows". It does not send your name, your Haven identity, or anything about your circles. After that, only a yearly plan contacts the licence service again, when its date comes near.</p>
-  <h2 data-i18n="haven-privacy.services-h">Other services Haven uses</h2>
+  <h2 data-i18n="privacy-short.haven-h">Haven</h2>
+  <p data-i18n="privacy-short.haven-1">Haven has no accounts. Your profile, circles, posts, messages, photos and videos live on your own devices and are encrypted before they leave them. I hold no key that opens them.</p>
   <ul>
-    <li data-i18n="haven-privacy.services-find">Finding your devices: so that devices can find and reach each other, Haven uses the public connection service run by number0, the makers of iroh. Each time the Haven app starts, it publishes a small signed record there with your account's random ID and the random IDs of up to five of your devices. Haven in a browser publishes no such record. number0 also sees your IP address, and its servers can pass encrypted traffic along when two devices cannot connect directly. It sees no names and no content. Haven needs this to connect, so it is always on.</li>
-    <li data-i18n="haven-privacy.services-calls">Calls: if your circle has no relay that can help connect a call, Haven asks a Google server for your device's public address. Google sees your IP address, not the call.</li>
-    <li data-i18n="haven-privacy.services-songs">Songs: on Android, Windows, Linux and the web, a song in a post is looked up in Apple's iTunes Search by title and artist, and its artwork and preview come from Apple. On iPhone, iPad and Mac, Haven uses Apple Music. When you open the song picker for a post, Haven can suggest songs: it then searches Apple's catalog for one or two words from your caption and, on iPhone, iPad and Mac, for what it recognizes in your first photo. The photo itself is not sent. To name a song playing in your own video, Haven on Apple devices sends Apple's Shazam service a short sound fingerprint, not the recording; you can turn that off in Settings, under Song credits.</li>
-    <li data-i18n="haven-privacy.services-gifs">GIFs: GIF search is off until you allow it. KLIPY then receives your search words, which GIFs you view, and your IP address. That includes GIFs others sent you as KLIPY links. A GIF you pick is sent as the GIF itself, so the people who get it do not contact KLIPY.</li>
-    <li data-i18n="haven-privacy.services-places">Places: when you share a place, or a post with one is on screen, your device's own map service finds its name or draws the map. That is Apple on Apple devices and usually Google on Android. On Android a place opens in your maps app, and on a computer in OpenStreetMap, when you tap or click it.</li>
-    <li data-i18n="haven-privacy.services-hosting">Hosting a relay: if you host one with the free web address, its encrypted traffic runs through a Cloudflare tunnel, and a Mac checks the address with Cloudflare's DNS. The separate relay program for a server or a small computer also checks GitHub for updates every few hours; you can turn that off.</li>
+    <li data-i18n-html="privacy-short.haven-2"><strong>Relays</strong> pass encrypted data along. You, your circles or others run them. Whoever runs one sees IP addresses, the random IDs of senders, recipients and circles, which two IDs message each other, and when and how much, but no names or content.</li>
+    <li data-i18n-html="privacy-short.haven-3"><strong>Finding your devices:</strong> each time the app starts, number0's public connection service gets your account's random ID and those of up to five of your devices. Haven in a browser sends no such record. Encrypted traffic can pass through its servers.</li>
+    <li data-i18n-html="privacy-short.haven-4"><strong>Notifications:</strong> my push service, hosted at Cloudflare, keeps a random key with your device's push token, and Apple, Google or your browser's maker delivers the push without content. The record goes the next time Haven opens after you turn notifications off, or after 120 days without opening it (30 in a browser).</li>
+    <li data-i18n-html="privacy-short.haven-5"><strong>Reports:</strong> when you report someone, I keep their random key, the category and the time for up to 90 days to act on abuse. I don't keep who reported.</li>
+    <li data-i18n-html="privacy-short.haven-6"><strong>Songs:</strong> titles go to Apple's music search. So do a word or two from your caption when you open the song picker and, on Apple devices, from what Haven recognizes in your first photo. To name a song in your video, Apple devices send Shazam a short sound fingerprint. You can turn that off in Settings.</li>
+    <li data-i18n-html="privacy-short.haven-7"><strong>GIFs:</strong> search is off until you allow it. KLIPY then gets your search words and which GIFs you view, also ones others sent you as KLIPY links.</li>
+    <li data-i18n-html="privacy-short.haven-8"><strong>Places:</strong> your device's map service, usually Apple's or Google's, looks up places that you share or see in a post. Opening one uses your maps app or OpenStreetMap.</li>
+    <li data-i18n-html="privacy-short.haven-9"><strong>Hosting a relay</strong> with the free web address sends its encrypted traffic through Cloudflare.</li>
+    <li data-i18n-html="privacy-short.haven-10"><strong>Backups:</strong> Android's backup holds nothing of Haven. Apple's holds its encrypted data only if you turned on identity recovery.</li>
   </ul>
-  <h2 data-i18n="haven-privacy.other-h">Other things to know</h2>
-  <ul>
-    <li data-i18n="haven-privacy.other-1">Features you choose to use may contact services you pick, such as opening a link or connecting storage of your own. Haven does not send your content to the developer in any of these cases.</li>
-    <li data-i18n="haven-privacy.other-2">The developer can see only what a push platform or hosting provider reveals about traffic to the push worker, and keeps no logs of it.</li>
-    <li data-i18n="haven-privacy.other-3">Because the developer holds no names, no content, and no Haven accounts, it cannot look up, export, or correct information about a person in Haven. You control your data by deleting it on your devices. If you bought Haven Plus outside the app stores, your Stripe receipt helps the developer find that purchase record, and delete it if you ask.</li>
-  </ul>
-  <h2 data-i18n="haven-privacy.law-h">Legal requests</h2>
-  <p data-i18n-html="haven-privacy.law-p">The developer cannot read your content and cannot produce it. If it receives a valid legal request, the only things it could have to provide are the anonymous identity key, the push registration for that key if one exists, abuse ledger rows from the last 90 days, and, for someone who bought Haven Plus outside the app stores, the purchase record, which is not linked to a Haven identity. In the United States, the developer expects a subpoena for registration records, a court order for ledger rows, and a warrant for anything else, and will push back on requests that are too broad. It will tell the people affected before it discloses anything, unless the law forbids it or there is an emergency, and it can preserve what it holds for up to 90 days while a request is made. Contact <a href="mailto:policies@wemiller.com">policies@wemiller.com</a>.</p>
-  <h2 data-i18n="haven-privacy.keep-h">How long things are kept</h2>
-  <ul>
-    <li data-i18n="haven-privacy.keep-1">Abuse ledger rows: up to 90 days, then deleted automatically.</li>
-    <li data-i18n="haven-privacy.keep-2">Push registrations: until you turn notifications off, the platform reports the token invalid, or 120 days pass without Haven opening on that device. Browser registrations expire after 30 days unless the browser renews them.</li>
-    <li data-i18n="haven-privacy.keep-4">Purchase records, only if you bought Haven Plus outside the app stores: until you ask for them to be deleted.</li>
-    <li data-i18n="haven-privacy.keep-3">Everything else lives on devices and relays you and your circles control, and is kept until you or the circle delete it.</li>
-  </ul>
-  <h2 data-i18n="haven-privacy.rights-h">Your privacy rights</h2>
-  <p data-i18n="haven-privacy.rights-p">Whatever your location, including California and the European Economic Area and the United Kingdom, you may ask what the developer holds about you. Because the developer stores no names and no content, it can usually only confirm whether an anonymous identity key has a push registration or a ledger row, and can delete a push registration on request when you can show the key. If you bought Haven Plus outside the app stores, it can also find and delete the purchase record. The developer does not sell or share personal information, and does not use it for advertising or profiling. If you are in the EEA or the UK, the developer's legal bases are performing the service you ask for (push notifications and purchases), its legitimate interest in preventing abuse (the ledger), and legal obligation. You may complain to your local data-protection authority.</p>
-  <ul>
-    <li data-i18n="haven-privacy.age">Haven is for people aged 13 and over, or 16 where local law requires. The developer does not knowingly collect information from children, has no way to identify anyone's age, and will delete a push registration or ledger row it learns belongs to a child if asked to.</li>
-  </ul>
-  <h2 data-i18n="haven-privacy.contact-h">Questions</h2>
-  <p data-i18n-html="haven-privacy.contact-p">Contact <a href="mailto:policies@wemiller.com">policies@wemiller.com</a> with any question about this section.</p>
+  <p data-i18n="privacy-short.haven-11">Haven is for people aged 13 and over, or 16 where the law says so.</p>
 </section>
 
-<section id="enterspace" class="enterspace-section">
-  <h1 id="enterspace-privacy" data-i18n="enter-space-privacy-policy.f0c15d">Enter Space — Privacy Policy</h1>
-  <p class="es-meta" data-i18n="site-legal.upd">Last updated: December 31, 2026</p>
-  <p data-i18n="enter-space-has-no.b7c0f8">Enter Space has no accounts, no advertising, no analytics, no tracking and no crash-reporting service. The developer does not receive your files, your storage credentials or information about how you use the app.</p>
-  <h2 data-i18n="data-on-your-device.3655e4">Data on Your Device and in iCloud</h2>
-  <p data-i18n="settings-favorites-playback-position.245c43">Settings, favorites, playback positions and remote configurations are stored on your device. When you are signed in to iCloud, some of this can sync through your own iCloud account: settings and configuration, Apple Watch sync, Apple TV unlock requests (through CloudKit) and SSH keys (through iCloud Keychain). Apple holds that data under your Apple ID. The developer cannot access it.</p>
-  <h2 data-i18n="your-files-and-storage.9fdbda">Your Files and Storage Services</h2>
-  <p data-i18n="enter-space-sends-the.30e7ec">Enter Space sends the files you sync, copy or move only to the storage services and servers you configure, directly from your device. Signing in to a cloud service uses that service's own sign-in page, and your credentials are sent only to that service. Those services have their own privacy policies.</p>
-  <h2 data-i18n="optional-features-that-contact.d31403">Optional Features That Contact Other Services</h2>
-  <p data-i18n="file-requests-if-you.166bb7">File requests: if you create a link that lets someone send you files, the app and the sender's browser exchange connection-setup messages through a relay run by the developer on Cloudflare. The page the sender opens is hosted on the developer's website. The messages contain a random request ID and connection details such as network addresses; the relay does not store them. File contents go directly between the two devices or, if a direct connection is not possible, through a relay server in encrypted form. STUN servers run by Cloudflare and Google see each device's public network address. Cloudflare, as the host, may process standard connection data.</p>
-  <p data-i18n="movie-tv-and-music.0b0e20">Movie, TV and music details: if you add your own TMDB key, Enter Space sends titles and years of your media to TMDB and downloads artwork from it. The music tag tools send album and artist names to MusicBrainz and Cover Art Archive, or to Discogs with your own token. These lookups happen only when you use those features. You register with those services yourself and use your own key or token (MusicBrainz and Cover Art Archive need none), so each service's own terms and privacy policy apply to those requests. Enter Space ships no key of its own.</p>
-  <p data-i18n-html="purchases-on-apple-devices.dd1d7e">Purchases: on Apple devices, Apple handles them. On Windows, Linux, and Android from outside Google Play, they work as described in <a href="#buying">Buying outside the app stores</a>. When you buy or enter a code there, the app also sends your computer's name, so that you can tell your devices apart, and a random number made for that copy of the app. After that it contacts the licence service every few hours to keep the licence up to date. Without a purchase, it contacts the service only when you open the plans screen, to show prices, or to collect a payment you started. The Google Play edition never contacts it.</p>
-  <h2 data-i18n="children-s-privacy.b23c97">Children's Privacy</h2>
-  <p data-i18n="enter-space-does-not.04e697">Enter Space does not knowingly collect any information from anyone, including children under 13.</p>
-  <h2 data-i18n="contact.b37456">Contact</h2>
-  <p data-i18n-html="if-you-have-questions.6f9967">If you have questions about this policy, contact: <a href="mailto:policies@wemiller.com">policies@wemiller.com</a></p>
+<section id="enterspace">
+  <h2 id="enterspace-privacy" data-i18n="privacy-short.enterspace-h">Enter Space</h2>
+  <p data-i18n="privacy-short.enterspace-1">Your files go straight between your device and the storage services you set up, and your sign-ins go only to those services. Settings, and SSH keys through iCloud Keychain, can sync through your own iCloud.</p>
+  <ul>
+    <li data-i18n-html="privacy-short.enterspace-2"><strong>File requests:</strong> a link you make so someone can send you files uses a small relay I run at Cloudflare. It passes on a random ID and both devices' network addresses, and stores nothing. The file goes directly to you, or encrypted through a relay server.</li>
+    <li data-i18n-html="privacy-short.enterspace-3"><strong>Film and music details:</strong> if you add your own TMDB key, TMDB gets titles and years. The music tag tools send album and artist names to MusicBrainz and Cover Art Archive, or to Discogs with your own token.</li>
+  </ul>
 </section>
 
 <section id="sightquick">
-  <h1 data-i18n="sightquick-privacy.title">SightQuick: Privacy</h1>
-  <p data-i18n="sightquick-privacy.lead">SightQuick is built privacy-first. The short version: your photos and shooting data stay on your device. Where this section differs from the general text elsewhere on this page, this section applies to SightQuick.</p>
-  <h2 data-i18n="sightquick-privacy.collect-h">What we collect</h2>
-  <p data-i18n="sightquick-privacy.collect-p">No name, no email address, no account and no analytics, and we never sell data. The only thing we keep is the record of a shop-bought target, described next.</p>
-  <h2 data-i18n="sightquick-privacy.shop-h">Shop-bought targets</h2>
-  <p data-i18n="sightquick-privacy.shop-p">When you activate a target bought from a shop or vendor, the app checks that it has not been canceled or used on another device, right away or the next time you are online. It sends the target's serial number, the vendor's ID and a device ID to SightQuick's public database in Apple's iCloud (CloudKit), and they are kept there. The device ID is the one Apple gives to my apps on your iPhone, and it stays the same when you reinstall SightQuick. Apple's iCloud also marks each record with an anonymous account code that exists only for this app. If a target turns out to be canceled or already used, the same details and the reason are recorded too. Targets you print from the app send nothing there.</p>
-  <h2 data-i18n="sightquick-privacy.photos-h">Your photos and targets</h2>
-  <p data-i18n="sightquick-privacy.photos-p">Photos you take or choose to analyze are processed entirely on your device using Apple's on-device Vision framework. They are never uploaded to us or to any third party. Your zeroing sessions and rifle profiles are stored locally on your device.</p>
-  <h2 data-i18n="sightquick-privacy.buy-h">Purchases</h2>
-  <p data-i18n="sightquick-privacy.buy-p">In-app purchases of print credits are handled by Apple through the App Store. We never see your payment details. Apple processes the transaction under Apple's Privacy Policy.</p>
-  <h2 data-i18n="sightquick-privacy.camera-h">Camera</h2>
-  <p data-i18n="sightquick-privacy.camera-p">SightQuick requests camera access solely to photograph your printed target so it can locate your shots. The camera is used only when you initiate a scan.</p>
-  <h2 data-i18n="haven-privacy.contact-h">Questions</h2>
-  <p data-i18n-html="haven-privacy.contact-p">Contact <a href="mailto:policies@wemiller.com">policies@wemiller.com</a> with any question about this section.</p>
+  <h2 data-i18n="privacy-short.sightquick-h">SightQuick</h2>
+  <p data-i18n="privacy-short.sightquick-1">Your photos and shooting data stay on your device. The camera is used only when you scan.</p>
+  <p data-i18n="privacy-short.sightquick-2">When you activate a target bought from a shop, the app checks that it hasn't been canceled or used on another device. It sends the target's serial number, the vendor's ID and a device ID to SightQuick's public database in Apple's iCloud. They are kept there with an anonymous account code from Apple and, for a refused target, the reason. The device ID is the one Apple gives my apps on your iPhone, and it stays the same when you reinstall. Targets you print yourself send nothing there.</p>
 </section>
 
 <section id="buying">
-  <h1 data-i18n="buying-privacy.title">Buying outside the app stores</h1>
-  <p data-i18n="buying-privacy.apps">When you buy in the App Store, Apple handles the purchase. The apps you get straight from me, like Enter Space, Haven, Blip, Blade and SnapEye for Windows, Linux, Android or Mac, are sold through Stripe instead. That includes their versions in the Microsoft Store. The Google Play editions use none of this.</p>
-  <p data-i18n="buying-privacy.stripe">You pay on Stripe's own page. Stripe is the seller: it takes the payment, handles the tax and sends the receipt, so it receives your email address, billing details and card. I never get your card number. In my Stripe account I can see your purchase and the email address you used. Stripe's privacy policy applies.</p>
-  <p data-i18n="buying-privacy.service">Your app then gets its licence from a small licence service I run, hosted at Cloudflare. From the moment you open Stripe's page, it keeps a random account number, the plan you picked, when you bought it, whether it is active, Stripe's own numbers for you and the purchase, and the licences it gave out. It does not keep your name, email address or card. Some purchases cover a set number of devices, so Enter Space, Haven and SnapEye can also send a random number made for that copy of the app and a short label, which it keeps. For Haven the label is something like "Haven Windows", for SnapEye it is "SnapEye"; for Enter Space it is your computer's name.</p>
-  <p data-i18n="buying-privacy.contact">An app contacts the service when you buy or enter a code, when a plans screen shows prices, and now and then to keep a licence up to date. Blade for Android and Blip, including the Mac version of Blip from outside the App Store, also fetch the list of withdrawn licences when they start, even if you never bought anything; that request says nothing about you. The service uses your IP address for a moment to limit the number of requests, and does not store it.</p>
-  <p data-i18n-html="buying-privacy.keep">I keep these records until you ask me to delete them. Write to <a href="mailto:policies@wemiller.com">policies@wemiller.com</a>, and cancel any subscription first. The licence stops working then. What stays is an empty account number, the numbers of the licences, the random number and label of each device, and a log of changes without your name or email address.</p>
+  <h2 data-i18n="privacy-short.buying-h">Buying outside the app stores</h2>
+  <p data-i18n="privacy-short.buying-1">In the App Store, Apple handles the purchase. The Google Play editions sell nothing this way. Apps you get straight from me, like Enter Space, Haven, Blip, Blade and SnapEye, are sold through Stripe, and so are their Microsoft Store versions.</p>
+  <ul>
+    <li data-i18n-html="privacy-short.buying-2"><strong>Stripe</strong> is the seller. It gets your email address, billing details and card. I see the purchase and your email address, never your card number.</li>
+    <li data-i18n-html="privacy-short.buying-3"><strong>My licence service</strong>, hosted at Cloudflare, keeps a random account number, your plan, when you bought it, whether it is active, Stripe's numbers for it and your licences. It doesn't keep your name, email address or card.</li>
+    <li data-i18n-html="privacy-short.buying-4"><strong>Device labels:</strong> Enter Space, Haven and SnapEye can add a random number for that copy of the app and a label like "Haven Windows". For Enter Space the label is your computer's name.</li>
+    <li data-i18n-html="privacy-short.buying-5"><strong>When an app asks the service:</strong> when you buy, when it shows prices and when it keeps a licence up to date. Blade for Android and Blip also fetch the list of withdrawn licences when they start, which says nothing about you.</li>
+  </ul>
+  <p data-i18n="privacy-short.buying-6">I keep these records until you ask me to delete them. Cancel any subscription first, because the licence then stops working. What stays is an empty account number, the licence numbers, the device labels and a log without your name or email address.</p>
 </section>
 
-  <section id="other">
-    <h1 data-i18n="site-legal.oh">Everything else: this website and other apps</h1>
-    <div class="notice-box wm-card">
-      <h2 data-i18n="important-notice-for-apple.d2320d">Important Notice for Apple App Store Apps</h2>
-      <p data-i18n-html="my-apps-on-the.c7f981">
-        My apps on the <strong>Apple App Store</strong> that display <strong>"Data Not Collected"</strong> on their App Store page <strong>do not collect, track, or share any personal data</strong> from users.
-      </p>
-      <p data-i18n-html="while-i-do-not.3df960">
-        While <strong>I</strong> do not collect any data on users of these apps, an app may include optional features that let <strong>you</strong> choose to initiate interactions with <strong>third-party services</strong> (for example, opening a link, sharing content, or contacting an external provider). Those third parties are governed by <strong>their own privacy policies</strong>, not this one. What each app sends, and to whom, is listed further down this page.
-      </p>
-      <p data-i18n-html="elevenlabs-voices-example.a1e7b2">
-        <strong>ElevenLabs voices in Ari Helper and Mi Speaks.</strong> This optional feature uses your own ElevenLabs account and stays off until you allow it. While an ElevenLabs voice is reading, the app sends the text being read (in Mi Speaks, also a little just ahead of it) from your device to ElevenLabs with your API key. A voice sample sends a short sample sentence, and loading your voices sends your key. I never receive your key or your text. The key is kept in the Keychain (Ari Helper's can sync through iCloud Keychain). Mi Speaks saves the audio on your device, where you can delete it. In Ari Helper's Soundboard, the description you type for music is sent to ElevenLabs the same way, and the song is saved on your device. ElevenLabs' <a href="https://elevenlabs.io/privacy-policy" rel="external nofollow noopener noreferrer" target="_blank">privacy policy</a> and terms apply.
-      </p>
-      <p data-i18n-html="suno-songs-example.c3d4e5">
-        <strong>Suno songs in Ari Helper (Soundboard).</strong> This optional feature uses your own Suno account and stays off until you connect it. You sign in on Suno's own page, so the app never sees your password; Suno gives the app a sign-in token, which is kept in your device's Keychain and does not sync. When you ask for a song, the app sends Suno the description you typed and asks for your remaining credits. When you save a song, it asks Suno for the song's file. I never receive your descriptions, songs or sign-in, and your conversations are never sent. Saved songs live on your device, where you can remove them; they stay in your Suno library until you delete them at Suno. Disconnecting removes the sign-in from your device. Suno's <a href="https://suno.com/privacy" rel="external nofollow noopener noreferrer" target="_blank">privacy policy</a> and terms apply.
-      </p>
-      <p data-i18n-html="blip-for-android-blip.435515">
-        <strong>Blip for Android.</strong> Blip has no account, ads or analytics. Your device's readings and test results stay on your device unless you share them. Some features contact other services when you use them: showing your public IP address asks api.ipify.org; the optional hop-location database is downloaded from db-ip.com and refreshed monthly while installed; speed tests, ping and traceroute contact the server or host you choose; and the public speed test opens openspeedtest.com in your browser. Those services see your IP address and have their own privacy policies. If you got Blip from outside Google Play, <a href="#buying">Buying outside the app stores</a> applies too.
-      </p>
-      <p data-i18n-html="blip-for-mac-windows.7a3fe2">
-        <strong>Blip for Mac, Windows and Linux.</strong> All of the above applies here too. To show how quick your connection is, Blip on a computer also pings 1.1.1.1, run by Cloudflare, every few seconds while it runs. You can enter another address in Settings. On Windows and Linux, and on a Mac with the version from outside the App Store, <a href="#buying">Buying outside the app stores</a> applies too.
-      </p>
-      <p data-i18n-html="afterglow-the-web-pages.1156c6">
-        <strong>Afterglow.</strong> The web pages you open come straight from their own sites, and words you type in the address bar that aren't an address are searched with DuckDuckGo. When you play a song whose sound the app can't read itself, such as one from Apple Music, its title is looked up at audiometa.io to find the tempo. When you dictate, your words are turned into text on your iPhone where it can do that, and otherwise by Apple. If you add your own Blockade Labs key, the words you type for a place go to Blockade Labs. From version 1.1.0, the browser's start page also fetches its list of web experiences from this website, at most once a day.
-      </p>
-      <p data-i18n-html="ari-helper-on-device.7af405">
-        <strong>Ari Helper.</strong> On-device models answer on your device. If you add your own key or sign-in for a cloud model (OpenAI, Anthropic, Google, xAI or AWS Bedrock) or your own server, that service gets the conversation and the pictures you attach. When you speak to Ari, Apple's speech recognition turns your words into text, on your device or on Apple's servers depending on your device and language. Models you download come from Hugging Face or GitHub. A code session can search with DuckDuckGo and open web pages. Your conversations, whichever model you use, are saved in your own iCloud when you are signed in. I receive none of this.
-      </p>
-      <p data-i18n-html="blade-the-network-and.ecd554">
-        <strong>Blade.</strong> The network and page tools connect to the addresses you type. DNS lookup asks 1.1.1.1, run by Cloudflare, unless you pick a server, and registration lookup asks rdap.org, which passes the question to the right registry.
-      </p>
-      <p data-i18n-html="keystone-what-you-type.554695">
-        <strong>KeyStone.</strong> What you type stays on your device. The clipboard history is kept on your device too, and your device's own backup can include it. GIF search is off until you allow it. KLIPY then receives your search words, the categories you open and your IP address.
-      </p>
-      <p data-i18n-html="lightpost-hosted-if-you.abc696">
-        <strong>Lightpost Hosted.</strong> If you ask for an account, I keep the email address you give, your passkeys' public keys, your websites and their files, whether your plan is active and whether your identity check passed. Stripe handles the payment and the identity check; I never see your card or your document. For visitors of hosted websites I count bytes served, never who they are. What people type into a hosted website, in a form, a booking or a members' area, is kept in that website's own database for its owner. If you report a page, your email address is kept only if you give it, and for a copyright report the website's owner is shown it.
-      </p>
-      <p data-i18n-html="luma-your-photos-are.bc6133">
-        <strong>Luma.</strong> Your photos are edited on your device and saved in your own photo library. A note of each edit is also kept in your own iCloud, encrypted. I receive none of this.
-      </p>
-      <p data-i18n-html="mi-speaks-the-texts.99b881">
-        <strong>Mi Speaks.</strong> The texts you save, and your place in them, sync through your own iCloud whenever you are signed in. I cannot see them.
-      </p>
-      <p data-i18n-html="monkr-and-tom-on.fcbd8e">
-        <strong>Monkr and Tom on the web.</strong> Both work in your browser and never upload your pictures or songs. In Monkr, exporting a video downloads the encoder from unpkg.com, picking one of the photo scenes loads that photo from Unsplash, and searching Unsplash with your own key sends it your search words. Those companies see your IP address, as with any website.
-      </p>
-      <p data-i18n-html="parlor-when-you-add.3fa115">
-        <strong>Parlor.</strong> When you add a game, Parlor downloads the list of game names for that system from GitHub. Covers come from the libretro thumbnails server when you ask for them, and by themselves for games that synced from another of your devices. Those services see your IP address, and the thumbnails server sees which covers you get. Your library and saves can sync through your own iCloud. I receive none of this.
-      </p>
-      <p data-i18n-html="sami-your-files-are.41553c">
-        <strong>Sami.</strong> Your files are never uploaded. If you add your own TMDB key and look up a film or show, its title, year and language go to TMDB with your key, and the artwork comes from TMDB. The title is taken from the file's name or typed by you. The counts of what Sami saved sync through your own iCloud, unless you turn that off in its settings.
-      </p>
-      <p data-i18n-html="scripture-alone-on-android.2a8409">
-        <strong>Scripture Alone on Android.</strong> Your highlights and notes stay on your device and in your phone's own backup. If Android's backup to your Google account is on, they are included, so they come back on a new phone. You can turn that off in Android's settings. I never receive them.
-      </p>
-      <p data-i18n-html="shepherd-it-runs-on.5c1e77">
-        <strong>Shepherd.</strong> It runs on your own machine and sends me nothing. Besides the DNS service you choose, it downloads blocklists, threat lists and a list of known vulnerabilities (GitHub, abuse.ch, Spamhaus), map databases (db-ip.com) and checks for updates (GitHub). It also asks Cloudflare, or else Google or OpenDNS, for your home's public address, and checks with Cloudflare, Google and Quad9 whether IPv6 works. All of these see your home's public IP address. Only the DNS service you chose sees what you look up.
-      </p>
-      <p data-i18n-html="snapeye-your-captures-stay.a88af4">
-        <strong>SnapEye.</strong> Your captures stay on your device, and picture and sound go only to the devices you pair, the guests you invite and the streaming services you add. If you let a phone connect from another network, a Google server is asked for your device's public address; that is off until you turn it on. The Studio plan for Windows, Linux and the Mac version from outside the App Store is described in <a href="#buying">Buying outside the app stores</a>.
-      </p>
-      <p data-i18n-html="zap-it-looks-for.0af96f">
-        <strong>Zap.</strong> It looks for new question packs on this website when it starts, and when you tap Check for new questions. The request holds nothing about you; Cloudflare, as the host, sees your IP address.
-      </p>
-      <p data-i18n-html="playing-with-friends-kern.1232ba">
-        <strong>Playing with friends.</strong> Kern, Tilebreak, Tri-Add, Zap, Ridgeshot, Pinline and Wise Flyer let you play with friends through an invite link, and Parlor lets a friend join your game. Only when you host or join a game this way, the app connects to a small server I run at Cloudflare. It passes your player name, the room code and the moves, scores, timing and state of the game to the others in the room. In Kern, Tilebreak and Parlor you type the name yourself. The other games use your Game Center name, or a plain one like "Player" if you aren't signed in. The server holds your name only while you're in the room, stores nothing and keeps no log. Cloudflare, as the host, sees your IP address, and the server uses it for a moment to limit the number of requests. Matches through Game Center or iMessage go through Apple instead.
-      </p>
-      <p data-i18n="in-pinline-if-you.0ffd9e">
-        In Pinline, if you host while signed in to Game Center, the ID Game Center gives you for that game is passed along too.
-      </p>
-      <p data-i18n="in-parlor-the-server.3fc30f">
-        In Parlor, the server also passes the title of the game, the kind of device you use and, if you pick a game together in a lobby, the list of your games that can be played together. When Parlor streams your game to a friend, picture and sound go encrypted, straight between you and your friend. To set that up, Parlor asks servers run by Google and Cloudflare for your internet address, and that address goes through my server to your friend's device.
-      </p>
-      <p data-i18n="in-kern-tri-add.de4fcc">
-        In Kern, Tri-Add, Zap, Ridgeshot, Pinline and Parlor, the free pack you pick is remembered in your own iCloud, so your other devices know it too. I can't see your iCloud.
-      </p>
-    </div>
-    <p data-i18n="site-legal.p.o1">This website has no accounts, no analytics, no advertising and no tracking cookies. It is hosted by Cloudflare, which, like any web host, may process your IP address and technical request details when a page loads. GitHub Pages keeps a second copy. The Revela and Lathe pages load their fonts from Google, and the Haven page asks GitHub for the newest download, so those companies see your IP address when you open them.</p>
-    <p data-i18n="site-legal.p.o2">The website remembers the language you choose in your browser's local storage, so pages open in that language. It stays in your browser and we never receive it.</p>
-    <p data-i18n="site-legal.p.o3">Links to the App Store, Google Play and the Microsoft Store carry the store's own campaign parameters, so the store can report which page a visit came from. Nothing is tracked on this site.</p>
-    <p data-i18n="site-legal.p.o4">Tips and sponsorships are handled by GitHub Sponsors, Ko-fi or Stripe under their own privacy terms. We do not receive your card details.</p>
-    <p data-i18n="site-legal.p.o5">An app that isn't named on this page describes what it does with data in its store privacy label and its in-app screens. We do not sell your personal information and do not share it for advertising.</p>
-    <p data-i18n="site-legal.p.o6">We do not knowingly collect personal information from children under 13, or under 16 where the law sets that age.</p>
-    <p data-i18n-html="site-legal.p.o7">To ask a question, ask what data we might hold about you, or send a legal request, write to <a href="mailto:policies@wemiller.com">policies@wemiller.com</a>. We will answer as the law requires.</p>
-    <p data-i18n="site-legal.p.o8">We may update this page. The date at the top changes when we do.</p>
-  </section>
+<section id="other">
+  <h2 data-i18n="privacy-short.apps-h">Other apps</h2>
+  <p data-i18n="privacy-short.apps-1">What these apps send beyond an IP address:</p>
+  <ul>
+    <li data-i18n-html="privacy-short.apps-2"><strong>Afterglow:</strong> words you type in the address bar go to DuckDuckGo, the title of a song the app can't read itself goes to audiometa.io, and dictation can go to Apple. With your own Blockade Labs key, the words for a place go there.</li>
+    <li data-i18n-html="privacy-short.apps-3"><strong>Ari Helper:</strong> if you add a cloud model (OpenAI, Anthropic, Google, xAI or AWS Bedrock) or your own server, it gets the conversation and the pictures you use with it. Apple's speech recognition can use Apple's servers. Searches in a code session go to DuckDuckGo. If you connect Suno, it gets the song descriptions you type.</li>
+    <li data-i18n-html="privacy-short.apps-4"><strong>Ari Helper and Mi Speaks with ElevenLabs:</strong> with your own key, ElevenLabs gets the text being read, and in Ari's Soundboard the music you describe.</li>
+    <li data-i18n-html="privacy-short.apps-5"><strong>Blade:</strong> names you look up go to 1.1.1.1, run by Cloudflare, or the server you pick, and registration lookups go to rdap.org.</li>
+    <li data-i18n-html="privacy-short.apps-6"><strong>KeyStone:</strong> what you type stays on your device. GIF search is off until you allow it. KLIPY then gets your search words and the categories you open.</li>
+    <li data-i18n-html="privacy-short.apps-7"><strong>Lightpost Hosted:</strong> I keep your email address, your passkeys' public keys, your websites and files, whether your plan is active and whether your identity check passed. Stripe handles the payment and the check. What visitors type into a hosted website is kept for its owner. I count bytes served, never who visits. If you report a page, I keep your email address only if you give it, and for a copyright report the website's owner sees it.</li>
+    <li data-i18n-html="privacy-short.apps-8"><strong>Monkr:</strong> searching Unsplash with your own key sends it your search words.</li>
+    <li data-i18n-html="privacy-short.apps-9"><strong>Parlor:</strong> the libretro thumbnails server sees which game covers you get.</li>
+    <li data-i18n-html="privacy-short.apps-10"><strong>Sami:</strong> with your own TMDB key, TMDB gets the title, year and language of a film or show you look up.</li>
+    <li data-i18n-html="privacy-short.apps-11"><strong>Shepherd:</strong> the DNS service you choose sees what you look up. Everything else it contacts is listed in <a href="https://github.com/blaineam/shepherd/blob/main/docs/PRIVACY.md" rel="noopener">its own privacy page</a>.</li>
+    <li data-i18n-html="privacy-short.apps-12"><strong>SnapEye:</strong> picture and sound go only to the devices you pair, the guests you invite and the streaming services you add.</li>
+  </ul>
+</section>
+
+<h2 data-i18n="privacy-short.friends-h">Playing with friends</h2>
+<p data-i18n="privacy-short.friends-1">Kern, Tilebreak, Tri-Add, Zap, Ridgeshot, Pinline, Wise Flyer and Parlor let you play through an invite link. Only then, a small server I run at Cloudflare passes your player or Game Center name, the room code and the moves and scores to the others in the room. It forgets your name when you leave, stores nothing and keeps no log.</p>
+<ul>
+  <li data-i18n-html="privacy-short.friends-2"><strong>Pinline</strong> also passes your Game Center ID for that game when you host.</li>
+  <li data-i18n-html="privacy-short.friends-3"><strong>Parlor</strong> also passes the game's title, your kind of device, the games you could play together and your internet address. Picture and sound then go encrypted, straight between you and your friend.</li>
+</ul>
+<p data-i18n="privacy-short.friends-4">Matches through Game Center or iMessage go through Apple.</p>
+
+<h2 data-i18n="privacy-short.site-h">This website</h2>
+<p data-i18n="privacy-short.site-1">The website has no accounts, analytics, ads or tracking cookies. It remembers your language in your browser. Links to the app stores carry a campaign code, so the store can report which page a visit came from. Tips go through GitHub Sponsors, Ko-fi or Stripe.</p>
+
+<h2 data-i18n="privacy-short.data-h">Your data, and how to reach me</h2>
+<p data-i18n-html="privacy-short.data-1">Write to <a href="mailto:policies@wemiller.com">policies@wemiller.com</a> to ask what I hold about you, or to have it deleted. I can find a purchase by its Stripe receipt, a Haven registration by its random key and a Lightpost account by its email address. In the EEA or the UK, I use this data to provide what you ask for, to prevent abuse and to meet the law, and you can complain to your data protection authority.</p>
+<p data-i18n="privacy-short.data-2">If I get a valid legal request, I can only hand over what this page says I keep. I push back on requests that are too broad, and I tell the people affected first, unless the law forbids it or there is an emergency.</p>
+<p data-i18n="privacy-short.data-3">I don't knowingly collect data from children under 13, or under 16 where the law sets that age. An app that isn't named here describes its data in its store's privacy label. When this page changes, so does the date at the top.</p>
+
   </div>
 
   <!-- Footer -->
