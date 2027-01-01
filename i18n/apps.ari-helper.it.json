@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "Guarda qualcosa trasforma la fotocamera in una conversazione. Ari invia ciò che vedi al modello scelto, mostra la risposta come didascalia sotto l’immagine e te la legge.",
   "look.b8db51": "Guarda",
   "no-on-device-chat.b3a5af": "No. La chat sul dispositivo è inclusa nell’app. Ari Pro, che aggiunge i modelli cloud e server, Film Studio, Soundboard e altro, è facoltativo: abbonamento mensile o annuale, oppure acquisto a vita una tantum. I provider cloud collegati con le tue chiavi API ti addebitano direttamente l’uso.",
-  "no-the-restoration-models.7e7645": "No. I modelli di restauro vengono scaricati dai rispettivi host pubblici la prima volta che li usi, poi funzionano sul tuo dispositivo. L'unica eccezione è il ridisegno a partire da una descrizione, che usa il provider scelto da te e segue l'informativa sulla privacy di quel provider.",
   "on-device-chat-comes.5fb77a": "La chat sul dispositivo è inclusa nell’app. I modelli cloud e server, Film Studio e Soundboard fanno parte di Ari Pro, acquisto in-app facoltativo. I provider cloud vedono solo ciò che invii con le tue chiavi.",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> Modelli sul dispositivo",
   "one-app-covers-iphone.016123": "Un’unica app per iPhone, iPad, Mac e Apple Watch, e le conversazioni si sincronizzano con iCloud. Detta dal polso e lascia il lavoro pesante al Mac.",

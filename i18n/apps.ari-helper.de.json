@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "„Sieh dir etwas an“ macht aus der Kamera ein Gespräch. Ari schickt, was du siehst, an das Modell deiner Wahl, blendet die Antwort als Bildunterschrift ein und liest sie dir vor.",
   "look.b8db51": "Sehen",
   "no-on-device-chat.b3a5af": "Nein. Der Chat auf dem Gerät gehört zur App. Ari Pro, das Cloud- und Servermodelle, Film Studio, Soundboard und mehr ergänzt, ist optional: als Monats- oder Jahresabo oder einmalig auf Lebenszeit. Cloud-Anbieter, die du mit eigenem API-Schlüssel verbindest, rechnen direkt mit dir ab.",
-  "no-the-restoration-models.7e7645": "Nein. Die Restaurierungsmodelle werden bei der ersten Nutzung von ihren öffentlichen Quellen geladen und laufen danach auf deinem Gerät. Die einzige Ausnahme ist das Neumalen anhand einer Beschreibung: Das läuft über den Anbieter deiner Wahl und unterliegt dessen Datenschutzrichtlinie.",
   "on-device-chat-comes.5fb77a": "Der Chat auf dem Gerät gehört zur App. Cloud- und Servermodelle, Film Studio und Soundboard sind Teil von Ari Pro, einem optionalen In-App-Kauf. Cloud-Anbieter sehen nur, was du ihnen mit eigenen Schlüsseln schickst.",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> Modelle auf dem Gerät",
   "one-app-covers-iphone.016123": "Eine App für iPhone, iPad, Mac und Apple Watch, und Unterhaltungen synchronisieren über iCloud. Diktiere am Handgelenk; die schwere Arbeit macht der Mac.",

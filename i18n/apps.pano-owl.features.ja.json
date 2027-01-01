@@ -44,7 +44,6 @@
   "perfect-it.d2255c": "仕上げる",
   "planar-cylindrical-and-real.067afd": "平面、円筒、そして本物の球面（正距円筒図法）投影に対応。部分的な弧から完全な360°まで — 撮ったものをそのままスティッチ。書き出しには標準のGPanoメタデータが付くので、Webビューア、「写真」アプリ、Apple Vision Proで正しく表示されます。",
   "pricing.a0d9bb": "料金",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> プライバシーマニフェスト",
   "rig-guide-for-your.0b4b6e": "カメラ用の Rig Guide",
   "shoot-at-the-full.be068d": "カメラのフル 48MP で撮影するか、24MP や 12MP を選択。Apple ProRAW ならすべてのフレームでセンサー本来のデータを残せます。",
   "slide-along-a-wall.1c83cd": "壁やページ、天井に沿ってスライドすれば、平面のモザイクに。回転したのかスライドしたのかは Pano Owl が判断しますが、自分で指定することもできます。",

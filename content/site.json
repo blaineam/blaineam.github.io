@@ -98,8 +98,8 @@
     "_help": "Sources for profiles/bios.md. {apps} {photos} {panos} {years} are filled in at build time.",
     "tagline": "I build what's missing, the way it should have been.",
     "short": "Senior software engineer. {apps} apps shipped, many of them free and open source. I also photograph the night sky.",
-    "medium": "Senior software engineer: real-time data platforms and Kubernetes by day, {apps} shipped apps by night — a private social network with no servers, phone VR, a home-network guardian. I also photograph the night sky.",
-    "long": "I build what's missing, the way it should have been. {years}+ years as a software engineer across real-time data platforms, infrastructure and mobile, and {apps} apps shipped on my own: Haven, a private post-quantum social network with no servers; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma."
+    "medium": "Senior software engineer: real-time data platforms and Kubernetes by day, {apps} shipped apps by night — a private, peer-to-peer social network, phone VR, a home-network guardian. I also photograph the night sky.",
+    "long": "I build what's missing, the way it should have been. {years}+ years as a software engineer across real-time data platforms, infrastructure and mobile, and {apps} apps shipped on my own: Haven, a private, peer-to-peer, post-quantum social network; Afterglow, open-source phone VR; Enter Space, cloud storage that feels local; Shepherd, a self-hosted home-network guardian. Much of it is free and open source. Away from the keyboard I photograph the night sky, giant sequoias and a very fluffy dog named Luma."
   },
 
   "strings": {
@@ -143,7 +143,7 @@
 
     "hero.maker.eyebrow": "Senior Software Engineer · Photographer · Luma & Nova's human",
     "hook.lead": "I build what's missing, the way it should have been.",
-    "hook.years": "A social network for the people I love, with no servers and nobody watching: that's <a href=\"apps/haven/\">Haven</a>. Cloud storage that feels like it's on my device: that's <a href=\"apps/enter-space/\">Enter Space</a>. 14+ years in, the list keeps growing.",
+    "hook.years": "A social network for the people I love, where nobody is watching: that's <a href=\"apps/haven/\">Haven</a>. Cloud storage that feels like it's on my device: that's <a href=\"apps/enter-space/\">Enter Space</a>. 14+ years in, the list keeps growing.",
     "hook.built": "See what I've built",
     "cta.sky": "Look at the sky",
 
@@ -281,7 +281,7 @@
     "luma.cta": "See their photos",
 
     "soft.h": "I also build software",
-    "soft.p": "A private social network with no servers, phone VR, a home-network guardian and twenty more.",
+    "soft.p": "A private, peer-to-peer social network, phone VR, a home-network guardian and twenty more.",
     "soft.cta": "See the apps",
 
     "x.h": "More to explore",

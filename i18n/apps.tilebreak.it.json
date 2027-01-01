@@ -13,7 +13,6 @@
   "does-it-work-on.c5db1d": "Funziona su iPad?",
   "download-on-app-store.cf50c2": "Scarica su App Store",
   "faq.03688b": "FAQ",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Solo GameKit",
   "got-questions.001f6d": "Hai domande?",
   "how-do-you-match.dcdeb6": "Come si abbinano le tessere?",
   "match-combo-clear.dee858": "Abbina. Combo. Libera.",
@@ -60,5 +59,6 @@
   "no-ads-no-analytics.6ed3da": "Nessuna pubblicità, nessuna analisi, nessun accesso obbligatorio. Le partite in solitaria funzionano in modalità aereo; solo «Gioca con gli amici» richiede una connessione.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.94bd17": "Le funzioni a pagamento aiutano a finanziare nuove funzioni e le correzioni di cui hanno bisogno le nuove versioni del sistema e dei dispositivi. Tilebreak è fatto da una sola persona, nel tempo libero, insieme ad altre 24+ app. Tutto ciò che c'è nel gioco base resta tuo.",
-  "optional-paid-packs-add.8a2c71": "I pacchetti opzionali a pagamento aggiungono altro: sei pacchetti a tema, ciascuno con sei nuove forme di tavoliere, un tema del tavolo e una musica propria, singolarmente o insieme nella Collezione completa. Puoi riscattare un pacchetto gratis."
+  "optional-paid-packs-add.8a2c71": "I pacchetti opzionali a pagamento aggiungono altro: sei pacchetti a tema, ciascuno con sei nuove forme di tavoliere, un tema del tavolo e una musica propria, singolarmente o insieme nella Collezione completa. Puoi riscattare un pacchetto gratis.",
+  "game-center.48d9bb": "<span class=\"badge-icon\">🏆</span> Game Center"
 }

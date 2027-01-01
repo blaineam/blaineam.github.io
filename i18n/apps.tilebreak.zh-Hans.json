@@ -13,7 +13,6 @@
   "does-it-work-on.c5db1d": "支持 iPad 吗？",
   "download-on-app-store.cf50c2": "在 App Store 下载",
   "faq.03688b": "常见问题",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> 仅使用 GameKit",
   "got-questions.001f6d": "还有疑问？",
   "how-do-you-match.dcdeb6": "牌要怎么配对？",
   "match-combo-clear.dee858": "配对。连击。清盘。",
@@ -60,5 +59,6 @@
   "no-ads-no-analytics.6ed3da": "没有广告,没有分析,无需登录。单人游戏可在飞行模式下进行,只有“与朋友一起玩”需要联网。",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.94bd17": "付费功能有助于资助新功能,以及新版系统和新设备所需的修复。Tilebreak 由一个人在业余时间制作,同时还维护着 24 多款其他应用。基础游戏里的内容依然归你所有。",
-  "optional-paid-packs-add.8a2c71": "可选的付费包带来更多内容：六款主题布局包，每款含六种新牌型、一套桌面主题和专属音乐，可单独购买，或以完整合集一次拥有。你可以免费领取一个包。"
+  "optional-paid-packs-add.8a2c71": "可选的付费包带来更多内容：六款主题布局包，每款含六种新牌型、一套桌面主题和专属音乐，可单独购买，或以完整合集一次拥有。你可以免费领取一个包。",
+  "game-center.48d9bb": "<span class=\"badge-icon\">🏆</span> Game Center"
 }

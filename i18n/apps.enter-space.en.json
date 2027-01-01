@@ -60,7 +60,7 @@
   "time-portal-shows-a.fbb036": "Time Portal shows a folder as it was at any snapshot, and brings back the file you changed or deleted.",
   "what-is-the-serve.ac87c7": "What is the Serve feature?",
   "which-cloud-storage-providers.8aad23": "Which cloud storage providers are supported?",
-  "while-enter-space-can.fddc5a": "While Enter Space can connect to over 100 cloud storage providers, the app runs entirely on your device. It connects directly from the app to your configured providers — Enter Space does not monitor, track, or even route your data through any intermediary servers. This means Enter Space has zero insight into how you use the app or what data you store, ensuring the utmost privacy.",
+  "while-enter-space-can.f73a3d": "While Enter Space can connect to over 100 cloud storage providers, the app runs entirely on your device. Your files go straight between your device and the providers you set up, and Enter Space does not monitor or track you. The one exception is a file request link you create: a small relay introduces the two devices, and if they can't connect directly, the file can pass through a relay server, encrypted. I have no insight into how you use the app or what you store.",
   "yes-enter-space-is.1dfac2": "Yes. Enter Space is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.",
   "your-files-didn-t.703734": "Your files didn't mean to scatter."
 }

@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "무언가 살펴보기는 카메라를 대화로 바꿉니다. Ari가 보이는 장면을 선택한 모델에 보내고, 답을 사진 아래 자막으로 띄운 뒤 읽어 줍니다.",
   "look.b8db51": "보기",
   "no-on-device-chat.b3a5af": "아니요. 온디바이스 채팅은 앱에 포함됩니다. 클라우드·서버 모델, Film Studio, Soundboard 등을 더하는 Ari Pro는 선택 사항이며, 월간 또는 연간 구독이나 한 번 결제하는 평생 이용권으로 구입할 수 있습니다. 직접 입력한 API 키로 연결한 클라우드 제공업체의 사용료는 해당 업체가 직접 청구합니다.",
-  "no-the-restoration-models.7e7645": "아니요. 복원 모델은 처음 사용할 때 공개 호스트에서 내려받은 뒤 기기에서 실행됩니다. 유일한 예외는 설명을 바탕으로 다시 그리는 기능으로, 이때는 여러분이 고른 제공업체를 사용하며 해당 업체의 개인정보 처리방침을 따릅니다.",
   "on-device-chat-comes.5fb77a": "온디바이스 채팅은 앱에 포함됩니다. 클라우드·서버 모델, Film Studio, Soundboard는 선택형 앱 내 구입인 Ari Pro의 기능입니다. 클라우드 제공업체는 직접 입력한 키로 보낸 내용만 봅니다.",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> 온디바이스 모델",
   "one-app-covers-iphone.016123": "하나의 앱이 iPhone, iPad, Mac, Apple Watch를 모두 지원하며 대화는 iCloud로 동기화됩니다. 손목에서 받아쓰고 무거운 작업은 Mac에 맡기세요.",

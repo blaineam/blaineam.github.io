@@ -45,7 +45,6 @@
   "from-first-ligature-to.dd76ed": "Da First Ligature a Em Dash fino a Full Bleed — e sì, giocare una parola con r-n consecutive sblocca un obiettivo chiamato Keming.",
   "fully-offline.ec9dfc": "Completamente offline",
   "game-center-daily-boards.f94027": "Classifiche Game Center giornaliere per ogni modalità, più una combinata che somma tutte e tre. I totali di sempre si contano in Ems — il quadratone, l'unità di misura propria della tipografia.",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Solo GameKit",
   "gold-sparks-over-the.3a33f0": "Scintille d'oro sulle ultime lettere dell'anno.",
   "halloween.d7925e": "Halloween",
   "handle-letters-with-care.b22879": "Tratta le lettere con cura.",
@@ -78,7 +77,6 @@
   "pick-a-place-not.91b441": "Scegli un luogo, non una palette",
   "portfolio.036b18": "Portfolio",
   "print-shop.20d357": "Tipografia",
-  "privacy-manifest.e8ed85": "<span class=\"badge-icon\">📋</span> Privacy Manifest",
   "privacy.cf0148": "Privacy",
   "purple-dark-pumpkin-light.ecc261": "Buio violetto, luce di zucca, qualcosa si nasconde tra le lettere.",
   "river.de019a": "Fiume",
@@ -109,8 +107,8 @@
   "worlds.8e4d97": "Mondi",
   "play-with-friends.24237e": "Gioca con gli amici",
   "host-a-lobby-from.e1d6ea": "Crea una lobby dal menu, condividi un link o un codice QR e sfida gli amici sullo stesso puzzle, su iPhone o nel browser di un telefono. Serve una connessione, e le gare sono gioco libero: la classifica giornaliera, le serie e i traguardi restano intatti.",
-  "no-accounts-no-ads.e36414": "Nessun account, nessuna pubblicità, nessuna analisi, nessun SDK di terze parti. Puzzle, punteggio, mondi e musica sono calcolati in locale e il gioco funziona offline. Due cose possono lasciare il tuo dispositivo, e solo quando lo decidi tu: un punteggio di Game Center che pubblichi e, in una gara con gli amici, il tuo nome visualizzato e i punteggi della gara, inoltrati da un relay che non memorizza né registra nulla.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.e0db0e": "Le funzioni a pagamento aiutano a finanziare nuove funzioni e le correzioni di cui hanno bisogno le nuove versioni del sistema e dei dispositivi. Kern è fatto da una sola persona, nel tempo libero, insieme ad altre 24+ app. Tutto ciò che c'è nel gioco base resta tuo.",
-  "ocean-sunset-and-forest.7f9265": "Oceano, Tramonto e Foresta sono inclusi nel gioco. Gli altri quindici mondi sono in cinque pacchetti opzionali a pagamento da 1,99 $ ciascuno, con uno a scelta gratis; anche l'abbonamento Player Won è opzionale e li sblocca tutti finché è attivo."
+  "ocean-sunset-and-forest.7f9265": "Oceano, Tramonto e Foresta sono inclusi nel gioco. Gli altri quindici mondi sono in cinque pacchetti opzionali a pagamento da 1,99 $ ciascuno, con uno a scelta gratis; anche l'abbonamento Player Won è opzionale e li sblocca tutti finché è attivo.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Nessun tracciamento"
 }

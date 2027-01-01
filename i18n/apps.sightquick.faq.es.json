@@ -4,7 +4,6 @@
   "apps.2d61f2": "← Apps",
   "back-to-the-overview.e274c2": "Volver al resumen",
   "can-it-help-with.e1e2b0": "¿Sirve para el desarrollo de cargas?",
-  "completely-your-photos-are.16b5c5": "Completamente. Tus fotos se analizan en el propio dispositivo y nunca se suben a ningún sitio. No hay cuenta ni seguimiento: tus sesiones de puesta a cero y tus perfiles de rifle solo existen en tu teléfono. Las compras las gestiona Apple; SightQuick nunca ve los datos de tu método de pago.",
   "credits-and-ranges.023277": "Créditos y galerías",
   "do-i-need-to.3a507d": "¿Necesito comprar dianas especiales?",
   "do-you-sell-targets.c7b758": "¿Vendéis dianas a galerías de tiro y tiendas?",
@@ -29,7 +28,6 @@
   "what-devices-does-it.b7b7b0": "¿En qué dispositivos funciona?",
   "what-optics-and-disciplines.cb95af": "¿Qué ópticas y disciplinas admite?",
   "yes-print-a-numbered.481156": "Sí. Imprime una escalera de desarrollo de cargas numerada, dispara un grupo por cada peso de carga y escanea toda la hoja en una foto. SightQuick clasifica los grupos y resalta tu nodo de precisión. Una escalera usa dos créditos de impresión.",
-  "yes-ranges-can-order.6e7ac7": "Sí. Los campos de tiro pueden pedir packs de dianas SightQuick con código único para imprimirlas y venderlas. Cada una lleva una firma criptográfica, así que el cliente solo tiene que escanearla para activarla: gratis, totalmente sin conexión y vinculada a su dispositivo. Las dianas falsificadas, anuladas o copiadas se detectan y se rechazan. ¿Te interesa vender dianas SightQuick? Escríbenos a través de la página de soporte.",
   "yes-sightquick-is-on.23d6a3": "Sí. SightQuick se vende en toda la Unión Europea, Francia incluida. Está disponible en todos los países y regiones del App Store que ofrece Apple.",
   "you-photograph-the-target.ad7a26": "Fotografías la diana y SightQuick utiliza el framework Vision de Apple, que se ejecuta en el propio dispositivo, para leer el código QR, enderezar la hoja a partir de su borde impreso y localizar cada impacto respecto al punto de mira naranja. Todo el proceso ocurre en tu teléfono —sin necesidad de conexión— y te muestra los disparos detectados para que puedas confirmarlos o afinarlos antes de calcular tu corrección.",
   "zero-in-minutes.f6176f": "Reglaje en minutos."

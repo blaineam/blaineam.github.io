@@ -44,7 +44,6 @@
   "perfect-it.d2255c": "精修",
   "planar-cylindrical-and-real.067afd": "支持平面、柱面以及真正的球面（等距柱状）投影。从局部弧段到完整 360°——拍什么就能拼什么。导出文件带有标准 GPano 元数据，在网页浏览器、“照片”和 Apple Vision Pro 上都能正确呈现。",
   "pricing.a0d9bb": "定价",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> 隐私清单",
   "rig-guide-for-your.0b4b6e": "为你的相机准备的 Rig Guide",
   "shoot-at-the-full.be068d": "以相机完整的 4800 万像素拍摄，或选择 2400 万、1200 万像素；用 Apple ProRAW 为每一帧保留真实的传感器数据。",
   "slide-along-a-wall.1c83cd": "沿着墙面、纸页或天花板平移，拼出一幅平面马赛克。Pano Owl 会判断你是原地转动还是平移，你也可以自己指定。",

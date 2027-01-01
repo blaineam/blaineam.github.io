@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "「Look at Something」は、カメラを会話に変えます。Ari は目の前の光景を選んだモデルに送り、答えを写真の下にキャプションとして表示し、読み上げます。",
   "look.b8db51": "見る",
   "no-on-device-chat.b3a5af": "いいえ。端末内チャットはアプリに含まれます。クラウドやサーバーのモデル、Film Studio、Soundboard などが加わる Ari Pro は任意で、月額または年額のサブスクリプション、あるいは買い切りで購入できます。ご自身の APIキーで接続するクラウドサービスの利用料は、各社から直接請求されます。",
-  "no-the-restoration-models.7e7645": "いいえ。復元用のモデルは、初回利用時に公式の配布元からダウンロードされ、その後はデバイス上で動作します。唯一の例外は説明文からの描き直しで、こちらは選んだプロバイダを使用し、そのプロバイダのプライバシーポリシーに従います。",
   "on-device-chat-comes.5fb77a": "端末内チャットはアプリに含まれます。クラウドやサーバーのモデル、Film Studio、Soundboard は、任意の App 内課金 Ari Pro の機能です。クラウドサービスに届くのは、ご自身のキーで送った内容だけです。",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> オンデバイスモデル",
   "one-app-covers-iphone.016123": "1つのアプリが iPhone、iPad、Mac、Apple Watch に対応し、会話は iCloud で同期します。手首で口述して、重い処理は Mac に任せましょう。",

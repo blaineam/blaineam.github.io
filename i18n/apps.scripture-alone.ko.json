@@ -45,7 +45,6 @@
   "no-accounts.24a135": "<span class=\"badge-icon\">👤</span> 계정 없음",
   "no-ads-no-analytics.490c17": "광고 없음. 분석 없음. 서드파티 SDK 없음. 메모는 오직 나만의 iCloud를 통해서만 오갑니다.",
   "no-google-play-download.8a9d61": "Google Play를 쓸 수 없나요? 모든 역본과 공부 도구가 들어 있는 <a href=\"https://github.com/blaineam/Scripture-Alone/releases/tag/android-v1.0.0-beta.8\" target=\"_blank\" rel=\"noopener noreferrer\">APK를 GitHub에서 내려받으세요</a>. 스스로 업데이트되지 않으며 Google Play 버전으로 업데이트할 수도 없으니, 먼저 그곳의 안내를 읽어 주세요.",
-  "none-there-are-no.762c80": "아무것도 수집하지 않습니다. 분석도, 추적기도, 계정도 없습니다. 하이라이트와 메모는 내 기기에 머물고, 제가 볼 수 없는 나만의 비공개 iCloud를 통해서만 동기화됩니다.",
   "notes-sermon-slides.49a1b0": "메모와 설교 슬라이드",
   "nothing-between-you-and.27b4f3": "당신과 말씀 사이엔 아무것도 없습니다",
   "open-in-scripture-alone.5f6b9b": "Scripture Alone에서 열기",
@@ -84,7 +83,6 @@
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> 오프라인 동작",
   "yes-no-ads-no.bf78fd": "네. 광고도, 앱 내 구입도, 구독도 없습니다. Scripture Alone은 무료이며, 앞으로도 무료입니다.",
   "yes-on-any-mac.d853c7": "네, Apple 실리콘을 탑재한 모든 Mac에서 실행됩니다. Mac의 App Store에서 iPad 앱을 설치하면 하이라이트와 메모가 iCloud를 통해 iPhone, iPad와 동기화됩니다.",
-  "yes-on-google-play.d9e736": "네, Google Play에서 제공합니다. Android 스마트폰과 태블릿용 네이티브 앱이며, 자체 Wear OS 앱도 함께 제공됩니다. Android에는 iCloud가 없으므로 하이라이트와 메모는 기기에 저장됩니다.",
   "yes-scripture-alone-can.01aaaa": "네. Scripture Alone은 USFM 파일, DRM이 없는 ePub, 또는 직접 소유한 성경 PDF를 열 수 있으며, 원하실 때 <a href=\"https://ebible.org/\" rel=\"noopener\">eBible.org</a>에서 제공하는 무료 카탈로그도 가져올 수 있습니다. 사용하는 언어가 가장 먼저 표시되며, 직접 탭하기 전에는 아무것도 다운로드되지 않습니다. 가져온 내용은 오직 나만의 것입니다. 개인 iCloud를 통해 다른 기기에서도 이어서 볼 수 있고, 복사와 공유는 출판사가 공표한 이용 약관을 따릅니다. ESV는 출판사에서 무료로 발급받은 개인 키로 온라인에서 읽을 수 있으며, 온라인 번역본에서 스위치 하나로 키 설정이 완료됩니다. CSB와 LSB는 각 출판사에 라이선스를 요청한 상태이며, 승인되면 앱에서 바로 만나보실 수 있습니다.",
   "yes-scripture-alone-is.9112b8": "네. Scripture Alone은 프랑스를 포함한 유럽연합 전역의 App Store에서 이용할 수 있습니다. 소스 코드는 GitHub에서 누구에게나 공개되어 있습니다.",
   "your-highlights-and-notes.dc2c5b": "하이라이트와 메모에 헌정의 글을 더해 파일 하나로 묶으세요. 가족이 열어서 당신이 표시한 그대로 읽을 수 있는, 대대로 물려줄 디지털 ‘아버지의 성경’입니다."

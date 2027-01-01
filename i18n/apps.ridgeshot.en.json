@@ -27,10 +27,10 @@
   "is-ridgeshot-available-in.5fc13e": "Is Ridgeshot available in the European Union?",
   "keystone.2d17e1": "KeyStone",
   "looking-through-the-scope.801f8b": "Looking through the scope, the reticle's yardage hashes on a distant target",
+  "no-accounts-no-telemetry.9f8b3e": "No accounts. No telemetry.",
   "no-ads-and-no.65b9e9": "No ads and no tracking. Ridgeshot is free to download, and everything you could already do stays free. Optional one-time packs add rifle stocks, tracer colours and curated ranges (Distance Ladder, Crosswind Course, Steel Run and Nightfall), and you can pick one pack free. A Player Won subscription is also optional and unlocks every pack while you are subscribed. Paid packs are clearly labelled as paid in the app, and the App Store shows the price when you buy.",
-  "no-ads-no-tracking.fd50fc": "No ads, no tracking, no telemetry. Game Center relays online matches. Optional paid packs exist (see the FAQ); the app plays fully without them.",
+  "no-ads-no-tracking.fb6dd7": "No ads, no tracking, no telemetry. Game Center relays online matches. A match by invite link goes through a small relay that stores nothing. Optional paid packs exist (see the FAQ); the app plays fully without them.",
   "no-packs-are-optional.e8c8b5": "No. Packs are optional, one-time purchases. They fund new features and fixes for new iOS versions and devices. Ridgeshot is one person's work among 24+ apps, made in spare time. The game you have stays fully playable without them.",
-  "no-servers-no-telemetry.d0002d": "No servers. No telemetry.",
   "one-bubble-at-a.aa58bc": "One Bubble at a Time",
   "one-shot-one-breath.0f9f62": "One shot. One breath. One ridgeline lit by the last hour of daylight.",
   "open-a-conversation-in.69ee20": "Open a conversation in Messages, tap the Ridgeshot iMessage app, pick a format (Quickfire / Classic / Long Course) and a target style (Olympic paper / 3D wildlife), then send. Your friend taps the bubble, takes a single round, and sends the updated bubble back. Each round is one bubble — like Wordle, but for marksmen. The match lives entirely in your thread.",
@@ -43,7 +43,6 @@
   "pick-your-holdover.3e7318": "Pick Your Holdover",
   "portfolio.036b18": "Portfolio",
   "press-settle-break.aa9098": "Press. Settle. Break.",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> Privacy Manifest",
   "privacy.cf0148": "Privacy",
   "real-bullet-drop.fd3116": "Real Bullet Drop",
   "scope.4651a3": "Scope",
@@ -59,6 +58,6 @@
   "the-ridgeshot-menu-with.a5dba0": "The Ridgeshot menu, with target styles, match formats and ways to play",
   "what-devices-does-it.b7b7b0": "What devices does it run on?",
   "why-does-my-reticle.ea9a33": "Why does my reticle drift while I'm holding?",
-  "yes-pass-and-play.f31404": "Yes — pass-and-play is fully offline. Two shooters, one device, no sign-in. Game Center matchmaking and iMessage challenges need a connection to relay turns, but the whole simulation — ballistics, wind, animals, weather — runs on-device.",
+  "yes-pass-and-play.8ae644": "Yes — pass-and-play is fully offline. Two shooters, one device, no sign-in. Game Center, invite link and iMessage matches need a connection to relay turns, but the whole simulation — ballistics, wind, animals, weather — runs on-device.",
   "yes-ridgeshot-is-on.cf0a86": "Yes. Ridgeshot is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers."
 }

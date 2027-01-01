@@ -14,7 +14,6 @@
   "drag-any-path-through.e30752": "Tracez n'importe quel chemin entre lettres voisines et construisez vos propres mots. La grille en cache plus que vous ne le pensez.",
   "fair-play.87f91a": "Fair-play",
   "faq.03688b": "FAQ",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> GameKit uniquement",
   "got-questions.001f6d": "Des questions ?",
   "handle-letters-with-care.b22879": "Manier les lettres avec soin.",
   "how-does-the-fair.50b7f0": "Comment fonctionne le score équitable ?",
@@ -22,7 +21,6 @@
   "it-s-generated-on.879df5": "Elle est générée sur votre appareil — il n'y a aucune piste en boucle. Chaque monde a une recette (gamme, tempo, instruments), vos sélections de lettres gravissent la gamme, et un mot valide résout un accord à la mesure de sa longueur. Le commutateur silencieux est respecté, et vous pouvez mixer avec votre propre musique depuis les réglages.",
   "yes-kern-is-on.6d0520": "Oui. Kern est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple, sauf en Chine continentale et au Vietnam, où les jeux ont besoin d'une licence de distribution locale que je n'ai pas.",
   "kerning-is-the-typographer.0759ec": "Le crénage (« kerning ») est l'art du typographe : ajuster l'espace entre les paires de lettres jusqu'à ce qu'un mot soit parfaitement posé — le détail le plus obsessionnel et le plus invisible de la typographie. Un jeu de lettres nommé Kern promet un soin à l'échelle de la lettre. Et si l'on serre trop le r et le n, « kerning » se lit « keming » — c'est pourquoi jouer un mot contenant r-n débloque un succès de ce nom.",
-  "no-accounts-no-analytics.268b6d": "Pas de compte. Pas d'analytique. Pas de SDK tiers. Rien ne quitte votre appareil, hormis les scores que vous choisissez de publier.",
   "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Sans pub",
   "no-reactivity-is-cosmetic.173b6d": "Non — la réactivité est cosmétique par principe. Les mondes changent la lumière, les tuiles, la musique et les parades, jamais la formule. Trouver un mot qui appartient à un monde alimente les succès et votre journal par monde, pas votre score.",
   "no-ads-and-no.4b0a8b": "Ni publicité ni collecte de données. Kern coûte 4,99 $ une fois et comprend tous les modes, puzzles et classements, avec les mondes Océan, Coucher de soleil et Forêt. Les quinze autres mondes sont proposés en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert. Un abonnement Player Won est aussi facultatif et débloque tous les packs tant qu'il est actif. Ceux qui ont acheté Kern avant les packs de mondes gardent tous les mondes.",
@@ -65,5 +63,6 @@
   "which-languages-can-i.2bff87": "Dans quelles langues puis-je jouer à Kern ?",
   "the-puzzles-are-in.d7b0b1": "Les puzzles sont en anglais : chaque grille est construite à partir d'une liste de mots anglais, et chaque mot que vous jouez est un mot anglais. Les menus, tutoriels et l'aide sont disponibles en neuf langues : anglais, chinois simplifié, japonais, allemand, français, espagnol, coréen, portugais du Brésil et italien.",
   "paid-features-help-fund.e0db0e": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Kern est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. Tout ce que contient le jeu de base reste à vous.",
-  "ocean-sunset-and-forest.7f9265": "Océan, Coucher de soleil et Forêt sont inclus dans le jeu. Les quinze autres mondes sont répartis en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert ; un abonnement Player Won, facultatif lui aussi, les débloque tous tant qu'il est actif."
+  "ocean-sunset-and-forest.7f9265": "Océan, Coucher de soleil et Forêt sont inclus dans le jeu. Les quinze autres mondes sont répartis en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert ; un abonnement Player Won, facultatif lui aussi, les débloque tous tant qu'il est actif.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Aucun suivi"
 }

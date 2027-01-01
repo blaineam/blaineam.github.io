@@ -4,7 +4,7 @@
   "apps.2d61f2": "← Apps",
   "back-to-the-overview.e274c2": "Back to the overview",
   "can-it-help-with.e1e2b0": "Can it help with load development?",
-  "completely-your-photos-are.16b5c5": "Completely. Your photos are analyzed on-device and never uploaded anywhere. There's no account and no tracking — your zeroing sessions and rifle profiles live only on your phone. Purchases are handled by Apple; SightQuick never sees your payment details.",
+  "completely-your-photos-are.9b9370": "Completely. Your photos are analyzed on-device and never uploaded anywhere. There's no account and no tracking — your zeroing sessions and rifle profiles live only on your phone. The one thing that goes online is the check when you activate a target bought at a range or shop; the privacy policy says what it sends. Purchases are handled by Apple; SightQuick never sees your payment details.",
   "credits-and-ranges.023277": "Credits and ranges",
   "do-i-need-to.3a507d": "Do I need to buy special targets?",
   "do-you-sell-targets.c7b758": "Do you sell targets to ranges & retailers?",
@@ -29,7 +29,7 @@
   "what-devices-does-it.b7b7b0": "What devices does it run on?",
   "what-optics-and-disciplines.cb95af": "What optics and disciplines does it support?",
   "yes-print-a-numbered.481156": "Yes. Print a numbered load-development ladder, shoot a group per charge weight, and scan the whole sheet in one photo. SightQuick ranks the groups and highlights your accuracy node. A ladder uses two print credits.",
-  "yes-ranges-can-order.6e7ac7": "Yes. Ranges can order packs of uniquely-coded SightQuick targets to print and sell. Each one is cryptographically signed, so a customer just scans it to activate — free, fully offline, and locked to their device. Counterfeit, voided, or copied targets are detected and rejected. Interested in stocking SightQuick targets? Reach out via the support page.",
+  "yes-ranges-can-order.2775a9": "Yes. Ranges can order packs of uniquely-coded SightQuick targets to print and sell. Each one is cryptographically signed, so a customer just scans it to activate it for free, even offline, and it's locked to their device. Counterfeits are rejected on the spot, and once the phone is online its code is checked, so canceled or already used targets are caught too. Interested in stocking SightQuick targets? Reach out via the support page.",
   "yes-sightquick-is-on.23d6a3": "Yes. SightQuick is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.",
   "you-photograph-the-target.ad7a26": "You photograph the target and SightQuick uses Apple's on-device Vision framework to read the QR code, straighten the page off its printed border, and locate every bullet hole against the orange aim point. It runs entirely on your phone — no internet required — and shows the detected shots so you can confirm or fine-tune them before it calculates your adjustment.",
   "zero-in-minutes.f6176f": "Zero in minutes."

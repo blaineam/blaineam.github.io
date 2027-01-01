@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "“看看这个”把相机变成一场对话。Ari 把你看到的画面发给你选择的模型，把答案以字幕显示在画面下方，并读给你听。",
   "look.b8db51": "看看",
   "no-on-device-chat.b3a5af": "不需要。设备端聊天随 App 提供。增加云端与服务器模型、Film Studio、Soundboard 等功能的 Ari Pro 是可选的：可按月或按年订阅，也可一次性购买终身版。用你自己的 API 密钥连接的云服务商会按用量直接向你收费。",
-  "no-the-restoration-models.7e7645": "不会。修复模型会在你首次使用时从其公开托管源下载，之后便在你的设备上运行。唯一的例外是根据文字描述重绘，它会使用你指定的服务商，并遵循该服务商的隐私政策。",
   "on-device-chat-comes.5fb77a": "设备端聊天随 App 提供。云端与服务器模型、Film Studio 和 Soundboard 属于可选的 App 内购买 Ari Pro。云服务商只能看到你用自己的密钥发送给它们的内容。",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> 设备端模型",
   "one-app-covers-iphone.016123": "一个 App 覆盖 iPhone、iPad、Mac 和 Apple Watch，对话通过 iCloud 同步。在手腕上口述，让 Mac 承担繁重工作。",

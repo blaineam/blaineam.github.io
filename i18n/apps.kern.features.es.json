@@ -45,7 +45,6 @@
   "from-first-ligature-to.dd76ed": "De First Ligature a Em Dash y Full Bleed — y sí, jugar una palabra con r-n consecutivas desbloquea uno llamado Keming.",
   "fully-offline.ec9dfc": "Totalmente sin conexión",
   "game-center-daily-boards.f94027": "Tablas diarias de Game Center por modo, más una combinada que suma las tres. Los totales de por vida se cuentan en Ems: el cuadratín, la unidad de medida propia de la tipografía.",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Solo GameKit",
   "gold-sparks-over-the.3a33f0": "Chispas doradas sobre las últimas letras del año.",
   "halloween.d7925e": "Halloween",
   "handle-letters-with-care.b22879": "Trata las letras con cuidado.",
@@ -78,7 +77,6 @@
   "pick-a-place-not.91b441": "Elige un lugar, no una paleta",
   "portfolio.036b18": "Portafolio",
   "print-shop.20d357": "Imprenta",
-  "privacy-manifest.e8ed85": "<span class=\"badge-icon\">📋</span> Manifiesto de privacidad",
   "privacy.cf0148": "Privacidad",
   "purple-dark-pumpkin-light.ecc261": "Oscuridad violeta, luz de calabaza, algo acecha en las letras.",
   "river.de019a": "Río",
@@ -109,8 +107,8 @@
   "worlds.8e4d97": "Mundos",
   "play-with-friends.24237e": "Jugar con amigos",
   "host-a-lobby-from.e1d6ea": "Crea una sala desde el menú, comparte un enlace o un código QR y compite con tus amigos en el mismo puzle, en iPhone o en el navegador de un teléfono. Hace falta conexión, y las carreras son juego libre: la clasificación diaria, tus rachas y tus logros no se ven afectados.",
-  "no-accounts-no-ads.e36414": "Sin cuentas, sin anuncios, sin analíticas, sin SDK de terceros. Los puzles, la puntuación, los mundos y la música se calculan en local, y el juego funciona sin conexión. Dos cosas pueden salir de tu dispositivo, y solo cuando tú lo decides: una puntuación de Game Center que publicas y, en una carrera con amigos, tu nombre visible y tus puntuaciones de la carrera, transmitidos por un relé que no almacena ni registra nada.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.e0db0e": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Kern lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. Todo lo del juego base sigue siendo tuyo.",
-  "ocean-sunset-and-forest.7f9265": "Océano, Atardecer y Bosque vienen con el juego. Los otros quince mundos están en cinco packs de pago opcionales a 1,99 $ cada uno, con uno gratis a elegir; una suscripción Player Won también es opcional y los desbloquea todos mientras esté activa."
+  "ocean-sunset-and-forest.7f9265": "Océano, Atardecer y Bosque vienen con el juego. Los otros quince mundos están en cinco packs de pago opcionales a 1,99 $ cada uno, con uno gratis a elegir; una suscripción Player Won también es opcional y los desbloquea todos mientras esté activa.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sin seguimiento"
 }

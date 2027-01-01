@@ -19,7 +19,6 @@
   "is-mi-speaks-available.cc6f02": "Mi Speaks 在欧盟可以下载吗？",
   "is-my-text-ever.1114b8": "我的文字会被上传吗？",
   "mi-speaks-can-read.079199": "Mi Speaks 可以朗读任何书面内容，包括你输入的文字、来自其他 App 的内容、从图片中提取的文字以及 PDF 文件。非常适合文章、文档、邮件、书籍等。",
-  "not-by-default-every.af576e": "默认不会。所有 Studio 声音和系统声音都在你的设备上运行,Mi Speaks 也没有需要登录的账户。唯一的例外是可选的:如果你添加自己的 ElevenLabs API 密钥(高级版)并允许使用,在使用其声音朗读时,正在朗读的文本会发送给 ElevenLabs,并消耗你的 ElevenLabs 积分。如果你开启高级版的资料库同步,你保存的演讲稿会通过你自己的 iCloud Drive(是 Apple 的,不是我的)传输。我永远看不到它们。",
   "overview.0efc2e": "概览",
   "portfolio.036b18": "作品集",
   "premium-adds-the-twenty.b0b852": "高级版包含二十八种神经网络 Studio 声音、通过 iCloud Drive 在你的设备间同步的无限保存演讲稿资料库、音频导出为文件、Turbo 播放速度,以及用你自己的 API 密钥使用你自己的 ElevenLabs 声音的选项。可按月($4.99)、按年($39.99)或一次性终身购买($99.99)。免费版没有时间限制,也没有长度限制:任何文本、任何系统声音,可保存三篇演讲稿。",

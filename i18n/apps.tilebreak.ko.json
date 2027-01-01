@@ -13,7 +13,6 @@
   "does-it-work-on.c5db1d": "iPad에서도 되나요?",
   "download-on-app-store.cf50c2": "App Store에서 다운로드",
   "faq.03688b": "자주 묻는 질문",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> GameKit만 사용",
   "got-questions.001f6d": "궁금한 점이 있나요?",
   "how-do-you-match.dcdeb6": "패는 어떻게 맞추나요?",
   "match-combo-clear.dee858": "매치. 콤보. 클리어.",
@@ -60,5 +59,6 @@
   "no-ads-no-analytics.6ed3da": "광고 없음, 분석 없음, 필수 로그인 없음. 혼자 하는 게임은 비행기 모드에서 플레이할 수 있고, 연결이 필요한 것은 '친구와 함께 플레이'뿐입니다.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.94bd17": "유료 기능은 새로운 기능과 새로운 OS 및 기기 출시에 필요한 수정에 쓰입니다. Tilebreak는 한 사람이 24개 이상의 다른 앱과 함께 여가 시간에 만들고 있습니다. 기본 게임의 모든 것은 계속 여러분의 것입니다.",
-  "optional-paid-packs-add.8a2c71": "선택형 유료 팩으로 더 즐길 수 있습니다. 6종의 테마 레이아웃 팩에는 각각 새로운 판 모양 6개, 테이블 테마, 전용 음악이 있으며, 하나씩 또는 컴플리트 컬렉션으로 한꺼번에 구입할 수 있습니다. 팩 하나는 무료로 받을 수 있습니다."
+  "optional-paid-packs-add.8a2c71": "선택형 유료 팩으로 더 즐길 수 있습니다. 6종의 테마 레이아웃 팩에는 각각 새로운 판 모양 6개, 테이블 테마, 전용 음악이 있으며, 하나씩 또는 컴플리트 컬렉션으로 한꺼번에 구입할 수 있습니다. 팩 하나는 무료로 받을 수 있습니다.",
+  "game-center.48d9bb": "<span class=\"badge-icon\">🏆</span> Game Center"
 }

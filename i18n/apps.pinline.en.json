@@ -25,9 +25,9 @@
   "iphone-and-ipad-on.1df716": "iPhone and iPad, on iOS 17 or later. iPhone plays in portrait; on iPad it works in every orientation, including Split View and Stage Manager.",
   "is-pinline-available-in.530039": "Is Pinline available in the European Union?",
   "keystone.2d17e1": "KeyStone",
+  "no-accounts-no-telemetry.9f8b3e": "No accounts. No telemetry.",
   "no-ads-and-no.f4460e": "No ads and no tracking. Pinline is free to download, and everything you could already do stays free: every mode, every target and both online flows. Optional one-time packs add bow finishes, vane colours and curated ranges, and you can pick one pack free. A Player Won subscription is also optional and unlocks every pack while you are subscribed. Paid packs are clearly labelled as paid in the app.",
-  "no-ads-no-tracking.9920ed": "No ads, no tracking, no telemetry. Game Center relays online matches. Optional packs are available as paid in-app purchases.",
-  "no-servers-no-telemetry.d0002d": "No servers. No telemetry.",
+  "no-ads-no-tracking.82bff3": "No ads, no tracking, no telemetry. Game Center relays online matches. A match by invite link goes through a small relay that stores nothing. Optional packs are available as paid in-app purchases.",
   "olympic-is-paper-a.2c0526": "Olympic is paper — a 10-ring boss target with concentric scoring rings (10 in the bull, 1 on the edge). 3D Animals rotates between whitetail, turkey, and boar with painted kill zones — heart shot for max points, gut shot for low points, miss for zero. Both modes use the same physics; the targets just look different and have different scoring zones.",
   "one-on-one-compound.0a5ae2": "One-on-one compound-bow archery for iPhone and iPad, built on real pin yardages, wind and sway.",
   "open-a-conversation-in.a6a814": "Open a conversation in Messages, tap the Pinline iMessage app, pick a format (Quickfire / Classic / Tournament) and target style (Olympic / 3D Animals), then send. Your friend taps the bubble, takes a single arrow, and sends the updated bubble back. Repeat until the match ends. Each arrow is one bubble — like Wordle, but for archers.",
@@ -39,7 +39,6 @@
   "pin-the-line-win.1bd25f": "Pin the Line. Win the Match.",
   "pinline-is-free-to.0b31fa": "Pinline is free to download, and everything you could already do stays free. Optional packs add bow finishes, vane colours and curated ranges (Distance Ladder, Crosswind Course, Nightfall and 3D Trail). They are paid, one-time and entirely optional, and you can pick one pack free. A Player Won subscription is also optional and unlocks every pack while you are subscribed.",
   "portfolio.036b18": "Portfolio",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> Privacy Manifest",
   "privacy.cf0148": "Privacy",
   "range.a16c5b": "Range",
   "read-the-distance-on.45d66e": "Read the distance on the HUD (e.g. \"41 yd\"). Pick the matching pin on the compound sight by tapping it — there are pins for 20, 30, 40, 50, and 60 yards. Hold the right pin on the target and release. If there's wind, aim INTO the wind so the arrow drifts back to centre.",
@@ -54,6 +53,6 @@
   "three-ways-to-compete.714578": "Three Ways to Compete",
   "what-devices-does-it.b7b7b0": "What devices does it run on?",
   "what-s-the-difference.fbcba9": "What's the difference between Olympic and 3D Animals?",
-  "yes-pass-and-play.3bd176": "Yes — Pass-and-play mode is fully offline. Two shooters, one device, no sign-in. Online (Game Center) and iMessage matches obviously need a connection to relay turns, but everything in-game runs locally.",
+  "yes-pass-and-play.2db01a": "Yes — Pass-and-play mode is fully offline. Two shooters, one device, no sign-in. Game Center, invite link and iMessage matches obviously need a connection to relay turns, but everything in-game runs locally.",
   "yes-pinline-is-on.4f2d86": "Yes. Pinline is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers."
 }

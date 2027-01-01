@@ -26,7 +26,7 @@
   "free-and-fully-on.3d1f59": "Free, and fully on device.",
   "full-access-is-optional.74bb7f": "Full Access is optional. It is needed only for haptics, GIF search and clipboard history.",
   "gestures-for-undoing-and.034a12": "Gestures for undoing and redoing text and for deleting a word at a time.",
-  "gif-search-is-off.b9b73e": "GIF search is off until you opt in. It sends only the search words you type in the GIF field, straight from your phone to KLIPY. Tapping a GIF copies it so you can paste it.",
+  "gif-search-is-off.2d31bb": "GIF search is off until you opt in. It then sends the search words you type in the GIF field or the category you tap, straight from your phone to KLIPY, which also sees your IP address. Tapping a GIF copies it so you can paste it.",
   "gif-search.fafab1": "GIF search",
   "glide-across-the-letters.065ab5": "Glide across the letters to type a word. It runs on your device, in light and dark mode.",
   "in-app-purchase.66bcad": "In-app purchase",

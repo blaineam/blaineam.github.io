@@ -45,7 +45,6 @@
   "no-accounts.24a135": "<span class=\"badge-icon\">👤</span> Sans compte",
   "no-ads-no-analytics.490c17": "Pas de publicité. Pas d'analyses. Pas de SDK tiers. Vos notes ne transitent que par votre propre iCloud.",
   "no-google-play-download.8a9d61": "Pas de Google Play ? <a href=\"https://github.com/blaineam/Scripture-Alone/releases/tag/android-v1.0.0-beta.8\" target=\"_blank\" rel=\"noopener noreferrer\">Téléchargez l'APK sur GitHub</a>, avec toutes les traductions et tous les outils d'étude intégrés. Il ne se met pas à jour tout seul et ne peut pas être mis à jour par la version Google Play : lisez d'abord les notes qui l'accompagnent.",
-  "none-there-are-no.762c80": "Aucune. Il n'y a ni analyses, ni pisteurs, ni comptes. Vos surlignages et vos notes restent sur vos appareils et ne se synchronisent que via votre propre iCloud privé, auquel je n'ai pas accès.",
   "notes-sermon-slides.49a1b0": "Notes et diapositives du sermon",
   "nothing-between-you-and.27b4f3": "Rien entre vous et le texte",
   "open-in-scripture-alone.5f6b9b": "Ouvrir dans Scripture Alone",
@@ -84,7 +83,6 @@
   "works-offline.372393": "<span class=\"badge-icon\">✈️</span> Fonctionne hors ligne",
   "yes-no-ads-no.bf78fd": "Oui. Pas de publicité, pas d'achats intégrés, pas d'abonnement. Scripture Alone est gratuite et le restera.",
   "yes-on-any-mac.d853c7": "Oui, sur tout Mac équipé d'une puce Apple. Installez l'app iPad depuis l'App Store sur votre Mac : vos surlignages et vos notes se synchronisent avec votre iPhone et votre iPad via iCloud.",
-  "yes-on-google-play.d9e736": "Oui, sur Google Play : une app native pour téléphones et tablettes Android, avec sa propre app Wear OS. Vos surlignages et vos notes restent sur l'appareil, puisqu'il n'y a pas d'iCloud sur Android.",
   "yes-scripture-alone-can.01aaaa": "Oui. Scripture Alone peut ouvrir un fichier USFM, un ePub sans DRM ou un PDF de la Bible que vous possédez, et il peut récupérer, à votre demande, le catalogue gratuit publié par <a href=\"https://ebible.org/\" rel=\"noopener\">eBible.org</a>, en commençant par votre propre langue : rien n’est téléchargé tant que vous n’appuyez pas. Ce que vous importez vous appartient à vous seul : cela vous suit sur vos autres appareils grâce à votre propre iCloud privé, et la copie ainsi que le partage depuis ces contenus respectent les conditions publiées par l’éditeur concerné. L’ESV se lit en ligne avec votre propre clé gratuite fournie par son éditeur, et un simple réglage dans Traductions en ligne la configure pour vous. Les demandes de licence pour la CSB et la LSB sont en cours auprès de leurs éditeurs ; si elles sont accordées, ces traductions seront tout simplement disponibles dans l’app.",
   "yes-scripture-alone-is.9112b8": "Oui. Scripture Alone est sur l'App Store partout dans l'Union européenne, France comprise. Le code source est ouvert à tous sur GitHub.",
   "your-highlights-and-notes.dc2c5b": "Vos surlignages et vos notes, avec une dédicace, dans un seul fichier que votre famille ouvre et lit tel que vous l'avez annoté — une « Bible de papa » numérique à transmettre."

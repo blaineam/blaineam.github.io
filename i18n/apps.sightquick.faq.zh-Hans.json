@@ -4,7 +4,6 @@
   "apps.2d61f2": "← App 列表",
   "back-to-the-overview.e274c2": "返回概览",
   "can-it-help-with.e1e2b0": "能帮忙做装药研发吗？",
-  "completely-your-photos-are.16b5c5": "完全私密。照片全部在设备端分析，绝不上传到任何地方。无需账号，没有追踪——你的校枪记录和枪支档案只保存在手机里。支付由 Apple 处理，SightQuick 从不接触你的支付信息。",
   "credits-and-ranges.023277": "点数与靶场",
   "do-i-need-to.3a507d": "我需要购买专用靶纸吗？",
   "do-you-sell-targets.c7b758": "你们向靶场和零售商销售靶纸吗？",
@@ -29,7 +28,6 @@
   "what-devices-does-it.b7b7b0": "支持哪些设备？",
   "what-optics-and-disciplines.cb95af": "支持哪些瞄准镜和射击项目？",
   "yes-print-a-numbered.481156": "可以。打印带编号的装药研发阶梯靶，每种装药量打一组，再一张照片扫描整张靶纸。SightQuick 会为各组排名，并标出你的精度节点。一张阶梯靶使用两个打印点数。",
-  "yes-ranges-can-order.6e7ac7": "可以。靶场能够成包订购带专属编码的 SightQuick 靶纸，自行打印并出售。每张靶纸都经过加密签名，顾客只需扫一扫即可激活——免费、完全离线，并与其设备绑定。伪造、已作废或复制的靶纸会被识别并拒绝。有意备货 SightQuick 靶纸？请通过支持页面与我们联系。",
   "yes-sightquick-is-on.23d6a3": "是的。SightQuick 现已在欧盟全境上架销售，法国也包括在内。Apple 提供的所有 App Store 国家和地区均可下载。",
   "you-photograph-the-target.ad7a26": "你只需拍下靶纸，SightQuick 就会借助 Apple 的设备端 Vision 框架读取二维码、依照打印边框校正页面倾斜，并以橙色瞄准点为基准定位每一个弹孔。全程都在手机上完成——无需联网——并会显示识别到的弹着点，你可以在它计算修正量之前确认或微调。",
   "zero-in-minutes.f6176f": "几分钟完成校枪。"

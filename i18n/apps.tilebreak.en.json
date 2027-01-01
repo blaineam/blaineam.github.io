@@ -23,7 +23,7 @@
   "every-board-is-dealt.b8917b": "Every board is dealt from a simulated play-through, so it can always be cleared. Even a shuffle mid-game re-rolls into a solvable layout.",
   "every-deal-can-be.99d696": "Every deal can be won",
   "faq.03688b": "FAQ",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> GameKit only",
+  "game-center.48d9bb": "<span class=\"badge-icon\">🏆</span> Game Center",
   "got-questions.001f6d": "Got questions?",
   "how-do-you-match.dcdeb6": "How do you match tiles?",
   "is-tilebreak-available-in.5a1587": "Is Tilebreak available in the European Union?",

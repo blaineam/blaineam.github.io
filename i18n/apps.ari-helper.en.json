@@ -33,7 +33,7 @@
   "look-at-something-turns.d0b0ca": "Look at Something turns the camera into a conversation. Ari sends what you see to the model you've chosen, captions the answer under the picture, and reads it to you.",
   "look.b8db51": "Look",
   "no-on-device-chat.b3a5af": "No. On-device chat comes with the app. Ari Pro, which adds cloud and server models, Film Studio, Soundboard and more, is optional: a monthly or yearly subscription, or a one-time Lifetime purchase. Cloud providers you connect with your own API keys bill you directly for what you use.",
-  "no-the-restoration-models.7e7645": "No. The restoration models download from their public hosts the first time you use them, then run on your device. The only exception is repainting from a description, which uses the provider you pick and follows that provider's privacy policy.",
+  "no-the-restoration-models.754010": "No. The restoration models download from their public hosts the first time you use them, then run on your device. The exceptions are repainting from a description and film shots made with a cloud model, which use the provider you pick and follow that provider's privacy policy.",
   "on-device-chat-comes.5fb77a": "On-device chat comes with the app. Cloud and server models, Film Studio and Soundboard are part of Ari Pro, an optional in-app purchase. Cloud providers see only what you send them, with your own keys.",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> On-device models",
   "one-app-covers-iphone.016123": "One app covers iPhone, iPad, Mac and Apple Watch, and conversations sync through iCloud. Dictate on your wrist; let the Mac take the heavy work.",

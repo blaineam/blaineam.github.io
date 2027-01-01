@@ -14,7 +14,6 @@
   "drag-any-path-through.e30752": "Arrastra cualquier camino por letras vecinas y construye tus propias palabras. El tablero esconde más de lo que crees.",
   "fair-play.87f91a": "Juego limpio",
   "faq.03688b": "Preguntas frecuentes",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Solo GameKit",
   "got-questions.001f6d": "¿Tienes dudas?",
   "handle-letters-with-care.b22879": "Trata las letras con cuidado.",
   "how-does-the-fair.50b7f0": "¿Cómo funciona la puntuación justa?",
@@ -22,7 +21,6 @@
   "it-s-generated-on.879df5": "Se genera en tu dispositivo: no hay pistas en bucle. Cada mundo tiene una receta (escala, tempo, instrumentos), tus selecciones de letras suben por la escala, y una palabra válida resuelve un acorde a la medida de su longitud. Respeta el interruptor de silencio, y desde Ajustes puedes mezclarla con tu propio audio.",
   "yes-kern-is-on.6d0520": "Sí. Kern se vende en toda la Unión Europea, Francia incluida. Está disponible en todos los países y regiones del App Store que ofrece Apple, salvo China continental y Vietnam, donde los juegos necesitan una licencia de distribución local que no tengo.",
   "kerning-is-the-typographer.0759ec": "El kerning es el oficio del tipógrafo de ajustar el espacio entre pares de letras hasta que una palabra asienta perfecta: el detalle más obsesivo e invisible de la tipografía. Un juego de palabras llamado Kern promete cuidado letra a letra. Y si aprietas demasiado la r y la n, «kerning» se lee «keming» — por eso jugar una palabra con r-n dentro gana un logro con ese nombre.",
-  "no-accounts-no-analytics.268b6d": "Sin cuentas. Sin analíticas. Sin SDK de terceros. Nada sale de tu dispositivo salvo las puntuaciones que tú decides publicar.",
   "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Sin anuncios",
   "no-reactivity-is-cosmetic.173b6d": "No: la reactividad es cosmética por ley. Los mundos cambian la luz, las fichas, la música y las florituras, nunca la fórmula. Encontrar una palabra que pertenece a un mundo alimenta los logros y tu diario por mundo, no tu puntuación.",
   "no-ads-and-no.4b0a8b": "Sin anuncios ni recopilación de datos. Kern cuesta 4,99 $ una sola vez e incluye todos los modos, puzles y clasificaciones, con los mundos Océano, Atardecer y Bosque. Los otros quince mundos vienen en cinco packs de pago opcionales a 1,99 $ cada uno, y puedes elegir uno gratis. Una suscripción Player Won también es opcional y desbloquea todos los packs mientras esté activa. Quien compró Kern antes de los packs de mundos conserva todos los mundos.",
@@ -65,5 +63,6 @@
   "which-languages-can-i.2bff87": "¿En qué idiomas puedo jugar a Kern?",
   "the-puzzles-are-in.d7b0b1": "Los puzles están en inglés: cada tablero se genera a partir de una lista de palabras en inglés, y cada palabra que juegas es una palabra inglesa. Los menús, tutoriales y la ayuda están en nueve idiomas: inglés, chino simplificado, japonés, alemán, francés, español, coreano, portugués de Brasil e italiano.",
   "paid-features-help-fund.e0db0e": "Las funciones de pago ayudan a financiar nuevas funciones y las correcciones que necesitan las nuevas versiones del sistema y de los dispositivos. Kern lo hace una sola persona, en su tiempo libre, junto con más de 24 apps. Todo lo del juego base sigue siendo tuyo.",
-  "ocean-sunset-and-forest.7f9265": "Océano, Atardecer y Bosque vienen con el juego. Los otros quince mundos están en cinco packs de pago opcionales a 1,99 $ cada uno, con uno gratis a elegir; una suscripción Player Won también es opcional y los desbloquea todos mientras esté activa."
+  "ocean-sunset-and-forest.7f9265": "Océano, Atardecer y Bosque vienen con el juego. Los otros quince mundos están en cinco packs de pago opcionales a 1,99 $ cada uno, con uno gratis a elegir; una suscripción Player Won también es opcional y los desbloquea todos mientras esté activa.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sin seguimiento"
 }

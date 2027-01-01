@@ -13,7 +13,6 @@
   "does-it-work-on.c5db1d": "Funktioniert es auf dem iPad?",
   "download-on-app-store.cf50c2": "Im App Store laden",
   "faq.03688b": "FAQ",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Nur GameKit",
   "got-questions.001f6d": "Noch Fragen?",
   "how-do-you-match.dcdeb6": "Wie werden Steine gepaart?",
   "match-combo-clear.dee858": "Paaren. Kombinieren. Abräumen.",
@@ -60,5 +59,6 @@
   "no-ads-no-analytics.6ed3da": "Keine Werbung, keine Analysen, keine Pflicht zur Anmeldung. Einzelspiele laufen im Flugmodus; nur „Mit Freunden spielen“ braucht eine Verbindung.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.94bd17": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Tilebreak wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Alles aus dem Grundspiel bleibt dir erhalten.",
-  "optional-paid-packs-add.8a2c71": "Optionale kostenpflichtige Pakete bringen mehr: sechs Themen-Layout-Pakete, jedes mit sechs neuen Brettformen, einem Tischdesign und eigener Musik, einzeln oder zusammen als Komplettsammlung. Ein Paket kannst du dir gratis holen."
+  "optional-paid-packs-add.8a2c71": "Optionale kostenpflichtige Pakete bringen mehr: sechs Themen-Layout-Pakete, jedes mit sechs neuen Brettformen, einem Tischdesign und eigener Musik, einzeln oder zusammen als Komplettsammlung. Ein Paket kannst du dir gratis holen.",
+  "game-center.48d9bb": "<span class=\"badge-icon\">🏆</span> Game Center"
 }

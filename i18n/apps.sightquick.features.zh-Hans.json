@@ -36,17 +36,14 @@
   "print-a-coded-target.9fc178": "打印一张编码靶纸",
   "print-a-numbered-ladder.042fe1": "打印带编号的阶梯靶，每种装药量打一组，再用一张照片扫描整张靶纸。SightQuick 会为各组排名，并标出你的精度节点。一张阶梯靶使用两个打印点数。",
   "print-shoot-scan-dial.90830b": "打印、射击、扫描、调整。归零只需一张靶纸、几发子弹和几分钟。",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> 隐私清单",
   "privacy.cf0148": "隐私",
   "private-by-design.fec57b": "隐私，与生俱来",
   "range-targets.f23b22": "靶场靶纸",
   "rifle-pistol-bow.5548a7": "步枪、手枪与弓箭",
-  "shooting-at-a-partner.ea11ad": "在合作靶场射击？扫描 SightQuick 靶场靶纸上的码即可激活，离线可用，也不需要点数。",
   "sightquick-converts-your-group.78185c": "SightQuick 会把弹组的偏移换算成精确的水平和垂直格数。“左 4，下 3。”照着拧完就搞定了——不用心算 MOA，也不用查弹道表。",
   "snap-a-photo-get.e9bc17": "拍张照片，直接得出格数",
   "the-faster-smarter-way.653353": "更快、更聪明的校枪方式",
   "then-it-tells-you.3a229f": "然后它会准确告诉你每个塔轮要拧多少：水平和垂直，都以格计。拧好后再打一组确认即可。",
   "two-group-calibration.4a60e1": "两组弹校准",
-  "your-photos-never-leave.2e873f": "你的照片绝不会离开设备。无需账号，没有追踪，没有广告。SightQuick 全部在本地处理，并把你的校枪记录保存在手机上。",
   "zero-in-minutes.f6176f": "几分钟完成校枪。"
 }

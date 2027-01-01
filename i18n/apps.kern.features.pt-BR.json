@@ -45,7 +45,6 @@
   "from-first-ligature-to.dd76ed": "De First Ligature a Em Dash e Full Bleed — e sim, jogar uma palavra com r-n consecutivos desbloqueia uma chamada Keming.",
   "fully-offline.ec9dfc": "Totalmente offline",
   "game-center-daily-boards.f94027": "Rankings diários do Game Center para cada modo, mais um combinado que soma os três. Os totais da vida inteira contam em Ems — o quadratim, a unidade de medida própria da tipografia.",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Só GameKit",
   "gold-sparks-over-the.3a33f0": "Faíscas douradas sobre as últimas letras do ano.",
   "halloween.d7925e": "Halloween",
   "handle-letters-with-care.b22879": "Trate as letras com carinho.",
@@ -78,7 +77,6 @@
   "pick-a-place-not.91b441": "Escolha um lugar, não uma paleta",
   "portfolio.036b18": "Portfólio",
   "print-shop.20d357": "Tipografia",
-  "privacy-manifest.e8ed85": "<span class=\"badge-icon\">📋</span> Manifesto de privacidade",
   "privacy.cf0148": "Privacidade",
   "purple-dark-pumpkin-light.ecc261": "Escuridão violeta, luz de abóbora, algo à espreita entre as letras.",
   "river.de019a": "Rio",
@@ -109,8 +107,8 @@
   "worlds.8e4d97": "Mundos",
   "play-with-friends.24237e": "Jogar com amigos",
   "host-a-lobby-from.e1d6ea": "Crie uma sala pelo menu, compartilhe um link ou QR code e dispute o mesmo quebra-cabeça com amigos no iPhone ou no navegador de um celular. É preciso estar conectado, e as corridas são jogo livre: o ranking diário, suas sequências e conquistas não são afetados.",
-  "no-accounts-no-ads.e36414": "Sem contas, sem anúncios, sem análises, sem SDKs de terceiros. Quebra-cabeças, pontuação, mundos e música são calculados localmente, e o jogo funciona offline. Duas coisas podem sair do seu dispositivo, e só quando você escolhe: uma pontuação do Game Center que você publica e, em uma corrida com amigos, seu nome de exibição e as pontuações da corrida, repassados por um relay que não armazena nem registra nada.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.e0db0e": "Os recursos pagos ajudam a financiar novos recursos e as correções de que novas versões do sistema e dos dispositivos precisam. O Kern é feito por uma só pessoa, no tempo livre, junto com mais de 24 outros apps. Tudo o que há no jogo base continua sendo seu.",
-  "ocean-sunset-and-forest.7f9265": "Oceano, Pôr do sol e Floresta vêm com o jogo. Os outros quinze mundos estão em cinco pacotes pagos opcionais de US$ 1,99 cada, com um grátis à sua escolha; uma assinatura Player Won também é opcional e libera todos enquanto estiver ativa."
+  "ocean-sunset-and-forest.7f9265": "Oceano, Pôr do sol e Floresta vêm com o jogo. Os outros quinze mundos estão em cinco pacotes pagos opcionais de US$ 1,99 cada, com um grátis à sua escolha; uma assinatura Player Won também é opcional e libera todos enquanto estiver ativa.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Sem rastreamento"
 }

@@ -190,7 +190,6 @@
   "what-types-of-automated.e82dc4": "どのような自動同期に対応していますか？",
   "when-you-sign-into.3ed033": "新しい Mac で iCloud アカウントにサインインして Enter Space をインストールすると、以前の設定が安全に復元されます — ほとんどの場合は自動的に。認証情報を入力し直したり、同期タスクを一から作り直したりすることなく、すぐに万全のバックアップ環境に戻れます。",
   "which-cloud-storage-providers.8aad23": "対応しているクラウドストレージサービスは？",
-  "while-enter-space-can.fddc5a": "Enter Space は 100 を超えるクラウドストレージサービスに接続できますが、アプリはすべてデバイス上で動作します。設定したサービスへはアプリから直接接続し、Enter Space がデータを監視・追跡したり、中継サーバーを経由させたりすることは一切ありません。つまり Enter Space は、あなたがアプリをどう使い、どんなデータを保存しているかをまったく知ることができず、最高水準のプライバシーが保たれます。",
   "yandex-disk.71ff55": "Yandex Disk",
   "yearly-49-99-year.bd7fc7": "<strong>年額</strong> — $49.99/年",
   "yes-enter-space-can.68ee9d": "はい！Enter Space は Rclone の Crypt リモートラッパーを利用できます。これは XChaCha20-Poly1305 をベースとした、非常に効率的で、一部の研究者からは理論上 <a href=\"https://crypto.stackexchange.com/questions/79518/is-xchacha20-poly1305-quantum-resistant\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent);\">耐量子性がある</a> と評される暗号化アルゴリズムです。crypt タイプでラップしたリモートを使うと、ファイルはクラウドにアップロードされる前にデバイス上で完全に暗号化されます。つまり、クラウド事業者や第三者があなたのクラウドアカウントにアクセスできたとしても、データを復号して利用できるのはあなただけです。",

@@ -45,7 +45,6 @@
   "from-first-ligature-to.dd76ed": "De First Ligature à Em Dash en passant par Full Bleed — et oui, jouer un mot contenant r-n consécutifs débloque un succès nommé Keming.",
   "fully-offline.ec9dfc": "Entièrement hors ligne",
   "game-center-daily-boards.f94027": "Des classements Game Center quotidiens pour chaque mode, plus un classement combiné qui additionne les trois. Les scores cumulés se comptent en Ems — le cadratin, l'unité de mesure propre à la typographie.",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> GameKit uniquement",
   "gold-sparks-over-the.3a33f0": "Des étincelles d'or sur les dernières lettres de l'année.",
   "halloween.d7925e": "Halloween",
   "handle-letters-with-care.b22879": "Manier les lettres avec soin.",
@@ -78,7 +77,6 @@
   "pick-a-place-not.91b441": "Choisissez un lieu, pas une palette",
   "portfolio.036b18": "Portfolio",
   "print-shop.20d357": "Imprimerie",
-  "privacy-manifest.e8ed85": "<span class=\"badge-icon\">📋</span> Manifeste de confidentialité",
   "privacy.cf0148": "Confidentialité",
   "purple-dark-pumpkin-light.ecc261": "Obscurité violette, lueur de citrouille, quelque chose rôde dans les lettres.",
   "river.de019a": "Rivière",
@@ -109,8 +107,8 @@
   "worlds.8e4d97": "Mondes",
   "play-with-friends.24237e": "Jouer entre amis",
   "host-a-lobby-from.e1d6ea": "Créez un salon depuis le menu, partagez un lien ou un code QR et affrontez vos amis sur le même puzzle, sur iPhone ou dans le navigateur d'un téléphone. Une connexion est nécessaire, et les courses sont du jeu libre : le classement du jour, vos séries et vos succès ne changent pas.",
-  "no-accounts-no-ads.e36414": "Pas de compte, pas de publicité, pas d'analyse, pas de SDK tiers. Les puzzles, le score, les mondes et la musique sont calculés localement, et le jeu fonctionne hors ligne. Deux choses peuvent quitter votre appareil, et seulement si vous le décidez : un score Game Center que vous publiez et, lors d'une course entre amis, votre nom d'affichage et vos scores de course, relayés par un serveur relais qui ne stocke ni n'enregistre rien.",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.e0db0e": "Les fonctions payantes aident à financer de nouvelles fonctions et les correctifs dont les nouvelles versions du système et des appareils ont besoin. Kern est fait par une seule personne, sur son temps libre, parmi 24+ autres apps. Tout ce que contient le jeu de base reste à vous.",
-  "ocean-sunset-and-forest.7f9265": "Océan, Coucher de soleil et Forêt sont inclus dans le jeu. Les quinze autres mondes sont répartis en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert ; un abonnement Player Won, facultatif lui aussi, les débloque tous tant qu'il est actif."
+  "ocean-sunset-and-forest.7f9265": "Océan, Coucher de soleil et Forêt sont inclus dans le jeu. Les quinze autres mondes sont répartis en cinq packs payants facultatifs à 1,99 $ chacun, dont un au choix offert ; un abonnement Player Won, facultatif lui aussi, les débloque tous tant qu'il est actif.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Aucun suivi"
 }

@@ -4,7 +4,6 @@
   "apps.2d61f2": "← Applications",
   "back-to-the-overview.e274c2": "Retour à l’aperçu",
   "can-it-help-with.e1e2b0": "Peut-il aider au développement de charges ?",
-  "completely-your-photos-are.16b5c5": "Totalement. Vos photos sont analysées sur l'appareil et ne sont jamais téléversées où que ce soit. Il n'y a ni compte ni suivi — vos séances de réglage et vos profils de carabine restent uniquement sur votre téléphone. Les achats sont gérés par Apple ; SightQuick ne voit jamais vos informations de paiement.",
   "credits-and-ranges.023277": "Crédits et stands",
   "do-i-need-to.3a507d": "Dois-je acheter des cibles spéciales ?",
   "do-you-sell-targets.c7b758": "Vendez-vous des cibles aux stands de tir et aux revendeurs ?",
@@ -29,7 +28,6 @@
   "what-devices-does-it.b7b7b0": "Sur quels appareils fonctionne-t-il ?",
   "what-optics-and-disciplines.cb95af": "Quelles optiques et quelles disciplines sont prises en charge ?",
   "yes-print-a-numbered.481156": "Oui. Imprimez une échelle de développement de charges numérotée, tirez un groupement par poids de charge, et scannez toute la feuille en une photo. SightQuick classe les groupements et met en évidence votre nœud de précision. Une échelle utilise deux crédits d’impression.",
-  "yes-ranges-can-order.6e7ac7": "Oui. Les stands de tir peuvent commander des lots de cibles SightQuick à code unique, à imprimer et à vendre. Chacune est signée cryptographiquement : le client n'a qu'à la scanner pour l'activer — gratuitement, entièrement hors ligne et liée à son appareil. Les cibles contrefaites, annulées ou copiées sont détectées et refusées. Vous souhaitez proposer des cibles SightQuick ? Écrivez-nous via la page d'assistance.",
   "yes-sightquick-is-on.23d6a3": "Oui. SightQuick est en vente dans toute l'Union européenne, France comprise. L'app est disponible dans tous les pays et régions de l'App Store proposés par Apple.",
   "you-photograph-the-target.ad7a26": "Vous photographiez la cible et SightQuick utilise le framework Vision d'Apple, exécuté directement sur l'appareil, pour lire le QR code, redresser la page à partir de sa bordure imprimée et localiser chaque impact par rapport au point de visée orange. Tout se passe sur votre téléphone — aucune connexion nécessaire — et les tirs détectés s'affichent pour que vous puissiez les confirmer ou les ajuster avant le calcul de votre correction.",
   "zero-in-minutes.f6176f": "Réglez votre zéro en quelques minutes."

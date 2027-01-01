@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "Mira algo convierte la cámara en una conversación. Ari envía lo que ves al modelo que elijas, pone la respuesta como subtítulo bajo la imagen y te la lee.",
   "look.b8db51": "Mirar",
   "no-on-device-chat.b3a5af": "No. El chat en el dispositivo viene con la app. Ari Pro, que añade los modelos en la nube y en servidor, Film Studio, Soundboard y más, es opcional: suscripción mensual o anual, o compra única de por vida. Los proveedores en la nube que conectes con tus claves API te cobran directamente.",
-  "no-the-restoration-models.7e7645": "No. Los modelos de restauración se descargan de sus servidores públicos la primera vez que los usas y, a partir de ahí, se ejecutan en tu dispositivo. La única excepción es repintar a partir de una descripción, que usa el proveedor que elijas y se rige por la política de privacidad de ese proveedor.",
   "on-device-chat-comes.5fb77a": "El chat en el dispositivo viene con la app. Los modelos en la nube y en servidor, Film Studio y Soundboard son parte de Ari Pro, una compra opcional dentro de la app. Los proveedores solo ven lo que les envías con tus claves.",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> Modelos en el dispositivo",
   "one-app-covers-iphone.016123": "Una sola app para iPhone, iPad, Mac y Apple Watch, y las conversaciones se sincronizan por iCloud. Dicta en la muñeca y deja el trabajo pesado al Mac.",

@@ -190,7 +190,6 @@
   "what-types-of-automated.e82dc4": "提供哪些类型的自动同步？",
   "when-you-sign-into.3ed033": "当你在新的 Mac 上登录 iCloud 账户并安装 Enter Space 后，你此前的设置会被安全地恢复——多数情况下还是自动完成的。这意味着你无需手动重新输入凭据，也不必从头再创建同步任务，就能立刻恢复一套完整可用的备份方案。",
   "which-cloud-storage-providers.8aad23": "支持哪些云存储服务商？",
-  "while-enter-space-can.fddc5a": "Enter Space 虽然能连接 100 多家云存储服务商，但整个应用完全在你的设备上运行。它直接从应用连接到你配置的服务商——Enter Space 不会监控或追踪你的数据，也不会让数据经由任何中间服务器中转。这意味着 Enter Space 完全无从得知你如何使用这款应用、又存放了哪些数据，从而最大限度地保护你的隐私。",
   "yandex-disk.71ff55": "Yandex Disk",
   "yearly-49-99-year.bd7fc7": "<strong>年度</strong> — $49.99/年",
   "yes-enter-space-can.68ee9d": "可以！Enter Space 支持使用 Rclone 的 Crypt 远程封装，它基于 XChaCha20-Poly1305——一种效率极高的加密算法，部分研究者认为它在理论上具备<a href=\"https://crypto.stackexchange.com/questions/79518/is-xchacha20-poly1305-quantum-resistant\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color: var(--accent);\">抗量子攻击的能力</a>。当远程存储以 crypt 类型封装后，你的文件会先在设备上完成加密，再上传到云端，这意味着只有你才能解密并访问自己的数据——即使云服务商或他人取得了你云账户的访问权限也无济于事。",

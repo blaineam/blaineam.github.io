@@ -14,7 +14,6 @@
   "drag-any-path-through.e30752": "Ziehe einen beliebigen Pfad durch benachbarte Buchstaben und baue deine eigenen Wörter. Das Brett verbirgt mehr, als du denkst.",
   "fair-play.87f91a": "Fairplay",
   "faq.03688b": "FAQ",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> Nur GameKit",
   "got-questions.001f6d": "Noch Fragen?",
   "handle-letters-with-care.b22879": "Geh behutsam mit Buchstaben um.",
   "how-does-the-fair.50b7f0": "Wie funktioniert die faire Wertung?",
@@ -22,7 +21,6 @@
   "it-s-generated-on.879df5": "Sie wird auf deinem Gerät generiert — es gibt keine geloopten Titel. Jede Welt hat ein Rezept (Tonleiter, Tempo, Instrumente), deine Buchstabenwahl wandert die Tonleiter hinauf, und ein gültiges Wort löst einen Akkord auf, dessen Größe seiner Länge entspricht. Der Stummschalter wird respektiert, und in den Einstellungen kannst du eigene Musik weiterlaufen lassen.",
   "yes-kern-is-on.6d0520": "Ja. Kern wird in der gesamten Europäischen Union verkauft, Frankreich eingeschlossen. Die App ist in allen App-Store-Ländern und -Regionen erhältlich, die Apple anbietet – außer auf dem chinesischen Festland und in Vietnam, wo Spiele eine lokale Vertriebslizenz brauchen, die ich nicht habe.",
   "kerning-is-the-typographer.0759ec": "Kerning ist die Kunst der Typografen, den Abstand zwischen Buchstabenpaaren so lange zu justieren, bis ein Wort perfekt sitzt — das obsessivste, unsichtbarste Detail der Schriftkunst. Ein Wortspiel namens Kern verspricht Sorgfalt auf Buchstabenebene. Und quetscht man r und n zu eng zusammen, liest sich „kerning“ als „keming“ — weshalb ein Wort mit r-n darin einen Erfolg genau dieses Namens freischaltet.",
-  "no-accounts-no-analytics.268b6d": "Keine Konten. Keine Analytik. Keine Dritt-SDKs. Nichts verlässt dein Gerät außer den Punktzahlen, die du selbst einreichst.",
   "no-ads.d3e318": "<span class=\"badge-icon\">🚫</span> Keine Werbung",
   "no-reactivity-is-cosmetic.173b6d": "Nein — Reaktivität ist per Gesetz kosmetisch. Welten ändern das Licht, die Steine, die Musik und die Gesten, nie die Formel. Ein Wort, das zu einer Welt gehört, speist Erfolge und dein Welten-Journal, nicht deine Punktzahl.",
   "no-ads-and-no.4b0a8b": "Keine Werbung, keine Datensammlung. Kern kostet einmal 4,99 $ und enthält alle Modi, Rätsel und Bestenlisten sowie die Welten Ozean, Sonnenuntergang und Wald. Die übrigen fünfzehn Welten gibt es in fünf optionalen kostenpflichtigen Paketen für je 1,99 $; eines wählst du gratis. Ein Player-Won-Abo ist ebenfalls optional und schaltet alle Pakete frei, solange es läuft. Wer Kern vor den Weltenpaketen gekauft hat, behält alle Welten.",
@@ -65,5 +63,6 @@
   "which-languages-can-i.2bff87": "In welchen Sprachen kann ich Kern spielen?",
   "the-puzzles-are-in.d7b0b1": "Die Rätsel sind auf Englisch: Jedes Brett entsteht aus einer englischen Wortliste, und jedes Wort, das du legst, ist ein englisches Wort. Menüs, Tutorials und Hilfe gibt es in neun Sprachen – Englisch, vereinfachtes Chinesisch, Japanisch, Deutsch, Französisch, Spanisch, Koreanisch, brasilianisches Portugiesisch und Italienisch.",
   "paid-features-help-fund.e0db0e": "Kostenpflichtige Funktionen helfen, neue Funktionen und die Korrekturen zu finanzieren, die neue Betriebssystem- und Geräte-Versionen brauchen. Kern wird von einer Person in ihrer Freizeit neben 24+ weiteren Apps gemacht. Alles aus dem Grundspiel bleibt dir erhalten.",
-  "ocean-sunset-and-forest.7f9265": "Ozean, Sonnenuntergang und Wald gehören zum Spiel. Die übrigen fünfzehn Welten stecken in fünf optionalen kostenpflichtigen Paketen für je 1,99 $, eines davon wählst du gratis; ein Player-Won-Abo ist ebenfalls optional und schaltet alle frei, solange es läuft."
+  "ocean-sunset-and-forest.7f9265": "Ozean, Sonnenuntergang und Wald gehören zum Spiel. Die übrigen fünfzehn Welten stecken in fünf optionalen kostenpflichtigen Paketen für je 1,99 $, eines davon wählst du gratis; ein Player-Won-Abo ist ebenfalls optional und schaltet alle frei, solange es läuft.",
+  "no-tracking.0df0a9": "<span class=\"badge-icon\">🚫</span> Kein Tracking"
 }

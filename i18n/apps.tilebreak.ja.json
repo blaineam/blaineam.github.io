@@ -13,7 +13,6 @@
   "does-it-work-on.c5db1d": "iPad でも使えますか？",
   "download-on-app-store.cf50c2": "App Storeでダウンロード",
   "faq.03688b": "よくある質問",
-  "gamekit-only.58b497": "<span class=\"badge-icon\">🎮</span> GameKit のみ",
   "got-questions.001f6d": "よくあるご質問",
   "how-do-you-match.dcdeb6": "牌はどうやって揃えるのですか？",
   "match-combo-clear.dee858": "そろえる。コンボ。消しきる。",
@@ -60,5 +59,6 @@
   "no-ads-no-analytics.6ed3da": "広告なし、分析なし、サインイン必須なし。ひとりで遊ぶゲームは機内モードで動作し、接続が必要なのは「フレンドと遊ぶ」だけです。",
   "keystone.2d17e1": "KeyStone",
   "paid-features-help-fund.94bd17": "有料機能は、新機能や、新しい OS・デバイスのリリースに必要な修正の資金になります。Tilebreak は、24 以上のほかのアプリとともに、1 人が空き時間に作っています。ゲーム本体に含まれるものは、これからもあなたのものです。",
-  "optional-paid-packs-add.8a2c71": "任意の有料パックでさらに広がります。6 つのテーマ別レイアウトパックには、それぞれ 6 種類の新しい盤面、テーブルテーマ、専用の音楽が付き、個別に、またはコンプリートコレクションとしてまとめて購入できます。パックを 1 つ無料で受け取れます。"
+  "optional-paid-packs-add.8a2c71": "任意の有料パックでさらに広がります。6 つのテーマ別レイアウトパックには、それぞれ 6 種類の新しい盤面、テーブルテーマ、専用の音楽が付き、個別に、またはコンプリートコレクションとしてまとめて購入できます。パックを 1 つ無料で受け取れます。",
+  "game-center.48d9bb": "<span class=\"badge-icon\">🏆</span> Game Center"
 }

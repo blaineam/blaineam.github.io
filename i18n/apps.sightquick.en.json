@@ -33,7 +33,6 @@
   "print-a-target-fire.466f84": "Print a target, fire a group, snap a photo. SightQuick reads your shots and tells you exactly how many clicks to dial.",
   "print-a-uniquely-coded.010334": "Print a uniquely coded target on plain paper, from Letter to print-shop sheets. Your first target is free; after that, each one uses a print credit, an in-app purchase.",
   "print.5b221e": "Print",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> Privacy Manifest",
   "privacy.cf0148": "Privacy",
   "results-showing-four-clicks.88176c": "Results showing four clicks left and three down, with the group size in MOA",
   "rifle-pistol-bow.5548a7": "Rifle, Pistol & Bow",
@@ -51,7 +50,7 @@
   "the-sightquick-home-screen.43dbfe": "The SightQuick home screen with recent targets and a New Target button",
   "what-devices-does-it.b7b7b0": "What devices does it run on?",
   "yes-print-a-numbered.481156": "Yes. Print a numbered load-development ladder, shoot a group per charge weight, and scan the whole sheet in one photo. SightQuick ranks the groups and highlights your accuracy node. A ladder uses two print credits.",
-  "yes-ranges-can-order.6e7ac7": "Yes. Ranges can order packs of uniquely-coded SightQuick targets to print and sell. Each one is cryptographically signed, so a customer just scans it to activate — free, fully offline, and locked to their device. Counterfeit, voided, or copied targets are detected and rejected. Interested in stocking SightQuick targets? Reach out via the support page.",
+  "yes-ranges-can-order.2775a9": "Yes. Ranges can order packs of uniquely-coded SightQuick targets to print and sell. Each one is cryptographically signed, so a customer just scans it to activate it for free, even offline, and it's locked to their device. Counterfeits are rejected on the spot, and once the phone is online its code is checked, so canceled or already used targets are caught too. Interested in stocking SightQuick targets? Reach out via the support page.",
   "yes-sightquick-is-on.23d6a3": "Yes. SightQuick is on the App Store everywhere in the European Union, France included. It's available in every App Store territory Apple offers.",
   "zero-in-minutes.f6176f": "Zero in minutes."
 }

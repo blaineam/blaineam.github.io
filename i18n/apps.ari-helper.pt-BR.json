@@ -33,7 +33,6 @@
   "look-at-something-turns.d0b0ca": "Olhar para Algo transforma a câmera em uma conversa. O Ari envia o que você vê ao modelo escolhido, mostra a resposta como legenda sob a imagem e a lê para você.",
   "look.b8db51": "Olhar",
   "no-on-device-chat.b3a5af": "Não. O chat no aparelho vem com o app. O Ari Pro, que traz modelos na nuvem e em servidor, Film Studio, Soundboard e mais, é opcional: assinatura mensal ou anual, ou compra vitalícia única. Os provedores na nuvem conectados com as suas chaves de API cobram direto de você.",
-  "no-the-restoration-models.7e7645": "Não. Os modelos de restauração são baixados de seus repositórios públicos na primeira vez que você os usa e depois rodam no seu dispositivo. A única exceção é a repintura a partir de uma descrição, que usa o provedor escolhido por você e segue a política de privacidade desse provedor.",
   "on-device-chat-comes.5fb77a": "O chat no aparelho vem com o app. Modelos na nuvem e em servidor, Film Studio e Soundboard fazem parte do Ari Pro, compra opcional no app. Os provedores veem apenas o que você envia com as suas chaves.",
   "on-device-models.cf3b29": "<span class=\"badge-icon\">&#x1f4f1;</span> Modelos no dispositivo",
   "one-app-covers-iphone.016123": "Um só app para iPhone, iPad, Mac e Apple Watch, e as conversas sincronizam pelo iCloud. Dite no pulso; deixe o trabalho pesado com o Mac.",

@@ -36,17 +36,14 @@
   "print-a-coded-target.9fc178": "コード付きターゲットを印刷",
   "print-a-numbered-ladder.042fe1": "番号付きのラダーを印刷し、装薬量ごとに1グループ撃って、シート全体を1枚の写真でスキャン。SightQuick がグループを順位付けし、精度ノードをハイライトします。ラダーは印刷クレジットを2つ使います。",
   "print-shoot-scan-dial.90830b": "印刷して、撃って、スキャンして、調整する。ゼロインに必要なのはターゲット1枚と数発、そして数分です。",
-  "privacy-manifest.5063fd": "<span class=\"badge-icon\">&#x1f4cb;</span> プライバシーマニフェスト",
   "privacy.cf0148": "プライバシー",
   "private-by-design.fec57b": "設計からプライバシー第一",
   "range-targets.f23b22": "レンジターゲット",
   "rifle-pistol-bow.5548a7": "ライフル、ピストル、弓",
-  "shooting-at-a-partner.ea11ad": "提携レンジで撃つなら、SightQuick のレンジターゲットのコードをスキャンして有効化。オフラインで使え、クレジットも不要です。",
   "sightquick-converts-your-group.78185c": "SightQuickはグループのズレを、正確なウィンデージ（左右）とエレベーション（上下）のクリック数に変換します。「左に4、下に3」。そのとおりにダイヤルすれば完了——MOAの暗算も弾道表も必要ありません。",
   "snap-a-photo-get.e9bc17": "撮るだけで、クリック数がわかる",
   "the-faster-smarter-way.653353": "もっと速く、もっと賢く、サイトイン",
   "then-it-tells-you.3a229f": "そのうえで、各タレットをどれだけ回せばよいかをクリック数で正確に指示します。ウィンデージとエレベーション。ダイヤルしたら、もう一度撃って確認しましょう。",
   "two-group-calibration.4a60e1": "2グループ・キャリブレーション",
-  "your-photos-never-leave.2e873f": "撮影した写真が端末の外に出ることはありません。アカウント登録も、トラッキングも、広告もなし。SightQuick はすべての処理をローカルで行い、ゼロインの履歴もお使いのスマートフォン内に保存します。",
   "zero-in-minutes.f6176f": "ゼロインは、数分で。"
 }
