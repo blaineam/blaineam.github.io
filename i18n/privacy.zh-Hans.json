@@ -111,5 +111,6 @@
   "site-legal.p.o5": "本页面未提及名称的应用，会在其商店隐私标签和应用内界面中说明它如何处理数据。我们不出售你的个人信息，也不会为广告目的共享。",
   "snapeye-your-captures-stay.a88af4": "<strong>SnapEye。</strong>你捕捉的内容保留在你的设备上，画面和声音只会发送给你配对的设备、你邀请的访客和你添加的直播服务。如果你允许手机从其他网络连接，则会向一台 Google 服务器查询你设备的公网地址；该功能在你开启之前保持关闭。适用于 Windows、Linux 以及 App Store 以外 Mac 版的 Studio 方案，说明见<a href=\"#buying\">在应用商店之外购买</a>部分。",
   "while-i-do-not.3df960": "虽然<strong>我</strong>不会收集这些应用用户的任何数据，但应用可能包含可选功能，让<strong>您</strong>自行选择发起与<strong>第三方服务</strong>的互动（例如打开链接、分享内容或联系外部提供商）。这些第三方受<strong>其自身的隐私政策</strong>约束，而非本隐私政策。每款应用会发送什么、发送给谁，列在本页面下方。",
-  "zap-it-looks-for.0af96f": "<strong>Zap。</strong>它会在启动时以及你轻点“检查新题目”时，在本网站上查找新的题目包。该请求不包含任何关于你的信息；Cloudflare 作为托管方会看到你的 IP 地址。"
+  "zap-it-looks-for.0af96f": "<strong>Zap。</strong>它会在启动时以及你轻点“检查新题目”时，在本网站上查找新的题目包。该请求不包含任何关于你的信息；Cloudflare 作为托管方会看到你的 IP 地址。",
+  "shepherd-it-runs-on.5c1e77": "<strong>Shepherd。</strong>它在你自己的机器上运行，不向我发送任何内容。除了你选择的 DNS 服务，它还会下载拦截列表、威胁列表和已知漏洞列表（GitHub、abuse.ch、Spamhaus）以及地图数据库（db-ip.com），并检查更新（GitHub）。它还会向 Cloudflare（不行时改为 Google 或 OpenDNS）查询你家的公网地址，并通过 Cloudflare、Google 和 Quad9 检查 IPv6 是否可用。它们都会看到你家的公网 IP 地址。只有你选择的 DNS 服务能看到你查询的内容。"
 }

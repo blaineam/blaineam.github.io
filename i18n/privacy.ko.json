@@ -111,5 +111,6 @@
   "site-legal.p.o5": "이 페이지에 이름이 나오지 않는 앱은 스토어의 개인정보 라벨과 앱 내 화면에서 데이터를 어떻게 다루는지 설명합니다. 당사는 개인정보를 판매하지 않으며 광고 목적으로 공유하지 않습니다.",
   "snapeye-your-captures-stay.a88af4": "<strong>SnapEye.</strong> 캡처는 기기에 남으며, 영상과 소리는 페어링한 기기, 초대한 게스트, 추가한 스트리밍 서비스로만 전송됩니다. 다른 네트워크에서 휴대폰이 연결하도록 허용하면 Google 서버에 기기의 공용 주소를 문의합니다. 이 기능은 직접 켜기 전까지 꺼져 있습니다. Windows, Linux, 그리고 App Store 이외의 곳에서 받은 Mac 버전의 Studio 플랜은 <a href=\"#buying\">앱 스토어 밖에서 구매하기</a> 섹션에 설명되어 있습니다.",
   "while-i-do-not.3df960": "<strong>저</strong>는 이러한 앱의 사용자에 관한 어떠한 데이터도 수집하지 않지만, 앱에는 <strong>귀하</strong>가 <strong>제3자 서비스</strong>와의 상호작용을 시작하도록 선택할 수 있는 선택적 기능(예를 들어, 링크 열기, 콘텐츠 공유 또는 외부 제공업체에 연락하기)이 포함될 수 있습니다. 해당 제3자는 본 방침이 아닌 <strong>그들 자신의 개인정보 처리방침</strong>의 적용을 받습니다. 각 앱이 무엇을 누구에게 보내는지는 이 페이지 아래쪽에 나와 있습니다.",
-  "zap-it-looks-for.0af96f": "<strong>Zap.</strong> 앱을 시작할 때와 '새 문제 확인'을 탭할 때 이 웹사이트에서 새 문제 팩을 찾습니다. 이 요청에는 사용자에 관한 정보가 전혀 들어 있지 않으며, 호스팅 업체인 Cloudflare는 IP 주소를 볼 수 있습니다."
+  "zap-it-looks-for.0af96f": "<strong>Zap.</strong> 앱을 시작할 때와 '새 문제 확인'을 탭할 때 이 웹사이트에서 새 문제 팩을 찾습니다. 이 요청에는 사용자에 관한 정보가 전혀 들어 있지 않으며, 호스팅 업체인 Cloudflare는 IP 주소를 볼 수 있습니다.",
+  "shepherd-it-runs-on.5c1e77": "<strong>Shepherd.</strong> 사용자의 기기에서 실행되며 저에게 아무것도 보내지 않습니다. 사용자가 선택한 DNS 서비스 외에도 차단 목록, 위협 목록, 알려진 취약점 목록(GitHub, abuse.ch, Spamhaus), 지도 데이터베이스(db-ip.com)를 다운로드하고 업데이트를 확인합니다(GitHub). 또한 Cloudflare, 안 되면 Google이나 OpenDNS에 집의 공인 주소를 묻고, Cloudflare, Google, Quad9에서 IPv6가 작동하는지 확인합니다. 이들은 모두 집의 공인 IP 주소를 볼 수 있습니다. 무엇을 조회하는지는 사용자가 선택한 DNS 서비스만 볼 수 있습니다."
 }
