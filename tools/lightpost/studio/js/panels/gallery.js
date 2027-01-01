@@ -1,11 +1,11 @@
 // The style library: hundreds of ready-made looks, each shown wearing the
 // owner's own home page.
 
-import { FAMILIES, PALETTES, STYLES, TAGS, searchStyles, spread } from '../../../engine/catalog.js?v=2fc9c65f16';
-import { LAYOUTS } from '../../../engine/layouts.js?v=2fc9c65f16';
-import { button, check, field, h, input, select } from '../dom.js?v=2fc9c65f16';
-import { tr } from '../i18n.js?v=2fc9c65f16';
-import { thumbnail } from '../thumbnail.js?v=2fc9c65f16';
+import { FAMILIES, PALETTES, STYLES, TAGS, searchStyles, spread } from '../../../engine/catalog.js?v=622856c204';
+import { LAYOUTS } from '../../../engine/layouts.js?v=622856c204';
+import { button, check, field, h, input, select } from '../dom.js?v=622856c204';
+import { tr } from '../i18n.js?v=622856c204';
+import { thumbnail } from '../thumbnail.js?v=622856c204';
 
 const PAGE = 12;
 const title = (word) => word[0].toUpperCase() + word.slice(1);

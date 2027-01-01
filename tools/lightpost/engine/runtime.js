@@ -3,12 +3,12 @@
 // videos still work. Each function is serialised into the build, so each must
 // be self-contained.
 
-import { cheerMatches, initCheer } from './cheer.js?v=2fc9c65f16';
-import { createUnlocker } from './lock.js?v=2fc9c65f16';
-import { qrLite } from './qr-lite.js?v=2fc9c65f16';
-import { initEvents } from './runtime-events.js?v=2fc9c65f16';
-import { evaluateFormula, initPlay } from './play-client.js?v=2fc9c65f16';
-import { initRecipes } from './recipe-client.js?v=2fc9c65f16';
+import { cheerMatches, initCheer } from './cheer.js?v=622856c204';
+import { createUnlocker } from './lock.js?v=622856c204';
+import { qrLite } from './qr-lite.js?v=622856c204';
+import { initEvents } from './runtime-events.js?v=622856c204';
+import { evaluateFormula, initPlay } from './play-client.js?v=622856c204';
+import { initRecipes } from './recipe-client.js?v=622856c204';
 
 /** Reveal-on-scroll, parallax, word bands, sliders, comparisons, countdowns and
  *  catalog filters for everything inside `scope`. Safe to call again for

@@ -1,10 +1,10 @@
-import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=2fc9c65f16';
+import { BACKGROUND_CHOICES, BACKGROUND_ICONS } from './backdrops.js?v=622856c204';
 // One description per section type. It drives defaults, clean-up of loaded
 // files, and the forms in the editor, so the three cannot drift apart.
 
-import { ICON_NAMES } from './icons.js?v=2fc9c65f16';
-import { playSections } from './play-schema.js?v=2fc9c65f16';
-import { recipeSections } from './recipe-schema.js?v=2fc9c65f16';
+import { ICON_NAMES } from './icons.js?v=622856c204';
+import { playSections } from './play-schema.js?v=622856c204';
+import { recipeSections } from './recipe-schema.js?v=622856c204';
 
 const f = (key, type, label, extra = {}) => ({ key, type, label, ...extra });
 const text = (key, label, extra) => f(key, 'text', label, extra);

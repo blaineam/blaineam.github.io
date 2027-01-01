@@ -6,9 +6,9 @@
 // English sentence with {0}, {1} holes; `describe` fills them in (and
 // translates the words that come from Lightpost, never the owner's own).
 
-import { createTranslator } from './i18n.js?v=2fc9c65f16';
-import { uniqueSlug, usedMediaIds } from './model.js?v=2fc9c65f16';
-import { SECTIONS, STYLE_FIELDS } from './schema.js?v=2fc9c65f16';
+import { createTranslator } from './i18n.js?v=622856c204';
+import { uniqueSlug, usedMediaIds } from './model.js?v=622856c204';
+import { SECTIONS, STYLE_FIELDS } from './schema.js?v=622856c204';
 
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 

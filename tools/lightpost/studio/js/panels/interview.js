@@ -1,9 +1,9 @@
 // The first-run interview: a few plain questions, one at a time, that become a starter site.
 // Optional at every step, saved as you go so it can be picked up later.
 
-import { QUESTIONS, activeQuestions, extraNotes, reviewLines } from '../../../engine/interview.js?v=2fc9c65f16';
-import { button, h, input, textarea, uid } from '../dom.js?v=2fc9c65f16';
-import { raw, tr } from '../i18n.js?v=2fc9c65f16';
+import { QUESTIONS, activeQuestions, extraNotes, reviewLines } from '../../../engine/interview.js?v=622856c204';
+import { button, h, input, textarea, uid } from '../dom.js?v=622856c204';
+import { raw, tr } from '../i18n.js?v=622856c204';
 
 const KEY = 'interview';
 

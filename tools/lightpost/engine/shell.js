@@ -3,7 +3,7 @@
 // the display font is served from this site (see engine/funnel-assets). Light and dark follow the visitor's system.
 // Nothing here uses yellow, gold or amber.
 
-import { FUNNEL_FILES } from './funnel-assets.generated.js?v=2fc9c65f16';
+import { FUNNEL_FILES } from './funnel-assets.generated.js?v=622856c204';
 
 export const escape = (text) => String(text).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 

@@ -1,11 +1,11 @@
 // A true miniature of a page: the real renderer, laid out at desktop size and
 // scaled down, with the owner's own words, photos, logo and colours.
 
-import { buildCss } from '../../engine/css.js?v=2fc9c65f16';
-import { pageView } from '../../engine/model.js?v=2fc9c65f16';
-import { renderPage } from '../../engine/render.js?v=2fc9c65f16';
-import { samplePath } from '../../engine/samples.js?v=2fc9c65f16';
-import { h } from './dom.js?v=2fc9c65f16';
+import { buildCss } from '../../engine/css.js?v=622856c204';
+import { pageView } from '../../engine/model.js?v=622856c204';
+import { renderPage } from '../../engine/render.js?v=622856c204';
+import { samplePath } from '../../engine/samples.js?v=622856c204';
+import { h } from './dom.js?v=622856c204';
 
 export const SCREEN = { width: 1280, height: 860 };
 // Enough to fill the first screen and show what comes next.

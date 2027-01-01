@@ -7,13 +7,13 @@
 import {
   SR, Bus, samples, sidechain, reverbChannelInPlace, echoInPlace, master, scale, mul, expdec,
   lowpass, highpass, noise, addInto,
-} from './dsp.mjs?v=191d1469';
-import * as I from './instruments.mjs?v=191d1469';
-import { STYLES, buildRoll } from './styles.mjs?v=191d1469';
-import { SCALES, parseKey, chord, chordOf, parseProgression, layoutChords, generateMelody } from './theory.mjs?v=191d1469';
-import { slotVoice } from './sounds.mjs?v=191d1469';
-import { rng } from './rng.mjs?v=191d1469';
-import { BLOCK_TYPES, melodyDefaults } from './blueprint.mjs?v=191d1469';
+} from './dsp.mjs?v=ca83d168';
+import * as I from './instruments.mjs?v=ca83d168';
+import { STYLES, buildRoll } from './styles.mjs?v=ca83d168';
+import { SCALES, parseKey, chord, chordOf, parseProgression, layoutChords, generateMelody } from './theory.mjs?v=ca83d168';
+import { slotVoice } from './sounds.mjs?v=ca83d168';
+import { rng } from './rng.mjs?v=ca83d168';
+import { BLOCK_TYPES, melodyDefaults } from './blueprint.mjs?v=ca83d168';
 
 export const DEFAULT_TAIL = 2.35;
 

@@ -1,5 +1,5 @@
 // One channel of the mix's effects (echo + reverb), for worker.js's pool.
-import { channelFx } from './lib/arrange.mjs?v=191d1469';
+import { channelFx } from './lib/arrange.mjs?v=ca83d168';
 
 self.onmessage = (e) => {
   const { jid, job } = e.data;

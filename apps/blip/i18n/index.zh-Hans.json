@@ -192,7 +192,6 @@
   "yes-blip-for-windows.343b33": "有。适用于 Windows 10 和 11（x64 与 ARM64）的 <a href=\"https://github.com/blaineam/blip/releases/tag/windows-v2.1.6\">Blip for Windows</a> 可在 GitHub 免费下载，无需管理员权限。它没有代码签名，如果 Windows SmartScreen 弹出提示，请选择“更多信息”，然后选择“仍要运行”。也可以从 <a href=\"https://apps.microsoft.com/detail/9NQL1M5QNMPD?cid=wm-blip\">Microsoft Store</a> 获取，并会自动保持最新。",
   "yes-as-a-beta.3f722d": "有，目前是测试版。<a href=\"https://github.com/blaineam/blip/releases/tag/linux-v2.1.7-beta.1\">Blip Linux 版</a>（x64、arm64 和 armv7）可在 GitHub 免费下载，无需 root 权限。它还没有在真实的 Linux 桌面上试用过，如果有功能无法正常使用，请<a href=\"https://github.com/blaineam/blip/issues/new?template=linux-beta.yml\">提交 issue</a>。",
   "yes-blip-is-on.991f87": "可以。Blip 在欧盟各地（包括法国）的 App Store 上架，直接下载版和 Homebrew cask 在任何地方都能用。",
-  "yes-blip-is-open.45f52c": "安全。Blip 是开源的，每个 Mac 版本都经过 Apple 公证。没有分析、没有崩溃报告工具、没有服务器：一切都在你的设备上运行。",
   "your-devices-vitals-at.cb380c": "设备的运行状态，一目了然。",
   "zero-kb.75be7e": "零 KB",
   "android-is-a-closed.c10b01": "Android 是封闭测试版",
