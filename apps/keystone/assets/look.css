@@ -1,0 +1,4 @@
+/* KeyStone: colours and type for the shared look (apps/_shared/sell.css), used by every KeyStone page. */
+:root { color-scheme: light; --s-bg: #f4f8ff; --s-bg2: #ffffff; --s-ink: #0b1b3a; --s-soft: #48597c; --s-line: rgba(20,20,60,.13); --s-hot: #2f6fed; --s-hot2: #2448d8; --s-on-hot: #fff; --s-glow: #bcd4ff; --s-ok: #2fbf8f; --s-display: system-ui, -apple-system, "Segoe UI", sans-serif; --s-display-weight: 750; }
+.s-pane > img.is-wide { max-width: 520px; box-shadow: 0 26px 60px rgba(30,60,150,.25); filter: none; }
+@media (min-width: 700px) { .s-plans { max-width: 760px; margin-inline: auto; } }
