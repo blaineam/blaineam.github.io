@@ -16,7 +16,7 @@
   "faq.03688b": "FAQ",
   "features.fc338f": "Features",
   "follow-along-on-github.ff353c": "Follow along on GitHub",
-  "free-to-use-open.26a016": "Free to use, open source, and no accounts. One optional in-app purchase, $4.99 once, unlocks the extras.",
+  "free-to-use-open.657a85": "Free to use, open source, and no accounts. One optional in-app purchase, $4.99 once, unlocks the extras. It is also included in Miller Suite and Ultimate.",
   "full-access-is-only.231018": "Full Access is only needed for haptics, GIF search and clipboard history. Read the code on <a href=\"https://github.com/blaineam/KeyStone-Keyboard\" target=\"_blank\" rel=\"noopener noreferrer\" style=\"color:#A9D3FF\">GitHub</a> or the <a href=\"/privacy/\" style=\"color:#A9D3FF\">privacy policy</a>.",
   "full-access-is-optional.9e5417": "<span class=\"badge-icon\">🔑</span> Full Access is optional",
   "gif-search-is-off.ee9712": "GIF search is off until you opt in. It then sends the words you type in the GIF field, or the category you tap, straight from your phone to KLIPY, which also sees your IP address. Tap a GIF to copy it, then paste. An optional in-app purchase.",
@@ -52,10 +52,17 @@
   "themes-glass-and-your.da1e25": "Themes, glass and your colour",
   "typing-never-leaves-your.74099a": "<span class=\"badge-icon\">🔒</span> Typing never leaves your device",
   "typing-stays-on-your.59d3b0": "Typing stays on your device",
-  "typing-swipe-autocorrect-suggestions.2ea2c2": "Typing, swipe, autocorrect, suggestions, emoji search, the number row, gestures and Apple writing tools are free. KeyStone Pro is an optional $4.99 one-time in-app purchase for themes, the theme designer, Liquid Glass keys, accent colours, clipboard history, GIF search and the developer symbols page.",
+  "typing-swipe-autocorrect-suggestions.98348c": "Typing, swipe, autocorrect, suggestions, emoji search, the number row, gestures and Apple writing tools are free. KeyStone Pro is an optional $4.99 one-time in-app purchase for themes, the theme designer, Liquid Glass keys, accent colours, clipboard history, GIF search and the developer symbols page. Pro is also included in Miller Suite and Ultimate, so you never need a subscription to get it.",
   "what-does-gif-search.f7eb19": "What does GIF search send?",
   "what-is-free-and.0270ee": "What is free and what is KeyStone Pro?",
   "when-can-i-get.195c05": "Where can I get it?",
   "yes-under-agpl-3.2c3ec6": "Yes, under AGPL-3.0-or-later. The full source is on GitHub at github.com/blaineam/KeyStone-Keyboard.",
-  "download-on-the-app.a9096a": "Download on the App Store"
+  "download-on-the-app.a9096a": "Download on the App Store",
+  "what-s-new-in.62fbe1": "What’s new in 1.1.0",
+  "easier-clipboard-management.b01d97": "Easier clipboard management.",
+  "touch-and-hold-a.8e8307": "Touch and hold a pinned clipboard entry and drag it into a new order. Your order is saved and kept.",
+  "swipe-left-on-an.949dd2": "Swipe left on an entry and tap Edit to change its text.",
+  "a-short-note-above.356a64": "A short note above the clipboard list now shows how to swipe left to pin, edit, or delete an entry, and how to reorder pinned entries.",
+  "a-new-plans-screen.80b64f": "A new plans screen: KeyStone Pro on its own, or optional Miller Suite and Ultimate plans that include it.",
+  "clipboard-history-now-leaves.8175d8": "Clipboard history now leaves out copies that look like passwords or sign-in codes, and forgets copies you haven’t pinned after a week."
 }

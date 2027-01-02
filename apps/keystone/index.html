@@ -121,6 +121,11 @@
     .ks-hero-device { margin: clamp(2.6rem, 6vw, 4rem) auto 0; width: min(88vw, 400px); }
     .ks-statement { max-width: 900px; margin: 0 auto; padding: clamp(4rem, 10vw, 7rem) 16px; text-align: center; }
     .ks-statement p { font-size: clamp(1.4rem, 3.4vw, 2.3rem); line-height: 1.3; color: var(--primary-color); margin: 0; text-wrap: balance; font-weight: 600; letter-spacing: -.015em; }
+    .ks-new { max-width: 720px; margin: 0 auto; padding: 0 16px clamp(4rem, 9vw, 6rem); }
+    .ks-new .ks-display { font-size: clamp(1.7rem, 3.6vw, 2.4rem); text-align: center; }
+    .ks-new .ks-lede { text-align: center; }
+    .ks-new ul { margin: 1.4rem 0 0; padding-left: 1.2rem; color: var(--ks-body); line-height: 1.65; }
+    .ks-new li { margin: 0 0 .6rem; }
     .ks-ornament { display: block; width: 44px; height: 4px; margin: 0 auto 1.8rem; border-radius: 4px; background: var(--ks-button); }
     .ks-chapter { max-width: 1120px; margin: 0 auto; padding: clamp(4rem, 9vw, 7rem) 16px; border-top: 1px solid var(--ks-rule); scroll-margin-top: 70px; }
     .ks-spread { display: grid; gap: clamp(2.5rem, 6vw, 5rem); align-items: center; }
@@ -207,7 +212,19 @@
 
   <section class="ks-statement">
     <span class="ks-ornament" aria-hidden="true"></span>
-    <p data-i18n="free-to-use-open.26a016">Free to use, open source, and no accounts. One optional in-app purchase, $4.99 once, unlocks the extras.</p>
+    <p data-i18n="free-to-use-open.657a85">Free to use, open source, and no accounts. One optional in-app purchase, $4.99 once, unlocks the extras. It is also included in Miller Suite and Ultimate.</p>
+  </section>
+
+  <section class="ks-new" id="whats-new">
+    <h2 class="ks-display" data-i18n="what-s-new-in.62fbe1">What’s new in 1.1.0</h2>
+    <p class="ks-lede" data-i18n="easier-clipboard-management.b01d97">Easier clipboard management.</p>
+    <ul>
+      <li data-i18n="touch-and-hold-a.8e8307">Touch and hold a pinned clipboard entry and drag it into a new order. Your order is saved and kept.</li>
+      <li data-i18n="swipe-left-on-an.949dd2">Swipe left on an entry and tap Edit to change its text.</li>
+      <li data-i18n="a-short-note-above.356a64">A short note above the clipboard list now shows how to swipe left to pin, edit, or delete an entry, and how to reorder pinned entries.</li>
+      <li data-i18n="a-new-plans-screen.80b64f">A new plans screen: KeyStone Pro on its own, or optional Miller Suite and Ultimate plans that include it.</li>
+      <li data-i18n="clipboard-history-now-leaves.8175d8">Clipboard history now leaves out copies that look like passwords or sign-in codes, and forgets copies you haven’t pinned after a week.</li>
+    </ul>
   </section>
 
   <main id="stories">
@@ -297,7 +314,7 @@
         </div>
         <div class="faq-item">
           <button class="faq-question"><span data-i18n="what-is-free-and.0270ee">What is free and what is KeyStone Pro?</span><span class="faq-icon">▼</span></button>
-          <div class="faq-answer"><p data-i18n="typing-swipe-autocorrect-suggestions.2ea2c2">Typing, swipe, autocorrect, suggestions, emoji search, the number row, gestures and Apple writing tools are free. KeyStone Pro is an optional $4.99 one-time in-app purchase for themes, the theme designer, Liquid Glass keys, accent colours, clipboard history, GIF search and the developer symbols page.</p></div>
+          <div class="faq-answer"><p data-i18n="typing-swipe-autocorrect-suggestions.98348c">Typing, swipe, autocorrect, suggestions, emoji search, the number row, gestures and Apple writing tools are free. KeyStone Pro is an optional $4.99 one-time in-app purchase for themes, the theme designer, Liquid Glass keys, accent colours, clipboard history, GIF search and the developer symbols page. Pro is also included in Miller Suite and Ultimate, so you never need a subscription to get it.</p></div>
         </div>
         <div class="faq-item">
           <button class="faq-question"><span data-i18n="what-does-gif-search.f7eb19">What does GIF search send?</span><span class="faq-icon">▼</span></button>
